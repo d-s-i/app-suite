@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" tests="7" failures="0" errors="0" skipped="0" time="18.654" timestamp="2026-11-29T14:51:55" hostname="localhost">
+  <properties>
+    <property name="device" value="events-001-f07-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="EVENTS001S28_row1" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="3.972" />
+  <testcase name="EVENTS001S28_row2" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="2.228" />
+  <testcase name="EVENTS001S29_row1" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="3.316" />
+  <testcase name="EVENTS001S29_row2" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="2.713" />
+  <testcase name="EVENTS001S30_row1" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="1.89" />
+  <testcase name="EVENTS001S30_row2" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="1.936" />
+  <testcase name="EVENTS001S31_row1" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="1.984" />
+</testsuite>

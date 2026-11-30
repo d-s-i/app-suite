@@ -1,0 +1,12 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s01.mjs month-jan
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S01 [month-jan]: preflight PASS; row view=Month, view_date=January, expected_date=Wednesday, 20 January
+QA-EVENTS-001-S01 [month-jan]: evidence QA-EVENTS-001-S01-month-jan-before.xml/.png
+QA-EVENTS-001-S01 [month-jan]: evidence QA-EVENTS-001-S01-month-jan-editor.xml/.png
+QA-EVENTS-001-S01 [month-jan]: evidence QA-EVENTS-001-S01-month-jan-start-date-picker.xml/.png
+QA-EVENTS-001-S01 [month-jan]: evidence QA-EVENTS-001-S01-month-jan-end-date-picker.xml/.png
+QA-EVENTS-001-S01 [month-jan]: evidence QA-EVENTS-001-S01-month-jan-after-X.xml/.png
+QA-EVENTS-001-S01 [month-jan]: PASS: Month, contextual Wednesday, 20 January, empty timed 08:00–09:00/no repeat, both date pickers, X
+QA-EVENTS-001-S01 [month-jan]: evidence QA-EVENTS-001-S01-month-jan-cleanup-view.xml/.png
+QA-EVENTS-001-S01 [month-jan]: cleanup PASS: Month January, no saved event
+qa script exit=0

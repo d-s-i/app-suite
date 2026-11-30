@@ -1,0 +1,108 @@
+package app.local.audiobook
+
+import android.content.Context
+import android.media.MediaMetadataRetriever
+import android.net.Uri
+import android.provider.DocumentsContract
+import org.json.JSONArray
+import org.json.JSONObject
+
+data class AudioTrack(val name: String, val uri: String, val duration: Long)
+data class AudioBook(
+    val id: String, val title: String, val author: String, val coverUri: String?,
+    val duration: Long, val tracks: List<AudioTrack>, val folder: Boolean, val position: Long = 0,
+    val missing: Boolean = false
+)
+
+class BookCatalog(private val context: Context) {
+    private val prefs = context.getSharedPreferences("library", Context.MODE_PRIVATE)
+    var speed: Float
+        get() = prefs.getFloat("speed", 1f)
+        set(value) { require(value in SPEEDS); prefs.edit().putFloat("speed", value).apply() }
+
+    fun all(): List<AudioBook> {
+        val data = JSONArray(prefs.getString("books", "[]"))
+        return (0 until data.length()).map { i ->
+            val b = data.getJSONObject(i)
+            val tracks = b.getJSONArray("tracks")
+            AudioBook(b.getString("id"), b.getString("title"), b.getString("author"),
+                b.optString("coverUri").ifBlank { null }, b.getLong("duration"),
+                (0 until tracks.length()).map { j -> tracks.getJSONObject(j).let {
+                    AudioTrack(it.getString("name"), it.getString("uri"), it.getLong("duration"))
+                } }, b.getBoolean("folder"), b.optLong("position"), b.optBoolean("missing"))
+        }
+    }
+
+    fun save(book: AudioBook) {
+        val books = all().filterNot { it.id == book.id } + book
+        val data = JSONArray()
+        books.forEach { b ->
+            val tracks = JSONArray()
+            b.tracks.forEach { t -> tracks.put(JSONObject().put("name", t.name).put("uri", t.uri).put("duration", t.duration)) }
+            data.put(JSONObject().put("id", b.id).put("title", b.title).put("author", b.author)
+                .put("coverUri", b.coverUri ?: "").put("duration", b.duration).put("folder", b.folder)
+                .put("position", b.position).put("missing", b.missing).put("tracks", tracks))
+        }
+        prefs.edit().putString("books", data.toString()).apply()
+    }
+
+    fun refresh(): List<AudioBook> = all().map { b ->
+        val missing = b.tracks.any { t ->
+            val available = try {
+                context.contentResolver.openFileDescriptor(Uri.parse(t.uri), "r")?.use { true } ?: false
+            } catch (_: Exception) { false }
+            !available
+        }
+        b.copy(missing = missing).also { if (b.missing != missing) save(it) }
+    }
+
+    private fun metadata(uri: Uri, name: String): Pair<AudioTrack, Triple<String?, String?, Boolean>> {
+        val retriever = MediaMetadataRetriever()
+        try {
+            retriever.setDataSource(context, uri)
+            val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0
+            val title = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)
+            val author = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
+            return AudioTrack(name, uri.toString(), duration) to Triple(title, author, retriever.embeddedPicture != null)
+        } finally { retriever.release() }
+    }
+
+    fun importFile(uri: Uri): AudioBook {
+        val name = displayName(uri)
+        require(folderTracks(listOf(TrackCandidate(name, false))).isNotEmpty()) { "MP3/M4A uniquement" }
+        val (track, info) = metadata(uri, name)
+        return AudioBook(uri.toString(), displayTitle(info.first, name), displayAuthor(info.second),
+            if (info.third) uri.toString() else null, track.duration, listOf(track), false).also(::save)
+    }
+
+    fun importFolder(uri: Uri): AudioBook {
+        val tree = DocumentsContract.getTreeDocumentId(uri)
+        val children = DocumentsContract.buildChildDocumentsUriUsingTree(uri, tree)
+        val entries = mutableListOf<Pair<TrackCandidate, Uri>>()
+        context.contentResolver.query(children, arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+            DocumentsContract.Document.COLUMN_DISPLAY_NAME, DocumentsContract.Document.COLUMN_MIME_TYPE), null, null, null)?.use { cursor ->
+            while (cursor.moveToNext()) {
+                val name = cursor.getString(1)
+                val candidate = TrackCandidate(name, cursor.getString(2) == DocumentsContract.Document.MIME_TYPE_DIR)
+                entries += candidate to DocumentsContract.buildDocumentUriUsingTree(uri, cursor.getString(0))
+            }
+        }
+        val tracks = folderTracks(entries.map { it.first }).map { candidate ->
+            val child = entries.first { it.first == candidate }.second
+            metadata(child, candidate.name).first
+        }
+        require(tracks.isNotEmpty()) { "Aucune piste MP3/M4A" }
+        val rootDocument = DocumentsContract.buildDocumentUriUsingTree(uri, tree)
+        val book = AudioBook(uri.toString(), displayName(rootDocument), "Auteur inconnu", null,
+            tracks.sumOf { it.duration }, tracks, true)
+        save(book)
+        return book
+    }
+
+    private fun displayName(uri: Uri): String {
+        context.contentResolver.query(uri, arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use {
+            if (it.moveToFirst()) return it.getString(0)
+        }
+        return uri.lastPathSegment ?: "Livre audio"
+    }
+}

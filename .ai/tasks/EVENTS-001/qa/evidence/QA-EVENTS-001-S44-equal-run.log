@@ -1,0 +1,26 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s44.mjs equal
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S44-equal: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-initial-Month.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-Month-February.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-Day-Feb-6.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-initial-editor.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-clock-start-09-30-hours.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-clock-start-09-30-minutes.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-clock-start-09-30-chosen.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-clock-end-09-30-hours.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-clock-end-09-30-minutes.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-clock-end-09-30-chosen.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-typed-title.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-ready-to-save.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-rejected.xml/.png
+QA-EVENTS-001-S44-equal: visible validation: End must follow start; check dates and hours
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-after-X-Day.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-Month-after-X.xml/.png
+QA-EVENTS-001-S44-equal: PASS: 6 February 09:30 rejected, error visible, no event saved
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-cleanup-current.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-cleanup-drawer.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S44-equal: evidence QA-EVENTS-001-S44-equal-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S44-equal: cleanup PASS: no saved Dentist, Month January
+qa script exit=0

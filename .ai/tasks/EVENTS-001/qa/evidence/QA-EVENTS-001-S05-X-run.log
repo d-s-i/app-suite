@@ -1,0 +1,25 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s05.mjs X
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S05-X: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-before.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-new-draft.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-picker-January.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-picker-February.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-start-February-6.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-clock-Draft-start-10-hours.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-clock-Draft-start-10-minutes.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-clock-Draft-start-10-chosen.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-typed-title.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-before-description.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-typed-description.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-ready-to-abandon.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-returned-January.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-Month-February.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-Day-February-6.xml/.png
+QA-EVENTS-001-S05-X: PASS: X discarded titled/dated/timed/description draft, original Month restored, no event on Feb 6
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-cleanup-current.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-cleanup-drawer.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S05-X: evidence QA-EVENTS-001-S05-X-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S05-X: cleanup PASS: Month January, no saved Draft
+qa script exit=0

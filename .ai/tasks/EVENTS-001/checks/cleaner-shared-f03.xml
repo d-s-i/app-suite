@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" tests="13" failures="0" errors="0" skipped="0" time="32.487" timestamp="2026-11-29T14:57:01" hostname="localhost">
+  <properties>
+    <property name="device" value="events-001-f07-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="EVENTS001S10_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="4.639" />
+  <testcase name="EVENTS001S10_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="5.789" />
+  <testcase name="EVENTS001S10_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.96" />
+  <testcase name="EVENTS001S11_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.81" />
+  <testcase name="EVENTS001S11_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="4.498" />
+  <testcase name="EVENTS001S12_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="3.065" />
+  <testcase name="EVENTS001S13_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.61" />
+  <testcase name="EVENTS001S13_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.385" />
+  <testcase name="EVENTS001S13_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.358" />
+  <testcase name="EVENTS001S13_row4" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.286" />
+  <testcase name="EVENTS001S14_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="0.63" />
+  <testcase name="EVENTS001S15_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.087" />
+  <testcase name="EVENTS001S49_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.785" />
+</testsuite>

@@ -10,21 +10,21 @@
 - Run each Scenario Outline row independently. Inputs and exact expected values come from that scenario's Examples table; substitute identically named row values in these instructions/observations. Record the row values alongside the stable QA/scenario ID. Do not skip a row or ignore an input.
 - Dates use ISO notation here to identify public GUI dates, not to mandate literal ISO UI strings. View labels and widgets may be localized; use their public meaning. There is no time limit/performance benchmark.
 - All observations require the rendered app GUI: calendar, details, editor or public scope/confirmation dialog. No database reads/writes, injected event repositories, internal flags, test-only APIs, private functions, direct recurrence-engine calls or app-private CLI. Even Given fixtures must be created through +.
-- Computed interval/duration assertions are read-only event-details observations; if necessary open/close details for each occurrence. This does not require editable duration/end controls. Representation assertions may navigate the public calendar to the stated dates; navigation-return assertions must be checked immediately after Save/Cancel before inspecting other dates.
+- Start/end interval assertions use the public form and read-only details. A timed form initially proposes +1 hour but allows changing its end date/time; all-day end dates are inclusive. No separate duration field is required. If necessary open/close details for each occurrence. Representation assertions may navigate the public calendar to the stated dates; navigation-return assertions must be checked immediately after Save/Cancel before inspecting other dates.
 - Preserve shared app-private data during the flow, including Settings trips. A candidate that loses saved data during required UI flows fails integration; do not silently reseed it. Restart/migration/storage failures are separately owned by PERSISTENCE-001, whose implementation must be coordinated before a usable release.
 
 ## Public setup/navigation vocabulary
 
 1. To reach a date: select Month in the navigation drawer, swipe previous/next until month/year matches, tap the date to open Day, and select Week when required. Do not assume a private date-jump command. For Month input view_date, display that month; for Week, its Monday-Sunday range; for Day, that exact date.
-2. Create one event: open +, enter the exact title/description (empty if unspecified), choose date/mode, explicitly confirm the given hour for timed, choose recurrence/ending if specified, then Save. A setup phrased timed without a given hour (Switch/Remove fixtures) uses 09:30; this is a fixture value, never an app default.
-3. Create Course series: through + set Course, description Base unless otherwise stated, date/start 09:00, daily interval 1 and count 5 for June fixtures. Inspect the result before testing edits. Use the scenario's date/interval/ending for other series.
+2. Create one event: open +, enter the exact title/description (empty if unspecified), choose date/mode, explicitly confirm the given hour for timed, choose recurrence if specified (no ending choice for a new series), then Save. A setup phrased timed without a given hour (Switch/Remove fixtures) uses 09:30; this is a fixture value, never an app default.
+3. Create Course series: through + set Course, description Base unless otherwise stated, date/start 09:00 and daily interval 1 with no ending choice for June fixtures. Inspect the result before testing edits within the stated observation window. Use the scenario's date/interval/ending for other series.
 4. Choose edit/delete scope through the app's public detail/action UI, at the point the UI offers it. For edits, set only the fields stated; do not re-enter unrelated values and accidentally turn them into individual overrides. Save means complete the public Save flow. For reset tests stop at the warning until the procedure explicitly confirms/cancels.
 5. Named Course original-series assertions track the fixture's history even after titles change or an instance moves. Navigate to the known actual dates/times to inspect it, not an internal ID or an old-title-only search. Nominal dates mean original positions before individual moves.
 6. Numeric invalid-input rows: empty means clear the field if possible; other cells are literal values. If the public control prevents an invalid entry, verify that restriction/options/disabled boundary; do not invent an invalid private state or substitute a valid value. Capture rejection evidence.
 
-## Course exception fixture (S23–S25)
+## Course exception fixture (S23–S25, S40)
 
-Create Course daily at 09:00 UTC from 2027-06-01, ending after 5, description Base. Then through the GUI:
+Create Course daily at 09:00 UTC from 2027-06-01 with no ending choice, description Base. Then through the GUI:
 
 1. Edit only June 2: title Custom, description Local; leave date/hour unchanged.
 2. Edit only June 3: hour 11:00; leave title/description/date unchanged.
@@ -39,8 +39,10 @@ Verify the baseline before each case:
 | 2027-06-03 | June 3 11:00 | Course | Base |
 | 2027-06-04 | absent | — | — |
 | 2027-06-05 | June 5 09:00 | Course | Base |
+| 2027-06-06 | June 6 09:00 | Course | Base |
+| 2027-06-07 | June 7 09:00 | Course | Base |
 
-The June 3 hour-only change must not freeze its inherited title/description. No June 6 start exists. Use a fresh fixture per Examples row.
+The June 3 hour-only change must not freeze its inherited title/description. June 6/7 are observation checkpoints demonstrating an unbounded tail, not an ending. Use a fresh fixture per Examples row.
 
 ## Classification and cleanup rules
 
@@ -69,15 +71,15 @@ Through + create Picnic, all-day 2027-02-06, description Outside; Dentist, timed
 
 ## Actions
 
-1. Open the row calendar view and February 6; inspect both events and neighbouring dates.
-2. Open Picnic details and read its date/mode; return to the calendar.
-3. Open Dentist details and read its interval.
+1. Open the row calendar view and February 6; inspect both events and neighbouring dates. In Month, verify single-day events appear as fixed-brand rounded colored bars with contrasting titles, not plain purple text. In Week/Day, Dentist is a colored block at 09:30 in the hour grid while Picnic remains separately available above it. In Week, inspect Picnic under its date column rather than in a full-width list; a multiday all-day event must span its occupied day columns and be openable from either end. In Day, all-day entries remain in a scrollable list.
+2. Open Picnic details and read its full localized written date on the first event-info line and All day on the second; the single date must not be duplicated. Verify the title flows into the date without a horizontal separator, and the same continuous colored bar at the left runs from beside the title through the date and All day line (and through recurrence when present). Return to the calendar.
+3. Open Dentist details and read its full localized written date on the first line and exact saved time interval on the next, without a displayed time-zone label; if recurring, the rule is on the third aligned line. The event's origin zone is still labelled in the editor and must not be erased from saved data. Inspect its nonblank description separately. No empty description or invented reminder row should appear. Back/Edit/Delete are accessible icon controls in the top bar, each with a 48dp touch target and an accessible name; there is no horizontal rule beneath this bar. Confirm Delete still asks before changing event data; for recurring details, Edit offers the approved occurrence, whole-series and this-and-future scopes.
 
 ## Expected observations
 
 - Picnic and Dentist are represented on 2027-02-06.
 - neither event is represented on 2027-02-05 or 2027-02-07.
-- the details show one all-day date 2027-02-06 without a requested hour.
+- the details show an all-day range from 2027-02-06 through 2027-02-06 without requested hours.
 - the computed interval is 2027-02-06 09:30 to 2027-02-06 10:30 in UTC.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
@@ -108,8 +110,8 @@ Through + create Alpha/First and Beta/Second at 2027-02-06 09:30 UTC. Setup is t
 
 ## Actions
 
-1. Open the row view and inspect the 09:30 representation.
-2. If grouped, open the visible group/list; open Alpha and verify First, then return and open Beta and verify Second.
+1. Open the row view and inspect the 09:30 representation: Alpha and Beta must occupy independently touchable, side-by-side colored blocks in the hour grid.
+2. Open Alpha and verify First, then return and open Beta and verify Second. Scroll the grid if the 09:30 hour is off-screen; do not treat truncated narrow titles as lost event identities.
 3. Record that neither appointment was rejected, merged or hidden without a public route.
 
 ## Expected observations
@@ -146,7 +148,7 @@ Through + create exactly 18 one-time all-day events E01, E02, ..., E18 on 2027-0
 
 ## Actions
 
-1. Open Month February 2027. Count distinct visible E-title labels C in the February 6 cell, not glyph lines.
+1. Open Month February 2027. Count distinct visible E-title labels on colored bars C in the February 6 cell, not glyph lines; the calendar uses its fixed brand color rather than a per-event color picker.
 2. Require at least one short title. If C is less than 18, require a visible +N where N = 18 - C; if all fit, no overflow is required.
 3. Tap overflow when present; otherwise tap the date cell. In Day, open/inspect every distinct E01-E18 once; use any public grouping/scrolling, not database inspection.
 
@@ -168,11 +170,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S39 — Timed events require an explicitly chosen hour
+# QA-EVENTS-001-S39 — Timed creation starts at 08:00–09:00
 
 ## Purpose
 
-Require explicit timed-hour confirmation rather than an implicit current hour.
+Verify the owner-approved initial timed interval, without changing either hour.
 
 Gherkin feature: EVENTS-001-F01. Scenario: EVENTS-001-S39. Criterion: AC-EVENTS-39. Feature source: [creation.feature](../features/creation.feature).
 
@@ -182,19 +184,18 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-Empty calendar; + draft Dentist on 2027-02-06, no confirmed hour. Setup is through the public GUI vocabulary above, never direct data injection.
+Empty calendar; + draft Dentist on 2027-02-06, UTC and 24-hour time. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
-1. Choose timed mode but do not confirm/select any hour; cancel the time chooser if one opens.
-2. Verify that no implicit hour has been adopted as a saved timed value and a timed save cannot complete without explicit hour confirmation (the UI may return to all-day instead).
-3. Abandon the complete draft and inspect that no event was created.
+1. Open + in default timed mode and inspect start/end hour without opening either picker.
+2. Enter title Dentist; Save without changing either hour.
+3. Inspect the saved interval in Dentist details.
 
 ## Expected observations
 
-- no implicit timed hour is adopted.
-- a timed event cannot be saved until an hour is chosen.
-- no event was created on 2027-02-06.
+- the initial start is 2027-02-06 08:00 and the end is 2027-02-06 09:00 in UTC.
+- the unchanged default interval saves successfully and appears in details; both hour fields remain selectable from their real time pickers.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -225,14 +226,14 @@ Empty calendar; phone date 2027-01-20 UTC. Run every S01 row. Setup is through t
 ## Actions
 
 1. Use calendar navigation to establish the row view and view_date (Month means that month; Week means its Monday-Sunday range; Day means that date).
-2. Tap + and inspect date, title, description, mode, repetition and available controls without entering values.
+2. Tap + and inspect the initial start and end dates, title/description, unselected all-day switch, populated 08:00/09:00 hours, recurrence and date/time pickers without entering values.
 
 ## Expected observations
 
-- the form date is <default_date>.
+- the start and end dates are <default_date>.
 - the title and description are empty.
-- all-day and no repetition are selected.
-- no duration, event end-time or event end-date adjustment is offered.
+- timed mode and no repetition are selected; the start hour is 08:00 and the end hour is 09:00 (UTC, 24-hour phone setting).
+- the start and end dates can be selected from date pickers.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -262,7 +263,7 @@ Empty calendar; establish each row view in January 2027. Setup is through the pu
 
 ## Actions
 
-1. Open +, set title Picnic, description Bring papers, date 2027-02-06, all-day and no repetition; Save.
+1. Open +, turn on All day, set title Picnic, description Bring papers, start and inclusive end date both 2027-02-06, no repetition; Save.
 2. Immediately verify the returned view mode/date before further navigation.
 3. Open Picnic from its date and inspect all saved details.
 
@@ -271,7 +272,7 @@ Empty calendar; establish each row view in January 2027. Setup is through the pu
 - <view> displays the period containing 2027-02-06.
 - Picnic is represented on 2027-02-06.
 - the details show title Picnic and description Bring papers.
-- the details show one all-day date 2027-02-06 without a requested hour.
+- the details show an all-day range from 2027-02-06 through 2027-02-06 without requested hours.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -301,16 +302,17 @@ No accounts, no Play services, network off; Day 2027-02-06; UTC. Setup is throug
 
 ## Actions
 
-1. Tap +, enter Dentist, choose timed and explicitly select 09:30; keep description empty and no repetition; Save.
-2. Inspect its calendar placement, open details and read start/end/duration.
+1. Tap +, enter Dentist, choose timed and explicitly select 2027-02-06 09:30. Inspect the proposed 10:30 end in the same zone and confirm its date/time controls can be changed; do not change them.
+2. Save. Inspect the returned Day view and open details to read the saved interval/duration.
 3. Verify no login, network or shared calendar prerequisite was requested.
 
 ## Expected observations
 
 - Day displays the period containing 2027-02-06.
 - Dentist is represented at 09:30 on 2027-02-06.
-- the details show an empty description.
-- the computed interval is 2027-02-06 09:30 to 2027-02-06 10:30 in UTC.
+- the proposed end is 2027-02-06 10:30 in UTC, and the event end date and time can be changed before saving.
+- the details omit the description section when it is empty.
+- the saved interval is 2027-02-06 09:30 to 2027-02-06 10:30 in UTC.
 - the computed duration is 60 elapsed minutes.
 - no sign-in, network or shared Android calendar is required.
 
@@ -379,7 +381,7 @@ Month January 2027, then + draft Draft on 2027-02-06 10:00 UTC, description Unsa
 
 ## Actions
 
-1. Use the row action: Cancel or Android system Back. Confirm discard if offered.
+1. Use the row action: Cancel, Android system Back or the editor X control. Confirm discard if offered.
 2. Inspect the returned Month period before navigating.
 3. Navigate to February 6 and verify the draft was never saved.
 
@@ -470,11 +472,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S29 — Delete the selected recurring scope
+# QA-EVENTS-001-S29 — Delete this occurrence or the whole series
 
 ## Purpose
 
-Delete exactly one/future/all recurring positions.
+Delete only one nominal occurrence or the entire unbounded series; the former future scope is removed.
 
 Gherkin feature: EVENTS-001-F06. Scenario: EVENTS-001-S29. Criterion: AC-EVENTS-29. Feature source: [deletion.feature](../features/deletion.feature).
 
@@ -484,13 +486,13 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-Course daily June 1-5, 09:00 UTC, Base, count 5; fresh per row. Setup is through the public GUI vocabulary above, never direct data injection.
+Course daily from June 1 at 09:00 UTC, Base, with no ending choice; fresh per row. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
-1. Open June 3 details; Delete, select row scope and confirm.
+1. Open June 3 details; Delete, select this occurrence or whole series and confirm.
 2. Inspect every date June 1-10, count remaining_count starts, and check June 1/3/5 presences from the row.
-3. Check June 6: removing a position must not add a replacement past the original count ending.
+3. Check June 6: deleting one position must not stop or compensate for the rest of the unbounded series.
 
 ## Expected observations
 
@@ -498,7 +500,7 @@ Course daily June 1-5, 09:00 UTC, Base, count 5; fresh per row. Setup is through
 - the 2027-06-03 occurrence is absent.
 - the 2027-06-01 occurrence is <first_presence>.
 - the 2027-06-05 occurrence is <last_presence>.
-- no Course occurrence starts on 2027-06-06.
+- the 2027-06-06 occurrence is <next_presence>.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -514,7 +516,7 @@ Delete only this case's synthetic events/series through the GUI, including renam
 
 ## Purpose
 
-Cancel deletion at every scope.
+Cancel deletion for either available scope.
 
 Gherkin feature: EVENTS-001-F06. Scenario: EVENTS-001-S30. Criterion: AC-EVENTS-30. Feature source: [deletion.feature](../features/deletion.feature).
 
@@ -524,17 +526,17 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-Course daily June 1-5, 09:00 UTC, Base, count 5; fresh per row. Setup is through the public GUI vocabulary above, never direct data injection.
+Course daily from June 1 at 09:00 UTC, Base, with no ending choice; fresh per row. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
-1. From June 3 request Delete with row scope, but cancel before final confirmation.
-2. Inspect every original June 1-5 position at 09:00 and verify no June 6 start.
+1. From June 3 request Delete with this occurrence or whole series, but cancel before final confirmation.
+2. Inspect every June 1-5 position at 09:00 and verify June 6 remains present.
 
 ## Expected observations
 
 - Course still starts at 09:00 on each date from 2027-06-01 through 2027-06-05.
-- no occurrence starts on 2027-06-06.
+- Course still starts at 09:00 on 2027-06-06.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -546,11 +548,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S31 — Scope follows original series order after a move
+# QA-EVENTS-001-S31 — Individual cancellation survives navigation
 
 ## Purpose
 
-Use nominal series membership, not moved display chronology.
+Verify a deleted occurrence stays absent after leaving and returning to its date.
 
 Gherkin feature: EVENTS-001-F06. Scenario: EVENTS-001-S31. Criterion: AC-EVENTS-31. Feature source: [deletion.feature](../features/deletion.feature).
 
@@ -560,19 +562,18 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-Course daily June 1-5 at 09:00 UTC; edit only original June 5 to May 31 11:00 before running each row. Setup is through the public GUI vocabulary above, never direct data injection.
+Course daily from June 1 at 09:00 UTC, Base, with no ending choice. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
-1. Open the still-nominal June 3 occurrence; Delete with row scope and confirm.
-2. Inspect May 31-June 10. The moved original June 5 is in the future portion despite its earlier displayed date, so it must be removed.
-3. Inspect June 1/2 and count remaining_count for the row.
+1. Open June 3, delete only this occurrence and confirm.
+2. Leave June, then return to June 3 using public calendar navigation.
+3. Check June 3 is still absent and June 2, June 4 and June 6 remain.
 
 ## Expected observations
 
-- exactly <remaining_count> Course starts remain from 2027-05-31 through 2027-06-10.
-- no Course occurrence remains on 2027-05-31, 2027-06-03, 2027-06-04 or 2027-06-05.
-- the 2027-06-01 and 2027-06-02 occurrences are <past_presence>.
+- Course is absent on June 3 but present on June 2 and June 4.
+- Course still starts at 09:00 on June 6.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -641,14 +642,15 @@ Create Switch on 2027-02-06 in original_mode; timed fixture starts 09:30 UTC. Ru
 
 ## Actions
 
-1. Open Switch for Edit, choose target_mode; explicitly choose 09:00 only when switching to timed; Save.
-2. Inspect one saved event and its mode/date. Timed computes one hour; all-day has no requested hour. Check that no editable duration/end range appeared.
+1. Open Switch for Edit, choose target_mode and explicitly choose 09:00 only when switching to timed.
+2. Before Save verify the end controls for the chosen target_mode: timed proposes a +1-hour end with editable date/time; all-day offers an editable inclusive end date and no hour.
+3. Save and inspect one saved event and its selected mode/date.
 
 ## Expected observations
 
-- Switch details show <target_mode> on 2027-02-06.
+- The end controls match <end_behavior> before Save.
+- Switch details show <target_mode> on 2027-02-06 after Save.
 - exactly 1 event named Switch exists.
-- no duration, event end-time or event end-date adjustment is offered.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -674,19 +676,19 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-Create Course daily June 1-5, 2027, 09:00 UTC, Base, count 5. Setup is through the public GUI vocabulary above, never direct data injection.
+Create unbounded Course daily from June 1, 2027, 09:00 UTC, Base, with no ending control. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
 1. Open June 3, Edit this occurrence; change to June 4 11:00, title Custom, description Local; Save.
-2. Inspect original June 3, both June 4 times and all other original positions. There must not be an extra tail on June 6.
+2. Inspect original June 3, both June 4 times and June 1–7. June 6/7 must keep the original daily rule, not be treated as an extra tail.
 
 ## Expected observations
 
 - no Course occurrence starts on 2027-06-03.
 - Custom starts at 11:00 on 2027-06-04 with description Local.
-- Course starts at 09:00 on 2027-06-01, 2027-06-02, 2027-06-04 and 2027-06-05.
-- no occurrence of the original series starts on 2027-06-06.
+- Course starts at 09:00 on 2027-06-01, 2027-06-02, 2027-06-04, 2027-06-05 and 2027-06-06.
+- Course continues at 09:00 on 2027-06-07.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -717,8 +719,8 @@ Prepare the Course exception fixture defined above. Run each scope on a fresh fi
 ## Actions
 
 1. Open the June 3 occurrence and Edit the row scope. Change only common title to Renamed and description to Shared; Save.
-2. Inspect all nominal June 1-5 positions against the row and fixed expected observations, including the preserved custom fields and 11:00 move.
-3. Inspect June 6 for no silent extension. Do not find the original series by its old title alone after renaming.
+2. Inspect nominal June 1–7 positions against the row and fixed expected observations, including the preserved custom fields, 11:00 move and still-cancelled June 4.
+3. Inspect June 6/7 as continued occurrences of the renamed original series, not as a finite-series extension. Do not find it by its old title alone after renaming.
 
 ## Expected observations
 
@@ -727,7 +729,8 @@ Prepare the Course exception fixture defined above. Run each scope on a fresh fi
 - the 2027-06-03 occurrence inherits title Renamed and description Shared but stays at 11:00.
 - the 2027-06-04 occurrence remains deleted.
 - the 2027-06-05 occurrence has title Renamed and description Shared at 09:00.
-- no occurrence of the original series starts on 2027-06-06.
+- the 2027-06-06 occurrence has title Renamed and description Shared at 09:00.
+- the renamed original series continues on 2027-06-07 at 09:00 with description Shared.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -759,7 +762,7 @@ Prepare the Course exception fixture defined above, fresh for each row. Setup is
 
 1. From June 3 choose Edit with row scope; set common start time 10:00 and press Save.
 2. Read the warning; require reset information and possible restoration of individually deleted occurrences before confirming.
-3. Confirm, then inspect June 1-5 and June 6. Outside-scope data must remain; June 3 resets from 11:00 and June 4 is restored if generated.
+3. Confirm, then inspect June 1–7. Outside-scope data must remain; June 3 resets from 11:00 and June 4 is restored if generated, while the new rule continues past June 5.
 
 ## Expected observations
 
@@ -768,7 +771,7 @@ Prepare the Course exception fixture defined above, fresh for each row. Setup is
 - the 2027-06-02 occurrence has title <second_title> at <second_time>.
 - Course starts at 10:00 on 2027-06-03, 2027-06-04 and 2027-06-05.
 - no affected occurrence remains at 11:00.
-- no occurrence of the original series starts on 2027-06-06.
+- Course continues at 10:00 on 2027-06-06 and 2027-06-07.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -800,7 +803,7 @@ Fresh Course exception fixture for each scope. Setup is through the public GUI v
 
 1. From June 3 choose Edit with scope, set 10:00 and press Save.
 2. Cancel the reset warning, then abandon the editor/discard its draft.
-3. Compare every fixture field/date/time/cancellation to the baseline matrix above.
+3. Compare every fixture field/date/time/cancellation to the baseline matrix above, including the continuing June 6/7 tail.
 
 ## Expected observations
 
@@ -816,11 +819,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S26 — Recurrence edits keep the remaining occurrence budget unless changed
+# QA-EVENTS-001-S26 — Recurrence interval edits keep an unbounded tail
 
 ## Purpose
 
-Keep the original remaining count budget on interval changes.
+An interval change affects only the selected edit scope, and the new unbounded tail continues beyond the former fifth-occurrence checkpoint.
 
 Gherkin feature: EVENTS-001-F05. Scenario: EVENTS-001-S26. Criterion: AC-EVENTS-26. Feature source: [editing.feature](../features/editing.feature).
 
@@ -830,17 +833,17 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-Course daily June 1-5, 09:00 UTC, Base, count 5, no exceptions. Fresh for each row. Setup is through the public GUI vocabulary above, never direct data injection.
+Unbounded Course daily from June 1, 09:00 UTC, Base, with no ending choice and no exceptions. Fresh for each row. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
-1. From June 3 edit row scope; change only interval to 2 days. Do not change the ending; Save.
-2. Visit June 1-10 and compare the complete start-date set with expected_dates; inspect absent_date.
-3. For future scope, June 1/2 remain historical and only the three remaining scheduled positions are regenerated.
+1. From June 3 edit row scope; change only interval to 2 days, without selecting any recurrence ending; Save.
+2. Visit June 1–11 and compare the complete start-date set **within that window** with expected_dates; inspect absent_date.
+3. For future scope, June 1/2 remain unchanged and the June 3 onward rule continues at two-day intervals past June 9. For whole-series scope, the unchanged June 1 starting anchor is retained.
 
 ## Expected observations
 
-- Course starts at 09:00 on exactly <expected_dates>.
+- Course starts at 09:00 on exactly <expected_dates> from 2027-06-01 through 2027-06-11; June 11 is an observation checkpoint, not an ending.
 - no Course occurrence starts on <absent_date>.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
@@ -853,11 +856,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S27 — A new future count starts with the first affected occurrence
+# QA-EVENTS-001-S27 — A future-scoped rule change preserves the prior days and continues
 
 ## Purpose
 
-Count an explicitly changed future ending from its first position.
+Changing a new unbounded series from daily to weekly from the selected nominal occurrence keeps prior daily starts and continues weekly without a new ending choice.
 
 Gherkin feature: EVENTS-001-F05. Scenario: EVENTS-001-S27. Criterion: AC-EVENTS-27. Feature source: [editing.feature](../features/editing.feature).
 
@@ -867,17 +870,17 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-Course daily June 1-5, 09:00 UTC, Base, count 5. Setup is through the public GUI vocabulary above, never direct data injection.
+Unbounded Course daily from June 1, 09:00 UTC, Base, with no ending choice. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
-1. From June 3 choose Edit this and future; set the ending to after 2 occurrences, keep daily/time, Save.
-2. Inspect June 1-5 for starts on 1/2/3/4 only; the new future count starts at June 3, not at June 1.
+1. From June 3 choose Edit this and future; change recurrence from daily to weekly, leaving 09:00 unchanged and choosing no ending; Save.
+2. Inspect **every** date June 1–24. June 1/2 are prior daily starts; June 3 anchors the future weekly rule, which appears again June 10/17/24 rather than stopping at the former fifth position.
 
 ## Expected observations
 
-- Course starts at 09:00 on exactly 2027-06-01, 2027-06-02, 2027-06-03 and 2027-06-04.
-- no Course occurrence starts on 2027-06-05.
+- Course starts at 09:00 on exactly 2027-06-01, 2027-06-02, 2027-06-03, 2027-06-10, 2027-06-17 and 2027-06-24 from 2027-06-01 through 2027-06-24.
+- no Course occurrence starts on 2027-06-04 or 2027-06-11.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -889,11 +892,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S10 — Count the first occurrence in a day or week series
+# QA-EVENTS-001-S10 — Continue after the first day/week occurrences
 
 ## Purpose
 
-Verify day/week spacing and first-inclusive count.
+Verify day/week spacing and that a new series does not stop after three starts.
 
 Gherkin feature: EVENTS-001-F03. Scenario: EVENTS-001-S10. Criterion: AC-EVENTS-10. Feature source: [recurrence-days-weeks.feature](../features/recurrence-days-weeks.feature).
 
@@ -907,14 +910,14 @@ Empty calendar; run all S10 Examples rows. Setup is through the public GUI vocab
 
 ## Actions
 
-1. Through + create timed Course 09:00 UTC on start_date, custom repeat every interval unit, end after 3; Save.
+1. Through + create timed Course 09:00 UTC on start_date, repeat every interval unit without an ending choice; Save.
 2. Visit the three expected dates and all intermediate dates; count exactly three starts in that span.
-3. Inspect next_date for no extra start and each saved computed interval for 60 elapsed minutes.
+3. Verify the next_date also has a start; inspect the first three saved intervals for 60 elapsed minutes.
 
 ## Expected observations
 
-- Course starts at 09:00 on exactly <start_date>, <second_date> and <third_date>.
-- Course has no occurrence on <next_date>.
+- Course starts at 09:00 on <start_date>, <second_date> and <third_date>.
+- Course also starts at 09:00 on <next_date>.
 - each timed occurrence lasts 60 elapsed minutes.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
@@ -927,11 +930,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S11 — Include the recurrence end date
+# QA-EVENTS-001-S11 — Continue past the former ending date
 
 ## Purpose
 
-Use an inclusive recurrence ending.
+Verify day/week spacing continues after the old fixture's third-date checkpoint.
 
 Gherkin feature: EVENTS-001-F03. Scenario: EVENTS-001-S11. Criterion: AC-EVENTS-11. Feature source: [recurrence-days-weeks.feature](../features/recurrence-days-weeks.feature).
 
@@ -945,15 +948,15 @@ Empty calendar; run all S11 Examples rows. Setup is through the public GUI vocab
 
 ## Actions
 
-1. Create Course 09:00 at start_date, repeat every interval unit, end on end_date; Save.
+1. Create Course 09:00 at start_date, repeat every interval unit without choosing an end; Save.
 2. Visit the full start_date-to-end_date span, count three and inspect the last start at 09:00.
-3. Visit next_date and inspect saved ending details; no later slot should be generated beyond the saved bound.
+3. Visit next_date and verify that the series continues instead of stopping.
 
 ## Expected observations
 
 - exactly 3 Course occurrences start from <start_date> through <end_date>.
 - Course starts at 09:00 on <end_date>.
-- Course has no occurrence on <next_date>.
+- Course also starts at 09:00 on <next_date>.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -965,11 +968,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S12 — A never-ending series remains available in a later window
+# QA-EVENTS-001-S12 — A series without an end remains available in a later window
 
 ## Purpose
 
-Verify Never using a finite later observation window.
+Verify an unbounded new series using a finite later observation window.
 
 Gherkin feature: EVENTS-001-F03. Scenario: EVENTS-001-S12. Criterion: AC-EVENTS-12. Feature source: [recurrence-days-weeks.feature](../features/recurrence-days-weeks.feature).
 
@@ -979,17 +982,17 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-No events; create Course 09:00 UTC from 2027-01-01, every day, end Never. Setup is through the public GUI vocabulary above, never direct data injection.
+No events; create Course 09:00 UTC from 2027-01-01, every day, with no ending control. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
 1. Using Month navigation, visit January 2030 (36 forward month transitions from January 2027), then inspect January 1-3.
-2. Open each of the three starts and recurrence details to verify 09:00 and Never. Do not attempt to enumerate an infinite series.
+2. Open each of the three starts and recurrence details to verify 09:00 and the rule Every day without an ending label. Do not enumerate an infinite series.
 
 ## Expected observations
 
 - Course starts at 09:00 on each of those 3 dates.
-- its recurrence details still show no end.
+- its recurrence details show Every day without an ending choice.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -1001,34 +1004,36 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S13 — Reject a nonpositive or noninteger recurrence interval
+# QA-EVENTS-001-S13 — Bounded glissable inline recurrence controls
 
 ## Purpose
 
-Reject invalid recurrence intervals through the public control.
+Verify the owner-approved inline drag controls remain popup-free **during swipes**, while tapping either bounded selector opens a scrollable value popup instead of a keyboard; choices remain 1–31 days or 1–5 weeks. The prior invalid-input cases 0, -1, empty and 1.5 are no longer reachable through the public UI; backend validation remains covered by JVM tests. Preserve the S13 and AC-EVENTS-13 IDs and historical checks.
 
 Gherkin feature: EVENTS-001-F03. Scenario: EVENTS-001-S13. Criterion: AC-EVENTS-13. Feature source: [recurrence-days-weeks.feature](../features/recurrence-days-weeks.feature).
 
 ## Preconditions
 
-Apply the shared environment/public-interface rules and the feature's starting zone. Candidate APK installed; no previous case's data. For an outline, execute every row of its Examples table independently.
+Apply the shared environment/public-interface rules and the feature's starting zone. Candidate APK installed; no previous case's data. Execute each Examples row independently.
 
 ## Initial state
 
-Open + for Course on 2027-02-06; daily recurrence, all-day sufficient. Execute each interval_input row. Setup is through the public GUI vocabulary above, never direct data injection.
+Open + for Course on 2027-02-06 and activate Repeat. Use only the public GUI.
 
 ## Actions
 
-1. Attempt the exact row input; empty means clearing a text field if allowed, three other rows are literal 0, -1, 1.5.
-2. Verify the value is not accepted. If a selector prevents it, inspect its valid options/disabled boundary instead; never ignore the requested value or replace it with 1 and call that a test.
-3. Abandon the form and inspect that Course was not created.
+1. Glide directly on Day/Week to the row's unit and directly on the number to the row's interval; neither swipe opens a popup.
+2. Glide the number control to both endpoints 1 and <maximum>; check values outside this range cannot be selected, then return to the row's interval. For Week, check a day value greater than five is brought into range when switching units.
+3. **Tap** the number; verify its current option is centered. Glide the popup list without tapping a row: the highlighted choice snaps to the center, including first/last bounds, but the inline draft has not yet changed. Cancel and confirm the original inline value remains. Reopen the number popup, scroll to <interval> and **tap that row**: it applies immediately and closes, without requiring Select. Tap the unit popup and tap <unit> to apply it immediately too. Separately verify scrolling without tapping a row still waits for Select and that Cancel discards it. Neither selector opens a keyboard; no popup remains open.
+4. Check the row still shows the chosen number and unit, then abandon the form and verify Course was not created.
 
 ## Expected observations
 
-- recurrence interval input <interval_input> is not accepted.
+- the inline number control offers 1 through <maximum> for <unit> (31 for days, 5 for weeks), and both controls respond to dragging in place without a popup;
+- tapping each opens a scrollable choice popup whose active item is centered at entry and after scrolling (even at either bound); scrolling alone does not update the inline draft until Select, and Cancel discards it. Tapping a popup value applies that value immediately and closes the popup without Select. Event Save remains the only persistence action; the editor then shows every <interval> <unit> without a text input or popup left open;
 - no event named Course exists.
 
-Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
+Substitute each row's values exactly; do not type or inject invalid data to emulate a nonexistent public control.
 
 ## Failure conditions
 
@@ -1038,11 +1043,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S14 — Reject a nonpositive or noninteger occurrence count
+# QA-EVENTS-001-S14 — New recurrence has no ending count/date controls
 
 ## Purpose
 
-Reject invalid occurrence counts.
+Verify the owner-removed ending controls are absent for a new series.
 
 Gherkin feature: EVENTS-001-F03. Scenario: EVENTS-001-S14. Criterion: AC-EVENTS-14. Feature source: [recurrence-days-weeks.feature](../features/recurrence-days-weeks.feature).
 
@@ -1052,17 +1057,16 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-Open + for Course on 2027-02-06; daily repeat, ending after N. Execute all count_input rows. Setup is through the public GUI vocabulary above, never direct data injection.
+Open + for Course on 2027-02-06 and select daily recurrence. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
-1. Attempt the exact row count; empty means clear if the public control allows it.
-2. Verify rejection through validation or a public selector which cannot accept the requested invalid count; record that evidence.
-3. Abandon and inspect that Course was not created.
+1. Inspect the form for the absence of Never/On date/After count selectors and ending count/date fields.
+2. Abandon and verify no Course was created.
 
 ## Expected observations
 
-- occurrence count input <count_input> is not accepted.
+- no count or date ending control is offered for the new series.
 - no event named Course exists.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
@@ -1075,11 +1079,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S15 — Reject an end date before the first occurrence
+# QA-EVENTS-001-S15 — Save recurrence without a date ending
 
 ## Purpose
 
-Reject an ending before the first date.
+A new daily series can be saved without an ending date.
 
 Gherkin feature: EVENTS-001-F03. Scenario: EVENTS-001-S15. Criterion: AC-EVENTS-15. Feature source: [recurrence-days-weeks.feature](../features/recurrence-days-weeks.feature).
 
@@ -1093,13 +1097,13 @@ Open + for Course from 2027-02-10. Setup is through the public GUI vocabulary ab
 
 ## Actions
 
-1. Select daily recurrence, inclusive end 2027-02-09, then try Save.
-2. Inspect the identified invalid ending and retained editor; abandon and verify no Course.
+1. Select daily recurrence and start at 09:00 without selecting an ending date, then Save.
+2. Inspect February 10–11 and open the rule details.
 
 ## Expected observations
 
-- the end date is identified as invalid and the editor remains open.
-- no event named Course exists.
+- Course starts at 09:00 on February 10 and 11.
+- recurrence details show Every day and no ending date.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -1129,15 +1133,15 @@ Empty calendar; open Month containing the row lower_bound; execute all S16 rows.
 
 ## Actions
 
-1. Open +, choose Course, all-day, starting lower_bound; custom repeat every interval calendar months, freely choose month_day, end after 3; Save.
-2. Immediately check Month now contains first_date; then inspect all three expected dates and intervening dates from lower_bound through third_date, requiring exactly that three-date set.
-3. Open saved recurrence details/editor without saving and verify the requested numbered target did not drift after a clamped occurrence.
+1. Open +, choose Course, all-day, starting lower_bound; custom repeat every interval calendar months and freely choose month_day. Verify the unit and numbered-day inline controls also open scrollable popups with the current value centered on tap (while retaining inline swipes); tapping a popup value applies it immediately without Select, while Cancel preserves the intended choice. Confirm no monthly ending date/count selector is offered, then Save.
+2. Immediately check Month now contains first_date; inspect the inclusive bounded window lower_bound through third_date, including intervening dates. Require exactly the three expected starts **within that window**, not that the series stops afterward.
+3. Open saved recurrence details without changing the series and verify the requested numbered target did not drift after a clamped occurrence.
 
 ## Expected observations
 
 - the calendar returns to the originating view on the first occurrence date <first_date>.
-- Course is all-day on exactly <first_date>, <second_date> and <third_date>.
-- its monthly rule still requests day <month_day>.
+- Course is all-day on exactly <first_date>, <second_date> and <third_date> in the inclusive window from <lower_bound> to the third occurrence.
+- its monthly rule still requests day <month_day>; no new-series ending selector was used.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -1167,13 +1171,13 @@ Empty calendar; open Month containing lower_bound; run all S17 rows. Setup is th
 
 ## Actions
 
-1. Create all-day Course through + with lower_bound, interval months, the row ordinal and weekday, count 3.
-2. Inspect exactly the expected three dates in the lower_bound-to-third_date span, including absence of an extra start on a nonmatching lower_bound.
-3. Inspect the saved rule; fifth must not silently become fourth merely because one target month had only four.
+1. Create all-day Course through + with lower_bound, interval calendar months and the row ordinal and weekday. Verify the pattern, ordinal and weekday inline controls each open the same centered-selection scrollable popup on tap; tapping a popup value applies and closes immediately, while swiping the inline control remains possible. There is no new-series ending control.
+2. Inspect exactly the expected three starts in the inclusive lower_bound-to-third_date **observation window**, including absence of an extra start on a nonmatching lower_bound. Do not interpret that window as a stored series limit.
+3. Inspect the saved rule; a fifth-weekday target must not silently become fourth merely because one target month had only four.
 
 ## Expected observations
 
-- Course is all-day on exactly <first_date>, <second_date> and <third_date>.
+- Course is all-day on exactly <first_date>, <second_date> and <third_date> in the inclusive window from <lower_bound> to the third occurrence.
 - its monthly rule still requests the <ordinal> <weekday>.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
@@ -1186,11 +1190,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S18 — Reject a monthly window with no matching occurrence
+# QA-EVENTS-001-S18 — Find the first matching month without an ending window
 
 ## Purpose
 
-Reject a free monthly rule with no eligible date before its ending.
+Verify the lower bound skips a nonmatching partial month and anchors an unbounded two-month series at its first eligible month.
 
 Gherkin feature: EVENTS-001-F04. Scenario: EVENTS-001-S18. Criterion: AC-EVENTS-18. Feature source: [recurrence-months.feature](../features/recurrence-months.feature).
 
@@ -1204,13 +1208,14 @@ Open + for Course from 2027-01-20. Setup is through the public GUI vocabulary ab
 
 ## Actions
 
-1. Configure every 2 months on first Monday, end on 2027-01-31; try Save.
-2. Observe the no-occurrence/ending error, abandon the editor and inspect that no Course exists.
+1. Configure every 2 calendar months on first Monday without a count/date ending control, then Save.
+2. Check there is no Course start January 20–31, that February 1 is the first start, and that April 5 and June 7 also contain starts; check intervening dates and the monthly rule without imposing an end.
 
 ## Expected observations
 
-- the form identifies that no occurrence fits before the end date.
-- no event named Course exists.
+- Course has no start from 2027-01-20 through 2027-01-31.
+- Course first starts on 2027-02-01.
+- Course continues on 2027-04-05 and 2027-06-07.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -1222,11 +1227,11 @@ Any missing/contradictory observation, wrong value/date/count/scope, unintended 
 
 Delete only this case's synthetic events/series through the GUI, including renamed/moved instances and restored cancellations. Confirm the next case's empty calendar, return to Month/Today, preserve evidence, and restore original phone zone/date/language/hour settings at session end. No personal-device reset.
 
-# QA-EVENTS-001-S19 — Include a clamped monthly occurrence on the end date
+# QA-EVENTS-001-S19 — Continue after a clamped monthly occurrence
 
 ## Purpose
 
-Include a clamped target that matches the ending.
+Verify a requested day 31 clamps to shorter months, resumes on 31 when present and continues beyond the former ending checkpoint.
 
 Gherkin feature: EVENTS-001-F04. Scenario: EVENTS-001-S19. Criterion: AC-EVENTS-19. Feature source: [recurrence-months.feature](../features/recurrence-months.feature).
 
@@ -1240,14 +1245,14 @@ Empty calendar; UTC. Setup is through the public GUI vocabulary above, never dir
 
 ## Actions
 
-1. Create all-day Course from 2027-01-30, every month on day 31, ending 2027-04-30.
-2. Inspect January 31, February 28, March 31, April 30 and all intermediate dates for exactly four instances.
-3. Inspect May 31 for no start and the saved original day-31 rule.
+1. Create all-day Course from 2027-01-30, every calendar month on day 31 without an ending choice.
+2. Inspect January 30 through June 30 inclusive: January 31, February 28, March 31, April 30, May 31 and June 30 are the only starts in this **bounded inspection window**. Check intervening dates for no additional start.
+3. Inspect the saved rule; it must still request day 31 after both February and April/June clamping.
 
 ## Expected observations
 
-- Course is all-day on exactly 2027-01-31, 2027-02-28, 2027-03-31 and 2027-04-30.
-- Course has no occurrence on 2027-05-31.
+- Course is all-day on exactly 2027-01-31, 2027-02-28, 2027-03-31, 2027-04-30, 2027-05-31 and 2027-06-30 within 2027-01-30 through 2027-06-30.
+- its monthly rule still requests day 31 after the clamped months.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -1312,19 +1317,20 @@ Apply the shared environment/public-interface rules and the feature's starting z
 
 ## Initial state
 
-In Europe/Paris create Course Sundays 09:00 from 2027-03-21, weekly count 3. Setup is through the public GUI vocabulary above, never direct data injection.
+In Europe/Paris create unbounded Course Sundays 09:00 from 2027-03-21, weekly with no ending choice. Observe four starts through April 11; this is not a series limit. Setup is through the public GUI vocabulary above, never direct data injection.
 
 ## Actions
 
-1. Set phone display zone America/New_York through Settings, return and visit March 21, March 28 and April 4.
-2. Inspect local start times 04:00, 03:00, 03:00 and computed one-hour durations.
-3. Open each for editing without saving; inspect 09:00 Europe/Paris, then Cancel.
+1. Set phone display zone America/New_York through Settings, return and visit March 21, March 28, April 4 and April 11.
+2. Inspect local start times 04:00, 03:00, 03:00, 03:00 and computed one-hour durations. April 11 confirms the rule continues after the old third-position cutoff.
+3. Open each of the four for editing without saving; inspect 09:00 Europe/Paris, then Cancel.
 
 ## Expected observations
 
 - Course is represented at 04:00 on 2027-03-21.
 - Course is represented at 03:00 on 2027-03-28 and 2027-04-04.
-- each occurrence still requests 09:00 in Europe/Paris.
+- Course continues at 03:00 on 2027-04-11.
+- each of the four inspected occurrences still requests 09:00 in Europe/Paris.
 - each computed duration is 60 elapsed minutes.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
@@ -1429,9 +1435,9 @@ Europe/Paris; open + Course from 2027-03-28. Setup is through the public GUI voc
 
 ## Actions
 
-1. Select timed 02:30, repeat daily, end after 2. Before Save inspect the 03:30 first-start adjustment and retained requested rule clock 02:30.
-2. Save and inspect origin-zone intervals March 28 03:30-04:30 and March 29 02:30-03:30.
-3. Change phone zone to UTC; inspect starts 01:30 and 00:30 respectively and exactly two starts through March 30.
+1. Select timed 02:30 and repeat daily **without an ending choice**. Before Save inspect the 03:30 first-start adjustment and retained requested rule clock 02:30.
+2. Save and inspect origin-zone intervals March 28 03:30–04:30 and March 29 02:30–03:30.
+3. Change phone zone to UTC; inspect starts 01:30 on March 28 and 00:30 on March 29/30/31. Count exactly three starts **within March 28–30**; March 31 is the continuing fourth start, not a finite-series endpoint.
 
 ## Expected observations
 
@@ -1440,7 +1446,8 @@ Europe/Paris; open + Course from 2027-03-28. Setup is through the public GUI voc
 - the computed interval is 2027-03-28 03:30 to 2027-03-28 04:30 in Europe/Paris.
 - the next occurrence is 2027-03-29 02:30 to 2027-03-29 03:30 in Europe/Paris.
 - Course starts at 01:30 on 2027-03-28 and at 00:30 on 2027-03-29.
-- exactly 2 Course starts exist from 2027-03-28 through 2027-03-30.
+- exactly 3 Course starts exist within 2027-03-28 through 2027-03-30; the third is March 30 at 00:30 UTC.
+- Course continues at 00:30 on 2027-03-31; no new-series ending control was used.
 
 Substitute row values exactly. Check the complete stated date spans, including explicit absent/next dates, through the public GUI.
 
@@ -1549,9 +1556,9 @@ Prepare and verify the exact Course exception baseline above through +, one-occu
 ## Actions
 
 1. Open the June 3 occurrence for Edit with scope whole series.
-2. Change only the row field to value: starting date 2027-06-02, mode all-day, or recurrence interval 2 days.
+2. Change only the row field to value: starting date 2027-06-02, end date 2027-06-04, end time 12:00, mode all-day, or recurrence interval 2 days. The end-date/time rows require the updated event end selector.
 3. Attempt Save; read the reset/restoration warning before any confirmation.
-4. Cancel the warning, abandon the editor and compare every baseline occurrence/date/time/title/description/cancellation.
+4. Cancel the warning, abandon the editor and compare every baseline occurrence/date/time/title/description/cancellation, including the June 6/7 unbounded continuation.
 
 ## Expected observations
 
@@ -1567,4 +1574,281 @@ A missing reset warning, silent reset, restored deletion or any saved baseline c
 ## Cleanup
 
 Delete only known fixture data using the public GUI, restore original Settings at session end, preserve evidence and clear no personal data.
+
+# QA-EVENTS-001-S41 — + position and X exit
+
+## Purpose
+Verify the owner-approved toolbar arrangement and explicit exit from event creation. Feature: EVENTS-001-F01. Scenario: EVENTS-001-S41. Criterion: AC-EVENTS-41.
+
+## Preconditions
+Use a dedicated fixture with phone date 2027-01-20 UTC, English United States, no events; follow the shared QA environment rules above.
+
+## Initial state
+Month displays January 2027 with the editor closed.
+
+## Actions
+1. Inspect the toolbar order and capture + relative to Today.
+2. Tap + and verify the editor's X is available; then tap X without saving.
+
+## Expected observations
+- + lies to the right of Today.
+- X is available in the editor, then closes it without saving. The month remains visible and no event was created.
+
+## Failure conditions
+Wrong order, absent X, saving on X or an app crash is FAIL. Missing fixture is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Return to Month/Today; restore device settings and leave other data intact.
+
+# QA-EVENTS-001-S42 — Explicit timed end across dates
+
+## Purpose
+Verify an editable end persists rather than silently reverting to +1 hour. Feature: EVENTS-001-F01. Scenario: EVENTS-001-S42. Criterion: AC-EVENTS-42.
+
+## Preconditions
+Dedicated empty offline fixture, UTC, 24-hour display; follow shared QA setup.
+
+## Initial state
+Day displays 2027-02-06, no Night event.
+
+## Actions
+1. Tap +; choose Night and start 2027-02-06 23:30. Inspect the initial proposed end on February 7 at 00:30.
+2. Use the visible end date/time controls to choose 2027-02-07 01:15 and Save. Inspect the returned Day period before navigating.
+3. Open Night details, read saved start/end and elapsed duration. Return to calendar and inspect both dates, opening any visible fragments.
+
+## Expected observations
+- Saved interval is 2027-02-06 23:30 through 2027-02-07 01:15 UTC, duration 105 elapsed minutes.
+- Both dates show the same single Night event; its start stays February 6 23:30.
+
+## Failure conditions
+End reset to 00:30, omitted date, duplicate event or wrong duration is FAIL. Fixture unavailable is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Delete only Night through the public GUI, restore Month/Today and original Settings.
+
+# QA-EVENTS-001-S43 — Inclusive all-day range
+
+## Purpose
+Verify all-day multi-date selection and inclusive display. Feature: EVENTS-001-F01. Scenario: EVENTS-001-S43. Criterion: AC-EVENTS-43.
+
+## Preconditions
+Empty dedicated offline fixture, UTC; follow shared QA setup.
+
+## Initial state
+Month displays February 2027 without Picnic.
+
+## Actions
+1. Tap +; turn the initially timed form's All day switch on; use date pickers to set start February 6 and end February 8; Save.
+2. Inspect February 5–9, open Picnic details and read the range; open Edit without committing and inspect the inclusive end-date control.
+
+## Expected observations
+- Picnic occupies February 6, 7 and 8, but not February 5 or 9.
+- Details show February 6 through 8 without requested hours; the end date can be edited without adding a time.
+
+## Failure conditions
+Missing middle/end day, extra day, hours added, or absent end selector is FAIL. Fixture unavailable is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Cancel Edit, delete only Picnic using the public GUI, restore device settings.
+
+# QA-EVENTS-001-S44 — Reject timed end not after start
+
+## Purpose
+Ensure no zero/negative timed interval can be saved. Feature: EVENTS-001-F01. Scenario: EVENTS-001-S44. Criterion: AC-EVENTS-44.
+
+## Preconditions
+Empty dedicated fixture, UTC. Run each of the three Examples rows independently.
+
+## Initial state
+Creation form for Dentist on 2027-02-06.
+
+## Actions
+1. Set start February 6 09:30 and explicitly choose the row end_date/end_time through public controls.
+2. Attempt Save; inspect validation and retained draft. Abandon using X/Cancel; inspect calendar for absence.
+
+## Expected observations
+- An end equal to or before the start is rejected and explained; Dentist is not saved for any row.
+
+## Failure conditions
+Saved nonpositive interval, silently altered time or loss of uncommitted draft on validation is FAIL. Fixture unavailable is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Discard the draft and restore Month/Today, preserving unrelated data.
+
+# QA-EVENTS-001-S45 — Reject reversed all-day dates
+
+## Purpose
+Ensure the inclusive all-day end cannot precede the start. Feature: EVENTS-001-F01. Scenario: EVENTS-001-S45. Criterion: AC-EVENTS-45.
+
+## Preconditions
+Empty dedicated fixture, UTC; follow shared QA setup.
+
+## Initial state
+Creation form for Picnic with start 2027-02-06.
+
+## Actions
+1. Turn on All day, choose end 2027-02-05, attempt Save and inspect validation.
+2. Abandon the editor and inspect February 5–6.
+
+## Expected observations
+- A reversed all-day range is rejected; no Picnic event is saved.
+
+## Failure conditions
+Saved reversed dates or silent overwrite of the chosen end is FAIL. Fixture unavailable is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Discard only this draft, restore device settings.
+
+# QA-EVENTS-001-S46 — Edit only a timed end
+
+## Purpose
+Verify a custom end can change without changing the start or identity. Feature: EVENTS-001-F05. Scenario: EVENTS-001-S46. Criterion: AC-EVENTS-46.
+
+## Preconditions
+Dedicated UTC fixture with one Dentist saved as specified, using public +; no unrelated event data.
+
+## Initial state
+Dentist starts 2027-02-06 09:30, description Checkup, end initially 10:30.
+
+## Actions
+1. Open Dentist details and Edit; change only the end date/time to February 7 08:45, then Save.
+2. Read saved details and inspect February 6–7 for the single identity and preserved start/description.
+
+## Expected observations
+- Details show 2027-02-06 09:30 through 2027-02-07 08:45 UTC.
+- Exactly one Dentist event remains, with Checkup, represented on both dates.
+
+## Failure conditions
+Reversion to +1 hour, changed start, lost description or two events is FAIL. Fixture unavailable is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Delete only Dentist via the public UI; restore the original period and Settings.
+
+# QA-EVENTS-001-S47 — Chosen end at spring gap or autumn overlap
+
+## Purpose
+Check the approved end-time resolution in both DST cases. Feature: EVENTS-001-F07. Scenario: EVENTS-001-S47. Criterion: AC-EVENTS-47.
+
+## Preconditions
+Dedicated device with Europe/Paris zone rules and UTC setting available; 24-hour time, no events. Execute both Examples rows independently; verify zone-rule offsets match the row before testing, otherwise ENVIRONMENT_ERROR.
+
+## Initial state
+Creation form for Night on start_date in Europe/Paris.
+
+## Actions
+1. Select start_date/start_time and end_date/end_time from the row; inspect the resolved end shown before Save.
+2. Save and verify Night is listed exactly once on start_date in the origin zone.
+3. Switch phone display zone to UTC through Settings, return to Calendar, open Night details and inspect both UTC endpoints, duration and count.
+
+## Expected observations
+- Night is listed once on start_date in Europe/Paris before changing zones.
+- March gap: chosen 02:30 is shown adjusted to 03:30, saving 00:30–01:30 UTC.
+- October overlap: after the first 02:30 start, end 02:30 chooses the second local occurrence, saving 00:30–01:30 UTC.
+- Each row yields one event with exactly the specified elapsed minutes; no duplicate start.
+
+## Failure conditions
+No visible adjustment, wrong UTC instant, end at/before start or duplicated event is FAIL. Fixture unavailable is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Delete only Night, restore original phone zone/clock/settings and Month/Today.
+
+# QA-EVENTS-001-S48 — Reject repeated end before the start
+
+## Purpose
+Verify that the same local calendar date is not enough to establish a positive interval. Feature: EVENTS-001-F07. Scenario: EVENTS-001-S48. Criterion: AC-EVENTS-48.
+
+## Preconditions
+Empty dedicated Europe/Paris fixture with correct October 2026 rollback zone rules; no private API access.
+
+## Initial state
+Creation form for Night on 2026-10-25.
+
+## Actions
+1. Select start 03:00 on October 25, then end 02:30 on the same date; attempt Save.
+2. Inspect error and retained draft, abandon and verify absence of Night.
+
+## Expected observations
+- Neither 02:30 occurrence is after 03:00; editor explains the invalid interval and saves nothing.
+
+## Failure conditions
+Saved event or auto-substituted end without explicit user consent is FAIL. Fixture unavailable is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Discard draft and restore device date/zone and calendar period.
+
+# QA-EVENTS-001-S49 — Recurring timed event keeps chosen duration
+
+## Purpose
+Verify that a user-selected two-hour end, not the original one-hour default, propagates to each daily occurrence. Feature: EVENTS-001-F03. Scenario: EVENTS-001-S49. Criterion: AC-EVENTS-49.
+
+## Preconditions
+Dedicated offline empty Calendar fixture, UTC, English United States, 24h clock, using public GUI only.
+
+## Initial state
+Month January 2027 with no Course.
+
+## Actions
+1. Open +; set Course on January 30 at 09:00, explicitly set the end to 11:00 the same date, repeat every day without a recurrence ending; Save.
+2. Navigate through January 30–February 2; open details for the first three starts and verify the saved start/end and elapsed duration; check the next start exists.
+
+## Expected observations
+- Course starts at 09:00 on January 30, January 31, February 1 and February 2.
+- Each of the first three occurrences ends at 11:00 on its own date and lasts 120 elapsed minutes; February 2 also starts at 09:00 and no second event was created for an end.
+
+## Failure conditions
+An occurrence reverting to the one-hour default, a wrong start/count or a missing end is FAIL. Missing setup is ENVIRONMENT_ERROR; unattempted is NOT_RUN; PASS needs every observation.
+
+## Cleanup
+Delete only the synthetic Course series via the GUI. Restore Month/Today and original settings without clearing app storage.
+
+# QA-EVENTS-001-S50 — Recurring all-day range keeps its inclusive length
+
+## Purpose
+Verify that a free monthly rule and a later first match still carry a user-chosen three-date inclusive range. Feature: EVENTS-001-F04. Scenario: EVENTS-001-S50. Criterion: AC-EVENTS-50.
+
+## Preconditions
+Dedicated empty offline Calendar fixture, UTC, 24h, with public Month/Day navigation. No private record editing.
+
+## Initial state
+Month January 2027; no Course.
+
+## Actions
+1. Open +, choose lower bound January 20 and an inclusive three-date all-day range (January 20–22); configure first Monday every two calendar months without a count/date ending selector; Save.
+2. Visit February 1–4, April 5–8, June 7–10 and August 2–5 using calendar navigation. In Month each three-date range is one continuous brand-colored weekly bar with a **single visible title**, visually covering every occupied date. Tap the bar from its far-end date and confirm it opens the same logical Course details; count logical starts **within February 1–August 4**, without treating August as an end.
+
+## Expected observations
+- Exactly four logical Course starts occur within February 1–August 4: February 1, April 5, June 7 and August 2, not January 20.
+- The four inclusive ranges span February 1–3, April 5–7, June 7–9 and August 2–4. Each Month bar has one title per week yet spans and remains tappable on every included date. No fragments appear on February 4, April 8, June 10 or August 5.
+- The selected rule is still first Monday every two months; the range length did not shrink to a single day.
+
+## Failure conditions
+A lower-bound occurrence, skipped included date, extra start/date, or incorrect rule/range is FAIL. Setup failure is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Delete only Course via its public series action; restore original settings and do not clear other data.
+
+# QA-EVENTS-001-S51 — Recurring elapsed duration across Paris DST
+
+## Purpose
+Verify stable 01:30 origin-zone start and two elapsed hours per occurrence even as the wall-clock end changes. Feature: EVENTS-001-F07. Scenario: EVENTS-001-S51. Criterion: AC-EVENTS-51.
+
+## Preconditions
+Dedicated fixture with Europe/Paris time-zone rules matching the March 2027 spring transition; 24h clock and empty calendar. A mismatched/missing zone-rule fixture is ENVIRONMENT_ERROR, not grounds to change expected results. Use only public Settings and UI.
+
+## Initial state
+Calendar in Europe/Paris on March 21, 2027, with no Course.
+
+## Actions
+1. Open +; set Course starting March 21 at 01:30 and ending March 21 at 03:30, repeat weekly **without an ending choice**; Save.
+2. Visit March 21, March 28, April 4 and April 11; open details for each start/end and verify elapsed durations. April 11 is a fourth observed occurrence of the same unbounded series, not an end point.
+
+## Expected observations
+- In Paris the first interval is March 21 01:30–03:30, the second March 28 01:30–04:30 across the clock gap, the third April 4 01:30–03:30 and the continuing fourth April 11 01:30–03:30.
+- All four inspected intervals last 120 elapsed minutes despite the changed March 28 wall-clock end. Start time stays 01:30 in Paris; April 11 must be present.
+
+## Failure conditions
+A start drifting from 01:30, an end reverting to +1 hour, an incorrect elapsed duration or a missing/duplicate April 11 occurrence is FAIL. Missing fixture is ENVIRONMENT_ERROR; unattempted is NOT_RUN.
+
+## Cleanup
+Delete only Course through public series controls; restore the original time zone and other device settings, without touching personal app data.
 

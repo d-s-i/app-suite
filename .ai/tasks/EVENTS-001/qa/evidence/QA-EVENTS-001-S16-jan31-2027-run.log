@@ -1,0 +1,115 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S16-jan31-2027: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-initial-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-new-editor.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-start-date-picker.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-lower-bound-selected.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-all-day-enabled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-repeat-activated.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-Day.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-scrolled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-cancelled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-direct-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-monthly-controls.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-glide-to-Week.xml/.png
+QA-EVENTS-001-S16-jan31-2027: FAIL monthly unit control also glides inline without popup
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-current.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-abandon-editor.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-drawer-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-selected-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: cleanup PASS: Course series deleted and Month January 2027 restored
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S16-jan31-2027: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-initial-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-new-editor.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-start-date-picker.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-lower-bound-selected.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-all-day-enabled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-repeat-activated.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-Day.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-scrolled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-cancelled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-direct-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-monthly-controls.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-glide-to-Week.xml/.png
+QA-EVENTS-001-S16-jan31-2027: FAIL monthly unit control also glides inline without popup
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-current.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-abandon-editor.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-drawer-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-selected-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: cleanup PASS: Course series deleted and Month January 2027 restored
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S16-jan31-2027: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-initial-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-new-editor.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-start-date-picker.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-lower-bound-selected.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-all-day-enabled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-repeat-activated.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-Day.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-scrolled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-cancelled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-direct-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-monthly-controls.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-glide-to-Week.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-glide-restored-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-initial-day-popup.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-popup-scrolled-pending.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-popup-cancelled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-popup-direct-target.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-selected-day-31.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-inline-glide.xml/.png
+QA-EVENTS-001-S16-jan31-2027: FAIL numbered day must respond inline to glide
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-current.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-abandon-editor.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-drawer-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-selected-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: cleanup PASS: Course series deleted and Month January 2027 restored
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S16-jan31-2027: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-initial-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-new-editor.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-start-date-picker.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-lower-bound-selected.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-all-day-enabled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-repeat-activated.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-Day.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-scrolled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-cancelled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-popup-direct-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-monthly-controls.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-glide-to-Week.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-unit-glide-restored-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-initial-day-popup.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-popup-scrolled-pending.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-popup-cancelled.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-popup-direct-target.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-selected-day-31.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-inline-glide.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-glide-restore-popup.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-day-inline-restored.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-typed-Course.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-ready-to-save.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-returned-originating-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-observation-2027-02-page-0.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-observation-2027-03-page-0.xml/.png
+QA-EVENTS-001-S16-jan31-2027: observed Month starts in finite window 2027-01-31,2027-02-28,2027-03-31
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-details-month-2027-01-page-0.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-details-month-2027-01-page-1.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-details-2027-01-31.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-returned-Month-2027-01-31.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-details-month-2027-02-page-0.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-details-2027-02-28.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-returned-Month-2027-02-28.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-details-month-2027-03-page-0.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-details-2027-03-31.xml/.png
+QA-EVENTS-001-S16-jan31-2027: PASS: every 1 month(s) on day 31, exact starts, clamping/first-match preserved
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-current.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-confirm.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-drawer-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-selected-Month.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-origin-2027-01-page-0.xml/.png
+QA-EVENTS-001-S16-jan31-2027: evidence QA-EVENTS-001-S16-jan31-2027-cleanup-origin-2027-01-page-1.xml/.png
+QA-EVENTS-001-S16-jan31-2027: cleanup PASS: Course series deleted and Month January 2027 restored

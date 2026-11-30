@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "feature_name": "AUDIOBOOK-001-F01 Add and browse local audiobooks",
+  "summary": {
+    "step_occurrences": 21,
+    "unique_steps": 20,
+    "findings": 4
+  },
+  "findings": [
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the library contains one book titled Atlas",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S01 Add a local file with bibliographic information",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the library contains one book titled Récit",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S03 Add a folder of ordered tracks as one book",
+              "step_index": 3,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.714
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the library contains one book titled Atlas",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S01 Add a local file with bibliographic information",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the library contains one book titled Voyage.m4a",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S02 Add an M4A file without bibliographic information",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.625
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the library contains one book titled Récit",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S03 Add a folder of ordered tracks as one book",
+              "step_index": 3,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the library contains one book titled Voyage.m4a",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S02 Add an M4A file without bibliographic information",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.625
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Voyage.m4a is in the library and its saved position is 00:01:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "AUDIOBOOK-001-S04 Keep a book when its local file is no longer available",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "its saved position remains 00:01:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "AUDIOBOOK-001-S04 Keep a book when its local file is no longer available",
+              "step_index": 5,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.556
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "name": "AUDIOBOOK-001-F01 Add and browse local audiobooks",
+  "scenarios": [
+    {
+      "name": "AUDIOBOOK-001-S01 Add a local file with bibliographic information",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the local file Atlas.mp3 has title Atlas, author Alice Martin, cover art and a duration of 02:00:00"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener adds Atlas.mp3 to the library"
+        },
+        {
+          "keyword": "Then",
+          "text": "the library contains one book titled Atlas"
+        },
+        {
+          "keyword": "And",
+          "text": "that book displays Alice Martin, its cover art and a duration of 02:00:00"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "AUDIOBOOK-001-S02 Add an M4A file without bibliographic information",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the local file Voyage.m4a contains playable audio but no title, author or cover art"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener adds Voyage.m4a to the library"
+        },
+        {
+          "keyword": "Then",
+          "text": "the library contains one book titled Voyage.m4a"
+        },
+        {
+          "keyword": "And",
+          "text": "that book displays Auteur inconnu and a generic cover"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "AUDIOBOOK-001-S03 Add a folder of ordered tracks as one book",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the local folder Récit contains playable 01.mp3, 02.m4a and 03.mp3 files without bibliographic information"
+        },
+        {
+          "keyword": "And",
+          "text": "the folder also contains cover.txt and a subfolder containing 04.mp3"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener adds the folder Récit to the library"
+        },
+        {
+          "keyword": "Then",
+          "text": "the library contains one book titled Récit"
+        },
+        {
+          "keyword": "And",
+          "text": "that book displays Auteur inconnu and a generic cover"
+        },
+        {
+          "keyword": "And",
+          "text": "its chapter list contains 01.mp3, 02.m4a and 03.mp3 in that order"
+        },
+        {
+          "keyword": "And",
+          "text": "neither cover.txt nor the subfolder track appears in its chapter list"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "AUDIOBOOK-001-S04 Keep a book when its local file is no longer available",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Voyage.m4a is in the library and its saved position is 00:01:00"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener moves Voyage.m4a away using the device file manager"
+        },
+        {
+          "keyword": "And",
+          "text": "the listener reopens the library"
+        },
+        {
+          "keyword": "Then",
+          "text": "Voyage.m4a remains in the library with the message Fichier introuvable"
+        },
+        {
+          "keyword": "And",
+          "text": "starting Voyage.m4a does not begin playback"
+        },
+        {
+          "keyword": "And",
+          "text": "its saved position remains 00:01:00"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}

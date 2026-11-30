@@ -1,0 +1,61 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S34-Honolulu: preflight PASS: only events-001-f07-test, API 35, Europe/Paris 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-initial-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-new-Picnic-editor.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-all-day-enabled.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-Picnic-title-typed.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-Picnic-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-Picnic-description-typed.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-Picnic-description-keyboard-closed.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-saved-Paris-Day.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-display-Honolulu-Date-and-time.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-display-Honolulu-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-display-Honolulu-regions.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-display-Honolulu-region-search.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-display-Honolulu-region-selected.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-display-Honolulu-city-selected.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-display-Honolulu-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-display-Honolulu-Calendar-returned.xml/.png
+display-Honolulu: public phone zone Pacific/Honolulu selected via Settings and Calendar reopened
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-selected-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-selected-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-Day-2027-01-14.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-selected-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-selected-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-Picnic-details.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-back-from-details.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-selected-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-selected-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-Day-2027-01-16.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-selected-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: PASS: Pacific/Honolulu keeps Picnic all-day January 15 only
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-cleanup-current.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-selected-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-cleanup-Picnic-details.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-cleanup-confirm.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-cleanup-deleted.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-restore-Paris-Date-and-time.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-restore-Paris-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-restore-Paris-regions.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-restore-Paris-region-search.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-restore-Paris-region-selected.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-restore-Paris-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-restore-Paris-Calendar-returned.xml/.png
+restore-Paris: public phone zone Europe/Paris selected via Settings and Calendar reopened
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: evidence QA-EVENTS-001-S34-Honolulu-selected-Month.xml/.png
+QA-EVENTS-001-S34-Honolulu: cleanup PASS: Picnic deleted and Europe/Paris restored

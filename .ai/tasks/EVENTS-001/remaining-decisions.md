@@ -1,6 +1,6 @@
-# EVENTS-001 — Approved decisions D1–D4
+# EVENTS-001 — Historical approved decisions D1–D4; later end-range override
 
-Owner approved D1, D3 and D4, then approved D2 after the explanation of the repeated autumn hour. All four decisions are adopted as recorded here. The resulting specification/Gherkin/QA still requires owner review before coding.
+Owner approved D1, D3 and D4, then approved D2 after the explanation of the repeated autumn hour. The owner later superseded the fixed/non-editable end and no-manual-multi-day clauses: timed ends are initially +1 hour but editable, all-day start/end dates may span multiple dates with an inclusive end, and manual timed multi-day ranges are allowed. The later task.md and specification.md take precedence where this historical record conflicts. Revised Gherkin/QA require owner review before coding.
 
 ## D1 — Form defaults and navigation
 

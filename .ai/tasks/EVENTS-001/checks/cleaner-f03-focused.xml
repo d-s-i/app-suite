@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" tests="13" failures="0" errors="0" skipped="0" time="31.816" timestamp="2026-11-28T18:10:59" hostname="localhost">
+  <properties>
+    <property name="device" value="events-001-f07-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="EVENTS001S10_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="4.593" />
+  <testcase name="EVENTS001S10_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="5.591" />
+  <testcase name="EVENTS001S10_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.012" />
+  <testcase name="EVENTS001S11_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.788" />
+  <testcase name="EVENTS001S11_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="4.268" />
+  <testcase name="EVENTS001S12_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.961" />
+  <testcase name="EVENTS001S13_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.633" />
+  <testcase name="EVENTS001S13_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.383" />
+  <testcase name="EVENTS001S13_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.507" />
+  <testcase name="EVENTS001S13_row4" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.236" />
+  <testcase name="EVENTS001S14_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="0.55" />
+  <testcase name="EVENTS001S15_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.004" />
+  <testcase name="EVENTS001S49_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.689" />
+</testsuite>

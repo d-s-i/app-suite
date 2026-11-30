@@ -1,0 +1,55 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s19.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S19: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-initial-Month.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-Day-2027-01-30.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-initial-editor.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-all-day-enabled.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-daily-repeat.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-unit-popup.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-monthly-controls.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-target-day-popup.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-target-day-scrolled-to-31.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-monthly-Day-31.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-typed-Course.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-ready-to-save.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-saved-Day-first-Jan-31.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-drawer-Month.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-selected-Month.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-02-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-03-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-04-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-05-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-06-page-0.xml/.png
+QA-EVENTS-001-S19: public Month starts Jan30–Jun30: 2027-01-31,2027-02-28,2027-03-31,2027-04-30,2027-05-31,2027-06-30
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-02-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-02-page-1.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-02-page-2.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-02-page-3.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-details-2027-02-28.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-returned-Month-2027-02-28.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-03-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-details-2027-03-31.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-returned-Month-2027-03-31.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-04-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-details-2027-04-30.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-returned-Month-2027-04-30.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-05-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-details-2027-05-31.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-returned-Month-2027-05-31.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-06-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-details-2027-06-30.xml/.png
+QA-EVENTS-001-S19: PASS: Jan31 Feb28 Mar31 Apr30 May31 Jun30, saved monthly target day 31, unbounded
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-cleanup-current.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-cleanup-confirm.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-drawer-Month.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-selected-Month.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-01-page-0.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-01-page-1.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-01-page-2.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-01-page-3.xml/.png
+QA-EVENTS-001-S19: evidence QA-EVENTS-001-S19-2027-01-page-4.xml/.png
+QA-EVENTS-001-S19: cleanup PASS: whole Course series deleted and Month January restored
+qa script exit=0

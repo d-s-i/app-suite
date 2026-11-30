@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "feature_name": "AUDIOBOOK-001-F03 Choose speed and resume each book",
+  "summary": {
+    "step_occurrences": 15,
+    "unique_steps": 14,
+    "findings": 5
+  },
+  "findings": [
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas.mp3 was paused at 00:01:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S11 Resume each book at its own saved position",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "Atlas.mp3 was paused at 00:01:00 with playback speed 1.5×",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S12 Retain position and speed after a phone restart",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.778
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the displayed position is 00:01:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S11 Resume each book at its own saved position",
+              "step_index": 3,
+              "keyword": "Then"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S12 Retain position and speed after a phone restart",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the displayed position is 00:02:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S11 Resume each book at its own saved position",
+              "step_index": 5,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.6
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas.mp3 was paused at 00:01:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S11 Resume each book at its own saved position",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "resuming Atlas.mp3 begins from 00:01:00 at 1.5×",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S12 Retain position and speed after a phone restart",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the displayed playback speed is \u003cspeed\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S10 Select each supported playback speed",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the selected playback speed is 1.5×",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S12 Retain position and speed after a phone restart",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the listener returns to Atlas.mp3 from the library",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S11 Resume each book at its own saved position",
+              "step_index": 2,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the listener returns to Voyage.m4a from the library",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S11 Resume each book at its own saved position",
+              "step_index": 4,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    }
+  ]
+}

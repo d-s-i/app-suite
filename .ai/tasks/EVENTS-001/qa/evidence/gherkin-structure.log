@@ -1,0 +1,8 @@
+COMMANDS: for feature in .ai/tasks/EVENTS-001/features/*.feature; do parse-gherkin "$feature" "/tmp/events-qa-${stem}.json"; check-gherkin-dry "/tmp/events-qa-${stem}.json" "/tmp/events-qa-${stem}-dry.json"; done
+calendar-display parser_exit=0 dry_exit=0
+creation parser_exit=0 dry_exit=0
+deletion parser_exit=0 dry_exit=0
+editing parser_exit=0 dry_exit=0
+recurrence-days-weeks parser_exit=0 dry_exit=0
+recurrence-months parser_exit=0 dry_exit=0
+time-zones-and-boundaries parser_exit=0 dry_exit=0

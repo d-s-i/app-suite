@@ -1,0 +1,25 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s45.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S45: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-before.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-Month-February.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-timed-default.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-all-day.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-picker-start-Feb-6.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-after-start-Feb-6.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-picker-end-Feb-5.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-after-end-Feb-5.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-typed-title.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-before-save.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-rejected.xml/.png
+QA-EVENTS-001-S45: observed public validation: End date must not precede start
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-after-X.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-Day-Feb-5.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-returned-Month-Feb-5.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-Day-Feb-6.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-returned-Month-Feb-6.xml/.png
+QA-EVENTS-001-S45: PASS: reversed Feb 6–5 rejected with visible validation, no Picnic saved
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-cleanup-current.xml/.png
+QA-EVENTS-001-S45: evidence QA-EVENTS-001-S45-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S45: cleanup PASS: Month January restored
+qa script exit=0

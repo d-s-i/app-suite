@@ -1,0 +1,43 @@
+{
+  "id": "AUDIOBOOK-001",
+  "title": "Écouter et reprendre des livres audio locaux dans une application dédiée",
+  "status": "in_progress",
+  "current_role": "coder",
+  "current_feature": "AUDIOBOOK-001-F01",
+  "roles": {
+    "init-task": "completed",
+    "specifier": "completed",
+    "coder": "blocked",
+    "cleaner": "not_run",
+    "architect": "not_run",
+    "hardener": "not_run",
+    "qa": "not_run"
+  },
+  "checks": {
+    "gherkin": "passed",
+    "crap": "not_run",
+    "dry": "not_run",
+    "mutation": "not_run",
+    "qa": "not_run"
+  },
+  "open_questions": [
+    "Hors scénarios actuels : que faire si une piste d'un dossier manque ou si un dossier ne contient aucune piste compatible ?"
+  ],
+  "features": {
+    "AUDIOBOOK-001-F01": { "status": "needs_revision", "path": "features/library.feature", "expanded_cases": 4, "qa": "qa/procedure.md" },
+    "AUDIOBOOK-001-F02": { "status": "not_started", "path": "features/playback.feature", "expanded_cases": 5, "qa": "qa/procedure.md" },
+    "AUDIOBOOK-001-F03": { "status": "not_started", "path": "features/progress.feature", "expanded_cases": 10, "qa": "qa/procedure.md" },
+    "AUDIOBOOK-001-F04": { "status": "not_started", "path": "features/background-playback.feature", "expanded_cases": 2, "qa": "qa/procedure.md" }
+  },
+  "updated_at": "2026-11-28T04:15:41Z",
+  "gherkin_validation": {
+    "status": "passed",
+    "parser": "parse-gherkin",
+    "dry_checker": "check-gherkin-dry",
+    "dry_review": "completed_with_intentional_findings",
+    "advisory_findings": 25,
+    "report": "checks/specifier.md",
+    "scenario_definitions": 14,
+    "expanded_cases": 21
+  }
+}

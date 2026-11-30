@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "feature_name": "AUDIOBOOK-001-F02 Listen and navigate within a book",
+  "summary": {
+    "step_occurrences": 34,
+    "unique_steps": 30,
+    "findings": 13
+  },
+  "findings": [
+    {
+      "kind": "duplicate-in-scenario",
+      "confidence": "high",
+      "canonical_candidate": "02.m4a is the playing chapter",
+      "pattern_candidate": "^02\\.m4a is the playing chapter$",
+      "members": [
+        {
+          "text": "02.m4a is the playing chapter",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S07 Navigate the tracks of a folder",
+              "step_index": 3,
+              "keyword": "Then"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S07 Navigate the tracks of a folder",
+              "step_index": 7,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "same step text appears more than once in the same background or scenario",
+      "suggested_action": "Review the scenario for an accidental repeated step; keep it only if the repeated execution is intentional."
+    },
+    {
+      "kind": "duplicate-in-scenario",
+      "confidence": "high",
+      "canonical_candidate": "Middle is the playing chapter",
+      "pattern_candidate": "^Middle is the playing chapter$",
+      "members": [
+        {
+          "text": "Middle is the playing chapter",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "AUDIOBOOK-001-S09 Navigate chapters within a single file",
+              "step_index": 3,
+              "keyword": "Then"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "AUDIOBOOK-001-S09 Navigate chapters within a single file",
+              "step_index": 7,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "same step text appears more than once in the same background or scenario",
+      "suggested_action": "Review the scenario for an accidental repeated step; keep it only if the repeated execution is intentional."
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the displayed position is 00:01:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S06 Jump fifteen seconds in each direction",
+              "step_index": 5,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the displayed position is 00:01:15",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S06 Jump fifteen seconds in each direction",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.8
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas.mp3 is in the library and the player is paused at 00:01:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S05 Pause and resume a book",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "Atlas.mp3 is paused at 00:01:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S06 Jump fifteen seconds in each direction",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.75
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the listener selects 03.mp3 from the chapter list",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S07 Navigate the tracks of a folder",
+              "step_index": 4,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the listener selects End from the chapter list",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "AUDIOBOOK-001-S09 Navigate chapters within a single file",
+              "step_index": 4,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.625
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the listener chooses the next chapter",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S07 Navigate the tracks of a folder",
+              "step_index": 2,
+              "keyword": "When"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "AUDIOBOOK-001-S09 Navigate chapters within a single file",
+              "step_index": 2,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the listener chooses the previous chapter",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "AUDIOBOOK-001-S07 Navigate the tracks of a folder",
+              "step_index": 6,
+              "keyword": "When"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "AUDIOBOOK-001-S09 Navigate chapters within a single file",
+              "step_index": 6,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.6
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the listener skips backward once",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S06 Jump fifteen seconds in each direction",
+              "step_index": 4,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the listener skips forward once",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S06 Jump fifteen seconds in each direction",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.6
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "End is the playing chapter",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "AUDIOBOOK-001-S09 Navigate chapters within a single file",
+              "step_index": 5,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "Middle is the playing chapter",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "AUDIOBOOK-001-S09 Navigate chapters within a single file",
+              "step_index": 3,
+              "keyword": "Then"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "AUDIOBOOK-001-S09 Navigate chapters within a single file",
+              "step_index": 7,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the displayed remaining time is 01:58:45",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S06 Jump fifteen seconds in each direction",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the displayed remaining time is 01:59:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S06 Jump fifteen seconds in each direction",
+              "step_index": 6,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the displayed remaining time is 01:59:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S06 Jump fifteen seconds in each direction",
+              "step_index": 6,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the position advances and the remaining time decreases from 01:59:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S05 Pause and resume a book",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the listener pauses playback",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S05 Pause and resume a book",
+              "step_index": 3,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the listener resumes playback",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S05 Pause and resume a book",
+              "step_index": 5,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the listener pauses playback",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S05 Pause and resume a book",
+              "step_index": 3,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the listener starts playback",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S05 Pause and resume a book",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the listener resumes playback",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S05 Pause and resume a book",
+              "step_index": 5,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the listener starts playback",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S05 Pause and resume a book",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    }
+  ]
+}

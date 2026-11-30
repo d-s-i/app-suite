@@ -1,0 +1,14 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+/system/bin/sh: shell: inaccessible or not found
+QA-EVENTS-001-S41: SETUP_INCOMPLETE Command failed: adb -s emulator-5586 shell shell getprop sys.boot_completed
+/system/bin/sh: shell: inaccessible or not found
+
+
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s41.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S41: preflight PASS: only events-001-f07-test; Android 35; UTC 2027-01-20; en-US/24h; offline, no GMS
+QA-EVENTS-001-S41: evidence: QA-EVENTS-001-S41-before.xml/.png
+QA-EVENTS-001-S41: evidence: QA-EVENTS-001-S41-editor.xml/.png
+QA-EVENTS-001-S41: evidence: QA-EVENTS-001-S41-after.xml/.png
+QA-EVENTS-001-S41: PASS: + right of Today; X visible, closes without saving; unchanged empty January Month
+qa script exit=0

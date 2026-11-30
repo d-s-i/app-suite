@@ -1,0 +1,117 @@
+{
+  "name": "AUDIOBOOK-001-F03 Choose speed and resume each book",
+  "scenarios": [
+    {
+      "name": "AUDIOBOOK-001-S10 Select each supported playback speed",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas.mp3 is playing at 1×"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener selects \u003cspeed\u003e playback speed",
+          "parameters": [
+            "speed"
+          ]
+        },
+        {
+          "keyword": "Then",
+          "text": "the displayed playback speed is \u003cspeed\u003e",
+          "parameters": [
+            "speed"
+          ]
+        },
+        {
+          "keyword": "And",
+          "text": "audio continues playing at \u003cspeed\u003e",
+          "parameters": [
+            "speed"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "speed": "0.25×"
+        },
+        {
+          "speed": "0.5×"
+        },
+        {
+          "speed": "0.75×"
+        },
+        {
+          "speed": "1×"
+        },
+        {
+          "speed": "1.25×"
+        },
+        {
+          "speed": "1.5×"
+        },
+        {
+          "speed": "1.75×"
+        },
+        {
+          "speed": "2×"
+        }
+      ]
+    },
+    {
+      "name": "AUDIOBOOK-001-S11 Resume each book at its own saved position",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas.mp3 was paused at 00:01:00"
+        },
+        {
+          "keyword": "And",
+          "text": "Voyage.m4a was paused at 00:02:00"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener returns to Atlas.mp3 from the library"
+        },
+        {
+          "keyword": "Then",
+          "text": "the displayed position is 00:01:00"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener returns to Voyage.m4a from the library"
+        },
+        {
+          "keyword": "Then",
+          "text": "the displayed position is 00:02:00"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "AUDIOBOOK-001-S12 Retain position and speed after a phone restart",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas.mp3 was paused at 00:01:00 with playback speed 1.5×"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener restarts the phone and reopens Atlas.mp3"
+        },
+        {
+          "keyword": "Then",
+          "text": "the displayed position is 00:01:00"
+        },
+        {
+          "keyword": "And",
+          "text": "the selected playback speed is 1.5×"
+        },
+        {
+          "keyword": "And",
+          "text": "resuming Atlas.mp3 begins from 00:01:00 at 1.5×"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}

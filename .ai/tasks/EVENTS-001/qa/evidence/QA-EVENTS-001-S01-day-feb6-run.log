@@ -1,0 +1,17 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s01.mjs day-feb6
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S01 [day-feb6]: preflight PASS; row view=Day, view_date=Saturday, February 6, 2027, expected_date=Saturday, 6 February
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-before.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-month-february.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-selected-day.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-editor.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-start-date-picker.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-end-date-picker.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-after-X.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: PASS: Day, contextual Saturday, 6 February, empty timed 08:00–09:00/no repeat, both date pickers, X
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-cleanup-view.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-drawer-month.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-selected-month.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: evidence QA-EVENTS-001-S01-day-feb6-month-january.xml/.png
+QA-EVENTS-001-S01 [day-feb6]: cleanup PASS: Month January, no saved event
+qa script exit=0

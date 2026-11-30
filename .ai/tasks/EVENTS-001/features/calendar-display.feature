@@ -14,7 +14,7 @@ Feature: EVENTS-001-F02 Find events in all calendar views
     Then Picnic and Dentist are represented on 2027-02-06
     And neither event is represented on 2027-02-05 or 2027-02-07
     When the owner opens Picnic details
-    Then the details show one all-day date 2027-02-06 without a requested hour
+    Then the details show an all-day range from 2027-02-06 through 2027-02-06 without requested hours
     When the owner opens Dentist details
     Then the computed interval is 2027-02-06 09:30 to 2027-02-06 10:30 in UTC
 

@@ -7,6 +7,8 @@ plugins {
 
 val taskRoot = rootProject.layout.projectDirectory.dir(".ai/tasks/CAL-001")
 val generatedAcceptance = taskRoot.dir("acceptance/generated")
+val eventTask = rootProject.layout.projectDirectory.dir(".ai/tasks/EVENTS-001")
+val generatedEvents = eventTask.dir("acceptance/generated")
 val acceptanceFeature = providers.gradleProperty("acceptanceFeature")
 // Credential state stays outside Git and the Nix store. Never fall back to debug signing.
 val releaseSigningDir = providers.environmentVariable("CALENDAR_SIGNING_DIR")
@@ -25,7 +27,7 @@ android {
         versionName = "0.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         acceptanceFeature.orNull?.let {
-            require(it.matches(Regex("CAL-001-F0[123]"))) { "Unknown acceptanceFeature: $it" }
+            require(it.matches(Regex("CAL-001-F0[123]|EVENTS-001-F0[1234567]"))) { "Unknown acceptanceFeature: $it" }
             testInstrumentationRunnerArguments["class"] = "app.local.calendar.acceptance.${it.replace("-", "")}AcceptanceTest"
         }
     }
@@ -47,6 +49,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     sourceSets.getByName("androidTest").java.srcDir(generatedAcceptance)
+    sourceSets.getByName("androidTest").java.srcDir(generatedEvents)
     testOptions { animationsDisabled = true }
     // Keep correctness errors fatal; report SDK/library update advisories as warnings.
     lint { abortOnError = true }
@@ -85,8 +88,16 @@ val generateAcceptance by tasks.registering(Exec::class) {
     workingDir(project.projectDir)
     commandLine("node", "tools/generate-acceptance.mjs")
     inputs.dir(taskRoot.dir("features"))
+    inputs.file(eventTask.file("features/creation.feature"))
+    inputs.file(eventTask.file("features/calendar-display.feature"))
+    inputs.file(eventTask.file("features/recurrence-days-weeks.feature"))
+    inputs.file(eventTask.file("features/recurrence-months.feature"))
+    inputs.file(eventTask.file("features/editing.feature"))
+    inputs.file(eventTask.file("features/deletion.feature"))
+    inputs.file(eventTask.file("features/time-zones-and-boundaries.feature"))
     inputs.file(project.file("tools/generate-acceptance.mjs"))
     outputs.dir(generatedAcceptance)
+    outputs.dir(generatedEvents)
     outputs.upToDateWhen { false }
 }
 tasks.matching { it.name == "preDebugAndroidTestBuild" }.configureEach { dependsOn(generateAcceptance) }

@@ -1,0 +1,32 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s15.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S15: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-initial-Month.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-Month-February.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-Day-Feb-10.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-new-editor.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-clock-Course-start-hours.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-clock-Course-start-minutes.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-clock-Course-start-chosen.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-daily-repeat.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-typed-Course.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-ready-to-save.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-saved-Day-Feb-10.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-scroll-2027-02-10-0.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-details-2027-02-10.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-after-Feb-10-details.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-Month-after-Feb-10.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-Day-Feb-11.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-scroll-2027-02-11-0.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-details-2027-02-11.xml/.png
+QA-EVENTS-001-S15: PASS: Course starts 09:00 on Feb 10/11, 60 minutes each, Every day without ending
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-cleanup-current.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S15: public delete choices: February|20|11:00|12:00|13:00|14:00|Course|Thursday 11 February 2027|09:00 – 10:00|Every day|Delete event?|This occurrence|Entire series|Confirm delete|Cancel
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-cleanup-confirm.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-cleanup-after-deletion.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-cleanup-drawer.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S15: evidence QA-EVENTS-001-S15-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S15: cleanup PASS: whole daily series deleted publicly, Month January
+qa script exit=0

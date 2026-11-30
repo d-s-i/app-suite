@@ -1,0 +1,45 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S46: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-fixture-Month-January.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-fixture-Month-February.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Dentist-creation.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-clock-Dentist-start-hours.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-clock-Dentist-start-minutes.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-clock-Dentist-start-chosen.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-typed-Dentist-title.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-after-Dentist-title-keyboard.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-typed-Dentist-description.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-after-Dentist-description-keyboard.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Dentist-saved-Day.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Dentist-scroll-0.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Dentist-details.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-edit-Dentist.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-end-date-picker.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-end-February-7.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-clock-Dentist-end-hours.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-clock-Dentist-end-minutes.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-clock-Dentist-end-chosen.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-after-edit-save.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-drawer-Month.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-selected-Month.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Dentist-span-details.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-returned-Month.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Day-2027-02-06.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Day-2027-02-06-scroll-0.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-drawer-Month.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-selected-Month.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Day-2027-02-07.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-drawer-Month.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-selected-Month.xml/.png
+QA-EVENTS-001-S46: PASS: end alone moved to next day 08:45; one Dentist spans both Days
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-cleanup-current.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-drawer-Month.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-selected-Month.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-cleanup-Dentist-details.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Dentist-delete-warning.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-Dentist-deleted-Day.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-cleanup-drawer.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S46: evidence QA-EVENTS-001-S46-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S46: cleanup PASS: saved Dentist GUI-deleted, Month January restored

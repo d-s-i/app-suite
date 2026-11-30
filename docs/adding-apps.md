@@ -1,7 +1,6 @@
 # Adding an independent Android app
 
-This is a developer guide for a future product, not a request to create a second
-app now. Calendar builds independently as `:calendar` in `apps/calendar-app/`.
+This is a developer guide for future products. Calendar (`:calendar`) and the still-incomplete Audiobook (`:audiobook`) are existing independent apps.
 Each app owns its source, tests, tools, README, app instructions and public
 signing pin under `apps/`; shared presentation lives under `shared/`. Register
 logical module names explicitly rather than inferring them from folder names.
@@ -19,10 +18,16 @@ logical module names explicitly rather than inferring them from folder names.
    identity to accommodate it. Start with minSdk 26 and compile/target 35 only
    if appropriate for the new product; these are Calendar's build settings,
    not confirmed support requirements for every future app.
-3. **Consume design.** Add `implementation(project(":design"))` and import
-   `app.suite.design.SuiteColors` as described in [the design guide](design.md).
-   Keep app-specific navigation, dates and domain logic in the app; don't copy
-   the palette or make the shared module depend on an app.
+3. **Consume the same design system.** Add `implementation(project(":design"))`, wrap
+   the Compose root in `SuiteTheme`, use `SuiteColors.current()` for semantic colors,
+   `SuiteTextAction` for equivalent text actions, and `SuiteIcons` with `SuiteIcon`
+   or `SuiteIconButton` for in-app icons and icon actions. Reuse shared typography,
+   48dp touch targets and tint rules as described in [the design guide](design.md).
+   Do not draw a duplicate icon with text glyphs or use a different in-app icon set
+   for the same action; when an actually shared role is missing, extend `:design`
+   without introducing product logic. Keep product-specific controls, navigation and
+   data in the app; document necessary visual exceptions. Request approval for
+   new external assets/dependencies and review their licenses before distribution.
 4. **Keep data and permissions separate.** Use app-private storage under the
    new application identity. Do not use shared user IDs, export data providers
    or automatically share Calendar data. Declare only permissions approved for
@@ -69,7 +74,7 @@ ANDROID_SERIAL=<dedicated-test-serial> ./gradlew :calendar:acceptanceTest
 
 Use the offline test-device setup in the [Calendar guide](../apps/calendar-app/README.md#development-gherkin-acceptance),
 not the owner's emulator for destructive tests or clock/density/network fixtures.
-Run the equivalent documented checks for every other real consumer once it exists.
+Audiobook is another real consumer: run `./gradlew :audiobook:testDebugUnitTest :audiobook:lintDebug :audiobook:assembleDebug` as well. Its acceptance adapter is still incomplete; do not claim acceptance PASS from a build.
 Then install Calendar debug in place on the owner's verified persistent
 `android-dev`, preserving data/signature and leaving it open. Shared library AARs
 are build inputs, not standalone installable apps and do not carry app signing

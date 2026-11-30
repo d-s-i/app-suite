@@ -2,9 +2,9 @@
   "schema_version": 1,
   "feature_name": "EVENTS-001-F03 Repeat events by calendar days or weeks",
   "summary": {
-    "step_occurrences": 31,
-    "unique_steps": 25,
-    "findings": 9
+    "step_occurrences": 37,
+    "unique_steps": 32,
+    "findings": 26
   },
   "findings": [
     {
@@ -17,19 +17,132 @@
             {
               "section": "scenario",
               "scenario_index": 1,
-              "scenario_name": "EVENTS-001-S11 Include the recurrence end date",
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
               "step_index": 2,
               "keyword": "And"
             }
           ]
         },
         {
-          "text": "Course starts at 09:00 on exactly \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
+          "text": "Course starts at 09:00 on \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
           "locations": [
             {
               "section": "scenario",
               "scenario_index": 0,
-              "scenario_name": "EVENTS-001-S10 Count the first occurrence in a day or week series",
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 1,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 1
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the owner creates Course at 09:00 starting 2027-01-01 every 1 days without an ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "EVENTS-001-S12 A series without an end remains available in a later window",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner creates Course starting 2027-01-30 at 09:00 ending at 11:00 every 1 days without an ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.875
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also starts at 09:00 on \u003cnext_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 2,
+              "keyword": "And"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on \u003cend_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.857
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also starts at 09:00 on \u003cnext_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 2,
+              "keyword": "And"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
               "step_index": 1,
               "keyword": "Then"
             }
@@ -50,14 +163,14 @@
             {
               "section": "scenario",
               "scenario_index": 3,
-              "scenario_name": "EVENTS-001-S13 Reject a nonpositive or noninteger recurrence interval",
+              "scenario_name": "EVENTS-001-S13 Glide inline or tap to scroll bounded recurrence choices",
               "step_index": 0,
               "keyword": "Given"
             },
             {
               "section": "scenario",
               "scenario_index": 4,
-              "scenario_name": "EVENTS-001-S14 Reject a nonpositive or noninteger occurrence count",
+              "scenario_name": "EVENTS-001-S14 New recurrence has no count or date ending control",
               "step_index": 0,
               "keyword": "Given"
             }
@@ -68,8 +181,8 @@
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 5,
-              "scenario_name": "EVENTS-001-S15 Reject an end date before the first occurrence",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S15 Save daily recurrence without any end date",
               "step_index": 0,
               "keyword": "Given"
             }
@@ -85,24 +198,31 @@
       "confidence": "medium",
       "members": [
         {
-          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e ending after 3 occurrences",
+          "text": "the owner creates Course at 09:00 starting 2027-01-01 every 1 days without an ending choice",
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 0,
-              "scenario_name": "EVENTS-001-S10 Count the first occurrence in a day or week series",
+              "scenario_index": 2,
+              "scenario_name": "EVENTS-001-S12 A series without an end remains available in a later window",
               "step_index": 0,
               "keyword": "When"
             }
           ]
         },
         {
-          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e ending on \u003cend_date\u003e",
+          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e without an ending choice",
           "locations": [
             {
               "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 0,
+              "keyword": "When"
+            },
+            {
+              "section": "scenario",
               "scenario_index": 1,
-              "scenario_name": "EVENTS-001-S11 Include the recurrence end date",
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
               "step_index": 0,
               "keyword": "When"
             }
@@ -111,7 +231,219 @@
       ],
       "reason": "step texts are highly similar after placeholder normalization",
       "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
-      "score": 0.75
+      "score": 0.786
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also starts at 09:00 on 2027-02-02",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course also starts at 09:00 on \u003cnext_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 2,
+              "keyword": "And"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.778
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also starts at 09:00 on 2027-02-02",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on 2027-02-10 and 2027-02-11",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S15 Save daily recurrence without any end date",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.727
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e without an ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 0,
+              "keyword": "When"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner creates Course starting 2027-01-30 at 09:00 ending at 11:00 every 1 days without an ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.688
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also starts at 09:00 on 2027-02-02",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on 2027-01-30, 2027-01-31 and 2027-02-01",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 1,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also starts at 09:00 on 2027-02-02",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on \u003cend_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also starts at 09:00 on 2027-02-02",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 1,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
     },
     {
       "kind": "possible-synonym",
@@ -123,7 +455,7 @@
             {
               "section": "scenario",
               "scenario_index": 1,
-              "scenario_name": "EVENTS-001-S11 Include the recurrence end date",
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
               "step_index": 2,
               "keyword": "And"
             }
@@ -135,7 +467,7 @@
             {
               "section": "scenario",
               "scenario_index": 2,
-              "scenario_name": "EVENTS-001-S12 A never-ending series remains available in a later window",
+              "scenario_name": "EVENTS-001-S12 A series without an end remains available in a later window",
               "step_index": 2,
               "keyword": "Then"
             }
@@ -151,57 +483,229 @@
       "confidence": "medium",
       "members": [
         {
-          "text": "the owner creates Course at 09:00 starting 2027-01-01 every 1 days ending never",
+          "text": "Course starts at 09:00 on \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 2,
-              "scenario_name": "EVENTS-001-S12 A never-ending series remains available in a later window",
-              "step_index": 0,
-              "keyword": "When"
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 1,
+              "keyword": "Then"
             }
           ]
         },
-        {
-          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e ending on \u003cend_date\u003e",
-          "locations": [
-            {
-              "section": "scenario",
-              "scenario_index": 1,
-              "scenario_name": "EVENTS-001-S11 Include the recurrence end date",
-              "step_index": 0,
-              "keyword": "When"
-            }
-          ]
-        }
-      ],
-      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
-      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
-      "score": 0.643
-    },
-    {
-      "kind": "possible-synonym",
-      "confidence": "medium",
-      "members": [
         {
           "text": "Course starts at 09:00 on each of those 3 dates",
           "locations": [
             {
               "section": "scenario",
               "scenario_index": 2,
-              "scenario_name": "EVENTS-001-S12 A never-ending series remains available in a later window",
+              "scenario_name": "EVENTS-001-S12 A series without an end remains available in a later window",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the owner chooses daily recurrence and saves without an end date",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S15 Save daily recurrence without any end date",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner chooses daily recurrence without choosing an end",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S14 New recurrence has no count or date ending control",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "each occurrence lasts 120 elapsed minutes",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "each timed occurrence lasts 60 elapsed minutes",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.625
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course starts at 09:00 on 2027-01-30, 2027-01-31 and 2027-02-01",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 1,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on 2027-02-10 and 2027-02-11",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S15 Save daily recurrence without any end date",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.615
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also starts at 09:00 on \u003cnext_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 2,
+              "keyword": "And"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on each of those 3 dates",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "EVENTS-001-S12 A series without an end remains available in a later window",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.6
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course starts at 09:00 on 2027-02-10 and 2027-02-11",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S15 Save daily recurrence without any end date",
               "step_index": 2,
               "keyword": "Then"
             }
           ]
         },
         {
-          "text": "Course starts at 09:00 on exactly \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
+          "text": "Course starts at 09:00 on \u003cend_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.6
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course starts at 09:00 on 2027-02-10 and 2027-02-11",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S15 Save daily recurrence without any end date",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
           "locations": [
             {
               "section": "scenario",
               "scenario_index": 0,
-              "scenario_name": "EVENTS-001-S10 Count the first occurrence in a day or week series",
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
               "step_index": 1,
               "keyword": "Then"
             }
@@ -217,59 +721,132 @@
       "confidence": "medium",
       "members": [
         {
-          "text": "the owner creates Course at 09:00 starting 2027-01-01 every 1 days ending never",
-          "locations": [
-            {
-              "section": "scenario",
-              "scenario_index": 2,
-              "scenario_name": "EVENTS-001-S12 A never-ending series remains available in a later window",
-              "step_index": 0,
-              "keyword": "When"
-            }
-          ]
-        },
-        {
-          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e ending after 3 occurrences",
+          "text": "Course also starts at 09:00 on \u003cnext_date\u003e",
           "locations": [
             {
               "section": "scenario",
               "scenario_index": 0,
-              "scenario_name": "EVENTS-001-S10 Count the first occurrence in a day or week series",
-              "step_index": 0,
-              "keyword": "When"
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 2,
+              "keyword": "And"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on 2027-02-10 and 2027-02-11",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S15 Save daily recurrence without any end date",
+              "step_index": 2,
+              "keyword": "Then"
             }
           ]
         }
       ],
       "reason": "step texts share many non-placeholder tokens and may describe the same concept",
       "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
-      "score": 0.6
+      "score": 0.545
     },
     {
       "kind": "possible-synonym",
       "confidence": "medium",
       "members": [
         {
-          "text": "the owner attempts to configure daily recurrence with interval input \u003cinterval_input\u003e",
+          "text": "Course starts at 09:00 on 2027-01-30, 2027-01-31 and 2027-02-01",
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 3,
-              "scenario_name": "EVENTS-001-S13 Reject a nonpositive or noninteger recurrence interval",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
               "step_index": 1,
-              "keyword": "When"
+              "keyword": "Then"
             }
           ]
         },
         {
-          "text": "the owner attempts to end daily recurrence after count input \u003ccount_input\u003e",
+          "text": "Course starts at 09:00 on \u003cend_date\u003e",
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 4,
-              "scenario_name": "EVENTS-001-S14 Reject a nonpositive or noninteger occurrence count",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.545
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course starts at 09:00 on 2027-01-30, 2027-01-31 and 2027-02-01",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
               "step_index": 1,
-              "keyword": "When"
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
+              "step_index": 1,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.545
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also starts at 09:00 on 2027-02-02",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on each of those 3 dates",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "EVENTS-001-S12 A series without an end remains available in a later window",
+              "step_index": 2,
+              "keyword": "Then"
             }
           ]
         }
@@ -283,33 +860,73 @@
       "confidence": "medium",
       "members": [
         {
-          "text": "Course starts at 09:00 on \u003cend_date\u003e",
+          "text": "Course also starts at 09:00 on \u003cnext_date\u003e",
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 1,
-              "scenario_name": "EVENTS-001-S11 Include the recurrence end date",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
               "step_index": 2,
+              "keyword": "And"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S11 Continue past the former date limit",
+              "step_index": 3,
               "keyword": "And"
             }
           ]
         },
         {
-          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e ending on \u003cend_date\u003e",
+          "text": "Course starts at 09:00 on 2027-01-30, 2027-01-31 and 2027-02-01",
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 1,
-              "scenario_name": "EVENTS-001-S11 Include the recurrence end date",
-              "step_index": 0,
-              "keyword": "When"
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+              "step_index": 1,
+              "keyword": "Then"
             }
           ]
         }
       ],
       "reason": "step texts share many non-placeholder tokens and may describe the same concept",
       "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
-      "score": 0.455
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course starts at 09:00 on 2027-02-10 and 2027-02-11",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S15 Save daily recurrence without any end date",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 09:00 on each of those 3 dates",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "EVENTS-001-S12 A series without an end remains available in a later window",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.462
     }
   ]
 }

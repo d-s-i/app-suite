@@ -1,0 +1,46 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s13.mjs weeks-5
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S13-weeks-5: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-fixture-Month-January.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-fixture-Month-February.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-new-editor.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-typed-Course.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-before-Repeat.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-Every-1-Day.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-Day-over-five.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-Week-clamped.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-minimum-1.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-below-minimum.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-maximum-5.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-above-maximum.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-return-requested-interval.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-centered.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-first-scroll-0.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-first-outside-bound.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-last-scroll-0.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-last-outside-bound.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-popup-boundaries-cancelled.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-cancel-pending.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-popup-scrolled-pending.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-popup-cancelled.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-select-pending.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-popup-select-pending.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-pending-selected.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-direct-choice.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-restore-target-scroll-0.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-popup-restore-target-outside-bound.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-number-direct-applied.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-unit-popup-cancel-pending.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-unit-popup-scrolled-pending.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-unit-popup-cancelled.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-unit-popup-direct-choice.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-unit-direct-applied.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-after-X-Day.xml/.png
+QA-EVENTS-001-S13-weeks-5: PASS: bounded inline drag 1–5, clamping, centered popup Cancel/direct taps, no saved Course
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-cleanup-current.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-cleanup-drawer.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S13-weeks-5: evidence QA-EVENTS-001-S13-weeks-5-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S13-weeks-5: cleanup PASS: Month January, no Course
+qa script exit=0

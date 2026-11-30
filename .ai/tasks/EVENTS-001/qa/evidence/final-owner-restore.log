@@ -1,0 +1,9 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+owner-start margin 9898560 4094540
+warning: Git tree '/home/anon/nixos-config' is dirty
+Émulateur lancé avec rendu matériel. Journal : /home/anon/.local/state/android-dev/emulator.log
+warning: Git tree '/home/anon/nixos-config' is dirty
+warning: Git tree '/home/anon/nixos-config' is dirty
+package:/data/app/~~joJ9n_0EiWtoNuSv561AQA==/app.local.calendar-m7MeYoC42EYoJ3_B0h7quA==/base.apk
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+    topResumedActivity=ActivityRecord{9cc5c45 u0 app.local.calendar/.MainActivity t167}

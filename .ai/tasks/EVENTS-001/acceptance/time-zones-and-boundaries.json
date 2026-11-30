@@ -89,7 +89,7 @@
       "steps": [
         {
           "keyword": "Given",
-          "text": "Course starts at 09:00 on 2027-03-21 every 1 weeks ending after 3 occurrences"
+          "text": "Course starts at 09:00 on 2027-03-21 every 1 weeks without an ending choice"
         },
         {
           "keyword": "When",
@@ -104,8 +104,12 @@
           "text": "Course is represented at 03:00 on 2027-03-28 and 2027-04-04"
         },
         {
+          "keyword": "And",
+          "text": "Course continues at 03:00 on 2027-04-11"
+        },
+        {
           "keyword": "When",
-          "text": "the owner inspects each occurrence for editing without saving"
+          "text": "the owner inspects each of those four occurrences for editing without saving"
         },
         {
           "keyword": "Then",
@@ -201,7 +205,7 @@
         },
         {
           "keyword": "When",
-          "text": "the owner selects daily recurrence at 02:30 ending after 2 occurrences"
+          "text": "the owner selects daily recurrence at 02:30 without an ending choice"
         },
         {
           "keyword": "Then",
@@ -233,7 +237,11 @@
         },
         {
           "keyword": "And",
-          "text": "exactly 2 Course starts exist from 2027-03-28 through 2027-03-30"
+          "text": "exactly 3 Course starts exist from 2027-03-28 through 2027-03-30"
+        },
+        {
+          "keyword": "And",
+          "text": "Course continues at 00:30 on 2027-03-31"
         }
       ],
       "examples": []
@@ -264,6 +272,129 @@
         {
           "keyword": "And",
           "text": "no second Night start exists at 01:30 on 2026-10-25 in UTC"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the owner opened event creation with + for Night on \u003cstart_date\u003e",
+          "parameters": [
+            "start_date"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "the owner chooses start \u003cstart_date\u003e \u003cstart_time\u003e and end \u003cstart_date\u003e 02:30 in Europe/Paris",
+          "parameters": [
+            "start_date",
+            "start_time",
+            "start_date"
+          ]
+        },
+        {
+          "keyword": "Then",
+          "text": "the editor identifies the chosen end as \u003cresolved_end\u003e",
+          "parameters": [
+            "resolved_end"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "the owner saves Night"
+        },
+        {
+          "keyword": "Then",
+          "text": "Night is listed once on \u003cstart_date\u003e in Europe/Paris",
+          "parameters": [
+            "start_date"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "the owner changes the phone time zone to UTC"
+        },
+        {
+          "keyword": "Then",
+          "text": "the saved interval is \u003cstart_date\u003e 00:30 to \u003cstart_date\u003e 01:30 in UTC",
+          "parameters": [
+            "start_date",
+            "start_date"
+          ]
+        },
+        {
+          "keyword": "And",
+          "text": "the saved duration is 60 elapsed minutes"
+        },
+        {
+          "keyword": "And",
+          "text": "exactly one Night event exists"
+        }
+      ],
+      "examples": [
+        {
+          "resolved_end": "03:30 after the spring gap",
+          "start_date": "2027-03-28",
+          "start_time": "01:30"
+        },
+        {
+          "resolved_end": "the second 02:30 after the first 02:30 start",
+          "start_date": "2026-10-25",
+          "start_time": "02:30"
+        }
+      ]
+    },
+    {
+      "name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+      "steps": [
+        {
+          "keyword": "When",
+          "text": "the owner creates Course in Europe/Paris starting 2027-03-21 01:30 ending 2027-03-21 03:30 every 1 weeks without an ending choice"
+        },
+        {
+          "keyword": "Then",
+          "text": "the first occurrence is 2027-03-21 01:30 to 2027-03-21 03:30 in Europe/Paris"
+        },
+        {
+          "keyword": "And",
+          "text": "the second occurrence is 2027-03-28 01:30 to 2027-03-28 04:30 in Europe/Paris"
+        },
+        {
+          "keyword": "And",
+          "text": "the third occurrence is 2027-04-04 01:30 to 2027-04-04 03:30 in Europe/Paris"
+        },
+        {
+          "keyword": "And",
+          "text": "the fourth occurrence continues on 2027-04-11 01:30 to 2027-04-11 03:30 in Europe/Paris"
+        },
+        {
+          "keyword": "And",
+          "text": "each of those four occurrences lasts 120 elapsed minutes"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "EVENTS-001-S48 Reject a repeated end with no occurrence after the start",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the owner opened event creation with + for Night on 2026-10-25"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner chooses start 2026-10-25 03:00 and end 2026-10-25 02:30 in Europe/Paris and attempts to save"
+        },
+        {
+          "keyword": "Then",
+          "text": "the editor identifies that the end must follow the start"
+        },
+        {
+          "keyword": "And",
+          "text": "Night is not saved"
         }
       ],
       "examples": []

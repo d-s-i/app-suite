@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "checked_at": "2026-11-25T18:05:11.913Z",
+  "features": [
+    {
+      "id": "PERSISTENCE-001-F01",
+      "path": "features/local-data.feature",
+      "cases": 5,
+      "scenarios": 5
+    },
+    {
+      "id": "PERSISTENCE-001-F02",
+      "path": "features/manual-transfer.feature",
+      "cases": 5,
+      "scenarios": 4
+    },
+    {
+      "id": "PERSISTENCE-001-F03",
+      "path": "features/failure-safety.feature",
+      "cases": 4,
+      "scenarios": 4
+    }
+  ],
+  "scenario_definitions": 13,
+  "expanded_cases": 14,
+  "qa_procedures": 13,
+  "findings": [
+    {
+      "feature": "PERSISTENCE-001-F01",
+      "count": 8,
+      "kinds": [
+        "duplicate-in-scenario",
+        "near-duplicate",
+        "possible-synonym",
+        "possible-synonym",
+        "possible-synonym",
+        "possible-synonym",
+        "possible-synonym",
+        "possible-synonym"
+      ]
+    },
+    {
+      "feature": "PERSISTENCE-001-F02",
+      "count": 3,
+      "kinds": [
+        "possible-synonym",
+        "possible-synonym",
+        "possible-synonym"
+      ]
+    },
+    {
+      "feature": "PERSISTENCE-001-F03",
+      "count": 6,
+      "kinds": [
+        "near-duplicate",
+        "near-duplicate",
+        "near-duplicate",
+        "possible-synonym",
+        "possible-synonym",
+        "possible-synonym"
+      ]
+    }
+  ],
+  "checks": [
+    "APS parse on each feature",
+    "advisory Gherkin DRY on each feature",
+    "unique IDs and one QA section per scenario",
+    "all Examples placeholders supplied and used",
+    "criteria and QA references present"
+  ],
+  "scope": "Specification validation only, no app/phone or storage test"
+}

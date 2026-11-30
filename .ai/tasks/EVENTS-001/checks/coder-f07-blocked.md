@@ -1,0 +1,10 @@
+# EVENTS-001-F07 — coder stopped before implementation: obsolete recurrence endings
+
+Read task state, approved R08/R11/R12/R15 criteria, `features/time-zones-and-boundaries.feature`, matching `qa/procedure.md`, local app instructions, source reference and the existing `parse-gherkin` → generated JUnit → Compose acceptance configuration. The current F07 feature is not in the active generated selector. No production/Gherkin/QA code was changed, no test fixture/device touched and no F07 app tests were run.
+
+The F07 acceptance still conflicts with the owner-approved unbounded-new-series policy implemented under F03–F05:
+- **S33** creates a new weekly Course using `ending after 3 occurrences`; no such creation control exists. Its three observed dates can be a finite observation window, not a saved count.
+- **S36** selects a new daily recurrence `ending after 2 occurrences` and demands *exactly two* starts through March 30. An unbounded daily rule from March 28 must also have a March 30 start, so this assertion would wrongly reject the approved behavior. The paired public QA repeats the two-start assertion.
+- **S51** creates a new weekly Course `ending after 3 occurrences` and explicitly asserts no April 11 start. Under the approved rule, April 11 remains present; the QA also asks for its absence.
+
+R08 preserves finite UNTIL/COUNT only for *existing legacy saved rows*, not new UI-created series. Coding to these old Gherkin/QA expectations would restore removed controls or deliberately stop valid series. Per Coder ownership/failure rules, stop rather than rewriting specification/QA or weakening tests. Next: Specifier revises F07 under stable S33/S36/S51 and AC/QA identifiers to use unbounded new recurrences and finite observation windows, verifies UTC/Paris/New York DST expectations and obtains owner approval. Then resume F07 Coder, registering the revised feature in the existing acceptance generator/selector before executable tests. Prior F05 169/169 Android evidence is historical and not F07 verification. No commit/push/release.

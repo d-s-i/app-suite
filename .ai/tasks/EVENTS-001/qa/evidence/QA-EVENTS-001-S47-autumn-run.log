@@ -1,0 +1,56 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S47-autumn: preflight PASS: only events-001-f07-test, API 35, Europe/Paris 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-initial-Month.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-origin-month-2026-10-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-origin-month-2026-10-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-origin-month-2026-10-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-Day-2026-10-25.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-new-Night-editor.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-clock-Night-start-hours.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-clock-Night-start-minutes.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-clock-Night-start-chosen.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-clock-Night-end-hours.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-clock-Night-end-minutes.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-clock-Night-end-chosen.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-Night-title-typed.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-Night-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-Night-saved-Paris.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-drawer-Month.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-selected-Month.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-display-UTC-Date-and-time.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-display-UTC-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-display-UTC-menu.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-display-UTC-Select-by-UTC-offset.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-display-UTC-UTC-offset-list.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-display-UTC-UTC-selected.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-display-UTC-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-display-UTC-Calendar-returned.xml/.png
+display-UTC: public phone zone Etc/UTC selected via Settings and Calendar reopened
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-drawer-Month.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-selected-Month.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-Day-2026-10-25.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-Night-UTC-details.xml/.png
+QA-EVENTS-001-S47-autumn: PASS: 2026-10-25 fold/gap resolves exactly once to UTC 00:30–01:30
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-cleanup-current.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-cleanup-confirm.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-cleanup-after-delete.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-restore-Paris-Date-and-time.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-restore-Paris-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-restore-Paris-menu.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-restore-Paris-Select-by-region.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-restore-Paris-regions.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-restore-Paris-region-search.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-restore-Paris-region-selected.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-restore-Paris-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-restore-Paris-Calendar-returned.xml/.png
+restore-Paris: public phone zone Europe/Paris selected via Settings and Calendar reopened
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-drawer-Month.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-selected-Month.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-cleanup-origin-2027-01-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-cleanup-origin-2027-01-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S47-autumn: evidence QA-EVENTS-001-S47-autumn-cleanup-origin-2027-01-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S47-autumn: cleanup PASS: Night GUI-deleted, Paris restored

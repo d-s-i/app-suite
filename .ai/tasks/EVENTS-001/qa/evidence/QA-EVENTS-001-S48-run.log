@@ -1,0 +1,28 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S48: preflight PASS: only events-001-f07-test, API 35, Europe/Paris 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-initial-Month.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-origin-month-2026-10-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-origin-month-2026-10-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-origin-month-2026-10-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-Day-2026-10-25.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-new-Night-editor.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-clock-Night-start-hours.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-clock-Night-start-minutes.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-clock-Night-start-chosen.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-clock-Night-end-hours.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-clock-Night-end-minutes.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-clock-Night-end-chosen.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-Night-title-typed.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-Night-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-invalid-end-rejected.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-abandoned-invalid-draft.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-drawer-Month.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-selected-Month.xml/.png
+QA-EVENTS-001-S48: PASS: 03:00 start rejects either earlier 02:30 autumn fold end
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-cleanup-current.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-drawer-Month.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-selected-Month.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-cleanup-origin-2027-01-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-cleanup-origin-2027-01-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S48: evidence QA-EVENTS-001-S48-cleanup-origin-2027-01-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S48: cleanup PASS: Night never saved, Paris restored

@@ -51,7 +51,7 @@
         },
         {
           "keyword": "Then",
-          "text": "the details show one all-day date 2027-02-06 without a requested hour"
+          "text": "the details show an all-day range from 2027-02-06 through 2027-02-06 without requested hours"
         },
         {
           "keyword": "When",

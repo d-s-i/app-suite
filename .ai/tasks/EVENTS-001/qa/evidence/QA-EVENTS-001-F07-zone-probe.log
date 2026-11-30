@@ -1,0 +1,13 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-F07-zone-probe: evidence QA-EVENTS-001-F07-zone-probe-NY-probe-Date-and-time.xml/.png
+QA-EVENTS-001-F07-zone-probe: evidence QA-EVENTS-001-F07-zone-probe-NY-probe-Select-time-zone-0.xml/.png
+QA-EVENTS-001-F07-zone-probe: evidence QA-EVENTS-001-F07-zone-probe-NY-probe-regions.xml/.png
+QA-EVENTS-001-F07-zone-probe: evidence QA-EVENTS-001-F07-zone-probe-NY-probe-region-search.xml/.png
+QA-EVENTS-001-F07-zone-probe: evidence QA-EVENTS-001-F07-zone-probe-NY-probe-region-selected.xml/.png
+QA-EVENTS-001-F07-zone-probe: evidence QA-EVENTS-001-F07-zone-probe-NY-probe-city-scroll-0.xml/.png
+QA-EVENTS-001-F07-zone-probe: evidence QA-EVENTS-001-F07-zone-probe-NY-probe-city-selected.xml/.png
+QA-EVENTS-001-F07-zone-probe: evidence QA-EVENTS-001-F07-zone-probe-NY-probe-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-F07-zone-probe: evidence QA-EVENTS-001-F07-zone-probe-NY-probe-Calendar-returned.xml/.png
+NY-probe: public phone zone America/New_York selected via Settings and Calendar reopened

@@ -1,0 +1,18 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s39.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S39: preflight PASS: isolated offline AOSP API-35; en-US, 24h, 2027-01-20 UTC; installed Calendar
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-before.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-initial-editor.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-start-picker.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-after-start-cancel.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-end-picker.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-after-end-cancel.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-typed-title.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-saved-day.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-details.xml/.png
+QA-EVENTS-001-S39: PASS: both 08:00/09:00 pickers selectable, unchanged save, Day Feb 6, Dentist details 08:00–09:00
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-cleanup-details.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-cleanup-confirmation.xml/.png
+QA-EVENTS-001-S39: evidence: QA-EVENTS-001-S39-after-cleanup.xml/.png
+QA-EVENTS-001-S39: cleanup PASS: synthetic Dentist deleted with public confirmation; Day Feb 6 is empty
+qa script exit=0

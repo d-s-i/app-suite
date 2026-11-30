@@ -1,0 +1,27 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s02.mjs Week
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S02-Week: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-initial-Month.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-Day-January-20.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-drawer-Week.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-selected-Week.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-timed-default.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-all-day.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-date-picker-January.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-date-picker-February.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-selected-all-day-Feb-6.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-typed-Picnic.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-before-description.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-typed-description.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-ready-to-save.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-returned-originating-view.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-details.xml/.png
+QA-EVENTS-001-S02-Week: PASS: Week returns Feb 6 with Picnic; public details include Bring papers and single-date All day
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-cleanup-current.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-cleanup-confirm.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-drawer-Month.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-selected-Month.xml/.png
+QA-EVENTS-001-S02-Week: evidence QA-EVENTS-001-S02-Week-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S02-Week: cleanup PASS: Picnic deleted with GUI confirmation; Month January
+qa script exit=0

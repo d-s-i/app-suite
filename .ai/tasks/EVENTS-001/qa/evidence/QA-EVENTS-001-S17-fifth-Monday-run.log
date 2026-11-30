@@ -1,0 +1,115 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S17-fifth-Monday: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-initial-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-lower-month-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-new-editor.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-all-day-enabled.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-repeat-activated.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-unit-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-monthly-controls.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-pattern-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-controls.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-pattern-inline-glide.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-pattern-restore-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-pattern-inline-restored.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-inline-glide.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-restore-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-inline-restored.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-inline-glide.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-restore-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-inline-restored.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-initial-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-cancelled.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-reopened.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-to-Fifth-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-selected-Fifth.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-initial-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-cancelled.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-reopened.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-selected-Monday.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-typed-Course.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ready-to-save.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-returned-originating-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-observation-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-observation-2027-04-page-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: observed bounded Month starts 2027-02-22,2027-03-29,2027-04-26
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-month-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-month-2027-02-page-1.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-2027-02-22.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-returned-Month-2027-02-22.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-month-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-2027-03-29.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-returned-Month-2027-03-29.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-month-2027-04-page-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: FAIL public Month reached 2027-04
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-current.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-drawer-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-selected-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-first-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-Course-details.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-confirm.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-drawer-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-selected-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-origin-2027-01-page-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: cleanup PASS: Entire series deleted and Month January restored
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S17-fifth-Monday: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-initial-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-lower-month-2027-02-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-new-editor.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-all-day-enabled.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-repeat-activated.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-unit-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-monthly-controls.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-pattern-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-controls.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-pattern-inline-glide.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-pattern-restore-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-pattern-inline-restored.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-inline-glide.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-restore-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-inline-restored.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-inline-glide.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-restore-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-inline-restored.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-initial-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-cancelled.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-reopened.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-to-Fifth-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ordinal-selected-Fifth.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-initial-popup.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-cancelled.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-reopened.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-weekday-selected-Monday.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-typed-Course.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-ready-to-save.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-returned-originating-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-observation-2027-03-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-observation-2027-04-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: observed bounded Month starts 2027-02-22,2027-03-29,2027-04-26
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-month-2027-02-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-month-2027-02-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-2027-02-22.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-returned-Month-2027-02-22.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-month-2027-03-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-2027-03-29.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-returned-Month-2027-03-29.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-month-2027-04-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-details-2027-04-26.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: PASS: every 1 months, Fifth Monday, exact starts and saved rule
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-current.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-confirm.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-drawer-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-selected-Month.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-origin-2027-01-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-origin-2027-01-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: evidence QA-EVENTS-001-S17-fifth-Monday-cleanup-origin-2027-01-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S17-fifth-Monday: cleanup PASS: Entire series deleted and Month January restored

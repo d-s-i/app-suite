@@ -1,0 +1,54 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S32-New-York: preflight PASS: only events-001-f07-test, API 35, Europe/Paris 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-initial-Month.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-new-Dentist-editor.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-clock-Dentist-Paris-start-hours.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-clock-Dentist-Paris-start-minutes.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-clock-Dentist-Paris-start-chosen.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-Dentist-title-typed.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-Dentist-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-Dentist-description-typed.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-Dentist-description-keyboard-closed.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-saved-Paris-Day.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-display-New-York-Date-and-time.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-display-New-York-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-display-New-York-regions.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-display-New-York-region-search.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-display-New-York-region-selected.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-display-New-York-city-scroll-0.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-display-New-York-city-selected.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-display-New-York-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-display-New-York-Calendar-returned.xml/.png
+display-New-York: public phone zone America/New_York selected via Settings and Calendar reopened
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-drawer-Month.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-selected-Month.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-projected-details.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-origin-editor.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-editor-abandoned.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-drawer-Month.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-selected-Month.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S32-New-York: PASS: America/New_York display 2027-01-15 03:00, origin editor Paris 09:00
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-cleanup-current.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-drawer-Month.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-selected-Month.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-cleanup-Dentist-details.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-cleanup-confirm.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-cleanup-deleted.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-restore-Paris-Date-and-time.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-restore-Paris-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-restore-Paris-regions.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-restore-Paris-region-search.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-restore-Paris-region-selected.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-restore-Paris-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-restore-Paris-Calendar-returned.xml/.png
+restore-Paris: public phone zone Europe/Paris selected via Settings and Calendar reopened
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-drawer-Month.xml/.png
+QA-EVENTS-001-S32-New-York: evidence QA-EVENTS-001-S32-New-York-selected-Month.xml/.png
+QA-EVENTS-001-S32-New-York: cleanup PASS: Dentist GUI-deleted and Europe/Paris restored via Settings

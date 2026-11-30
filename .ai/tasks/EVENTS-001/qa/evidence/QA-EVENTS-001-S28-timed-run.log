@@ -1,0 +1,39 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S28-timed: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-fixture-Month-January.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-fixture-Month-February.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Remove-creation.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-clock-Remove-start-hours.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-clock-Remove-start-minutes.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-clock-Remove-start-chosen.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-typed-Remove-title.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-after-Remove-title-keyboard.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Remove-saved-Day.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Keep-creation.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Keep-all-day.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-typed-Keep-title.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-after-Keep-title-keyboard.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-typed-Keep-description.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-after-Keep-description-keyboard.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Keep-saved-Day.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Remove-scroll-0.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Remove-details.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Remove-delete-warning.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Remove-deleted-Day.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-drawer-Month.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-selected-Month.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-week-drawer.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-selected-Week.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-drawer-Month.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-selected-Month.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Day-2027-02-06.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Keep-details.xml/.png
+QA-EVENTS-001-S28-timed: PASS: one-time timed Remove deleted, Keep preserved in Month/Week/Day
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-cleanup-current.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Keep-delete-warning.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-Keep-deleted-Day.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-cleanup-drawer.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S28-timed: evidence QA-EVENTS-001-S28-timed-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S28-timed: cleanup PASS: both one-time fixtures removed by GUI

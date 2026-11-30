@@ -1,0 +1,36 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s42.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S42: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-before.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-Month-February.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-Day-initial-Feb-6.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-initial-editor.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-clock-Night-start-hours.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-clock-Night-start-minutes.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-clock-Night-start-chosen.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-end-date-picker.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-after-end-date-cancel.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-clock-Night-chosen-end-hours.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-clock-Night-chosen-end-minutes.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-clock-Night-chosen-end-chosen.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-typed-title.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-ready-to-save.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-saved-Day.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-scrolled-to-Night-0.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-scrolled-to-Night-1.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-scrolled-to-Night-2.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-details.xml/.png
+QA-EVENTS-001-S42: Feb 6 details: February | Night | Saturday 6 February 2027 – Sunday 7 February 2027 | 23:30 – 01:15
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-Day-after-details.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-Month-after-start.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-Day-Feb-7.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-details.xml/.png
+QA-EVENTS-001-S42: PASS: one chosen 105-minute Night on Feb 6 23:30–Feb 7 01:15, accessible from both days
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-cleanup-current.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-cleanup-confirm.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-cleanup-drawer.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S42: evidence QA-EVENTS-001-S42-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S42: cleanup PASS: Night deleted once through GUI; Month January
+qa script exit=0

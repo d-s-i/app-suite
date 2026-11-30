@@ -1,9 +1,12 @@
 # Backlog
 
+## Ready for specification review
+
+- [ ] AUDIOBOOK-001 — Écouter et reprendre des livres audio locaux dans une application dédiée
+
 ## Ready for specification
 
 - [ ] REMINDERS-001 — Deliver multiple local advance reminders for events
-- [ ] PERSISTENCE-001 — Preserve events and reminder settings in app-private local storage
 
 ## Ready for implementation review
 
@@ -13,6 +16,10 @@
 
 - [ ] MONOREPO-001 — Coder/Cleaner/Architect and targeted QA completed (qa/report.md); S02 public UI PASS, full fresh exclusions/owner S07 feedback and existing limits documented; hardener not_run
 
-## Ready for specification review
+## In progress
 
-- [ ] EVENTS-001 — Create, edit, and delete one-time and recurring events
+- [ ] EVENTS-001 — Revised F01 creation completed; F02–F07 pending
+
+## Approved for implementation
+
+- [ ] PERSISTENCE-001 — Preserve events and reminder settings in app-private local storage

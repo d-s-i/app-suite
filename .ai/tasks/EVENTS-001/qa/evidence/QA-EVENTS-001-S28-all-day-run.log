@@ -1,0 +1,36 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S28-all-day: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-fixture-Month-January.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-fixture-Month-February.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Remove-creation.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Remove-all-day.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-typed-Remove-title.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-after-Remove-title-keyboard.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Remove-saved-Day.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Keep-creation.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Keep-all-day.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-typed-Keep-title.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-after-Keep-title-keyboard.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-typed-Keep-description.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-after-Keep-description-keyboard.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Keep-saved-Day.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Remove-details.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Remove-delete-warning.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Remove-deleted-Day.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-drawer-Month.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-selected-Month.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-week-drawer.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-selected-Week.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-drawer-Month.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-selected-Month.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Day-2027-02-06.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Keep-details.xml/.png
+QA-EVENTS-001-S28-all-day: PASS: one-time all-day Remove deleted, Keep preserved in Month/Week/Day
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-cleanup-current.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Keep-delete-warning.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-Keep-deleted-Day.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-cleanup-drawer.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S28-all-day: evidence QA-EVENTS-001-S28-all-day-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S28-all-day: cleanup PASS: both one-time fixtures removed by GUI

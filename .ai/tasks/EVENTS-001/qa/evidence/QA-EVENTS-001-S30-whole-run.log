@@ -1,0 +1,62 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S30-whole: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-initial-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-selected-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-setup-2027-06-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-setup-2027-06-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-setup-2027-06-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-setup-2027-06-page-3-attempt-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-setup-2027-06-page-4-attempt-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Day-2027-06-01.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-new-editor.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-clock-Course-start-hours.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-clock-Course-start-minutes.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-clock-Course-start-chosen.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-repeat-activated.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-title-typed.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-description-typed.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-description-keyboard-closed.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-saved-Day.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Course-first-scroll-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-selected-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Day-2027-06-03.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-delete-June3-scroll-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-delete-June3-Course-2027-06-03-details.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-delete-scope.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-scope-selected.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-delete-cancelled.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-back-from-details.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-selected-Month.xml/.png
+QA-EVENTS-001-S30-whole: public Course Month June1–10 starts: 01,02,03,04,05,06,07,08,09,10
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-selected-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Day-2027-06-03.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cancelled-03-scroll-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-selected-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-selected-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-Day-2027-06-06.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cancelled-06-scroll-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-selected-Month.xml/.png
+QA-EVENTS-001-S30-whole: PASS: Entire series, cancel preserved all starts
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-current.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-selected-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-Course-details.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-confirm.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-selected-Month.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-origin-2027-01-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-origin-2027-01-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-origin-2027-01-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-origin-2027-01-page-3-attempt-0.xml/.png
+QA-EVENTS-001-S30-whole: evidence QA-EVENTS-001-S30-whole-cleanup-origin-2027-01-page-4-attempt-0.xml/.png
+F05 cleanup PASS: original series and exceptions removed publicly; Month January restored

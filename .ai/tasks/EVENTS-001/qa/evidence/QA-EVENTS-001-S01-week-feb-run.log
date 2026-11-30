@@ -1,0 +1,19 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s01.mjs week-feb
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S01 [week-feb]: preflight PASS; row view=Week, view_date=Monday, February 1, 2027, expected_date=Monday, 1 February
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-before.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-month-february.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-selected-day.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-drawer-week.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-selected-week.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-editor.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-start-date-picker.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-end-date-picker.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-after-X.xml/.png
+QA-EVENTS-001-S01 [week-feb]: PASS: Week, contextual Monday, 1 February, empty timed 08:00–09:00/no repeat, both date pickers, X
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-cleanup-view.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-drawer-month.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-selected-month.xml/.png
+QA-EVENTS-001-S01 [week-feb]: evidence QA-EVENTS-001-S01-week-feb-month-january.xml/.png
+QA-EVENTS-001-S01 [week-feb]: cleanup PASS: Month January, no saved event
+qa script exit=0

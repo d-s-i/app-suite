@@ -16,6 +16,13 @@ class CalendarNavigationTest {
     @Test fun monthPagingDoesNotSkipFebruary() {
         assertEquals(LocalDate.parse("2028-02-01"), movePeriod(LocalDate.parse("2028-01-01"), CalendarView.Month, 1))
     }
+    @Test fun horizontalPagingIgnoresShortDragsAndKeepsDirection() {
+        assertNull(pagingDirectionForSwipe(48f, 48f))
+        assertNull(pagingDirectionForSwipe(-47f, 48f))
+        assertEquals(1, pagingDirectionForSwipe(-49f, 48f))
+        assertEquals(-1, pagingDirectionForSwipe(49f, 48f))
+    }
+
     @Test(expected = IllegalArgumentException::class) fun invalidPagingDirectionIsRejected() {
         movePeriod(LocalDate.parse("2028-02-15"), CalendarView.Day, 0)
     }

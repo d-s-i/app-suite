@@ -1,0 +1,107 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S33: preflight PASS: only events-001-f07-test, API 35, Europe/Paris 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-initial-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-lower-month-2027-03-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-lower-month-2027-03-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Day-2027-03-21.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-new-Course-editor.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-clock-Course-start-hours.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-clock-Course-start-minutes.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-clock-Course-start-chosen.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Course-weekly-repeat-activated.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Course-weekly-unit-popup.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Course-weekly-unit-Week.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Course-title-typed.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Course-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Course-saved-Paris.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Day-2027-03-21.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Paris-0-scroll-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Paris-0-Course-2027-03-21-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-back-from-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Day-2027-03-28.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Paris-1-scroll-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Paris-1-Course-2027-03-28-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-back-from-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Paris-2-2027-04-04-2027-04-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Day-2027-04-04.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Paris-2-scroll-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Paris-2-Course-2027-04-04-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-back-from-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Day-2027-04-11.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Paris-3-scroll-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Paris-3-Course-2027-04-11-details.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-display-NY-Date-and-time.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-display-NY-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-display-NY-regions.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-display-NY-region-search.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-display-NY-region-selected.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-display-NY-city-scroll-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-display-NY-city-selected.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-display-NY-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-display-NY-Calendar-returned.xml/.png
+display-NY: public phone zone America/New_York selected via Settings and Calendar reopened
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-back-from-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-0-2027-03-21-2027-03-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Day-2027-03-21.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-0-Course-2027-03-21-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-0-edit-scope.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-0-origin-editor.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-0-editor-abandoned.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Day-2027-03-28.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-1-Course-2027-03-28-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-1-edit-scope.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-1-origin-editor.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-1-editor-abandoned.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-2-2027-04-04-2027-04-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Day-2027-04-04.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-2-Course-2027-04-04-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-2-edit-scope.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-2-origin-editor.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-2-editor-abandoned.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-Day-2027-04-11.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-3-Course-2027-04-11-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-3-edit-scope.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-3-origin-editor.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-NY-3-editor-abandoned.xml/.png
+QA-EVENTS-001-S33: PASS: four weekly NY starts 04/03/03/03, origin 09:00 Paris, 60 elapsed minutes
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-cleanup-current.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-cleanup-March-2027-03-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-cleanup-Course-details.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-cleanup-confirm.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-cleanup-deleted.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-restore-Paris-Date-and-time.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-restore-Paris-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-restore-Paris-regions.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-restore-Paris-region-search.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-restore-Paris-region-selected.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-restore-Paris-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-restore-Paris-Calendar-returned.xml/.png
+restore-Paris: public phone zone Europe/Paris selected via Settings and Calendar reopened
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-drawer-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-selected-Month.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-cleanup-origin-2027-01-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S33: evidence QA-EVENTS-001-S33-cleanup-origin-2027-01-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S33: cleanup PASS: Course series GUI-deleted, Paris restored

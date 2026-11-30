@@ -1,0 +1,46 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S29-whole: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-initial-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-selected-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-setup-2027-06-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-setup-2027-06-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-setup-2027-06-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-setup-2027-06-page-3-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-setup-2027-06-page-4-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Day-2027-06-01.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-new-editor.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-clock-Course-start-hours.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-clock-Course-start-minutes.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-clock-Course-start-chosen.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-repeat-activated.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-title-typed.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-description-typed.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-description-keyboard-closed.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-saved-Day.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Course-first-scroll-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-selected-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Day-2027-06-03.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-delete-June3-scroll-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-delete-June3-Course-2027-06-03-details.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-delete-scope.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-scope-selected.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-deletion-confirmed.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-selected-Month.xml/.png
+QA-EVENTS-001-S29-whole: public Course Month June1–10 starts: 
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-selected-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-Day-2027-06-03.xml/.png
+QA-EVENTS-001-S29-whole: PASS: Entire series, whole series removed
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-cleanup-current.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-drawer-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-selected-Month.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-cleanup-origin-2027-01-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-cleanup-origin-2027-01-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-cleanup-origin-2027-01-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-cleanup-origin-2027-01-page-3-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: evidence QA-EVENTS-001-S29-whole-cleanup-origin-2027-01-page-4-attempt-0.xml/.png
+QA-EVENTS-001-S29-whole: cleanup PASS: Month January restored, no remaining fixture

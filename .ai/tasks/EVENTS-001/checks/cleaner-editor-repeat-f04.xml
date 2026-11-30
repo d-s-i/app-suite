@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" tests="15" failures="0" errors="0" skipped="0" time="28.88" timestamp="2026-11-29T04:26:47" hostname="localhost">
+  <properties>
+    <property name="device" value="events-001-f07-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="EVENTS001S16_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="2.939" />
+  <testcase name="EVENTS001S16_row2" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.752" />
+  <testcase name="EVENTS001S16_row3" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.983" />
+  <testcase name="EVENTS001S16_row4" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.659" />
+  <testcase name="EVENTS001S16_row5" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.361" />
+  <testcase name="EVENTS001S17_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.485" />
+  <testcase name="EVENTS001S17_row2" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.785" />
+  <testcase name="EVENTS001S17_row3" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.411" />
+  <testcase name="EVENTS001S17_row4" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.307" />
+  <testcase name="EVENTS001S17_row5" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.257" />
+  <testcase name="EVENTS001S17_row6" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.512" />
+  <testcase name="EVENTS001S17_row7" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.312" />
+  <testcase name="EVENTS001S18_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.585" />
+  <testcase name="EVENTS001S19_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.307" />
+  <testcase name="EVENTS001S50_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="5.63" />
+</testsuite>

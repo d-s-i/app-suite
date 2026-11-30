@@ -1,0 +1,61 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S34-Kiritimati: preflight PASS: only events-001-f07-test, API 35, Europe/Paris 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-initial-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-new-Picnic-editor.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-all-day-enabled.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-Picnic-title-typed.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-Picnic-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-Picnic-description-typed.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-Picnic-description-keyboard-closed.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-saved-Paris-Day.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-display-Kiritimati-Date-and-time.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-display-Kiritimati-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-display-Kiritimati-regions.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-display-Kiritimati-region-search.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-display-Kiritimati-region-selected.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-display-Kiritimati-city-selected.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-display-Kiritimati-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-display-Kiritimati-Calendar-returned.xml/.png
+display-Kiritimati: public phone zone Pacific/Kiritimati selected via Settings and Calendar reopened
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-selected-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-selected-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-Day-2027-01-14.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-selected-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-selected-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-Picnic-details.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-back-from-details.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-selected-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-selected-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-Day-2027-01-16.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-selected-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: PASS: Pacific/Kiritimati keeps Picnic all-day January 15 only
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-cleanup-current.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-selected-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-cleanup-Picnic-details.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-cleanup-confirm.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-cleanup-deleted.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-restore-Paris-Date-and-time.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-restore-Paris-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-restore-Paris-regions.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-restore-Paris-region-search.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-restore-Paris-region-selected.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-restore-Paris-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-restore-Paris-Calendar-returned.xml/.png
+restore-Paris: public phone zone Europe/Paris selected via Settings and Calendar reopened
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-drawer-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: evidence QA-EVENTS-001-S34-Kiritimati-selected-Month.xml/.png
+QA-EVENTS-001-S34-Kiritimati: cleanup PASS: Picnic deleted and Europe/Paris restored

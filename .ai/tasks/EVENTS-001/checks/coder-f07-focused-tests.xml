@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" tests="22" failures="0" errors="0" skipped="0" time="47.041" timestamp="2026-11-28T04:29:32" hostname="localhost">
+  <properties>
+    <property name="device" value="events-001-f07-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="EVENTS001S32_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="3.185" />
+  <testcase name="EVENTS001S32_row2" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.01" />
+  <testcase name="EVENTS001S32_row3" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.486" />
+  <testcase name="EVENTS001S33_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.945" />
+  <testcase name="EVENTS001S34_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.262" />
+  <testcase name="EVENTS001S34_row2" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.138" />
+  <testcase name="EVENTS001S35_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.862" />
+  <testcase name="EVENTS001S36_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.16" />
+  <testcase name="EVENTS001S37_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.462" />
+  <testcase name="EVENTS001S38_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.088" />
+  <testcase name="EVENTS001S38_row2" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.248" />
+  <testcase name="EVENTS001S38_row3" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.195" />
+  <testcase name="EVENTS001S38_row4" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.742" />
+  <testcase name="EVENTS001S38_row5" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.771" />
+  <testcase name="EVENTS001S38_row6" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.579" />
+  <testcase name="EVENTS001S38_row7" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.528" />
+  <testcase name="EVENTS001S38_row8" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.515" />
+  <testcase name="EVENTS001S38_row9" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.341" />
+  <testcase name="EVENTS001S47_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.686" />
+  <testcase name="EVENTS001S47_row2" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.791" />
+  <testcase name="EVENTS001S48_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.057" />
+  <testcase name="EVENTS001S51_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.119" />
+</testsuite>

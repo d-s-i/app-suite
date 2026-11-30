@@ -1,0 +1,441 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/2mkzybhndrrkkxxn6awb2gp0jbx7xs12-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :calendar:generatorCoverage
+✔ expands all rows and retains background and stable scenario ID (1.530193ms)
+✔ fails closed on missing and unused parameters (0.530928ms)
+✔ generates executable tests with safely escaped Kotlin strings (0.422306ms)
+✔ EVENTS uses the existing generator and separate event step handlers (0.205483ms)
+✔ EVENTS F02 expands all six calendar-display cases through existing EventSteps (0.195873ms)
+✔ EVENTS F03 without ending controls expands to thirteen existing-runner cases (0.260563ms)
+✔ EVENTS F04 expands fifteen unbounded monthly cases through the existing EventSteps (0.242304ms)
+✔ EVENTS F05 scoped unbounded editing expands all nineteen cases using EventSteps (0.930204ms)
+✔ EVENTS F06 two-scope deletion generates seven cases on EventSteps (0.200673ms)
+✔ EVENTS F07 uses the existing runner for all twenty-two zone and boundary cases (0.222503ms)
+✔ rejects duplicate scenario IDs (0.139322ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.464047
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------------------
+ℹ file                       | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------------------
+ℹ apps                       |        |          |         | 
+ℹ  calendar-app              |        |          |         | 
+ℹ   tools                    |        |          |         | 
+ℹ    generate-acceptance.mjs |  49.23 |    89.29 |   80.00 | 32-64
+ℹ ---------------------------------------------------------------------------
+ℹ all files                  |  49.23 |    89.29 |   80.00 | 
+ℹ ---------------------------------------------------------------------------
+ℹ end of coverage report
+
+> Task :calendar:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :calendar:preBuild UP-TO-DATE
+> Task :calendar:preDebugBuild UP-TO-DATE
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:writeDebugAarMetadata
+> Task :design:processDebugNavigationResources
+> Task :calendar:checkDebugAarMetadata
+> Task :calendar:processDebugNavigationResources
+> Task :calendar:generateDebugResValues
+> Task :calendar:compileDebugNavigationResources
+> Task :design:generateDebugResValues
+> Task :design:generateDebugResources
+> Task :design:packageDebugResources
+> Task :calendar:mapDebugSourceSetPaths
+> Task :calendar:generateDebugResources
+> Task :calendar:createDebugCompatibleScreenManifests
+> Task :calendar:extractDeepLinksDebug
+> Task :design:extractDeepLinksDebug
+> Task :design:processDebugManifest
+> Task :calendar:mergeDebugResources
+> Task :calendar:processDebugMainManifest
+> Task :calendar:packageDebugResources
+> Task :calendar:processDebugManifest
+> Task :calendar:parseDebugLocalResources
+> Task :calendar:processDebugManifestForPackage
+> Task :design:compileDebugLibraryResources
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:javaPreCompileDebug
+> Task :calendar:javaPreCompileDebug
+> Task :calendar:preDebugUnitTestBuild UP-TO-DATE
+> Task :design:parseDebugLocalResources
+> Task :calendar:javaPreCompileDebugUnitTest
+> Task :design:generateDebugRFile
+> Task :calendar:processDebugResources
+> Task :design:compileDebugKotlin
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibRuntimeToJarDebug
+> Task :design:bundleLibCompileToJarDebug
+> Task :design:processDebugJavaRes
+> Task :calendar:compileDebugKotlin
+> Task :calendar:compileDebugJavaWithJavac NO-SOURCE
+> Task :calendar:bundleDebugClassesToCompileJar
+> Task :calendar:bundleDebugClassesToRuntimeJar
+> Task :calendar:processDebugJavaRes
+> Task :calendar:compileDebugUnitTestKotlin
+> Task :calendar:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :calendar:processDebugUnitTestJavaRes
+> Task :calendar:testDebugUnitTest
+> Task :calendar:coverage
+
+BUILD SUCCESSFUL in 1m 4s
+41 actionable tasks: 41 executed
+CRAP Report
+===========
+Languages: kotlin, typescript
+
+Function                              Namespace                                           CC    Cov%     CRAP
+-------------------------------------------------------------------------------------------------------------
+CalendarApp                           app.local.calendar.CalendarAppKt                     2   0.0%      6.0
+BoxScope.CalendarStorageError         app.local.calendar.CalendarScreenPiecesKt            2   0.0%      6.0
+CalendarDetailsSheet                  app.local.calendar.CalendarScreenPiecesKt            2   0.0%      6.0
+CalendarDrawer                        app.local.calendar.CalendarScreenPiecesKt            2   0.0%      6.0
+CalendarEditorSheet                   app.local.calendar.CalendarScreenPiecesKt            2   0.0%      6.0
+CalendarViewport                      app.local.calendar.CalendarScreenPiecesKt            2   0.0%      6.0
+DeleteChoice                          app.local.calendar.EventDetailsControlsKt            2   0.0%      6.0
+DeleteChoices                         app.local.calendar.EventDetailsControlsKt            2   0.0%      6.0
+DeleteError                           app.local.calendar.EventDetailsControlsKt            2   0.0%      6.0
+DetailsActions                        app.local.calendar.EventDetailsControlsKt            2   0.0%      6.0
+DetailsDeletePrompt                   app.local.calendar.EventDetailsControlsKt            2   0.0%      6.0
+EditScopePrompt                       app.local.calendar.EventDetailsControlsKt            2   0.0%      6.0
+DetailsDescription                    app.local.calendar.EventDetailsPresentationKt        2   0.0%      6.0
+DialFace                              app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+HourChoices                           app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+MinuteChoices                         app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+MinuteEntry                           app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+MinuteQuickChoices                    app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+dialFaceTag                           app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+headerColor                           app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+hourFontSize                          app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+hourRadius                            app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+tileBackground                        app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+tileTextColor                         app.local.calendar.EventDialPiecesKt                 2   0.0%      6.0
+creationDate                          app.local.calendar.EventDraftKt                      6 100.0%      6.0
+invalidEventMessage                   app.local.calendar.EventDraftKt                      6 100.0%      6.0
+EventEditor                           app.local.calendar.EventEditorKt                     2   0.0%      6.0
+EditorDialPrompt                      app.local.calendar.EventEditorOverlaysKt             2   0.0%      6.0
+EditorError                           app.local.calendar.EventEditorOverlaysKt             2   0.0%      6.0
+EditorResetPrompt                     app.local.calendar.EventEditorOverlaysKt             2   0.0%      6.0
+EditorRepeatFields                    app.local.calendar.EventEditorRepeatFieldsKt         2   0.0%      6.0
+MonthlyPatternIfRequired              app.local.calendar.EventEditorRepeatFieldsKt         2   0.0%      6.0
+RepeatControls                        app.local.calendar.EventEditorRepeatFieldsKt         2   0.0%      6.0
+RepeatInterval                        app.local.calendar.EventEditorRepeatFieldsKt         2   0.0%      6.0
+StackedUnitChoice                     app.local.calendar.EventEditorRepeatFieldsKt         2   0.0%      6.0
+AdjustmentHint                        app.local.calendar.EventEditorTimeFieldsKt           2   0.0%      6.0
+EditorOriginZone                      app.local.calendar.EventEditorTimeFieldsKt           2   0.0%      6.0
+EditorTimeHints                       app.local.calendar.EventEditorTimeFieldsKt           2   0.0%      6.0
+FoldEndHint                           app.local.calendar.EventEditorTimeFieldsKt           2   0.0%      6.0
+switchFill                            app.local.calendar.EventEditorTimeFieldsKt           2   0.0%      6.0
+eventFieldPresentation                app.local.calendar.EventFieldPresentationKt          6 100.0%      6.0
+EndRowDivider                         app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+EventButton                           app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+FieldDecoration                       app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+FieldDivider                          app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+FieldLabel                            app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+FormIcon                              app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+Modifier.pickerGesture                app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+OptionalEventTime                     app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+fieldContentAlignment                 app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+fieldSemantics                        app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+fieldSize                             app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+fieldTapModifier                      app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+fieldTextAlign                        app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+fieldTransformation                   app.local.calendar.EventFormFieldsKt                 2   0.0%      6.0
+EventTimeDial                         app.local.calendar.EventTimeDialKt                   2   0.0%      6.0
+all                                   app.local.calendar.LocalEvents                       2   0.0%      6.0
+backfillV1Ends                        app.local.calendar.LocalEvents                       2   0.0%      6.0
+cancelOccurrence                      app.local.calendar.LocalEvents                       2   0.0%      6.0
+delete                                app.local.calendar.LocalEvents                       2   0.0%      6.0
+editOccurrence                        app.local.calendar.LocalEvents                       2   0.0%      6.0
+editSeries                            app.local.calendar.LocalEvents                       2   0.0%      6.0
+migrateV1Ends                         app.local.calendar.LocalEvents                       2   0.0%      6.0
+migrateV2Recurrence                   app.local.calendar.LocalEvents                       2   0.0%      6.0
+migrateV3Cancellations                app.local.calendar.LocalEvents                       2   0.0%      6.0
+migrateV4MonthlyTargets               app.local.calendar.LocalEvents                       2   0.0%      6.0
+migrateV5ScopedEdits                  app.local.calendar.LocalEvents                       2   0.0%      6.0
+onUpgrade                             app.local.calendar.LocalEvents                       2   0.0%      6.0
+readCancelled                         app.local.calendar.LocalEvents                       2   0.0%      6.0
+readEdits                             app.local.calendar.LocalEvents                       2   0.0%      6.0
+readMonthlyTarget                     app.local.calendar.LocalEvents                       2   0.0%      6.0
+readRevisions                         app.local.calendar.LocalEvents                       2   0.0%      6.0
+recurringSeries                       app.local.calendar.LocalEvents                       2   0.0%      6.0
+save                                  app.local.calendar.LocalEvents                       2   0.0%      6.0
+storeOccurrence                       app.local.calendar.LocalEvents                       2   0.0%      6.0
+MonthDateCell                         app.local.calendar.MonthGridPiecesKt                 2   0.0%      6.0
+MonthOverflow                         app.local.calendar.MonthGridPiecesKt                 2   0.0%      6.0
+MonthlyPatternMode                    app.local.calendar.MonthlyChoicesKt                  2   0.0%      6.0
+StackedDayChoice                      app.local.calendar.MonthlyChoicesKt                  2   0.0%      6.0
+WeekdayPatternChoice                  app.local.calendar.MonthlyChoicesKt                  2   0.0%      6.0
+WeekdayPatternLayout                  app.local.calendar.MonthlyChoicesKt                  2   0.0%      6.0
+AllDayContents                        app.local.calendar.TimedCalendarPiecesKt             2   0.0%      6.0
+DayDateHeader                         app.local.calendar.TimedCalendarPiecesKt             2   0.0%      6.0
+TimedAllDayEvents                     app.local.calendar.TimedCalendarPiecesKt             2   0.0%      6.0
+TimedDateHeaders                      app.local.calendar.TimedCalendarPiecesKt             2   0.0%      6.0
+WeekAllDayBars                        app.local.calendar.TimedCalendarPiecesKt             2   0.0%      6.0
+HourLabels                            app.local.calendar.TimedGridPiecesKt                 2   0.0%      6.0
+NowIndicator                          app.local.calendar.TimedGridPiecesKt                 2   0.0%      6.0
+nowDotRadius                          app.local.calendar.TimedGridPiecesKt                 2   0.0%      6.0
+SuiteTextAction                       app.suite.design.SuiteControlsKt                     2   0.0%      6.0
+SuiteIconButton                       app.suite.design.SuiteIconsKt                        2   0.0%      6.0
+accentTint                            app.suite.design.SuiteIconsKt                        2   0.0%      6.0
+iconScale                             app.suite.design.SuiteIconsKt                        2   0.0%      6.0
+iconTint                              app.suite.design.SuiteIconsKt                        2   0.0%      6.0
+Modifier.inlineChoiceGestures         app.suite.design.SuiteWheelPickerKt                  2   0.0%      6.0
+SuiteChoicePopup                      app.suite.design.SuiteWheelPickerKt                  2   0.0%      6.0
+SuiteWheelPicker                      app.suite.design.SuiteWheelPickerKt                  2   0.0%      6.0
+activeColor                           app.suite.design.SuiteWheelPickerKt                  2   0.0%      6.0
+choiceLabel                           app.suite.design.SuiteWheelPickerKt                  2   0.0%      6.0
+expandRows                            apps.calendar-app.tools.generate-acceptance          6 100.0%      6.0
+generateFeature                       apps.calendar-app.tools.generate-acceptance          2   0.0%      6.0
+main                                  apps.calendar-app.tools.generate-acceptance          2   0.0%      6.0
+prepareOutput                         apps.calendar-app.tools.generate-acceptance          2   0.0%      6.0
+seriesResetRequired                   app.local.calendar.SeriesEditingKt                   4  50.8%      5.9
+adjustedEndDate                       app.local.calendar.SeriesEditChanges                 5  70.2%      5.7
+CalendarEvent.withSeriesEdit          app.local.calendar.SeriesEditingKt                   5  73.4%      5.5
+writeRecurring                        app.local.calendar.CalendarEventActions              5  78.6%      5.2
+adjustedLegacyCount                   app.local.calendar.SeriesEditingKt                   5  79.6%      5.2
+expandScenarios                       apps.calendar-app.tools.generate-acceptance          5  80.0%      5.2
+generateKotlin                        apps.calendar-app.tools.generate-acceptance          5  83.3%      5.1
+eventResolution                       app.local.calendar.EventDraftKt                      5  92.2%      5.0
+applyTiming                           app.local.calendar.SeriesEditChanges                 5  92.3%      5.0
+monthWeekBars                         app.local.calendar.MonthGridKt                       5  93.2%      5.0
+delete                                app.local.calendar.CalendarEventActions              5  93.2%      5.0
+resolveTimedEnd                       app.local.calendar.EventDraftKt                      5  96.5%      5.0
+CalendarEvent.occurrencesIn           app.local.calendar.RecurrenceKt                      5  97.3%      5.0
+EventEditorState.prepareSubmission    app.local.calendar.EventEditorSubmissionKt           5  98.2%      5.0
+movePeriod                            app.local.calendar.CalendarDatesKt                   5 100.0%      5.0
+inheritedEditDraft                    app.local.calendar.CalendarEventActionsKt            5 100.0%      5.0
+overlay                               app.local.calendar.CalendarScreenState               5 100.0%      5.0
+CalendarEvent.isTimedOn               app.local.calendar.EventDraftKt                      5 100.0%      5.0
+selectedEditorRecurrence              app.local.calendar.EventDraftKt                      5 100.0%      5.0
+validateEvent                         app.local.calendar.EventDraftKt                      5 100.0%      5.0
+commitEditorSubmission                app.local.calendar.EventEditorSubmissionKt           5 100.0%      5.0
+CalendarEvent.recurringOccurrences    app.local.calendar.RecurrenceKt                      5 100.0%      5.0
+recurrenceWithEnding                  app.local.calendar.RecurrenceKt                      5  99.1%      5.0
+validateRecurrence                    app.local.calendar.RecurrenceKt                      5 100.0%      5.0
+structuralSeriesChange                app.local.calendar.SeriesEditingKt                   5 100.0%      5.0
+isFoldEnd                             app.local.calendar.TimedEventLayoutKt                5 100.0%      5.0
+segmentFor                            app.local.calendar.TimedEventLayoutKt                5 100.0%      5.0
+timedEventBlocks                      app.local.calendar.TimedEventLayoutKt                5 100.0%      5.0
+gridSegments                          app.local.calendar.TimedGridPiecesKt                 5 100.0%      5.0
+seriesEditFor                         app.local.calendar.LocalEventsKt                     4  72.1%      4.3
+inMonth                               app.local.calendar.MonthlyTarget                     4  77.5%      4.2
+changeStartDate                       app.local.calendar.EventEditorState                  4  82.4%      4.1
+CalendarEvent.firstOccurrenceDate     app.local.calendar.RecurrenceKt                      4  84.5%      4.1
+CalendarEvent.editWholeSeries         app.local.calendar.SeriesEditingKt                   4  86.5%      4.0
+applyTo                               app.local.calendar.OccurrenceEdit                    4  87.3%      4.0
+CalendarEvent.visibleSegment          app.local.calendar.RecurrenceKt                      4  91.6%      4.0
+save                                  app.local.calendar.CalendarSession                   4  92.4%      4.0
+CalendarEvent.unmodifiedOccurrencesIn app.local.calendar.RecurrenceKt                      4  96.6%      4.0
+eventEditorDateLabel                  app.local.calendar.EventDraftKt                      4  96.8%      4.0
+draftForEdit                          app.local.calendar.CalendarEventActionsKt            4 100.0%      4.0
+back                                  app.local.calendar.CalendarScreenState               4 100.0%      4.0
+canGoBack                             app.local.calendar.CalendarScreenState               4 100.0%      4.0
+displayRange                          app.local.calendar.CalendarScreenStateKt             4 100.0%      4.0
+adjustedRepeatInterval                app.local.calendar.EventDraftKt                      4 100.0%      4.0
+editorCandidate                       app.local.calendar.EventDraftKt                      4 100.0%      4.0
+invalidDateMessage                    app.local.calendar.EventDraftKt                      4 100.0%      4.0
+minuteInputAllowed                    app.local.calendar.EventTimeDialKt                   4 100.0%      4.0
+monthBarPalette                       app.local.calendar.MonthGridPiecesKt                 4 100.0%      4.0
+monthDateColor                        app.local.calendar.MonthGridPiecesKt                 4 100.0%      4.0
+recurrenceUnitIndex                   app.local.calendar.MonthlyChoicesKt                  4 100.0%      4.0
+firstPosition                         app.local.calendar.RecurrenceKt                      4 100.0%      4.0
+endingLabel                           app.local.calendar.RecurrenceRule                    4 100.0%      4.0
+label                                 app.local.calendar.RecurrenceRule                    4 100.0%      4.0
+changedDuration                       app.local.calendar.SeriesEditChanges                 4 100.0%      4.0
+canResetSeries                        app.local.calendar.SeriesEditingKt                   4 100.0%      4.0
+changedOccurrenceTiming               app.local.calendar.SeriesEditingKt                   4 100.0%      4.0
+hasAffectedExceptions                 app.local.calendar.SeriesEditingKt                   4 100.0%      4.0
+addOverlappingGroup                   app.local.calendar.TimedEventLayoutKt                4 100.0%      4.0
+segmentEnd                            app.local.calendar.TimedEventLayoutKt                3  69.5%      3.3
+monthLabel                            app.local.calendar.RecurrenceRule                    3  76.3%      3.1
+label                                 app.local.calendar.MonthlyTarget                     3  83.1%      3.0
+delete                                app.local.calendar.CalendarSession                   3  86.2%      3.0
+CalendarEvent.detailsAt               app.local.calendar.RecurrenceKt                      3  86.7%      3.0
+CalendarEvent.editFutureSeries        app.local.calendar.SeriesEditingKt                   3  87.0%      3.0
+applyText                             app.local.calendar.SeriesEditChanges                 3  88.6%      3.0
+CalendarEvent.inDisplayZone           app.local.calendar.EventDraftKt                      3  90.5%      3.0
+CalendarEvent.withOccurrenceEdit      app.local.calendar.SeriesEditingKt                   3  92.4%      3.0
+parseHour                             app.local.calendar.EventDraftKt                      3  92.6%      3.0
+eventsForDisplay                      app.local.calendar.RecurrenceKt                      3  96.7%      3.0
+detailsForDisplay                     app.local.calendar.RecurrenceKt                      3  97.1%      3.0
+pagingDirectionForSwipe               app.local.calendar.CalendarAppKt                     3 100.0%      3.0
+save                                  app.local.calendar.CalendarEventActions              3 100.0%      3.0
+eventsAfterDeletion                   app.local.calendar.CalendarEventActionsKt            3 100.0%      3.0
+beginCreation                         app.local.calendar.CalendarSession                   3 100.0%      3.0
+attemptDetailsDelete                  app.local.calendar.EventDetailsControlsKt            3 100.0%      3.0
+deleteScopeFor                        app.local.calendar.EventDetailsControlsKt            3 100.0%      3.0
+recurrenceSummary                     app.local.calendar.EventDetailsPresentationKt        3 100.0%      3.0
+CalendarEvent.hasDefaultTimedEnd      app.local.calendar.EventDraftKt                      3 100.0%      3.0
+parseEventDates                       app.local.calendar.EventDraftKt                      3 100.0%      3.0
+validatedTimedEvent                   app.local.calendar.EventDraftKt                      3 100.0%      3.0
+setAllDay                             app.local.calendar.EventEditorState                  3 100.0%      3.0
+fieldFontSize                         app.local.calendar.EventFieldPresentationKt          3 100.0%      3.0
+monthGridSegments                     app.local.calendar.MonthGridPiecesKt                 3 100.0%      3.0
+filter                                app.local.calendar.ReadableValue                     3 100.0%      3.0
+CalendarEvent.isVisibleIn             app.local.calendar.RecurrenceKt                      3 100.0%      3.0
+CalendarEvent.movedNominalOccurrences app.local.calendar.RecurrenceKt                      3 100.0%      3.0
+withinVisibleNominalWindow            app.local.calendar.RecurrenceKt                      3 100.0%      3.0
+blockTag                              app.local.calendar.TimedGridPiecesKt                 3 100.0%      3.0
+timeGridInitialHour                   app.local.calendar.TimedGridPiecesKt                 3 100.0%      3.0
+currentDetails                        app.local.calendar.CalendarScreenPiecesKt            2  47.1%      2.6
+ordinalIndex                          app.local.calendar.MonthlyChoicesKt                  2  62.1%      2.2
+blockStartTime                        app.local.calendar.TimedGridPiecesKt                 2  65.4%      2.2
+dayLabel                              app.local.calendar.RecurrenceRule                    2  70.0%      2.1
+weekLabel                             app.local.calendar.RecurrenceRule                    2  70.0%      2.1
+eventTimeLabel                        app.local.calendar.EventDraftKt                      2  75.0%      2.1
+eventDetailsTime                      app.local.calendar.EventDraftKt                      2  77.5%      2.0
+nominalAt                             app.local.calendar.RecurrenceKt                      2  77.5%      2.0
+occurrenceEditFor                     app.local.calendar.LocalEventsKt                     2  80.4%      2.0
+CalendarEvent.savedDuration           app.local.calendar.RecurrenceKt                      2  83.3%      2.0
+firstFreeBarSlot                      app.local.calendar.MonthGridKt                       2  83.8%      2.0
+CalendarEvent.occurrenceAt            app.local.calendar.RecurrenceKt                      2  87.8%      2.0
+proposeEnd                            app.local.calendar.EventEditorState                  2  94.4%      2.0
+monthTitle                            app.local.calendar.CalendarDatesKt                   2  96.8%      2.0
+eventDateLabel                        app.local.calendar.EventDraftKt                      2  97.6%      2.0
+Modifier.horizontalPaging             app.local.calendar.CalendarAppKt                     1   0.0%      2.0
+dayInitialHour                        app.local.calendar.CalendarDatesKt                   2 100.0%      2.0
+hourLabel                             app.local.calendar.CalendarDatesKt                   2 100.0%      2.0
+write                                 app.local.calendar.CalendarEventActions              2 100.0%      2.0
+deletesWholeEvent                     app.local.calendar.CalendarEventActionsKt            2 100.0%      2.0
+CalendarToolbar                       app.local.calendar.CalendarScreenPiecesKt            1   0.0%      2.0
+drawerColor                           app.local.calendar.CalendarScreenPiecesKt            2 100.0%      2.0
+editorZone                            app.local.calendar.CalendarScreenPiecesKt            2 100.0%      2.0
+openEdit                              app.local.calendar.CalendarScreenState               1   0.0%      2.0
+load                                  app.local.calendar.CalendarSession                   2 100.0%      2.0
+needsReset                            app.local.calendar.CalendarSession                   1   0.0%      2.0
+DetailsIconAction                     app.local.calendar.EventDetailsControlsKt            1   0.0%      2.0
+handleDetailsEdit                     app.local.calendar.EventDetailsControlsKt            2 100.0%      2.0
+EventDetails                          app.local.calendar.EventDetailsKt                    1   0.0%      2.0
+DetailsSummary                        app.local.calendar.EventDetailsPresentationKt        1   0.0%      2.0
+DialFooter                            app.local.calendar.EventDialPiecesKt                 1   0.0%      2.0
+DialHeader                            app.local.calendar.EventDialPiecesKt                 1   0.0%      2.0
+HourChoice                            app.local.calendar.EventDialPiecesKt                 1   0.0%      2.0
+MinuteChoice                          app.local.calendar.EventDialPiecesKt                 1   0.0%      2.0
+CalendarEvent.isAllDayOn              app.local.calendar.EventDraftKt                      2 100.0%      2.0
+CalendarEvent.occursOn                app.local.calendar.EventDraftKt                      2 100.0%      2.0
+eventDetailsDate                      app.local.calendar.EventDraftKt                      2 100.0%      2.0
+invalidEndMessage                     app.local.calendar.EventDraftKt                      2 100.0%      2.0
+EventEditor.pickDate                  app.local.calendar.EventEditorKt                     1   0.0%      2.0
+EventEditor.save                      app.local.calendar.EventEditorKt                     1   0.0%      2.0
+editorHeading                         app.local.calendar.EventEditorOverlaysKt             2 100.0%      2.0
+initialDialTime                       app.local.calendar.EventEditorOverlaysKt             2 100.0%      2.0
+BoundedInterval                       app.local.calendar.EventEditorRepeatFieldsKt         1   0.0%      2.0
+MonthlyInterval                       app.local.calendar.EventEditorRepeatFieldsKt         1   0.0%      2.0
+RepeatToggle                          app.local.calendar.EventEditorRepeatFieldsKt         1   0.0%      2.0
+boundedRepeatIndex                    app.local.calendar.EventEditorRepeatFieldsKt         2 100.0%      2.0
+boundedRepeatMaximum                  app.local.calendar.EventEditorRepeatFieldsKt         2 100.0%      2.0
+boundedRepeatTitle                    app.local.calendar.EventEditorRepeatFieldsKt         2 100.0%      2.0
+repeatHeading                         app.local.calendar.EventEditorRepeatFieldsKt         2 100.0%      2.0
+stackedMonthControls                  app.local.calendar.EventEditorRepeatFieldsKt         2 100.0%      2.0
+toggledRepeatUnit                     app.local.calendar.EventEditorRepeatFieldsKt         2 100.0%      2.0
+changeRepeatUnit                      app.local.calendar.EventEditorState                  2 100.0%      2.0
+chooseDialTime                        app.local.calendar.EventEditorState                  2 100.0%      2.0
+EditorAllDayToggle                    app.local.calendar.EventEditorTimeFieldsKt           1   0.0%      2.0
+EditorDateRows                        app.local.calendar.EventEditorTimeFieldsKt           1   0.0%      2.0
+requestedTime                         app.local.calendar.EventEditorTimeFieldsKt           2 100.0%      2.0
+startAdjustmentSuffix                 app.local.calendar.EventEditorTimeFieldsKt           2 100.0%      2.0
+switchKnobX                           app.local.calendar.EventEditorTimeFieldsKt           2 100.0%      2.0
+fieldHintSize                         app.local.calendar.EventFieldPresentationKt          2 100.0%      2.0
+fieldMinHeight                        app.local.calendar.EventFieldPresentationKt          2 100.0%      2.0
+fieldPadding                          app.local.calendar.EventFieldPresentationKt          2 100.0%      2.0
+EventDateTimeRow                      app.local.calendar.EventFormFieldsKt                 1   0.0%      2.0
+EventDivider                          app.local.calendar.EventFormFieldsKt                 1   0.0%      2.0
+EventField                            app.local.calendar.EventFormFieldsKt                 1   0.0%      2.0
+EventResetWarning                     app.local.calendar.EventResetWarningKt               1   0.0%      2.0
+backfillV1End                         app.local.calendar.LocalEvents                       1   0.0%      2.0
+eventFromColumns                      app.local.calendar.LocalEvents                       1   0.0%      2.0
+eventValues                           app.local.calendar.LocalEvents                       1   0.0%      2.0
+monthlyTargetFromColumns              app.local.calendar.LocalEvents                       1   0.0%      2.0
+occurrenceValues                      app.local.calendar.LocalEvents                       1   0.0%      2.0
+onCreate                              app.local.calendar.LocalEvents                       1   0.0%      2.0
+replaceCancellations                  app.local.calendar.LocalEvents                       1   0.0%      2.0
+replaceEdits                          app.local.calendar.LocalEvents                       1   0.0%      2.0
+replaceRevisions                      app.local.calendar.LocalEvents                       1   0.0%      2.0
+storeCancellation                     app.local.calendar.LocalEvents                       1   0.0%      2.0
+storeSeries                           app.local.calendar.LocalEvents                       1   0.0%      2.0
+canCancelOccurrence                   app.local.calendar.LocalEventsKt                     2 100.0%      2.0
+dropsExceptions                       app.local.calendar.LocalEventsKt                     2 100.0%      2.0
+isSupportedDbUpgrade                  app.local.calendar.LocalEventsKt                     2 100.0%      2.0
+legacyV1End                           app.local.calendar.LocalEventsKt                     2 100.0%      2.0
+onCreate                              app.local.calendar.MainActivity                      1   0.0%      2.0
+onResume                              app.local.calendar.MainActivity                      1   0.0%      2.0
+refreshEnvironment                    app.local.calendar.MainActivity                      1   0.0%      2.0
+MonthGrid                             app.local.calendar.MonthGridKt                       1   0.0%      2.0
+monthEventSummary                     app.local.calendar.MonthGridKt                       2 100.0%      2.0
+monthVisibleCapacity                  app.local.calendar.MonthGridKt                       2 100.0%      2.0
+MonthBar                              app.local.calendar.MonthGridPiecesKt                 1   0.0%      2.0
+MonthBars                             app.local.calendar.MonthGridPiecesKt                 1   0.0%      2.0
+MonthDateCells                        app.local.calendar.MonthGridPiecesKt                 1   0.0%      2.0
+MonthWeek                             app.local.calendar.MonthGridPiecesKt                 1   0.0%      2.0
+MonthWeekRows                         app.local.calendar.MonthGridPiecesKt                 1   0.0%      2.0
+MonthWeekdayHeaders                   app.local.calendar.MonthGridPiecesKt                 1   0.0%      2.0
+DayTarget                             app.local.calendar.MonthlyChoicesKt                  1   0.0%      2.0
+MonthlyPatternFields                  app.local.calendar.MonthlyChoicesKt                  1   0.0%      2.0
+OrdinalTarget                         app.local.calendar.MonthlyChoicesKt                  1   0.0%      2.0
+RecurrenceUnitChoice                  app.local.calendar.MonthlyChoicesKt                  1   0.0%      2.0
+WeekdayTarget                         app.local.calendar.MonthlyChoicesKt                  1   0.0%      2.0
+ordinalFromIndex                      app.local.calendar.MonthlyChoicesKt                  2 100.0%      2.0
+patternIndex                          app.local.calendar.MonthlyChoicesKt                  2 100.0%      2.0
+patternTarget                         app.local.calendar.MonthlyChoicesKt                  2 100.0%      2.0
+patternWidth                          app.local.calendar.MonthlyChoicesKt                  2 100.0%      2.0
+CalendarEvent.isAvailableOccurrence   app.local.calendar.RecurrenceKt                      2 100.0%      2.0
+hasScheduledPosition                  app.local.calendar.RecurrenceKt                      2 100.0%      2.0
+applyTo                               app.local.calendar.SeriesEditChanges                 2 100.0%      2.0
+all                                   app.local.calendar.SqliteCalendarEventStore          1   0.0%      2.0
+cancelOccurrence                      app.local.calendar.SqliteCalendarEventStore          1   0.0%      2.0
+delete                                app.local.calendar.SqliteCalendarEventStore          1   0.0%      2.0
+editOccurrence                        app.local.calendar.SqliteCalendarEventStore          1   0.0%      2.0
+editSeries                            app.local.calendar.SqliteCalendarEventStore          1   0.0%      2.0
+save                                  app.local.calendar.SqliteCalendarEventStore          1   0.0%      2.0
+TimedCalendar                         app.local.calendar.TimedCalendarKt                   1   0.0%      2.0
+calendarNow                           app.local.calendar.TimedCalendarKt                   1   0.0%      2.0
+DayAllDayEntries                      app.local.calendar.TimedCalendarPiecesKt             1   0.0%      2.0
+WeekAllDayBar                         app.local.calendar.TimedCalendarPiecesKt             1   0.0%      2.0
+WeekDateHeaders                       app.local.calendar.TimedCalendarPiecesKt             1   0.0%      2.0
+selectedHeaderColor                   app.local.calendar.TimedCalendarPiecesKt             2 100.0%      2.0
+timedDates                            app.local.calendar.TimedCalendarPiecesKt             2 100.0%      2.0
+visibleAllDayEvents                   app.local.calendar.TimedCalendarPiecesKt             2 100.0%      2.0
+TimeGrid                              app.local.calendar.TimedGridKt                       1   0.0%      2.0
+EventBlocks                           app.local.calendar.TimedGridPiecesKt                 1   0.0%      2.0
+GridLines                             app.local.calendar.TimedGridPiecesKt                 1   0.0%      2.0
+TimedChip                             app.local.calendar.TimedGridPiecesKt                 1   0.0%      2.0
+calendarNow.run                       app.local.calendar.anonymous@26:20                   1   0.0%      2.0
+current                               app.suite.design.SuiteColors                         1   0.0%      2.0
+SuiteTheme                            app.suite.design.SuiteColorsKt                       1   0.0%      2.0
+SuiteIcon                             app.suite.design.SuiteIconsKt                        1   0.0%      2.0
+columnsInWeek                         app.local.calendar.MonthGridKt                       1  91.7%      1.0
+monthDates                            app.local.calendar.CalendarDatesKt                   1 100.0%      1.0
+timeOfDayHours                        app.local.calendar.CalendarDatesKt                   1 100.0%      1.0
+weekDates                             app.local.calendar.CalendarDatesKt                   1 100.0%      1.0
+cancelEditor                          app.local.calendar.CalendarScreenState               1 100.0%      1.0
+changeView                            app.local.calendar.CalendarScreenState               1 100.0%      1.0
+chooseDate                            app.local.calendar.CalendarScreenState               1 100.0%      1.0
+goToday                               app.local.calendar.CalendarScreenState               1 100.0%      1.0
+pageMonth                             app.local.calendar.CalendarScreenState               1 100.0%      1.0
+pageTimed                             app.local.calendar.CalendarScreenState               1 100.0%      1.0
+proposedTimedEnd                      app.local.calendar.EventDraftKt                      1 100.0%      1.0
+monthlyStartDate                      app.local.calendar.EventEditorRepeatFieldsKt         1 100.0%      1.0
+changeEndDate                         app.local.calendar.EventEditorState                  1 100.0%      1.0
+changeEndHour                         app.local.calendar.EventEditorState                  1 100.0%      1.0
+changeStartHour                       app.local.calendar.EventEditorState                  1 100.0%      1.0
+isTimeField                           app.local.calendar.EventFieldPresentationKt          1 100.0%      1.0
+dialPosition                          app.local.calendar.EventTimeDialKt                   1 100.0%      1.0
+filter.originalToTransformed          app.local.calendar.ReadableValue.anonymous@126:19    1 100.0%      1.0
+filter.transformedToOriginal          app.local.calendar.ReadableValue.anonymous@126:19    1 100.0%      1.0
+validateMonthlyRecurrence             app.local.calendar.RecurrenceKt                      1 100.0%      1.0
+CalendarEvent.inheritedOccurrence     app.local.calendar.SeriesEditingKt                   1 100.0%      1.0
+segmentsForDate                       app.local.calendar.TimedEventLayoutKt                1 100.0%      1.0
+quote                                 apps.calendar-app.tools.generate-acceptance          1 100.0%      1.0
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/crap.edn

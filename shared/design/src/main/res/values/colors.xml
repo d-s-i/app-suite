@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Preserve the unmodified vectors' reference while adapting its tint to Core's day/night shade. -->
+    <color name="icon_norm">@color/shade_100</color>
+</resources>

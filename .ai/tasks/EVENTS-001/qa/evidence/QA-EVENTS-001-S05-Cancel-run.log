@@ -1,0 +1,25 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s05.mjs Cancel
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S05-Cancel: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-before.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-new-draft.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-picker-January.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-picker-February.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-start-February-6.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-clock-Draft-start-10-hours.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-clock-Draft-start-10-minutes.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-clock-Draft-start-10-chosen.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-typed-title.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-before-description.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-typed-description.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-ready-to-abandon.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-returned-January.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-Month-February.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-Day-February-6.xml/.png
+QA-EVENTS-001-S05-Cancel: PASS: Cancel discarded titled/dated/timed/description draft, original Month restored, no event on Feb 6
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-cleanup-current.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-cleanup-drawer.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S05-Cancel: evidence QA-EVENTS-001-S05-Cancel-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S05-Cancel: cleanup PASS: Month January, no saved Draft
+qa script exit=0

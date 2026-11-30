@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" tests="6" failures="0" errors="0" skipped="0" time="19.837" timestamp="2026-11-27T18:34:44" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="EVENTS001S07_row1" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="3.422" />
+  <testcase name="EVENTS001S07_row2" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="2.334" />
+  <testcase name="EVENTS001S07_row3" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="1.784" />
+  <testcase name="EVENTS001S08_row1" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="1.333" />
+  <testcase name="EVENTS001S08_row2" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="1.409" />
+  <testcase name="EVENTS001S09_row1" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="9.021" />
+</testsuite>

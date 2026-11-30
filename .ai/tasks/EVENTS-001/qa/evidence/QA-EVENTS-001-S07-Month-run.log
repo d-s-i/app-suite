@@ -1,0 +1,49 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s07.mjs Month
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S07-Month: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-fixture-Month-January.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-fixture-Month-February.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Picnic-creation.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Picnic-all-day.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-typed-Picnic-title.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-after-Picnic-title-keyboard.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-typed-Picnic-description.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-after-Picnic-description-keyboard.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Picnic-saved-Day.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Dentist-creation.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-clock-Dentist-start-hours.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-clock-Dentist-start-minutes.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-clock-Dentist-start-chosen.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-typed-Dentist-title.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-after-Dentist-title-keyboard.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-typed-Dentist-description.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-after-Dentist-description-keyboard.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Dentist-saved-Day.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-drawer-Month.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-selected-Month.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-absent-Feb-5-Day.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-absent-Feb-5-scrolled-0.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-return-Month-after-Feb-5.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-absent-Feb-7-Day.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-absent-Feb-7-scrolled-0.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-return-Month-after-Feb-7.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Picnic-details.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-after-Picnic-back.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Dentist-details.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Dentist-edit-origin.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-after-edit-cancel.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Dentist-details-after-edit.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Dentist-delete-warning.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Dentist-after-delete-cancel.xml/.png
+QA-EVENTS-001-S07-Month: PASS: both events on Feb 6 only, Month representations, readable details/actions, origin-zone editing and deletion consent
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Dentist-delete-warning.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Dentist-deleted-Day.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-cleanup-Picnic-details.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Picnic-delete-warning.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-Picnic-deleted-Day.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-cleanup-drawer.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S07-Month: evidence QA-EVENTS-001-S07-Month-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S07-Month: cleanup PASS: Picnic/Dentist deleted, Month January restored
+qa script exit=0

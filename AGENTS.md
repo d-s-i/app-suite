@@ -3,12 +3,12 @@
 ## Layout and ownership
 
 - `apps/calendar-app/` (`:calendar`): Calendar source, tests, tools, public signing pin, README and app-specific AGENTS.md. Read both app documents before changing Calendar or its integration.
-- `shared/design/` (`:design`): reusable presentation consumed by Calendar. Public API: `app.suite.design.SuiteColors`. No app behavior, data, permissions or signing credentials here.
+- `shared/design/` (`:design`): reusable presentation consumed by Calendar and Audiobook. Public API includes `SuiteTheme`, `SuiteColors`, `SuiteTextAction`, `SuiteIcons`, `SuiteIcon` and `SuiteIconButton`. No app behavior, data, permissions or signing credentials here.
 - `docs/`: developer guides for design consumption, independent apps and publication.
 - `.ai/`: shared workflow tracking and task sources of truth. Preserve existing task/scenario/QA IDs and history; no per-app copies of tasks.
 - Root Gradle files and wrapper: common plugin versions, module registration and repository policy. No app-specific scripts or second wrapper at root.
 
-Only Calendar currently exists. See README.md, docs/design.md and docs/adding-apps.md. New apps require separate Android identities, private data, permissions, versions and externally managed signing credentials. Share existing presentation by module dependency, not by copying it. Do not introduce speculative frameworks/components or share business logic merely because another app might need it.
+Calendar and a still-incomplete Audiobook app currently exist. See README.md, docs/design.md and docs/adding-apps.md. New apps require separate Android identities, private data, permissions, versions and externally managed signing credentials. All apps must use `:design` for the same theme, icon vocabulary and shared controls for equivalent UI roles; do not copy visual components or substitute text glyphs/system drawables for in-app controls when a shared icon exists. Add a shared component only for a demonstrated repeated presentation need; keep product-specific controls local and document exceptions. Do not introduce speculative frameworks/components or share business logic merely because another app might need it. Existing Proton Core resources are approved for private local use only; review GPL obligations before committing, pushing or publishing affected assets/APKs.
 
 ## Changes
 
@@ -30,7 +30,7 @@ Run commands from the repository root; use the one checked-in wrapper. See apps/
 ANDROID_SERIAL=<dedicated-test-serial> ./gradlew :calendar:acceptanceTest
 ```
 
-After shared changes, check all actual consuming apps (currently Calendar only). Keep unit and generated acceptance tests separate. Use a dedicated offline AOSP test emulator without Play services for fixtures, never the owner's emulator/phone.
+After shared changes, check all actual consuming apps (currently Calendar and Audiobook). Keep unit and generated acceptance tests separate. Use a dedicated offline AOSP test emulator without Play services for fixtures, never the owner's emulator/phone.
 
 After each approved app implementation, rebuild debug, discover live devices and verify the owner's persistent visible AVD name `android-dev`. Install in place with the exact APK path and launch Calendar; both must succeed. Preserve all data/signatures, never uninstall/clear/wipe, and leave the owner emulator running with Calendar open. If stopped, use `android start` from the canonical `~/nixos-config/common/android-shell.sh`, not a temporary/read-only instance. Do not assume a fixed serial; ask if multiple matching owner instances exist.
 

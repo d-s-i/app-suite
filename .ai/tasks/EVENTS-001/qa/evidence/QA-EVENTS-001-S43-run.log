@@ -1,0 +1,68 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s43.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S43: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-initial-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Month-February.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-timed-default.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-all-day-enabled.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-picker-start-Feb-6.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-after-start-Feb-6.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-picker-end-Feb-8.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-after-end-Feb-8.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-typed-Picnic.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-ready-to-save.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-saved-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-Feb-5.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-returned-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-Feb-6.xml/.png
+QA-EVENTS-001-S43: FAIL Picnic must be visible on Feb-6
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-cleanup-locate.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-cleanup-back-0.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-cleanup-find.xml/.png
+QA-EVENTS-001-S43: CLEANUP_FAILURE cannot locate synthetic Picnic through public UI for deletion
+qa script exit=1
+
+RETRY: Day chip exposes public text "All day  Picnic", not exact "Picnic"; first result is a QA selector bug, recovered through GUI and unchanged product
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s43.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S43: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-initial-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Month-February.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-timed-default.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-all-day-enabled.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-picker-start-Feb-6.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-after-start-Feb-6.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-picker-end-Feb-8.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-after-end-Feb-8.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-typed-Picnic.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-ready-to-save.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-saved-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-Feb-5.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-returned-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-Feb-6.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-returned-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-Feb-7.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-returned-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-Feb-8.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-returned-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-Feb-9.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-returned-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-details-Fixture.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-details.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-edit-all-day.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-picker-draft-end-Feb-9.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-after-draft-end-Feb-9.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-abandoned-edit.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-return-drawer.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-return-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-Day-after-edit-cancel.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-details.xml/.png
+QA-EVENTS-001-S43: PASS: Feb 6–8 included, Feb 5/9 excluded; details and editable all-day end; abandoned draft unchanged
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-cleanup-details.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-cleanup-confirm.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-cleanup-return-Month.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-cleanup-current.xml/.png
+QA-EVENTS-001-S43: evidence QA-EVENTS-001-S43-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S43: cleanup PASS: synthetic Picnic deleted through GUI; Month January restored
+qa script exit=0

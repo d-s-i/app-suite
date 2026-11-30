@@ -1,0 +1,90 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S36: preflight PASS: only events-001-f07-test, API 35, Europe/Paris 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-initial-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-March-2027-03-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-March-2027-03-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Day-2027-03-28.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-new-Course-editor.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-clock-nominal-start-hours.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-clock-nominal-start-minutes.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-clock-nominal-start-chosen.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-daily-rule-repeat-activated.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Course-title-typed.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Course-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-saved-Paris-first.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Day-2027-03-28.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Paris-0-Course-2027-03-28-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-back-from-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Day-2027-03-29.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Paris-1-Course-2027-03-29-details.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-display-UTC-Date-and-time.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-display-UTC-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-display-UTC-menu.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-display-UTC-Select-by-UTC-offset.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-display-UTC-UTC-offset-list.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-display-UTC-UTC-selected.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-display-UTC-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-display-UTC-Calendar-returned.xml/.png
+display-UTC: public phone zone Etc/UTC selected via Settings and Calendar reopened
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-back-from-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Day-2027-03-28.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-UTC-28-Course-2027-03-28-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-back-from-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Day-2027-03-29.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-UTC-29-Course-2027-03-29-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-back-from-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Day-2027-03-30.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-UTC-30-Course-2027-03-30-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-back-from-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-Day-2027-03-31.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-UTC-31-Course-2027-03-31-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-back-from-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: PASS: Paris gap shifts first start only; UTC March28–31 four distinct daily starts
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-cleanup-current.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-cleanup-Course-details.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-cleanup-confirm.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-cleanup-deleted.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-restore-Paris-Date-and-time.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-restore-Paris-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-restore-Paris-menu.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-restore-Paris-Select-by-region.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-restore-Paris-regions.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-restore-Paris-region-search.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-restore-Paris-region-selected.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-restore-Paris-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-restore-Paris-Calendar-returned.xml/.png
+restore-Paris: public phone zone Europe/Paris selected via Settings and Calendar reopened
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-drawer-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-selected-Month.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-cleanup-origin-2027-01-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S36: evidence QA-EVENTS-001-S36-cleanup-origin-2027-01-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S36: cleanup PASS: Course GUI-deleted and Paris restored

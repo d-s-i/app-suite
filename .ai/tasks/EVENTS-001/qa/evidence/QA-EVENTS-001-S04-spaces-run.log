@@ -1,0 +1,22 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s04.mjs spaces
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S04-spaces: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-initial-Month.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-Month-February.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-Day-Feb-6.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-initial-editor.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-clock-start-09-30-hours.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-clock-start-09-30-minutes.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-clock-start-09-30-chosen.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-three-spaces.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-ready-to-save.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-rejected.xml/.png
+QA-EVENTS-001-S04-spaces: validation: Title is required
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-after-X-Day.xml/.png
+QA-EVENTS-001-S04-spaces: PASS: three-space title rejected; editor retained; no event saved
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-cleanup-current.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-cleanup-drawer.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S04-spaces: evidence QA-EVENTS-001-S04-spaces-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S04-spaces: cleanup PASS: Month January restored
+qa script exit=0

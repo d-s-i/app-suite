@@ -1,0 +1,100 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/2mkzybhndrrkkxxn6awb2gp0jbx7xs12-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :audiobook:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :audiobook:preBuild UP-TO-DATE
+> Task :audiobook:preDebugBuild UP-TO-DATE
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:writeDebugAarMetadata UP-TO-DATE
+> Task :audiobook:checkDebugAarMetadata UP-TO-DATE
+> Task :design:processDebugNavigationResources UP-TO-DATE
+> Task :audiobook:processDebugNavigationResources UP-TO-DATE
+> Task :audiobook:compileDebugNavigationResources UP-TO-DATE
+> Task :audiobook:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResources UP-TO-DATE
+> Task :design:packageDebugResources UP-TO-DATE
+> Task :audiobook:mapDebugSourceSetPaths UP-TO-DATE
+> Task :audiobook:generateDebugResources UP-TO-DATE
+> Task :audiobook:mergeDebugResources UP-TO-DATE
+> Task :audiobook:packageDebugResources UP-TO-DATE
+> Task :audiobook:parseDebugLocalResources UP-TO-DATE
+> Task :audiobook:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :audiobook:extractDeepLinksDebug UP-TO-DATE
+> Task :design:extractDeepLinksDebug UP-TO-DATE
+> Task :design:processDebugManifest UP-TO-DATE
+> Task :audiobook:processDebugMainManifest UP-TO-DATE
+> Task :audiobook:processDebugManifest UP-TO-DATE
+> Task :audiobook:processDebugManifestForPackage UP-TO-DATE
+> Task :design:compileDebugLibraryResources UP-TO-DATE
+> Task :design:parseDebugLocalResources UP-TO-DATE
+> Task :design:generateDebugRFile UP-TO-DATE
+> Task :audiobook:processDebugResources UP-TO-DATE
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugKotlin UP-TO-DATE
+> Task :design:javaPreCompileDebug UP-TO-DATE
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :audiobook:compileDebugKotlin UP-TO-DATE
+> Task :audiobook:javaPreCompileDebug UP-TO-DATE
+> Task :audiobook:compileDebugJavaWithJavac NO-SOURCE
+> Task :audiobook:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :audiobook:generateAcceptance UP-TO-DATE
+> Task :audiobook:preDebugAndroidTestBuild SKIPPED
+> Task :audiobook:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :audiobook:processDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :audiobook:compileDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :audiobook:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :audiobook:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :audiobook:generateDebugAndroidTestResources UP-TO-DATE
+> Task :audiobook:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :audiobook:processDebugAndroidTestManifest UP-TO-DATE
+> Task :audiobook:processDebugAndroidTestResources UP-TO-DATE
+
+> Task :audiobook:compileDebugAndroidTestKotlin FAILED
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F01AcceptanceTest.kt:6:39 Unresolved reference 'AudiobookSteps'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F01AcceptanceTest.kt:7:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F01AcceptanceTest.kt:14:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F01AcceptanceTest.kt:21:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F01AcceptanceTest.kt:31:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F02AcceptanceTest.kt:6:39 Unresolved reference 'AudiobookSteps'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F02AcceptanceTest.kt:7:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F02AcceptanceTest.kt:17:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F02AcceptanceTest.kt:27:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F02AcceptanceTest.kt:38:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F02AcceptanceTest.kt:45:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:6:39 Unresolved reference 'AudiobookSteps'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:7:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:14:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:21:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:28:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:35:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:42:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:49:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:56:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:63:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F03AcceptanceTest.kt:72:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F04AcceptanceTest.kt:6:39 Unresolved reference 'AudiobookSteps'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F04AcceptanceTest.kt:7:40 Unresolved reference 'runScenario'.
+e: file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/acceptance/generated/AUDIOBOOK001F04AcceptanceTest.kt:18:40 Unresolved reference 'runScenario'.
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':audiobook:compileDebugAndroidTestKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 10s
+42 actionable tasks: 1 executed, 41 up-to-date

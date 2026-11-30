@@ -1,0 +1,52 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s10-s11.mjs S10-days-3
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S10-days-3: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-initial-Month.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Day-2027-01-30.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-new-editor.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-clock-Course-start-hours.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-clock-Course-start-minutes.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-clock-Course-start-chosen.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Course-rule-repeat-activated.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Course-rule-number-popup.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Course-rule-every-3-Day.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-typed-Course.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-ready-to-save.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-saved-Day-start.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-page-2027-02-0.xml/.png
+QA-EVENTS-001-S10-days-3: public Month starts in bounded window: 2027-01-30,2027-02-02,2027-02-05
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-page-2027-01-0.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Day-2027-01-30.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-scroll-2027-01-30-0.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-details-2027-01-30.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-returned-Day-2027-01-30.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-page-2027-02-0.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Day-2027-02-02.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-scroll-2027-02-02-0.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-details-2027-02-02.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-returned-Day-2027-02-02.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Day-2027-02-05.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-scroll-2027-02-05-0.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-details-2027-02-05.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-returned-Day-2027-02-05.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Day-2027-02-08.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-scroll-2027-02-08-0.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-details-2027-02-08.xml/.png
+QA-EVENTS-001-S10-days-3: PASS: Day every 3, three exact starts + continuing 2027-02-08, 60 minutes
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-cleanup-current.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-cleanup-confirm.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-3: evidence QA-EVENTS-001-S10-days-3-page-2027-01-0.xml/.png
+QA-EVENTS-001-S10-days-3: cleanup PASS: whole Course series deleted; Month January restored
+qa script exit=0

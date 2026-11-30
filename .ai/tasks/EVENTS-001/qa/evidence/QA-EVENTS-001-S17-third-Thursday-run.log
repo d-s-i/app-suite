@@ -1,0 +1,56 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S17-third-Thursday: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-initial-Month.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-new-editor.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-start-date-picker.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-lower-bound-selected.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-all-day-enabled.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-repeat-activated.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-unit-popup.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-monthly-controls.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-pattern-popup.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-weekday-controls.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-pattern-inline-glide.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-pattern-restore-popup.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-pattern-inline-restored.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-ordinal-inline-glide.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-ordinal-restore-popup.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-ordinal-inline-restored.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-weekday-inline-glide.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-weekday-restore-popup.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-weekday-inline-restored.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-ordinal-initial-popup.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-ordinal-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-ordinal-cancelled.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-ordinal-reopened.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-ordinal-selected-Third.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-weekday-initial-popup.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-weekday-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-weekday-cancelled.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-weekday-reopened.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-weekday-selected-Thursday.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-typed-Course.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-ready-to-save.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-returned-originating-Month.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-observation-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-observation-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-third-Thursday: observed bounded Month starts 2027-01-21,2027-02-18,2027-03-18
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-details-month-2027-01-page-0.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-details-month-2027-01-page-1.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-details-2027-01-21.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-returned-Month-2027-01-21.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-details-month-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-details-2027-02-18.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-returned-Month-2027-02-18.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-details-month-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-details-2027-03-18.xml/.png
+QA-EVENTS-001-S17-third-Thursday: PASS: every 1 months, Third Thursday, exact starts and saved rule
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-cleanup-current.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-cleanup-confirm.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-drawer-Month.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-selected-Month.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-cleanup-origin-2027-01-page-0.xml/.png
+QA-EVENTS-001-S17-third-Thursday: evidence QA-EVENTS-001-S17-third-Thursday-cleanup-origin-2027-01-page-1.xml/.png
+QA-EVENTS-001-S17-third-Thursday: cleanup PASS: Entire series deleted and Month January restored

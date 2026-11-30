@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "feature_name": "AUDIOBOOK-001-F04 Control playback outside the app",
+  "summary": {
+    "step_occurrences": 17,
+    "unique_steps": 13,
+    "findings": 3
+  },
+  "findings": [
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the listener pauses playback on the lock screen",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S14 Keep playing and use lock-screen controls",
+              "step_index": 5,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the listener resumes playback on the lock screen",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S14 Keep playing and use lock-screen controls",
+              "step_index": 7,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.714
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the listener pauses playback from the notification",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S13 Keep playing and use notification controls",
+              "step_index": 4,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the listener resumes playback from the notification",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S13 Keep playing and use notification controls",
+              "step_index": 6,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas.mp3 is playing in the audiobook app",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S13 Keep playing and use notification controls",
+              "step_index": 0,
+              "keyword": "Given"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S14 Keep playing and use lock-screen controls",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "Atlas.mp3 keeps playing",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "AUDIOBOOK-001-S13 Keep playing and use notification controls",
+              "step_index": 2,
+              "keyword": "Then"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "AUDIOBOOK-001-S14 Keep playing and use lock-screen controls",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    }
+  ]
+}

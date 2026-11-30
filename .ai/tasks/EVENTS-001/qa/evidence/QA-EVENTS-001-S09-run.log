@@ -1,0 +1,455 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s09.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S09: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-fixture-Month-January.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-fixture-Month-February.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E01-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E01-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E01 through + (count 1/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E02-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E02-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E02 through + (count 2/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E03-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E03-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E03 through + (count 3/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E04-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E04-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E04 through + (count 4/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E05-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E05-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E05 through + (count 5/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E06-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E06-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E06 through + (count 6/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E07-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E07-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E07 through + (count 7/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E08-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E08-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E08 through + (count 8/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E09-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E09-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E09 through + (count 9/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E10-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E10-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E10-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E10-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E10-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E10 through + (count 10/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E11-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E11-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E11-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E11-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E11-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E11 through + (count 11/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E12-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E12-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E12-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E12-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E12-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E12 through + (count 12/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E13-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E13-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E13-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E13-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E13-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E13 through + (count 13/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E14-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E14-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E14-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E14-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E14-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E14 through + (count 14/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E15-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E15-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E15-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E15-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E15-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E15 through + (count 15/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E16-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E16-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E16-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E16-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E16-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E16 through + (count 16/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E17-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E17-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E17-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E17-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E17-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E17 through + (count 17/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E18-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E18-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E18 through + (count 18/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-drawer-Month.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-Month-February.xml/.png
+QA-EVENTS-001-S09: Month February 6 titles= C=0 overflow=16
+QA-EVENTS-001-S09: FAIL Month titles plus exact visible +N must account for 18 distinct events
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-0.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-1.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-2.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-3.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-4.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-5.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-6.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-7.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-8.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-9.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-10.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-11.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-12.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-13.xml/.png
+QA-EVENTS-001-S09: CLEANUP_FAILURE E18 must be reachable by Day's public all-day list; do not clear app data, preserve fixture for GUI recovery
+qa script exit=1
+
+RESUME after QA selector mistake: 18 events were created via public +; Month screenshot shows E01/E02 and +16. Text hit bounds crossed cell edge; count visible bars with in-cell geometry and corresponding rendered labels. No product/data change.
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s09.mjs --resume
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S09: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-resume-public-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-drawer-Month.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-Month-February.xml/.png
+QA-EVENTS-001-S09: Month February 6 titles=E01,E02 C=2 overflow=16
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-Day-from-overflow.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-0.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-1.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-2.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-3.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-4.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-5.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-6.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-7.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-8.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-9.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-10.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-11.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-12.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-13.xml/.png
+QA-EVENTS-001-S09: FAIL E09 must be reachable by Day's public all-day list
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-0.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E18-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E18-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E18-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E17-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E17-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E17-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E16-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E16-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E16-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E15-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E15-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E15-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E14-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E14-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E14-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E13-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E13-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E13-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E12-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E12-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E12-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E11-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E11-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E11-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E10-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E10-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E10-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E09-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E09-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E09-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E08-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E08-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E08-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E07-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E07-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E07-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E06-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E06-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E06-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E05-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E05-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E05-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E04-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E04-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E04-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E03-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E03-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E03-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E02-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E02-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E02-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E01-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E01-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E01-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-drawer.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S09: cleanup PASS: E01–E18 deleted via GUI confirmation; Month January restored
+qa script exit=1
+
+RETRY FROM EMPTY GUI: first full QA traversal used a full-height all-day fling and skipped E09 between E08/E10; all 18 were GUI-deleted. Small overlapping swipes now inspect every title, original oracle unchanged.
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s09.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S09: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-fixture-Month-January.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-fixture-Month-February.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E01-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E01-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E01 through + (count 1/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E02-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E02-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E02 through + (count 2/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E03-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E03-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E03 through + (count 3/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E04-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E04-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E04 through + (count 4/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E05-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E05-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E05 through + (count 5/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E06-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E06-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E06 through + (count 6/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E07-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E07-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E07 through + (count 7/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E08-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E08-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E08 through + (count 8/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E09-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E09-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E09 through + (count 9/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E10-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E10-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E10-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E10-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E10-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E10 through + (count 10/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E11-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E11-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E11-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E11-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E11-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E11 through + (count 11/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E12-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E12-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E12-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E12-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E12-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E12 through + (count 12/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E13-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E13-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E13-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E13-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E13-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E13 through + (count 13/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E14-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E14-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E14-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E14-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E14-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E14 through + (count 14/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E15-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E15-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E15-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E15-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E15-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E15 through + (count 15/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E16-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E16-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E16-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E16-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E16-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E16 through + (count 16/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E17-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E17-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E17-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E17-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E17-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E17 through + (count 17/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-creation.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-typed-E18-title.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-after-E18-title-keyboard.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-saved-Day.xml/.png
+QA-EVENTS-001-S09: created E18 through + (count 18/18)
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-drawer-Month.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-Month-February.xml/.png
+QA-EVENTS-001-S09: Month February 6 titles=E01,E02 C=2 overflow=16
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-Day-from-overflow.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E01-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E02-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E03-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E04-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E05-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E06-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E07-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E08-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-all-day-scroll-0.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E09-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E10-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E10-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E11-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E11-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E12-all-day-scroll-0.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E12-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E12-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E13-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E13-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E14-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E14-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E15-all-day-scroll-0.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E15-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E15-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E16-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E16-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E17-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E17-returned-Day.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-all-day-scroll-0.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-E18-returned-Day.xml/.png
+QA-EVENTS-001-S09: PASS: Month C+N=18 and each E01–E18 opened exactly once from Day
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E18-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E18-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E18-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E17-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E17-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E17-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E16-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E16-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E16-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E15-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E15-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E15-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E14-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E14-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E14-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E13-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E13-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E13-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E12-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E12-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E12-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E11-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E11-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E11-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E10-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E10-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E10-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E09-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E09-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E09-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E08-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E08-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E08-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E07-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E07-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E07-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E06-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E06-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E06-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E05-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E05-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E05-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E04-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E04-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E04-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E03-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E03-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E03-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E02-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E02-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E02-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E01-details.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E01-confirm.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-E01-deleted.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-drawer.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S09: evidence QA-EVENTS-001-S09-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S09: cleanup PASS: E01–E18 deleted via GUI confirmation; Month January restored
+qa script exit=0

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" tests="13" failures="0" errors="0" skipped="0" time="33.052" timestamp="2026-11-29T14:00:48" hostname="localhost">
+  <properties>
+    <property name="device" value="events-001-f07-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="EVENTS001S10_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="5.065" />
+  <testcase name="EVENTS001S10_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="5.827" />
+  <testcase name="EVENTS001S10_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.139" />
+  <testcase name="EVENTS001S11_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.884" />
+  <testcase name="EVENTS001S11_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="4.495" />
+  <testcase name="EVENTS001S12_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="3.042" />
+  <testcase name="EVENTS001S13_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.409" />
+  <testcase name="EVENTS001S13_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.614" />
+  <testcase name="EVENTS001S13_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.359" />
+  <testcase name="EVENTS001S13_row4" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.282" />
+  <testcase name="EVENTS001S14_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="0.579" />
+  <testcase name="EVENTS001S15_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.084" />
+  <testcase name="EVENTS001S49_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.738" />
+</testsuite>

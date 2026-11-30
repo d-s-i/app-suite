@@ -1,0 +1,57 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S17-first-Monday: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-initial-Month.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-new-editor.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-all-day-enabled.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-repeat-activated.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-unit-popup.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-monthly-controls.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-pattern-popup.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-weekday-controls.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-pattern-inline-glide.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-pattern-restore-popup.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-pattern-inline-restored.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-ordinal-inline-glide.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-ordinal-restore-popup.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-ordinal-inline-restored.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-weekday-inline-glide.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-weekday-restore-popup.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-weekday-inline-restored.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-ordinal-initial-popup.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-ordinal-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-ordinal-cancelled.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-ordinal-reopened.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-ordinal-selected-First.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-weekday-initial-popup.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-weekday-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-weekday-cancelled.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-weekday-reopened.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-weekday-selected-Monday.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-typed-Course.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-ready-to-save.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-returned-originating-Month.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-observation-2027-01-page-0.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-observation-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-observation-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-observation-2027-04-page-0.xml/.png
+QA-EVENTS-001-S17-first-Monday: observed bounded Month starts 2027-02-01,2027-03-01,2027-04-05
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-details-month-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-details-month-2027-02-page-1.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-details-2027-02-01.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-returned-Month-2027-02-01.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-details-month-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-details-2027-03-01.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-returned-Month-2027-03-01.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-details-month-2027-04-page-0.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-details-2027-04-05.xml/.png
+QA-EVENTS-001-S17-first-Monday: PASS: every 1 months, First Monday, exact starts and saved rule
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-cleanup-current.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-cleanup-confirm.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-drawer-Month.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-selected-Month.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-cleanup-origin-2027-01-page-0.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-cleanup-origin-2027-01-page-1.xml/.png
+QA-EVENTS-001-S17-first-Monday: evidence QA-EVENTS-001-S17-first-Monday-cleanup-origin-2027-01-page-2.xml/.png
+QA-EVENTS-001-S17-first-Monday: cleanup PASS: Entire series deleted and Month January restored

@@ -1,0 +1,56 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S32-Tokyo: preflight PASS: only events-001-f07-test, API 35, Europe/Paris 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-initial-Month.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-new-Dentist-editor.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-clock-Dentist-Paris-start-hours.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-clock-Dentist-Paris-start-minutes.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-clock-Dentist-Paris-start-chosen.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-Dentist-title-typed.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-Dentist-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-Dentist-description-typed.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-Dentist-description-keyboard-closed.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-saved-Paris-Day.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-display-Tokyo-Date-and-time.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-display-Tokyo-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-display-Tokyo-regions.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-display-Tokyo-region-search.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-display-Tokyo-region-selected.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-display-Tokyo-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-display-Tokyo-Calendar-returned.xml/.png
+display-Tokyo: public phone zone Asia/Tokyo selected via Settings and Calendar reopened
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-drawer-Month.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-selected-Month.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-projected-Tokyo-scroll-0.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-projected-Tokyo-scroll-1.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-projected-details.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-origin-editor.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-editor-abandoned.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-drawer-Month.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-selected-Month.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-still-projected-scroll-0.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-still-projected-scroll-1.xml/.png
+QA-EVENTS-001-S32-Tokyo: PASS: Asia/Tokyo display 2027-01-15 17:00, origin editor Paris 09:00
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-cleanup-current.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-drawer-Month.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-selected-Month.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-cleanup-Dentist-details.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-cleanup-confirm.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-cleanup-deleted.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-restore-Paris-Date-and-time.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-restore-Paris-Select-time-zone-0.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-restore-Paris-regions.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-restore-Paris-region-search.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-restore-Paris-region-selected.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-restore-Paris-Date-and-time-after-zone.xml/.png
+Warning: Activity not started, its current task has been brought to the front
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-restore-Paris-Calendar-returned.xml/.png
+restore-Paris: public phone zone Europe/Paris selected via Settings and Calendar reopened
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-drawer-Month.xml/.png
+QA-EVENTS-001-S32-Tokyo: evidence QA-EVENTS-001-S32-Tokyo-selected-Month.xml/.png
+QA-EVENTS-001-S32-Tokyo: cleanup PASS: Dentist GUI-deleted and Europe/Paris restored via Settings

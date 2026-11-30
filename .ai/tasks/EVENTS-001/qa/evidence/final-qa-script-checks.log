@@ -1,0 +1,15 @@
+COMMAND: for f in .ai/tasks/EVENTS-001/qa/scripts/*.mjs; do node --check "$f"; done; node --test .ai/tasks/EVENTS-001/qa/scripts/*.test.mjs
+syntax_checked=50
+✔ calendar public dates include leap days and month traversal uses the middle of the rendered grid (0.932504ms)
+✔ public Month starts respect an inclusive observation window (0.67855ms)
+✔ only public nodes in the requested package are observed (1.661915ms)
+✔ public F02 timed chip lookup defaults to the documented 09:30 fixture (0.203973ms)
+✔ visible rectangle and absent node diagnostics (0.381366ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.061766

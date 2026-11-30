@@ -1,15 +1,16 @@
 # app-suite
 
-Android application monorepo for independent Kotlin/Compose apps with shared presentation code. Calendar is the first and currently only app. Target repository: `d-s-i/app-suite`; the original `d-s-i/calendar` is retained, not renamed or deleted. Existing Git history is preserved.
+Android application monorepo for independent Kotlin/Compose apps with shared presentation code. Calendar is the first app; an Audiobook module is also present. Revised EVENTS-001-F01 supports one-time editable timed and inclusive all-day ranges, F02 displays fixed-brand colored monthly event bars and hour-positioned Week/Day chips, date-aligned Week all-day bars and a full Day all-day list, with navigable Month overflow, revised F03 adds unbounded day/week recurrence (honoring any legacy finite rules), F04 adds unbounded free monthly day/ordinal-weekday patterns, F05 supports scoped occurrence/series editing with preserved local overrides and reset consent, and revised F06 offers deletion of one occurrence or the whole series; import/export and reminders are not delivered. F07 time-zone/DST handling is verified in development, not yet in a published release or on the owner's GrapheneOS phone. Target repository: `d-s-i/app-suite`; the original `d-s-i/calendar` is retained, not renamed or deleted. Existing Git history is preserved.
 
 ## Repository layout
 
 ```text
 app-suite/
 ├── apps/
-│   └── calendar-app/        # :calendar — app, tests, app-specific tools and signing pin
+│   ├── calendar-app/        # :calendar — app, tests, app-specific tools and signing pin
+│   └── audiobook-app/       # :audiobook — incomplete local-player app
 ├── shared/
-│   └── design/              # :design — existing reusable palette, no app behavior
+│   └── design/              # :design — shared theme, colors, actions and icons; no app behavior
 ├── docs/                    # design reuse, adding apps, owner publication
 ├── .ai/                     # shared task tracking; original task IDs/artifacts preserved
 ├── gradle/                  # one wrapper for all modules
@@ -20,10 +21,11 @@ app-suite/
 | Module | Guide | Boundary |
 | --- | --- | --- |
 | `:calendar` | [Calendar build, tests and delivery](apps/calendar-app/README.md) | Own Android identity, data, permissions, version, signing and acceptance tools |
-| `:design` | [Reuse the design](docs/design.md) | Public `SuiteColors`, consumed by Calendar; no app navigation, data or signing |
+| `:audiobook` | [Task status](.ai/tasks/AUDIOBOOK-001/checks/coder.md) | Independent local player, still incomplete; no approved release signing |
+| `:design` | [Reuse the design](docs/design.md) | Shared theme, colors, text/icon actions and icon vocabulary, private-local-use Core presentation libraries; no app navigation, data or signing |
 
 [Add an independent app](docs/adding-apps.md) · [Publish Calendar](docs/publishing-calendar.md) · [Coverage and quality checks](docs/quality.md) · [Architecture](.ai/architecture.md).
-No second product, framework, CI or multi-app release scheme is implied.
+Both actual apps use the shared visual vocabulary; this does not imply a generic app framework, CI or multi-app release scheme.
 
 ## Build environment
 
@@ -44,7 +46,7 @@ Use the single checked-in wrapper and pinned versions. No per-app Gradle wrapper
 ./gradlew :calendar:assembleRelease :calendar:testReleaseArtifact
 ```
 
-Release commands require the owner's existing external credentials. Run the 49 existing UI acceptance cases with `ANDROID_SERIAL=<dedicated-test-serial> ./gradlew :calendar:acceptanceTest` only after following the [Calendar test-device setup](apps/calendar-app/README.md#development-gherkin-acceptance). Do not use the owner emulator for fixtures. After shared changes, verify every actual consuming app; currently that means Calendar only.
+Release commands require the owner's existing external credentials. Run the existing 49 CAL UI acceptance cases, 24 revised EVENTS-F01 cases, six EVENTS-F02 cases, 13 revised EVENTS-F03 cases, seven revised EVENTS-F06 cases, seven local-storage instrumentation tests, seven editor-layout/selection tests and one recurring-month navigation test with `ANDROID_SERIAL=<dedicated-test-serial> ./gradlew :calendar:acceptanceTest` only after following the [Calendar test-device setup](apps/calendar-app/README.md#development-gherkin-acceptance). Do not use the owner emulator for fixtures. After shared changes, verify every actual consuming app (Calendar and Audiobook currently consume `:design`).
 
 ## Migration and delivery status
 

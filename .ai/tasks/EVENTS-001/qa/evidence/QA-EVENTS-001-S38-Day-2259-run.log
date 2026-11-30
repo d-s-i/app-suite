@@ -1,0 +1,36 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S38-Day-2259: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-initial-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-new-Night-editor.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-clock-Night-start-hours.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-clock-Night-start-minute-entry.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-clock-Night-start-typed-minute.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-clock-Night-start-keyboard-closed.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-clock-Night-start-chosen.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-Night-title-typed.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-Night-title-keyboard-closed.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-Night-saved-view.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-drawer-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-selected-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-start-fragment-details.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-returned-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-Day-2027-01-15.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-start-fragment-scroll-0.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-start-fragment-scroll-1.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-start-fragment-scroll-2.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-Day-Jan15-fragment-details.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-returned-Day-Jan15.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-drawer-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-selected-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-Day-2027-01-16.xml/.png
+QA-EVENTS-001-S38-Day-2259: PASS: Day 22:59→23:59, Jan16 absent, one Night
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-cleanup-current.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-drawer-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-selected-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-cleanup-Night-details.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-cleanup-confirm.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-cleanup-deleted.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-drawer-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: evidence QA-EVENTS-001-S38-Day-2259-selected-Month.xml/.png
+QA-EVENTS-001-S38-Day-2259: cleanup PASS: Night deleted once and Month January restored

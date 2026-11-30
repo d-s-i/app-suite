@@ -1,0 +1,42 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s08.mjs Week
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S08-Week: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-fixture-Month-January.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-fixture-Month-February.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Alpha-creation.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-clock-Alpha-start-hours.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-clock-Alpha-start-minutes.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-clock-Alpha-start-chosen.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-typed-Alpha-title.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-after-Alpha-title-keyboard.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-typed-Alpha-description.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-after-Alpha-description-keyboard.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Alpha-saved-Day.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Beta-creation.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-clock-Beta-start-hours.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-clock-Beta-start-minutes.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-clock-Beta-start-chosen.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-typed-Beta-title.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-after-Beta-title-keyboard.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-typed-Beta-description.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-after-Beta-description-keyboard.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Beta-saved-Day.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-drawer-Week.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Week-February-6.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Alpha-scroll-0.xml/.png
+QA-EVENTS-001-S08-Week: public block bounds Alpha=814,1011,876,1165 Beta=881,1011,943,1165
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Alpha-details.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-after-Alpha-back.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Beta-details.xml/.png
+QA-EVENTS-001-S08-Week: PASS: both independently touchable side-by-side 09:30 blocks, First/Second details
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Beta-delete-warning.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Beta-deleted-Day.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-cleanup-Alpha-details.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Alpha-delete-warning.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-Alpha-deleted-Day.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-cleanup-drawer.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S08-Week: evidence QA-EVENTS-001-S08-Week-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S08-Week: cleanup PASS: Alpha and Beta deleted through public confirmation, Month January
+qa script exit=0

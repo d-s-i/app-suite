@@ -1,0 +1,19 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s14.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S14: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-fixture-Month-January.xml/.png
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-fixture-Month-February.xml/.png
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-initial-editor.xml/.png
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-title-Course.xml/.png
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-ready-to-repeat.xml/.png
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-daily-repeat.xml/.png
+QA-EVENTS-001-S14: public repeat controls: ×|New event|Save|Course|All day|Saturday, 6 February|08:00|Saturday, 6 February|09:00|Time zone: Etc/UTC|Repeat|Every|1|Day|Description|Cancel
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-after-X-Day.xml/.png
+QA-EVENTS-001-S14: PASS: new Every 1 Day rule exposes no count/date ending choice and creates no event
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-cleanup-current.xml/.png
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-cleanup-drawer.xml/.png
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S14: evidence QA-EVENTS-001-S14-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S14: cleanup PASS: Month January, no Course
+qa script exit=0

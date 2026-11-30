@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.LocalEventsTest" tests="196" failures="2" errors="0" skipped="0" time="269.271" timestamp="2026-11-29T13:55:07" hostname="localhost">
+  <properties>
+    <property name="device" value="events-001-f07-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="savedFiniteV3SeriesRetainsItsBoundAfterUpgrade" classname="app.local.calendar.LocalEventsTest" time="0.01" />
+  <testcase name="monthlyTargetAndInclusiveSpanSurviveReopenAndCancellation" classname="app.local.calendar.LocalEventsTest" time="0.0" />
+  <testcase name="recurrenceRuleSurvivesClosingAndReopeningPrivateStore" classname="app.local.calendar.LocalEventsTest" time="0.013" />
+  <testcase name="customEndSurvivesClosingAndReopening" classname="app.local.calendar.LocalEventsTest" time="0.001" />
+  <testcase name="existingV6DatabaseUpgradesWithoutLosingOverridesOrRevisions" classname="app.local.calendar.LocalEventsTest" time="0.028" />
+  <testcase name="cancellingOneOccurrenceSurvivesReopenAndWholeDeletionPreservesNeighbours" classname="app.local.calendar.LocalEventsTest" time="0.001" />
+  <testcase name="existingV4FiniteRuleAndCancellationUpgradeWithoutDataLoss" classname="app.local.calendar.LocalEventsTest" time="0.029" />
+  <testcase name="existingV1DataGetsItsPreviouslyDerivedEndWithoutLosingIdentity" classname="app.local.calendar.LocalEventsTest" time="0.001" />
+  <testcase name="futureScopedRuleSurvivesReopenWithPriorDailyPositionsUnchanged" classname="app.local.calendar.LocalEventsTest" time="0.027" />
+  <testcase name="refusingAResetDoesNotChangeSavedExceptionsAndConfirmationIsAtomic" classname="app.local.calendar.LocalEventsTest" time="0.001" />
+  <testcase name="oneOccurrenceEditSurvivesReopenWithoutChangingTheStoredSeries" classname="app.local.calendar.LocalEventsTest" time="0.027" />
+  <testcase name="existingV2RowsUpgradeWithoutChangingIdentityOrEnd" classname="app.local.calendar.LocalEventsTest" time="0.001" />
+  <testcase name="savedEventSurvivesClosingAndReopeningItsPrivateStore" classname="app.local.calendar.LocalEventsTest" time="0.027" />
+  <testcase name="existingV5FiniteRuleUpgradesToV6WithoutChangingItsSavedBound" classname="app.local.calendar.LocalEventsTest" time="0.001" />
+  <testcase name="foldElapsedDurationSurvivesReopenAndDisplaysTheLaterEndInstant" classname="app.local.calendar.LocalEventsTest" time="0.028" />
+  <testcase name="iconActionHasSharedAccessibleTargetAndInvokesCaller" classname="app.local.calendar.SharedIconButtonTest" time="1.483" />
+  <testcase name="CAL001S01_row1" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.982" />
+  <testcase name="CAL001S02_row1" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="1.808" />
+  <testcase name="CAL001S03_row1" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.632" />
+  <testcase name="CAL001S03_row2" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="1.007" />
+  <testcase name="CAL001S03_row3" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.58" />
+  <testcase name="CAL001S03_row4" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.481" />
+  <testcase name="CAL001S04_row1" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.376" />
+  <testcase name="CAL001S04_row2" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.404" />
+  <testcase name="CAL001S04_row3" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.434" />
+  <testcase name="CAL001S05_row1" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.377" />
+  <testcase name="CAL001S05_row2" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.354" />
+  <testcase name="CAL001S05_row3" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.479" />
+  <testcase name="CAL001S05_row4" classname="app.local.calendar.acceptance.CAL001F01AcceptanceTest" time="0.479" />
+  <testcase name="CAL001S06_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.631" />
+  <testcase name="CAL001S06_row2" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.505" />
+  <testcase name="CAL001S07_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.54" />
+  <testcase name="CAL001S07_row2" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.543" />
+  <testcase name="CAL001S08_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.555" />
+  <testcase name="CAL001S10_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.43" />
+  <testcase name="CAL001S10_row2" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.482" />
+  <testcase name="CAL001S17_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.377" />
+  <testcase name="CAL001S17_row2" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.377" />
+  <testcase name="CAL001S19_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.428" />
+  <testcase name="CAL001S20_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.379" />
+  <testcase name="CAL001S20_row2" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.377" />
+  <testcase name="CAL001S21_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.403" />
+  <testcase name="CAL001S22_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.706" />
+  <testcase name="CAL001S22_row2" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.755" />
+  <testcase name="CAL001S23_row1" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.479" />
+  <testcase name="CAL001S23_row2" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.452" />
+  <testcase name="CAL001S23_row3" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.48" />
+  <testcase name="CAL001S23_row4" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.403" />
+  <testcase name="CAL001S23_row5" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.453" />
+  <testcase name="CAL001S23_row6" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.429" />
+  <testcase name="CAL001S23_row7" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.428" />
+  <testcase name="CAL001S23_row8" classname="app.local.calendar.acceptance.CAL001F02AcceptanceTest" time="0.483" />
+  <testcase name="CAL001S11_row1" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.451" />
+  <testcase name="CAL001S11_row2" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.527" />
+  <testcase name="CAL001S11_row3" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.482" />
+  <testcase name="CAL001S11_row4" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.427" />
+  <testcase name="CAL001S12_row1" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.455" />
+  <testcase name="CAL001S12_row2" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.601" />
+  <testcase name="CAL001S12_row3" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.504" />
+  <testcase name="CAL001S14_row1" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.479" />
+  <testcase name="CAL001S15_row1" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.509" />
+  <testcase name="CAL001S15_row2" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.402" />
+  <testcase name="CAL001S16_row1" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.478" />
+  <testcase name="CAL001S16_row2" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.454" />
+  <testcase name="CAL001S18_row1" classname="app.local.calendar.acceptance.CAL001F03AcceptanceTest" time="0.478" />
+  <testcase name="EVENTS001S39_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="1.08" />
+  <testcase name="EVENTS001S41_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.404" />
+  <testcase name="EVENTS001S42_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="1.411" />
+  <testcase name="EVENTS001S43_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="1.007" />
+  <testcase name="EVENTS001S44_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="1.31" />
+  <testcase name="EVENTS001S44_row2" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="1.283" />
+  <testcase name="EVENTS001S44_row3" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="1.283" />
+  <testcase name="EVENTS001S45_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.983" />
+  <testcase name="EVENTS001S01_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.506" />
+  <testcase name="EVENTS001S01_row2" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.401" />
+  <testcase name="EVENTS001S01_row3" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.431" />
+  <testcase name="EVENTS001S01_row4" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.553" />
+  <testcase name="EVENTS001S01_row5" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.579" />
+  <testcase name="EVENTS001S02_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.855" />
+  <testcase name="EVENTS001S02_row2" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.933" />
+  <testcase name="EVENTS001S02_row3" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.878" />
+  <testcase name="EVENTS001S03_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="1.03" />
+  <testcase name="EVENTS001S04_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="1.008" />
+  <testcase name="EVENTS001S04_row2" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="1.082" />
+  <testcase name="EVENTS001S05_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.858" />
+  <testcase name="EVENTS001S05_row2" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.803" />
+  <testcase name="EVENTS001S05_row3" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.906" />
+  <testcase name="EVENTS001S06_row1" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.528" />
+  <testcase name="EVENTS001S06_row2" classname="app.local.calendar.acceptance.EVENTS001F01AcceptanceTest" time="0.605" />
+  <testcase name="EVENTS001S07_row1" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="1.714" />
+  <testcase name="EVENTS001S07_row2" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="1.913" />
+  <testcase name="EVENTS001S07_row3" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="1.809" />
+  <testcase name="EVENTS001S08_row1" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="1.338" />
+  <testcase name="EVENTS001S08_row2" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="1.437" />
+  <testcase name="EVENTS001S09_row1" classname="app.local.calendar.acceptance.EVENTS001F02AcceptanceTest" time="9.228" />
+  <testcase name="EVENTS001S10_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.642" />
+  <testcase name="EVENTS001S10_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="5.677" />
+  <testcase name="EVENTS001S10_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.243" />
+  <testcase name="EVENTS001S11_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.964" />
+  <testcase name="EVENTS001S11_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="4.703" />
+  <testcase name="EVENTS001S12_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="3.246" />
+  <testcase name="EVENTS001S13_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="3.623">
+    <failure>java.lang.AssertionError: EVENTS-001-S13: When the owner glides the inline controls to every 1 days
+at app.local.calendar.acceptance.EventSteps.runScenario(EventSteps.kt:344)
+at app.local.calendar.acceptance.EVENTS001F03AcceptanceTest.EVENTS001S13_row1(EVENTS001F03AcceptanceTest.kt:73)
+... 52 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 3000 ms
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+at app.local.calendar.acceptance.EventSteps.register$lambda$35(EventSteps.kt:525)
+at app.local.calendar.acceptance.EventSteps.$r8$lambda$LROPRXqBaAqCZjbXhnzHnXTB9Y0(Unknown Source:0)
+at app.local.calendar.acceptance.EventSteps$$ExternalSyntheticLambda78.invoke(D8$$SyntheticClass:0)
+at app.local.calendar.acceptance.EventSteps.runScenario(EventSteps.kt:343)
+... 54 more
+</failure>
+  </testcase>
+  <testcase name="EVENTS001S13_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.654" />
+  <testcase name="EVENTS001S13_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.511" />
+  <testcase name="EVENTS001S13_row4" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.709" />
+  <testcase name="EVENTS001S14_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="0.68">
+    <failure>java.lang.AssertionError: EVENTS-001-S14: Then no ending count or date control is offered in the editor
+at app.local.calendar.acceptance.EventSteps.runScenario(EventSteps.kt:344)
+at app.local.calendar.acceptance.EVENTS001F03AcceptanceTest.EVENTS001S14_row1(EVENTS001F03AcceptanceTest.kt:129)
+... 52 trimmed
+Caused by: java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [1])
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'event-repeat-interval')
+
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:263)
+at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:255)
+at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+at app.local.calendar.acceptance.EventSteps.register$lambda$40(EventSteps.kt:580)
+at app.local.calendar.acceptance.EventSteps.$r8$lambda$1hNuloHXBgy-URbj8Med6zfOXyU(Unknown Source:0)
+at app.local.calendar.acceptance.EventSteps$$ExternalSyntheticLambda84.invoke(D8$$SyntheticClass:0)
+at app.local.calendar.acceptance.EventSteps.runScenario(EventSteps.kt:343)
+... 54 more
+</failure>
+  </testcase>
+  <testcase name="EVENTS001S15_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.233" />
+  <testcase name="EVENTS001S49_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="3.015" />
+  <testcase name="EVENTS001S16_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.284" />
+  <testcase name="EVENTS001S16_row2" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.358" />
+  <testcase name="EVENTS001S16_row3" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.936" />
+  <testcase name="EVENTS001S16_row4" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.763" />
+  <testcase name="EVENTS001S16_row5" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.384" />
+  <testcase name="EVENTS001S17_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.435" />
+  <testcase name="EVENTS001S17_row2" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.735" />
+  <testcase name="EVENTS001S17_row3" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.36" />
+  <testcase name="EVENTS001S17_row4" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.412" />
+  <testcase name="EVENTS001S17_row5" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.404" />
+  <testcase name="EVENTS001S17_row6" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.358" />
+  <testcase name="EVENTS001S17_row7" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.384" />
+  <testcase name="EVENTS001S18_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.685" />
+  <testcase name="EVENTS001S19_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="1.411" />
+  <testcase name="EVENTS001S50_row1" classname="app.local.calendar.acceptance.EVENTS001F04AcceptanceTest" time="5.827" />
+  <testcase name="EVENTS001S20_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="2.343" />
+  <testcase name="EVENTS001S21_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="1.408" />
+  <testcase name="EVENTS001S21_row2" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="1.286" />
+  <testcase name="EVENTS001S22_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="2.767" />
+  <testcase name="EVENTS001S23_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.452" />
+  <testcase name="EVENTS001S23_row2" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.906" />
+  <testcase name="EVENTS001S24_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.854" />
+  <testcase name="EVENTS001S24_row2" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.958" />
+  <testcase name="EVENTS001S25_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="5.225" />
+  <testcase name="EVENTS001S25_row2" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.324" />
+  <testcase name="EVENTS001S26_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="2.838" />
+  <testcase name="EVENTS001S26_row2" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="2.487" />
+  <testcase name="EVENTS001S27_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.321" />
+  <testcase name="EVENTS001S40_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.148" />
+  <testcase name="EVENTS001S40_row2" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.247" />
+  <testcase name="EVENTS001S40_row3" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.142" />
+  <testcase name="EVENTS001S40_row4" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.777" />
+  <testcase name="EVENTS001S40_row5" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="4.336" />
+  <testcase name="EVENTS001S46_row1" classname="app.local.calendar.acceptance.EVENTS001F05AcceptanceTest" time="1.818" />
+  <testcase name="EVENTS001S28_row1" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="1.738" />
+  <testcase name="EVENTS001S28_row2" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="1.809" />
+  <testcase name="EVENTS001S29_row1" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="2.919" />
+  <testcase name="EVENTS001S29_row2" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="2.74" />
+  <testcase name="EVENTS001S30_row1" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="1.985" />
+  <testcase name="EVENTS001S30_row2" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="1.984" />
+  <testcase name="EVENTS001S31_row1" classname="app.local.calendar.acceptance.EVENTS001F06AcceptanceTest" time="1.984" />
+  <testcase name="EVENTS001S32_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.334" />
+  <testcase name="EVENTS001S32_row2" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.409" />
+  <testcase name="EVENTS001S32_row3" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.465" />
+  <testcase name="EVENTS001S33_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.484" />
+  <testcase name="EVENTS001S34_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.082" />
+  <testcase name="EVENTS001S34_row2" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.083" />
+  <testcase name="EVENTS001S35_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.836" />
+  <testcase name="EVENTS001S36_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.034" />
+  <testcase name="EVENTS001S37_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.358" />
+  <testcase name="EVENTS001S38_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.888" />
+  <testcase name="EVENTS001S38_row2" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.986" />
+  <testcase name="EVENTS001S38_row3" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.812" />
+  <testcase name="EVENTS001S38_row4" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.362" />
+  <testcase name="EVENTS001S38_row5" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.259" />
+  <testcase name="EVENTS001S38_row6" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.111" />
+  <testcase name="EVENTS001S38_row7" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.06" />
+  <testcase name="EVENTS001S38_row8" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="2.088" />
+  <testcase name="EVENTS001S38_row9" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.833" />
+  <testcase name="EVENTS001S47_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.384" />
+  <testcase name="EVENTS001S47_row2" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.438" />
+  <testcase name="EVENTS001S48_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.157" />
+  <testcase name="EVENTS001S51_row1" classname="app.local.calendar.acceptance.EVENTS001F07AcceptanceTest" time="1.76" />
+  <testcase name="lateHourRollsTheProposedEndToTheNextDay" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="0.679" />
+  <testcase name="editorHasProtonStyleSectionOrderAndTopActions" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="0.502" />
+  <testcase name="repeatNumberAndUnitGlideInlineWithoutPopupOrKeyboard" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="0.606" />
+  <testcase name="startHourHasA24HourDialAndKeepsTheOneHourEnd" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="0.981" />
+  <testcase name="calendarUsesProtonCoreResourcesForItsRenderedBackground" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="0.403" />
+  <testcase name="startDateIsReadableAndDirectTouchOpensTheRealDatePicker" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="0.78" />
+  <testcase name="tappingEachInlineSelectorOpensAStableScrollableChoicePopup" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="2.286" />
+  <testcase name="popupSwipeSelectsTheCenteredValueWithoutAnotherTap" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="0.76" />
+  <testcase name="dial24MeansMidnightAndMinutesRemainEditable" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="1.007" />
+  <testcase name="monthlyChoicesAreFreeAndNewSeriesHaveNoEndingPicker" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="1.082" />
+  <testcase name="createActionUsesA24dpProtonIconInA48dpTouchTarget" classname="app.local.calendar.acceptance.EventEditorLayoutTest" time="0.328" />
+  <testcase name="dateNumberNavigatesAcrossMonthAfterRecurringEventIsDisplayed" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.579" />
+  <testcase name="changingDisplayZoneMovesTimedDayButKeepsAllDayAndTheEditingOrigin" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.68" />
+  <testcase name="crowdedWeekAllDayHeaderScrollsToEveryEventWithoutHidingTheHourGrid" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.554" />
+  <testcase name="weekAllDayEventsSpanOnlyTheirOccupiedDateColumnsAndOpenAtFarEnd" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.556" />
+  <testcase name="movingTheStartOfAOneHourSavedEventMovesItsEndAndKeepsItsIdentity" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="1.462" />
+  <testcase name="editingOneRecurringPositionMovesOnlyThatNominalOccurrence" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="1.434" />
+  <testcase name="detailsActionsAreAccessibleIconsAboveTheEventInformation" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.654" />
+  <testcase name="cancellingAStructuralResetWarningLeavesRecurringExceptionsUntouched" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.754" />
+  <testcase name="anOpenDetailsSheetUpdatesWhenThePhoneZoneChanges" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.478" />
+  <testcase name="detailsShowDateThenTimeThenRecurrenceInOneAlignedSection" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.504" />
+  <testcase name="simultaneousTimedEventsOccupySeparateColoredHourBlocks" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.377" />
+  <testcase name="futureScopedDailyToWeeklyEditKeepsEarlierDaysAndContinues" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.654" />
+  <testcase name="multidayEventUsesOneColoredBarAcrossDatesAndOpensFromItsFarEnd" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.378" />
+  <testcase name="convertingASavedAllDayEventToTimedProposesOneHourAndKeepsItsId" classname="app.local.calendar.acceptance.RecurringMonthNavigationTest" time="0.581" />
+</testsuite>

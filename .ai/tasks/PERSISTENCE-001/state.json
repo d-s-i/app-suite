@@ -1,12 +1,12 @@
 {
   "id": "PERSISTENCE-001",
   "title": "Preserve events and reminder settings in app-private local storage",
-  "status": "ready_for_specification",
-  "current_role": "specifier",
+  "status": "approved",
+  "current_role": "coder",
   "current_feature": null,
   "roles": {
     "init-task": "completed",
-    "specifier": "not_run",
+    "specifier": "completed",
     "coder": "not_run",
     "cleaner": "not_run",
     "architect": "not_run",
@@ -14,17 +14,73 @@
     "qa": "not_run"
   },
   "checks": {
-    "gherkin": "not_run",
+    "gherkin": "passed",
     "crap": "not_run",
     "dry": "not_run",
     "mutation": "not_run",
     "qa": "not_run"
   },
-  "open_questions": [
-    "Should backup/export be added, or remain outside this task?",
-    "What platform backup policy is consistent with the owner's fully local privacy requirement?",
-    "What should the user see after a failed write, unreadable data, or an unsupported data version?"
-  ],
-  "features": {},
-  "updated_at": "2026-11-23T23:36:18.416Z"
+  "open_questions": [],
+  "features": {
+    "PERSISTENCE-001-F01": {
+      "status": "not_started",
+      "path": "features/local-data.feature",
+      "expanded_cases": 5,
+      "qa": "qa/procedure.md"
+    },
+    "PERSISTENCE-001-F02": {
+      "status": "not_started",
+      "path": "features/manual-transfer.feature",
+      "expanded_cases": 5,
+      "qa": "qa/procedure.md"
+    },
+    "PERSISTENCE-001-F03": {
+      "status": "not_started",
+      "path": "features/failure-safety.feature",
+      "expanded_cases": 4,
+      "qa": "qa/procedure.md"
+    }
+  },
+  "updated_at": "2026-11-25T18:08:06.829Z",
+  "confirmed_transfer": {
+    "mode": "manual_local_import_export",
+    "transport": "explicit user choice, no automatic sync or cloud implied",
+    "file_format": "not_defined",
+    "import_conflict_policy": "replace existing data only after full validation, pre-import recovery copy and explicit confirmation; no merge",
+    "import_policy": "validate entire file before changing current data; explicit warning and confirmation; replace rather than merge; preserve pre-import recovery copy; no silent overwrite",
+    "import_approved": true,
+    "synchronization": "out_of_scope; no Syncthing integration or automatic transfer"
+  },
+  "confirmed_failed_write": {
+    "save_and_delete": "do not commit partial changes; existing saved data unchanged; show error; retain attempted modification for retry",
+    "back_or_cancel_unsaved": "warn before discarding unsaved attempted change; keep it for retry if user stays"
+  },
+  "confirmed_platform_backup": {
+    "cloud": "disabled",
+    "device_transfer": "disabled",
+    "owner_confirmed": true
+  },
+  "confirmed_unreadable_data": {
+    "user_visible": "notify error only",
+    "recovery_UI": "not_requested",
+    "automatic_reset": "not_approved",
+    "automatic_restore": "not_approved"
+  },
+  "gherkin_validation": {
+    "status": "passed",
+    "parser": "parse-gherkin",
+    "dry_checker": "check-gherkin-dry",
+    "dry_review": "completed_with_intentional_findings",
+    "advisory_findings": 17,
+    "report": "checks/specifier.md",
+    "consistency_report": "checks/specification-consistency.json",
+    "scenario_definitions": 13,
+    "expanded_cases": 14
+  },
+  "specification_approval": {
+    "status": "approved",
+    "scope": "Durable app-private data, manual validated replacement, disabled platform backup, failures and unreadable data; no storage technology chosen",
+    "by": "owner",
+    "feedback": "je valide"
+  }
 }

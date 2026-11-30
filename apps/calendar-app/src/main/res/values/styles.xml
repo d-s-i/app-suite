@@ -1,11 +1,7 @@
-<resources>
-    <style name="BaseAppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:fontFamily">sans</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:statusBarColor">#FFFFFF</item>
-        <item name="android:navigationBarColor">#242336</item>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="BaseAppTheme" parent="ProtonTheme.Calendar">
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:colorAccent">#6D4AFF</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
     </style>
     <style name="AppTheme" parent="BaseAppTheme" />
 </resources>

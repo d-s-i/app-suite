@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" tests="13" failures="1" errors="0" skipped="0" time="38.332" timestamp="2026-11-29T13:56:30" hostname="localhost">
+  <properties>
+    <property name="device" value="events-001-f07-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="EVENTS001S10_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="5.558" />
+  <testcase name="EVENTS001S10_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="6.066" />
+  <testcase name="EVENTS001S10_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.265" />
+  <testcase name="EVENTS001S11_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.039" />
+  <testcase name="EVENTS001S11_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="4.757" />
+  <testcase name="EVENTS001S12_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="3.368" />
+  <testcase name="EVENTS001S13_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.016" />
+  <testcase name="EVENTS001S13_row2" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.589" />
+  <testcase name="EVENTS001S13_row3" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="3.757">
+    <failure>java.lang.AssertionError: EVENTS-001-S13: When the owner glides the inline controls to every 1 weeks
+at app.local.calendar.acceptance.EventSteps.runScenario(EventSteps.kt:344)
+at app.local.calendar.acceptance.EVENTS001F03AcceptanceTest.EVENTS001S13_row3(EVENTS001F03AcceptanceTest.kt:101)
+... 52 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 3000 ms
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+at app.local.calendar.acceptance.EventSteps.register$lambda$35(EventSteps.kt:525)
+at app.local.calendar.acceptance.EventSteps.$r8$lambda$LROPRXqBaAqCZjbXhnzHnXTB9Y0(Unknown Source:0)
+at app.local.calendar.acceptance.EventSteps$$ExternalSyntheticLambda78.invoke(D8$$SyntheticClass:0)
+at app.local.calendar.acceptance.EventSteps.runScenario(EventSteps.kt:343)
+... 54 more
+</failure>
+  </testcase>
+  <testcase name="EVENTS001S13_row4" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.486" />
+  <testcase name="EVENTS001S14_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="0.781" />
+  <testcase name="EVENTS001S15_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="1.16" />
+  <testcase name="EVENTS001S49_row1" classname="app.local.calendar.acceptance.EVENTS001F03AcceptanceTest" time="2.865" />
+</testsuite>

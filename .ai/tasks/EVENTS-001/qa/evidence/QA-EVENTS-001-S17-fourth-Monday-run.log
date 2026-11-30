@@ -1,0 +1,57 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S17-fourth-Monday: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-initial-Month.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-lower-month-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-new-editor.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-all-day-enabled.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-repeat-activated.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-unit-popup.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-monthly-controls.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-pattern-popup.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-weekday-controls.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-pattern-inline-glide.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-pattern-restore-popup.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-pattern-inline-restored.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ordinal-inline-glide.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ordinal-restore-popup.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ordinal-inline-restored.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-weekday-inline-glide.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-weekday-restore-popup.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-weekday-inline-restored.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ordinal-initial-popup.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ordinal-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ordinal-cancelled.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ordinal-reopened.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ordinal-to-Fourth-0.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ordinal-selected-Fourth.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-weekday-initial-popup.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-weekday-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-weekday-cancelled.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-weekday-reopened.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-weekday-selected-Monday.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-typed-Course.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-ready-to-save.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-returned-originating-Month.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-observation-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-observation-2027-04-page-0.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: observed bounded Month starts 2027-02-22,2027-03-22,2027-04-26
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-details-month-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-details-month-2027-02-page-1.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-details-2027-02-22.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-returned-Month-2027-02-22.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-details-month-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-details-2027-03-22.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-returned-Month-2027-03-22.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-details-month-2027-04-page-0.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-details-2027-04-26.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: PASS: every 1 months, Fourth Monday, exact starts and saved rule
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-cleanup-current.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-cleanup-confirm.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-drawer-Month.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-selected-Month.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-cleanup-origin-2027-01-page-0.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-cleanup-origin-2027-01-page-1.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: evidence QA-EVENTS-001-S17-fourth-Monday-cleanup-origin-2027-01-page-2.xml/.png
+QA-EVENTS-001-S17-fourth-Monday: cleanup PASS: Entire series deleted and Month January restored

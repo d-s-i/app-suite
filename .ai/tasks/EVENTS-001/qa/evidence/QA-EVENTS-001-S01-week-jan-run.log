@@ -1,0 +1,36 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s01.mjs week-jan
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S01 [week-jan]: preflight PASS; row view=Week, view_date=Wednesday, January 20, 2027, expected_date=Wednesday, 20 January
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-before.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-selected-day.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-drawer-week.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-selected-week.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-editor.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-start-date-picker.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-end-date-picker.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-after-X.xml/.png
+QA-EVENTS-001-S01 [week-jan]: PASS: Week, contextual Wednesday, 20 January, empty timed 08:00–09:00/no repeat, both date pickers, X
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-cleanup-view.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-drawer-month.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-selected-month.xml/.png
+QA-EVENTS-001-S01 [week-jan]: cleanup PASS: Month January, no saved event
+qa script exit=0
+
+RECHECK: script now asserts every visible Monday–Sunday header before and after X
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s01.mjs week-jan
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S01 [week-jan]: preflight PASS; row view=Week, view_date=Wednesday, January 20, 2027, expected_date=Wednesday, 20 January
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-before.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-selected-day.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-drawer-week.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-selected-week.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-editor.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-start-date-picker.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-end-date-picker.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-after-X.xml/.png
+QA-EVENTS-001-S01 [week-jan]: PASS: Week, contextual Wednesday, 20 January, empty timed 08:00–09:00/no repeat, both date pickers, X
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-cleanup-view.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-drawer-month.xml/.png
+QA-EVENTS-001-S01 [week-jan]: evidence QA-EVENTS-001-S01-week-jan-selected-month.xml/.png
+QA-EVENTS-001-S01 [week-jan]: cleanup PASS: Month January, no saved event
+qa script exit=0

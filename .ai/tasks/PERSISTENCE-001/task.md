@@ -1,51 +1,24 @@
 # PERSISTENCE-001 — Preserve events and reminder settings in app-private local storage
 
-## Original request
+## Original request and purpose
 
-"create these 4 tasks CAL-001 EVENTS-001 REMINDERS-001 PERSISTENCE-001" — PERSISTENCE-001 represents the previously discussed local data capability.
+Owner initially requested `CAL-001 EVENTS-001 REMINDERS-001 PERSISTENCE-001`, then asked to specify PERSISTENCE-001 before implementing EVENTS. Ensure personal calendar data is saved locally and remains available after normal app/device restarts and compatible APK updates, without account, shared Android calendar or synchronization.
 
-## Objective and affected user
+## Owner decisions
 
-Keep the owner's calendar data available offline and retain it across app restarts, device restarts, and compatible APK updates.
+- Manual local export/import, not Syncthing integration or automatic sync. The user chooses a file/location and when to export or import.
+- Android platform cloud backup and direct device-to-device transfer both remain disabled, matching the currently observed Calendar configuration.
+- Complete import validation, explicit replacement warning and confirmation, and an accessible pre-import recovery copy. Import replaces rather than merges existing data; invalid imports never partially change it.
+- Failed save/delete: keep existing saved data unchanged, show an error, retain attempted edit for retry. System Back from an unsaved failed edit warns before abandoning it.
+- Unreadable local data: notify an error, without automatic reset or special recovery UI; do not silently overwrite data. Prior valid exports may be imported through the ordinary user-facing flow if available, but cannot recover newer changes.
+- Fully local app-private storage; no Google Calendar, Calendar Provider, Play services or network dependency. Private signing identity/keys and existing app data must not be reset to bypass a failure.
 
-## Verified context and confirmed constraints
+## Structure and scope
 
-- No application implementation or build/test configuration exists at initialization; AGENTS.md records product decisions.
-- Kotlin + Jetpack Compose; Pixel 9 Pro with Android 17 as reported by the owner.
-- Fully local app-private event storage. Do not use Android Calendar Provider, Google Calendar integration, synchronization, or Google Play services.
-- Persist one-time/recurring event definitions and multiple reminder settings, with semantics owned by EVENTS-001 and REMINDERS-001.
-- Prioritize privacy, offline operation, minimalism, free use, and APK installation.
-- Storage technology and dependencies are not selected.
-- Obtain approval before implementation or adding dependencies; no agent commits or pushes.
+The actual monorepo root is `app-suite`; Calendar is `:calendar` at `apps/calendar-app/`. `shared/design/` is presentation-only: no app data belongs there. Task artifacts stay under this root `.ai/tasks/PERSISTENCE-001/` (no app-local copy). `specification.md` defines the exact contract, explicit assumptions and traceability; three feature files and `qa/procedure.md` contain the 13 scenarios / 14 expanded cases and public-interface procedures; `checks/specifier.md` records actual parsing and consistency checks.
 
-## Proposed scope
+F01 covers durable data, F02 manual export/import, F03 failure safety. EVENTS-001 owns event semantics and UI, REMINDERS-001 owns reminder controls and delivery; S13 cannot pass until those controls exist. PERSISTENCE-001 owns durable storage/compatible upgrades, import/export, storage errors and recovery policy. No storage technology, file extension, library, CI or sync scheme is chosen here. No data recovery after uninstall/device loss without an earlier export is promised.
 
-- Store and retrieve events, recurrence definitions, and reminder settings within the app's private data.
-- Support durable creation, update, and deletion for the other capabilities.
-- Preserve data through normal process/device restarts and compatible app updates.
-- Define visible failure behavior for unsuccessful storage operations and a policy for data-format changes during specification.
+## Review gate
 
-## Proposed out of scope
-
-Android shared calendar storage, cloud/network synchronization, event UI, notification delivery, and backup/export unless separately approved. Do not promise recovery after uninstall or clearing app data.
-
-## Assumptions
-
-- This is a capability-sized task; the specifier may split it into sequential features within this directory.
-- Data preservation across APK updates depends on compatible installation identity/signing; this task does not authorize managing release keys.
-
-## Unresolved questions for specification
-
-- Should backup/export be added, or remain outside this task?
-- What platform backup policy is consistent with the owner's fully local privacy requirement?
-- What should the user see after a failed write, unreadable data, or an unsupported data version?
-
-## Architecture question
-
-Which app-private storage technology provides the agreed durability with minimal dependencies? No database or library is chosen here.
-
-These details remain undefined; they do not prevent beginning specification. Seek owner decisions before finalizing their behavior.
-
-## Relationships and next role
-
-EVENTS-001 owns event semantics; REMINDERS-001 owns reminder semantics; CAL-001 displays the resulting data. Suggested next role: specifier, to define sequential features, acceptance criteria, Gherkin, and QA procedure. No acceptance criteria or architecture is finalized here.
+No acceptance-critical product question remains. Owner approved the complete written specification with « je valide » after reviewing the 13-scenario summary. Implementation is the next role; any new external dependency still requires separate approval. Existing Gradle wrapper, parser, test infrastructure and task/scenario IDs must be reused. No production behavior or executable QA scripts were changed during this specifier phase. Never commit/push.

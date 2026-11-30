@@ -1,0 +1,20 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S25-recovery: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-pending-June4-delete.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-scope-cancelled.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-back-from-details.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-drawer-Month.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-selected-Month.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-cleanup-Course-details.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-cleanup-confirm.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-drawer-Month.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-selected-Month.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-cleanup-origin-2027-01-page-0-attempt-0.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-cleanup-origin-2027-01-page-1-attempt-0.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-cleanup-origin-2027-01-page-2-attempt-0.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-cleanup-origin-2027-01-page-3-attempt-0.xml/.png
+QA-EVENTS-001-S25-recovery: evidence QA-EVENTS-001-S25-recovery-cleanup-origin-2027-01-page-4-attempt-0.xml/.png
+F05 cleanup PASS: original series and exceptions removed publicly; Month January restored
+S25 RECOVERY CLEANUP PASS: interrupted synthetic series deleted via GUI

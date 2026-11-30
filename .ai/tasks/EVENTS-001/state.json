@@ -2,28 +2,28 @@
   "id": "EVENTS-001",
   "title": "Create, edit, and delete one-time and recurring events",
   "status": "ready_for_review",
-  "current_role": "specifier",
+  "current_role": "qa",
   "current_feature": null,
   "roles": {
     "init-task": "completed",
     "specifier": "completed",
-    "coder": "blocked",
-    "cleaner": "not_run",
-    "architect": "not_run",
-    "hardener": "not_run",
-    "qa": "not_run"
+    "coder": "completed",
+    "cleaner": "completed",
+    "architect": "completed",
+    "hardener": "completed",
+    "qa": "completed"
   },
   "checks": {
-    "gherkin": "passed",
-    "crap": "not_run",
-    "dry": "not_run",
-    "mutation": "not_run",
-    "qa": "not_run"
+    "gherkin": "passed_active_F01_F02_F03_F04_F05_F06_F07_22_of_22; full_196_of_196",
+    "crap": "fresh_complete_full_scope_exit_0_341_functions_max_6_zero_violations_zero_unknown_JVM_only",
+    "dry": "fresh_exit_0_three_intentional_versioned_SQLite_migration_pairs",
+    "mutation": "targeted_canonical_complete_59_selected_58_killed_1_equivalent; full_TimedEventLayout_28; other_files_line_limited; SQLite_64_uncovered_JVM; not_a_whole_app_score",
+    "qa": "PASS_full_approved_public_GUI_AOSP_API35_51_of_51_IDs_106_of_106_cases; 196_of_196_final_Android_acceptance; JVM_139_generator_11; debug_release_lint_and_local_release_artifact_3_of_3_pass; CRAP_JVM_only_exit_0_341_max_6; DRY_exit_0_three_intentional_migration_pairs; seven_Gherkin_parser_and_advisory_DRY_pass; test_AVD_settings_restored_and_stopped; owner_android_dev_restored_Calendar_topResumed_no_reinstall; GrapheneOS_owner_release_feedback_licensing_publication_separate; qa/report.md_qa/result.json"
   },
   "open_questions": [],
   "features": {
     "EVENTS-001-F01": {
-      "status": "not_started",
+      "status": "completed",
       "path": "features/creation.feature",
       "scenario_ids": [
         "EVENTS-001-S39",
@@ -32,13 +32,31 @@
         "EVENTS-001-S03",
         "EVENTS-001-S04",
         "EVENTS-001-S05",
-        "EVENTS-001-S06"
+        "EVENTS-001-S06",
+        "EVENTS-001-S41",
+        "EVENTS-001-S42",
+        "EVENTS-001-S43",
+        "EVENTS-001-S44",
+        "EVENTS-001-S45"
       ],
       "qa": "qa/procedure.md",
-      "expanded_cases": 16
+      "expanded_cases": 24,
+      "development_acceptance": {
+        "status": "passed",
+        "cases": 24,
+        "report": "checks/coder-f01-end-range-tests.xml",
+        "contract": "revised editable-end contract; previous 16-case report historical"
+      },
+      "public_gui_qa": {
+        "status": "passed_dedicated_offline_AOSP_API35_only",
+        "cases": 24,
+        "report": "qa/progress.md",
+        "evidence": "qa/evidence/QA-EVENTS-001-S*-run.log",
+        "external_grapheneos": "not_run"
+      }
     },
     "EVENTS-001-F02": {
-      "status": "not_started",
+      "status": "completed",
       "path": "features/calendar-display.feature",
       "scenario_ids": [
         "EVENTS-001-S07",
@@ -46,10 +64,24 @@
         "EVENTS-001-S09"
       ],
       "qa": "qa/procedure.md",
-      "expanded_cases": 6
+      "expanded_cases": 6,
+      "development_acceptance": {
+        "status": "passed",
+        "cases": 6,
+        "report": "checks/coder-f02-proton-rendering-tests.xml",
+        "presentation_regression": "checks/coder-f02-proton-week-all-day-tests.xml"
+      },
+      "public_gui_qa": {
+        "status": "passed_dedicated_offline_AOSP_API35_only",
+        "cases": 6,
+        "supplemental_week_multiday": "qa/evidence/QA-EVENTS-001-S07-Week-span-run.log",
+        "report": "qa/progress.md",
+        "evidence": "qa/evidence/QA-EVENTS-001-S0[789]*-run.log",
+        "external_grapheneos": "not_run"
+      }
     },
     "EVENTS-001-F03": {
-      "status": "not_started",
+      "status": "completed",
       "path": "features/recurrence-days-weeks.feature",
       "scenario_ids": [
         "EVENTS-001-S10",
@@ -57,25 +89,51 @@
         "EVENTS-001-S12",
         "EVENTS-001-S13",
         "EVENTS-001-S14",
-        "EVENTS-001-S15"
+        "EVENTS-001-S15",
+        "EVENTS-001-S49"
       ],
       "qa": "qa/procedure.md",
-      "expanded_cases": 15
+      "expanded_cases": 13,
+      "development_acceptance": {
+        "status": "passed",
+        "cases": 13,
+        "report": "checks/coder-f03-unbounded-tests.xml",
+        "contract": "owner-revised new series without ending controls; earlier 16-case report historical"
+      },
+      "public_gui_qa": {
+        "status": "passed_dedicated_offline_AOSP_API35_only",
+        "cases": 13,
+        "report": "qa/progress.md",
+        "evidence": "qa/evidence/QA-EVENTS-001-S{10,11,12,13,14,15,49}*-run.log",
+        "external_grapheneos": "not_run"
+      }
     },
     "EVENTS-001-F04": {
-      "status": "not_started",
+      "status": "completed",
       "path": "features/recurrence-months.feature",
       "scenario_ids": [
         "EVENTS-001-S16",
         "EVENTS-001-S17",
         "EVENTS-001-S18",
-        "EVENTS-001-S19"
+        "EVENTS-001-S19",
+        "EVENTS-001-S50"
       ],
       "qa": "qa/procedure.md",
-      "expanded_cases": 14
+      "expanded_cases": 15,
+      "specification_revision": {
+        "status": "approved",
+        "owner_approval": "approved_via_coder_invocation",
+        "report": "checks/specifier-f04-unbounded.md"
+      },
+      "development_acceptance": {
+        "status": "passed",
+        "cases": 15,
+        "report": "checks/coder-f04-android-tests.xml",
+        "contract": "owner-approved unbounded monthly recurrence; 15 generated cases"
+      }
     },
     "EVENTS-001-F05": {
-      "status": "not_started",
+      "status": "completed",
       "path": "features/editing.feature",
       "scenario_ids": [
         "EVENTS-001-S20",
@@ -86,13 +144,25 @@
         "EVENTS-001-S25",
         "EVENTS-001-S26",
         "EVENTS-001-S27",
-        "EVENTS-001-S40"
+        "EVENTS-001-S40",
+        "EVENTS-001-S46"
       ],
       "qa": "qa/procedure.md",
-      "expanded_cases": 16
+      "expanded_cases": 19,
+      "specification_revision": {
+        "status": "approved",
+        "owner_approval": "approved_via_coder_invocation",
+        "report": "checks/specifier-f05-unbounded.md"
+      },
+      "development_acceptance": {
+        "status": "passed",
+        "cases": 19,
+        "report": "checks/coder-f05-filtered-tests.xml",
+        "full_regression": "checks/coder-f05-full-tests.xml"
+      }
     },
     "EVENTS-001-F06": {
-      "status": "not_started",
+      "status": "completed",
       "path": "features/deletion.feature",
       "scenario_ids": [
         "EVENTS-001-S28",
@@ -101,10 +171,16 @@
         "EVENTS-001-S31"
       ],
       "qa": "qa/procedure.md",
-      "expanded_cases": 10
+      "expanded_cases": 7,
+      "development_acceptance": {
+        "status": "passed",
+        "cases": 7,
+        "report": "checks/coder-f06-revised-tests.xml",
+        "contract": "owner-approved one-occurrence/whole-series deletion; earlier ten-case future-scope report historical"
+      }
     },
     "EVENTS-001-F07": {
-      "status": "not_started",
+      "status": "completed",
       "path": "features/time-zones-and-boundaries.feature",
       "scenario_ids": [
         "EVENTS-001-S32",
@@ -113,13 +189,27 @@
         "EVENTS-001-S35",
         "EVENTS-001-S36",
         "EVENTS-001-S37",
-        "EVENTS-001-S38"
+        "EVENTS-001-S38",
+        "EVENTS-001-S47",
+        "EVENTS-001-S48",
+        "EVENTS-001-S51"
       ],
       "qa": "qa/procedure.md",
-      "expanded_cases": 18
+      "expanded_cases": 22,
+      "specification_revision": {
+        "status": "approved",
+        "owner_approval": "approved_explicitly_by_owner",
+        "report": "checks/specifier-f07-unbounded.md"
+      },
+      "development_acceptance": {
+        "status": "passed",
+        "cases": 22,
+        "report": "checks/coder-f07-focused-tests.xml",
+        "full_regression": "checks/coder-f07-full-tests.xml"
+      }
     }
   },
-  "updated_at": "2026-11-25T02:00:11.057Z",
+  "updated_at": "2026-11-30T15:57:14Z",
   "confirmed_time_zone_policy": {
     "origin": "phone zone at creation, retained by timed event",
     "recurrence": "same local clock time in origin zone across normal DST changes",
@@ -129,19 +219,21 @@
       "gap": "shift by actual gap duration; requested recurrence clock unchanged on normal dates",
       "overlap": "earlier instant, one start",
       "editing": "original event zone shown",
-      "automatic_duration": "60 elapsed minutes"
+      "automatic_duration": "default 60 elapsed minutes, editable",
+      "chosen_end": "gap shift; first overlapping occurrence strictly after resolved start, otherwise reject"
     }
   },
   "confirmed_event_fields": {
     "title": "required",
     "description": "optional",
     "mode": "all_day_or_timed",
-    "timed_semantics": "date and local start time with automatic 1-hour duration",
-    "duration": "automatic_60_minutes; no user duration/end-time control",
+    "timed_semantics": "explicit start and editable end; default end start +60 elapsed minutes",
+    "duration": "default_60_minutes; chosen end may be changed to a positive elapsed interval",
     "timed_default_duration_minutes": 60,
-    "duration_editable": false,
-    "multi_day_entry": false,
-    "automatic_midnight_crossing": true
+    "duration_editable": true,
+    "multi_day_entry": true,
+    "automatic_midnight_crossing": true,
+    "all_day": "inclusive start and end date; end may equal start"
   },
   "confirmed_recurrence": {
     "units": [
@@ -154,13 +246,16 @@
       "ordinal_weekday_in_month"
     ],
     "endings": [
-      "never",
-      "inclusive_end_date",
-      "after_N_occurrences_including_first"
+      "new_series_unbounded",
+      "legacy_until_and_count_preserved_on_read"
     ],
-    "edit_delete_scopes": [
+    "edit_scopes": [
       "one_occurrence",
       "this_and_future",
+      "whole_series"
+    ],
+    "delete_scopes": [
+      "one_occurrence",
       "whole_series"
     ],
     "monthly_selection": "free",
@@ -172,7 +267,8 @@
       "rule_target": "unchanged for later months"
     },
     "first_occurrence": "first matching occurrence on or after chosen lower-bound date",
-    "monthly_interval_anchor": "first matching occurrence month"
+    "monthly_interval_anchor": "first matching occurrence month",
+    "custom_end_propagation": "timed recurrence keeps selected initial elapsed duration across DST; all-day recurrence keeps inclusive count of calendar dates"
   },
   "confirmed_creation": {
     "entry": "plus_control_only",
@@ -180,17 +276,15 @@
     "month_date_tap": "retains existing Day navigation",
     "form_defaults": {
       "recurrence": "one_time",
-      "mode": "all_day",
+      "mode": "timed",
       "title": "empty",
       "description": "empty",
-      "timed_time": "explicit_choice",
+      "timed_time": "08:00_initial_start_09:00_initial_end",
       "date": "Day displayed date; Month/Week today in displayed period, otherwise first date of that month/week"
     },
     "save_cancel_navigation": "Save returns to originating view on saved occurrence; cancel/back discards uncommitted changes and restores original period"
   },
-  "coder_blockers": [
-    "Complete written EVENTS specification is ready_for_review and requires explicit owner approval before implementation."
-  ],
+  "coder_blockers": [],
   "proposed_remaining_decisions": {
     "status": "all_approved",
     "document": "remaining-decisions.md",
@@ -214,20 +308,203 @@
     "status": "passed",
     "parser": "parse-gherkin",
     "dry_checker": "check-gherkin-dry",
-    "dry_review": "completed_with_intentional_advisory_findings",
-    "advisory_findings": 93,
-    "report": "checks/specifier.md",
+    "dry_review": "completed_with_intentional_advisory_findings; old report historical",
+    "advisory_findings": 140,
+    "report": "checks/specifier-end-revision.md",
     "consistency_report": "checks/specification-consistency.json",
     "feature_count": 7,
-    "scenario_definitions": 40,
-    "expanded_cases": 95
+    "scenario_definitions": 51,
+    "expanded_cases": 112
   },
   "specification_approval": {
-    "status": "pending_owner_review",
-    "decisions": "D1-D4 approved; complete written criteria/features/QA now await explicit approval before coding"
+    "status": "approved_for_implementation",
+    "previous": {
+      "status": "approved",
+      "by": "owner",
+      "feedback": "oui je valide",
+      "scope": "EVENTS-001 complete written specification; implement one feature at a time in app-suite"
+    },
+    "scope": "Revised F01/F05/F07 end-range and recurrence semantics; 51 scenarios/112 cases; no coding until explicit owner approval",
+    "feedback": "Owner invoked /coder EVENTS-001 after the revised specifier report; implement one feature at a time",
+    "revision": "editable timed/all-day end ranges"
   },
   "implementation_notes": [
     "Reuse parse-gherkin and extend the existing CAL-only generator/Gradle/runtime adapter; do not create a parallel parser/runner.",
     "Coordinate app-private durable storage with PERSISTENCE-001; no storage technology or in-memory-only product decision is made by this specification."
-  ]
+  ],
+  "coder_progress": {
+    "completed_features": [
+      "EVENTS-001-F01",
+      "EVENTS-001-F02",
+      "EVENTS-001-F03",
+      "EVENTS-001-F04",
+      "EVENTS-001-F05",
+      "EVENTS-001-F06",
+      "EVENTS-001-F07"
+    ],
+    "pending_features": [],
+    "unit_tests": "passed_73",
+    "generator_tests": "passed_11",
+    "android_tests": "passed_196_total_including_F07_22",
+    "release": "built_local_artifact_tests_passed_not_published",
+    "persistence_contract": "v1-v6-to-v7 migration, saved timed elapsed duration, nominal overrides, scoped future revisions, cancellations and legacy finite bounds verified in development; full PERSISTENCE-001 still not complete",
+    "report": "checks/coder-f07.md",
+    "owner_avd": "android-dev",
+    "install": "passed_in_place_explicit_final_v7_row_counts_unchanged",
+    "launch": "passed_calendar_open"
+  },
+  "owner_revision": {
+    "status": "specification_revised_ready_for_review",
+    "decision": "Editable event end date/time, including timed events spanning several days; supersedes fixed noneditable end and no manual multi-day input",
+    "ui": "plus to right of Today; Proton-inspired all-day switch and date selectors; X to abandon",
+    "historical_f01_result": "checks/coder-f01.md",
+    "reminders": "REMINDERS-001 separately pending",
+    "timed_default": "start +1h unless end edited",
+    "all_day": "inclusive end; reject end before start",
+    "timed_invalid": "end instant must be strictly later; reject otherwise",
+    "dst_chosen_end": "shift gaps; choose first overlapping end instant after resolved start; reject if none",
+    "specification": "checks/specifier-end-revision.md",
+    "recurring_end": "timed same elapsed duration; all-day same inclusive date count, approved by owner"
+  },
+  "revision_validation": {
+    "status": "passed_static",
+    "parser": "passed_7_features",
+    "dry_checker": "run_and_reviewed",
+    "scenario_definitions": 51,
+    "expanded_cases": 112,
+    "advisory_findings": 140,
+    "report": "checks/specifier-end-revision.md"
+  },
+  "editor_ui_refinement": {
+    "status": "completed",
+    "scope": "F01 creation/editing form presentation only; independently authored Compose; no Proton assets",
+    "development_tests": "passed_77_total",
+    "unit_tests": "passed_26",
+    "generator_tests": "passed_5",
+    "report": "checks/coder-f01-editor-layout.md",
+    "test_evidence": "checks/coder-f01-editor-layout-tests.xml",
+    "owner_avd": "android-dev",
+    "install": "passed_in_place",
+    "launch": "passed",
+    "external_qa": "not_run"
+  },
+  "ui_refinement": {
+    "status": "completed",
+    "scope": "All bounded Repeat controls keep inline swipe; popup scrolling centers a pending choice until Select while tapping a popup row applies that value to the draft immediately and closes; Cancel discards pending scroll, event Save still persists",
+    "report": "checks/coder-repeat-popup-direct-tap.md",
+    "development_tests": "passed_135_total",
+    "unit_tests": "passed_46",
+    "generator_tests": "passed_9",
+    "test_evidence": "checks/coder-repeat-popup-direct-tap-tests.xml",
+    "owner_avd": "android-dev",
+    "install": "passed_in_place",
+    "launch": "passed",
+    "external_qa": "not_run"
+  },
+  "display_refinement": {
+    "status": "completed",
+    "scope": "Owner-selected B: one fixed-brand merged multiday Month bar/title per weekly span with clickable coverage and +N; date-aligned spanning/scrollable all-day Week header and full Day all-day list, plus independently clickable timed hour-positioned Week/Day blocks with overlapping lanes, adapted privately from Proton MonthView GPL/WeekView Apache concepts",
+    "report": "checks/coder-f02-proton-week-all-day.md",
+    "prior_report": "checks/coder-f02-proton-rendering.md",
+    "test_evidence": "checks/coder-f02-proton-week-all-day-tests.xml",
+    "external_qa": "not_run"
+  },
+  "details_refinement": {
+    "status": "completed",
+    "scope": "Read-only Proton-style details with one continuous fixed-brand left bar alongside title, written date, time and optional recurrence; top labelled 48dp icons have no horizontal divider beneath them, no visible zone label, saved zone/editor label unchanged, conditional description, no invented reminders",
+    "report": "checks/coder-event-details-no-top-divider.md",
+    "prior_report": "checks/coder-event-details-full-stripe.md",
+    "test_evidence": "checks/coder-event-details-no-top-divider-tests.xml",
+    "external_qa": "not_run"
+  },
+  "cleaner_review": {
+    "status": "pass_events_scope_audiobook_android_tests_separate_unverified",
+    "report": "checks/cleaner.md",
+    "baseline_test_evidence": "checks/cleaner-baseline-tests.xml",
+    "final_test_evidence": "checks/cleaner-zero-full-tests.xml",
+    "shared_audiobook_android_compile_failure_evidence": "checks/cleaner-shared-audiobook-android.log",
+    "current_f02_test_evidence": "checks/cleaner-monthgrid-f02.xml",
+    "current_f02_guarded_attempt": "checks/cleaner-monthgrid-f02-guarded.xml",
+    "current_f03_test_evidence": "checks/cleaner-views-f03-success.xml",
+    "current_f04_test_evidence": "checks/cleaner-monthly-f04.xml",
+    "current_f05_test_evidence": "checks/cleaner-details-f05.xml",
+    "current_f06_test_evidence": "checks/cleaner-details-f06.xml",
+    "current_guarded_attempt_evidence": "checks/cleaner-details-full-retry-guarded.xml",
+    "views_full_failure_evidence": "checks/cleaner-views-first-full-fail.xml",
+    "current_f01_test_evidence": "checks/cleaner-field-f01.log",
+    "current_f03_repro_evidence": "checks/cleaner-field-f03.xml",
+    "field_full_failure_evidence": "checks/cleaner-field-first-fail.xml",
+    "post_architect_baseline_test_evidence": "checks/architect-editor-state-final.xml",
+    "post_architect_focused_f05_test_evidence": "checks/cleaner-post-architect-f05.xml",
+    "post_architect_focused_f06_test_evidence": "checks/cleaner-post-architect-f06.xml",
+    "focused_f03_test_evidence": "checks/cleaner-f03-focused.xml",
+    "focused_f01_test_evidence": "checks/cleaner-f01-focused.xml",
+    "intermittent_test_evidence": "checks/cleaner-continuation-intermittent.xml",
+    "jvm_tests": "passed_132",
+    "generator_tests": "passed_11",
+    "android_tests": "passed_196_total_current_source",
+    "audiobook_jvm_tests": "passed_4",
+    "audiobook_android_tests": "compile_failed_preexisting_missing_AudiobookSteps",
+    "crap_report": ".metrics/crap.edn_complete_exit_0_341_functions_max_6_zero_unknown",
+    "dry_report": ".metrics/dry.edn_3_intentional_schema_pairs",
+    "mutation_scan": "inventory_only_all_files_at_most_80_sites",
+    "external_qa": "not_run"
+  },
+  "architect_review": {
+    "status": "completed_architecture_development_verified",
+    "report": "checks/architect.md",
+    "android_tests": "final_full_196_of_196_after_documented_195_of_196_194_of_196_and_guard_stops",
+    "final_android_test_evidence": "checks/architect-editor-state-final.xml",
+    "latest_f01_test_evidence": "checks/architect-editor-state-f01.xml",
+    "latest_f03_test_evidence": "checks/architect-editor-state-f03.xml",
+    "latest_full_first_failure_evidence": "checks/architect-editor-state-intermittent.xml",
+    "latest_full_second_failure_evidence": "checks/architect-editor-state-full-second-fail.xml",
+    "latest_full_guard_stop_evidence": "checks/architect-editor-state-third-env.xml",
+    "prior_android_test_evidence": "checks/architect-implementation-tests.xml",
+    "focused_f05_before_editor_state": "checks/architect-f05-tests.xml",
+    "focused_f06_before_editor_state": "checks/architect-f06-tests.xml",
+    "jvm_tests": "passed_91_latest_source",
+    "generator_tests": "passed_11_latest_source",
+    "calendar_design_audiobook_builds": "passed_latest_source",
+    "coverage_combination": "declined_by_owner_not_implemented",
+    "source_changes": "CalendarEventActions_EventEditorState_EventResetWarning_CalendarApp_EventEditor_and_JVM_tests",
+    "owner_delivery": "latest_debug_installed_in_place_on_verified_android-dev; calendar_open_resumed; first_install_time_and_four_table_counts_unchanged",
+    "retry_environment": "2026-11-28T22:04Z_one_offline_test_avd_1024MiB_with_guard; final_196_pass; test_avd_stopped; owner_restarted_safely_and_latest_debug_delivered",
+    "external_qa": "not_run"
+  },
+  "architect_post_cleaner_review": {
+    "status": "pass_events_scope_no_source_changes",
+    "report": "checks/architect-post-cleaner.md",
+    "android_test_evidence": "checks/architect-post-cleaner-tests.xml",
+    "calendar_android_tests": "passed_196",
+    "calendar_jvm_tests": "passed_132",
+    "generator_tests": "passed_11",
+    "audiobook_jvm_tests": "passed_4",
+    "calendar_design_audiobook_builds_and_lint": "passed",
+    "release_artifact_tests": "passed_3",
+    "quality_reports_invalidated": false,
+    "audiobook_android_tests": "separate_preexisting_missing_AudiobookSteps",
+    "external_qa": "not_run"
+  },
+  "hardener_review": {
+    "status": "pass_targeted_scope_with_one_equivalent_survivor",
+    "report": "checks/hardener.md",
+    "final_test_evidence": "checks/hardener-final-tests.xml",
+    "calendar_jvm_tests": "passed_139",
+    "generator_tests": "passed_11",
+    "calendar_android_tests": "passed_196_after_guarded_baseline_attempt",
+    "mutation_snapshot": ".metrics/mutate/",
+    "selected_sites": 59,
+    "killed": 58,
+    "survived_equivalent": 1,
+    "sqlite_android_only_uncovered_sites": 64,
+    "other_omitted_sites": 192,
+    "worker_limit": 1,
+    "memory_cap": "3G_without_swap",
+    "crap_regression": "full_scope_exit_0_max_6",
+    "dry_regression": "exit_0_three_intentional_schema_pairs",
+    "gherkin_mutation": "not_configured",
+    "property_tests": "not_configured",
+    "external_qa": "not_run"
+  }
 }

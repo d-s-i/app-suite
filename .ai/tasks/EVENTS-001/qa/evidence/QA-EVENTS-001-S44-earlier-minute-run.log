@@ -1,0 +1,28 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s44.mjs earlier-minute
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S44-earlier-minute: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-initial-Month.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-Month-February.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-Day-Feb-6.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-initial-editor.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-clock-start-09-30-hours.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-clock-start-09-30-minutes.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-clock-start-09-30-chosen.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-clock-end-09-29-hours.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-clock-end-09-29-minute-entry.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-clock-end-09-29-typed-minute.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-clock-end-09-29-keyboard-closed.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-clock-end-09-29-chosen.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-typed-title.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-ready-to-save.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-rejected.xml/.png
+QA-EVENTS-001-S44-earlier-minute: visible validation: End must follow start; check dates and hours
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-after-X-Day.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-Month-after-X.xml/.png
+QA-EVENTS-001-S44-earlier-minute: PASS: 6 February 09:29 rejected, error visible, no event saved
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-cleanup-current.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-cleanup-drawer.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S44-earlier-minute: evidence QA-EVENTS-001-S44-earlier-minute-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S44-earlier-minute: cleanup PASS: no saved Dentist, Month January
+qa script exit=0

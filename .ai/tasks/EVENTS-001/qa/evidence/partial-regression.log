@@ -1,0 +1,174 @@
+COMMAND: systemd-run --user --scope -p CPUQuota=100% -p MemoryMax=3G -p MemorySwapMax=0 nix develop --no-update-lock-file /home/anon/nixos-config#android --command bash -c ./gradlew[...] :calendar:testDebugUnitTest :calendar:testAcceptanceGenerator :calendar:generateAcceptance :calendar:assembleDebug :calendar:lintDebug :design:lintDebug --rerun-tasks
+Running as unit: run-p1093654-i1093655.scope; invocation ID: 363944b19de4472d978e5f4b46471082
+warning: Git tree '/home/anon/nixos-config' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/2mkzybhndrrkkxxn6awb2gp0jbx7xs12-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :calendar:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :calendar:preBuild UP-TO-DATE
+> Task :calendar:preDebugBuild UP-TO-DATE
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:writeDebugAarMetadata
+> Task :calendar:checkDebugAarMetadata
+> Task :design:processDebugNavigationResources
+> Task :calendar:processDebugNavigationResources
+> Task :calendar:compileDebugNavigationResources
+> Task :calendar:generateDebugResValues
+> Task :design:generateDebugResValues
+> Task :design:generateDebugResources
+> Task :design:packageDebugResources
+> Task :calendar:mapDebugSourceSetPaths
+> Task :calendar:generateDebugResources
+> Task :calendar:mergeDebugResources
+> Task :calendar:packageDebugResources
+> Task :calendar:parseDebugLocalResources
+> Task :calendar:createDebugCompatibleScreenManifests
+> Task :calendar:extractDeepLinksDebug
+> Task :design:extractDeepLinksDebug
+> Task :design:processDebugManifest
+> Task :calendar:processDebugMainManifest
+> Task :calendar:processDebugManifest
+> Task :calendar:processDebugManifestForPackage
+> Task :design:compileDebugLibraryResources
+> Task :design:parseDebugLocalResources
+> Task :design:generateDebugRFile
+> Task :calendar:processDebugResources
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugKotlin
+> Task :design:javaPreCompileDebug
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibCompileToJarDebug
+> Task :calendar:compileDebugKotlin
+> Task :calendar:javaPreCompileDebug
+> Task :calendar:compileDebugJavaWithJavac NO-SOURCE
+> Task :calendar:bundleDebugClassesToRuntimeJar
+> Task :calendar:bundleDebugClassesToCompileJar
+> Task :calendar:compileDebugUnitTestKotlin
+> Task :calendar:preDebugUnitTestBuild UP-TO-DATE
+> Task :calendar:javaPreCompileDebugUnitTest
+> Task :calendar:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :calendar:processDebugJavaRes
+> Task :calendar:processDebugUnitTestJavaRes
+> Task :design:bundleLibRuntimeToJarDebug
+> Task :design:processDebugJavaRes
+> Task :calendar:testDebugUnitTest
+
+> Task :calendar:testAcceptanceGenerator
+✔ expands all rows and retains background and stable scenario ID (0.947542ms)
+✔ fails closed on missing and unused parameters (0.388985ms)
+✔ generates executable tests with safely escaped Kotlin strings (0.357565ms)
+✔ EVENTS uses the existing generator and separate event step handlers (0.201953ms)
+✔ EVENTS F02 expands all six calendar-display cases through existing EventSteps (0.182163ms)
+✔ EVENTS F03 without ending controls expands to thirteen existing-runner cases (0.225413ms)
+✔ EVENTS F04 expands fifteen unbounded monthly cases through the existing EventSteps (0.196733ms)
+✔ EVENTS F05 scoped unbounded editing expands all nineteen cases using EventSteps (0.226713ms)
+✔ EVENTS F06 two-scope deletion generates seven cases on EventSteps (0.206082ms)
+✔ EVENTS F07 uses the existing runner for all twenty-two zone and boundary cases (0.826081ms)
+✔ rejects duplicate scenario IDs (0.145921ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.312883
+
+> Task :calendar:generateAcceptance
+CAL-001-F03: generated 13 executable cases
+CAL-001-F01: generated 13 executable cases
+CAL-001-F02: generated 23 executable cases
+EVENTS-001-F01: generated 24 executable cases
+EVENTS-001-F02: generated 6 executable cases
+EVENTS-001-F03: generated 13 executable cases
+EVENTS-001-F04: generated 15 executable cases
+EVENTS-001-F05: generated 19 executable cases
+EVENTS-001-F06: generated 7 executable cases
+EVENTS-001-F07: generated 22 executable cases
+
+> Task :calendar:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :calendar:mergeDebugShaders
+> Task :calendar:compileDebugShaders NO-SOURCE
+> Task :calendar:generateDebugAssets UP-TO-DATE
+> Task :design:mergeDebugShaders
+> Task :design:compileDebugShaders NO-SOURCE
+> Task :design:generateDebugAssets UP-TO-DATE
+> Task :design:mergeDebugAssets
+> Task :calendar:mergeDebugAssets
+> Task :calendar:compressDebugAssets
+> Task :calendar:desugarDebugFileDependencies
+> Task :calendar:dexBuilderDebug
+> Task :calendar:mergeDebugGlobalSynthetics
+> Task :calendar:mergeDebugJavaResource
+> Task :calendar:checkDebugDuplicateClasses
+> Task :calendar:mergeExtDexDebug
+> Task :design:bundleLibRuntimeToDirDebug
+> Task :calendar:mergeLibDexDebug
+> Task :calendar:mergeProjectDexDebug
+> Task :calendar:mergeDebugJniLibFolders
+> Task :design:mergeDebugJniLibFolders
+> Task :design:mergeDebugNativeLibs NO-SOURCE
+> Task :design:copyDebugJniLibsProjectOnly
+> Task :calendar:mergeDebugNativeLibs
+
+> Task :calendar:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :calendar:validateSigningDebug
+> Task :calendar:writeDebugAppMetadata
+> Task :calendar:writeDebugSigningConfigVersions
+> Task :calendar:packageDebug
+> Task :calendar:createDebugApkListingFileRedirect
+> Task :calendar:assembleDebug
+> Task :design:checkDebugAarMetadata
+> Task :design:stripDebugDebugSymbols NO-SOURCE
+> Task :design:copyDebugJniLibsProjectAndLocalJars
+> Task :design:extractDebugAnnotations
+> Task :design:extractDeepLinksForAarDebug
+> Task :design:mergeDebugGeneratedProguardFiles
+> Task :design:mergeDebugConsumerProguardFiles
+> Task :design:prepareDebugArtProfile
+> Task :design:prepareLintJarForPublish
+> Task :design:mergeDebugJavaResource
+> Task :design:syncDebugLibJars
+> Task :design:bundleDebugLocalLintAar
+> Task :calendar:preDebugAndroidTestBuild SKIPPED
+> Task :calendar:generateDebugAndroidTestResValues
+> Task :design:createFullJarDebug
+> Task :design:writeDebugLintModelMetadata
+> Task :calendar:generateDebugAndroidTestLintModel
+> Task :calendar:extractProguardFiles
+> Task :design:extractProguardFiles
+> Task :design:generateDebugLintModel
+> Task :calendar:generateDebugLintReportModel
+> Task :calendar:generateDebugUnitTestLintModel
+> Task :design:lintAnalyzeDebug
+> Task :calendar:lintAnalyzeDebug
+> Task :calendar:lintAnalyzeDebugAndroidTest
+> Task :calendar:lintAnalyzeDebugUnitTest
+> Task :design:preDebugAndroidTestBuild UP-TO-DATE
+> Task :design:generateDebugAndroidTestResValues
+> Task :design:generateDebugAndroidTestLintModel
+> Task :design:preDebugUnitTestBuild UP-TO-DATE
+> Task :design:generateDebugUnitTestLintModel
+> Task :design:lintAnalyzeDebugAndroidTest
+> Task :design:lintAnalyzeDebugUnitTest
+
+> Task :calendar:lintReportDebug
+Wrote HTML report to file:///home/anon/Documents/Workspace/app-suite/apps/calendar-app/build/reports/lint-results-debug.html
+
+> Task :calendar:lintDebug
+> Task :design:generateDebugLintReportModel
+
+> Task :design:lintReportDebug
+Wrote HTML report to file:///home/anon/Documents/Workspace/app-suite/shared/design/build/reports/lint-results-debug.html
+
+> Task :design:lintDebug
+
+BUILD SUCCESSFUL in 2m 55s
+99 actionable tasks: 99 executed
+command_exit=0

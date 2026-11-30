@@ -20,11 +20,11 @@
   ],
   "scenarios": [
     {
-      "name": "EVENTS-001-S10 Count the first occurrence in a day or week series",
+      "name": "EVENTS-001-S10 Continue after the first three day or week occurrences",
       "steps": [
         {
           "keyword": "When",
-          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e ending after 3 occurrences",
+          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e without an ending choice",
           "parameters": [
             "start_date",
             "interval",
@@ -33,7 +33,7 @@
         },
         {
           "keyword": "Then",
-          "text": "Course starts at 09:00 on exactly \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
+          "text": "Course starts at 09:00 on \u003cstart_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
           "parameters": [
             "start_date",
             "second_date",
@@ -42,7 +42,7 @@
         },
         {
           "keyword": "And",
-          "text": "Course has no occurrence on \u003cnext_date\u003e",
+          "text": "Course also starts at 09:00 on \u003cnext_date\u003e",
           "parameters": [
             "next_date"
           ]
@@ -80,21 +80,20 @@
       ]
     },
     {
-      "name": "EVENTS-001-S11 Include the recurrence end date",
+      "name": "EVENTS-001-S11 Continue past the former date limit",
       "steps": [
         {
           "keyword": "When",
-          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e ending on \u003cend_date\u003e",
+          "text": "the owner creates Course at 09:00 starting \u003cstart_date\u003e every \u003cinterval\u003e \u003cunit\u003e without an ending choice",
           "parameters": [
             "start_date",
             "interval",
-            "unit",
-            "end_date"
+            "unit"
           ]
         },
         {
           "keyword": "Then",
-          "text": "exactly 3 Course occurrences start from \u003cstart_date\u003e through \u003cend_date\u003e",
+          "text": "Course starts three times from \u003cstart_date\u003e through \u003cend_date\u003e",
           "parameters": [
             "start_date",
             "end_date"
@@ -109,7 +108,7 @@
         },
         {
           "keyword": "And",
-          "text": "Course has no occurrence on \u003cnext_date\u003e",
+          "text": "Course also starts at 09:00 on \u003cnext_date\u003e",
           "parameters": [
             "next_date"
           ]
@@ -133,11 +132,11 @@
       ]
     },
     {
-      "name": "EVENTS-001-S12 A never-ending series remains available in a later window",
+      "name": "EVENTS-001-S12 A series without an end remains available in a later window",
       "steps": [
         {
           "keyword": "When",
-          "text": "the owner creates Course at 09:00 starting 2027-01-01 every 1 days ending never"
+          "text": "the owner creates Course at 09:00 starting 2027-01-01 every 1 days without an ending choice"
         },
         {
           "keyword": "And",
@@ -149,13 +148,13 @@
         },
         {
           "keyword": "And",
-          "text": "its recurrence details still show no end"
+          "text": "its recurrence details show Every day without an end choice"
         }
       ],
       "examples": []
     },
     {
-      "name": "EVENTS-001-S13 Reject a nonpositive or noninteger recurrence interval",
+      "name": "EVENTS-001-S13 Glide inline or tap to scroll bounded recurrence choices",
       "steps": [
         {
           "keyword": "Given",
@@ -163,16 +162,34 @@
         },
         {
           "keyword": "When",
-          "text": "the owner attempts to configure daily recurrence with interval input \u003cinterval_input\u003e",
+          "text": "the owner glides the inline controls to every \u003cinterval\u003e \u003cunit\u003e",
           "parameters": [
-            "interval_input"
+            "interval",
+            "unit"
+          ]
+        },
+        {
+          "keyword": "And",
+          "text": "the owner cancels a scrolled popup then taps \u003cinterval\u003e \u003cunit\u003e to apply popup choices immediately",
+          "parameters": [
+            "interval",
+            "unit"
           ]
         },
         {
           "keyword": "Then",
-          "text": "recurrence interval input \u003cinterval_input\u003e is not accepted",
+          "text": "the inline number control offers 1 through \u003cmaximum\u003e for \u003cunit\u003e",
           "parameters": [
-            "interval_input"
+            "maximum",
+            "unit"
+          ]
+        },
+        {
+          "keyword": "And",
+          "text": "the editor shows every \u003cinterval\u003e \u003cunit\u003e without a text input or popup left open",
+          "parameters": [
+            "interval",
+            "unit"
           ]
         },
         {
@@ -186,21 +203,29 @@
       ],
       "examples": [
         {
-          "interval_input": "0"
+          "interval": "1",
+          "maximum": "31",
+          "unit": "days"
         },
         {
-          "interval_input": "-1"
+          "interval": "31",
+          "maximum": "31",
+          "unit": "days"
         },
         {
-          "interval_input": "empty"
+          "interval": "1",
+          "maximum": "5",
+          "unit": "weeks"
         },
         {
-          "interval_input": "1.5"
+          "interval": "5",
+          "maximum": "5",
+          "unit": "weeks"
         }
       ]
     },
     {
-      "name": "EVENTS-001-S14 Reject a nonpositive or noninteger occurrence count",
+      "name": "EVENTS-001-S14 New recurrence has no count or date ending control",
       "steps": [
         {
           "keyword": "Given",
@@ -208,17 +233,11 @@
         },
         {
           "keyword": "When",
-          "text": "the owner attempts to end daily recurrence after count input \u003ccount_input\u003e",
-          "parameters": [
-            "count_input"
-          ]
+          "text": "the owner chooses daily recurrence without choosing an end"
         },
         {
           "keyword": "Then",
-          "text": "occurrence count input \u003ccount_input\u003e is not accepted",
-          "parameters": [
-            "count_input"
-          ]
+          "text": "no ending count or date control is offered in the editor"
         },
         {
           "keyword": "When",
@@ -229,23 +248,36 @@
           "text": "no event named Course exists"
         }
       ],
-      "examples": [
-        {
-          "count_input": "0"
-        },
-        {
-          "count_input": "-1"
-        },
-        {
-          "count_input": "empty"
-        },
-        {
-          "count_input": "1.5"
-        }
-      ]
+      "examples": []
     },
     {
-      "name": "EVENTS-001-S15 Reject an end date before the first occurrence",
+      "name": "EVENTS-001-S49 A recurring timed event retains its chosen elapsed duration",
+      "steps": [
+        {
+          "keyword": "When",
+          "text": "the owner creates Course starting 2027-01-30 at 09:00 ending at 11:00 every 1 days without an ending choice"
+        },
+        {
+          "keyword": "Then",
+          "text": "Course starts at 09:00 on 2027-01-30, 2027-01-31 and 2027-02-01"
+        },
+        {
+          "keyword": "And",
+          "text": "each occurrence has a saved end at 11:00 on its starting date"
+        },
+        {
+          "keyword": "And",
+          "text": "each occurrence lasts 120 elapsed minutes"
+        },
+        {
+          "keyword": "And",
+          "text": "Course also starts at 09:00 on 2027-02-02"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "EVENTS-001-S15 Save daily recurrence without any end date",
       "steps": [
         {
           "keyword": "Given",
@@ -253,19 +285,15 @@
         },
         {
           "keyword": "When",
-          "text": "the owner configures daily recurrence ending on 2027-02-09 and attempts to save"
+          "text": "the owner chooses daily recurrence and saves without an end date"
         },
         {
           "keyword": "Then",
-          "text": "the end date is identified as invalid and the editor remains open"
+          "text": "Course starts at 09:00 on 2027-02-10 and 2027-02-11"
         },
         {
-          "keyword": "When",
-          "text": "the owner abandons the editor"
-        },
-        {
-          "keyword": "Then",
-          "text": "no event named Course exists"
+          "keyword": "And",
+          "text": "no ending date is shown in the recurrence details"
         }
       ],
       "examples": []

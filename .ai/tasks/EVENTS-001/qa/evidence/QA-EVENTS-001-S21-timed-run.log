@@ -1,0 +1,31 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S21-timed: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-fixture-Month-January.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-fixture-Month-February.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-Switch-creation.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-clock-Switch-start-hours.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-clock-Switch-start-minutes.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-clock-Switch-start-chosen.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-typed-Switch-title.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-after-Switch-title-keyboard.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-Switch-saved-Day.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-Switch-scroll-0.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-Switch-details.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-edit-Switch.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-converted-to-all-day.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-end-date-opened.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-end-date-cancelled.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-after-conversion-save.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-drawer-Month.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-selected-Month.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-Day-2027-02-06.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-Switch-details.xml/.png
+QA-EVENTS-001-S21-timed: PASS: one event converted from timed to all-day, matching editable end controls
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-cleanup-current.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-Switch-delete-warning.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-Switch-deleted-Day.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-cleanup-drawer.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S21-timed: evidence QA-EVENTS-001-S21-timed-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S21-timed: cleanup PASS: one Switch deleted, Month January restored

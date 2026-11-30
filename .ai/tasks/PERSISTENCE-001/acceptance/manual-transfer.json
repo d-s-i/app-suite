@@ -1,0 +1,143 @@
+{
+  "name": "PERSISTENCE-001-F02 Export and import a complete local backup on demand",
+  "scenarios": [
+    {
+      "name": "PERSISTENCE-001-S05 Export and restore the event collection on another device",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Calendar contains a timed event named Dentist with description Checkup on 2028-02-15 at 09:00"
+        },
+        {
+          "keyword": "And",
+          "text": "Calendar contains an all-day series named Course with a changed occurrence named Custom on 2028-02-16"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner exports Calendar data to a chosen local file"
+        },
+        {
+          "keyword": "And",
+          "text": "the owner imports that file into an empty Calendar installation on another dedicated device"
+        },
+        {
+          "keyword": "Then",
+          "text": "Dentist appears with description Checkup at 09:00 on 2028-02-15"
+        },
+        {
+          "keyword": "And",
+          "text": "Course and Custom retain their dates and recurrence settings"
+        },
+        {
+          "keyword": "And",
+          "text": "no Google account or automatic synchronization was required"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "PERSISTENCE-001-S06 Import replaces existing data only after confirmation and a recovery copy",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the app contains an event named Existing"
+        },
+        {
+          "keyword": "And",
+          "text": "the owner has a valid local export containing an event named Imported but not Existing"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner chooses that file for import"
+        },
+        {
+          "keyword": "Then",
+          "text": "the app offers a recovery copy of Existing before replacing any data"
+        },
+        {
+          "keyword": "And",
+          "text": "the app warns that importing will replace Existing rather than merge it"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner confirms replacement after preserving the recovery copy"
+        },
+        {
+          "keyword": "Then",
+          "text": "Imported appears exactly once"
+        },
+        {
+          "keyword": "And",
+          "text": "Existing is absent from the calendar"
+        },
+        {
+          "keyword": "And",
+          "text": "the recovery copy can restore Existing through the normal import action"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "PERSISTENCE-001-S07 Cancelling replacement preserves the current calendar",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the app contains an event named Existing"
+        },
+        {
+          "keyword": "And",
+          "text": "the owner has a valid local export containing an event named Imported but not Existing"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner chooses that file for import but cancels replacement"
+        },
+        {
+          "keyword": "Then",
+          "text": "Existing remains available with its original details"
+        },
+        {
+          "keyword": "And",
+          "text": "Imported does not appear"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "PERSISTENCE-001-S08 Invalid imports cannot replace saved data",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the app contains an event named Existing"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner chooses \u003cfile_kind\u003e for import",
+          "parameters": [
+            "file_kind"
+          ]
+        },
+        {
+          "keyword": "Then",
+          "text": "the app reports that the file cannot be imported"
+        },
+        {
+          "keyword": "And",
+          "text": "Existing remains available with its original details"
+        },
+        {
+          "keyword": "And",
+          "text": "no partially imported events appear"
+        }
+      ],
+      "examples": [
+        {
+          "file_kind": "a plain text file that is not a Calendar export"
+        },
+        {
+          "file_kind": "a truncated Calendar export"
+        }
+      ]
+    }
+  ]
+}

@@ -65,10 +65,21 @@
         },
         {
           "keyword": "When",
-          "text": "the owner changes Switch to \u003ctarget_mode\u003e and saves, choosing 09:00 if timed",
+          "text": "the owner changes Switch to \u003ctarget_mode\u003e, choosing 09:00 if timed",
           "parameters": [
             "target_mode"
           ]
+        },
+        {
+          "keyword": "Then",
+          "text": "the end controls match \u003cend_behavior\u003e",
+          "parameters": [
+            "end_behavior"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "the owner saves Switch"
         },
         {
           "keyword": "Then",
@@ -80,29 +91,53 @@
         {
           "keyword": "And",
           "text": "exactly 1 event named Switch exists"
-        },
-        {
-          "keyword": "And",
-          "text": "no duration, event end-time or event end-date adjustment is offered"
         }
       ],
       "examples": [
         {
+          "end_behavior": "editable date and time with one-hour initial end",
           "original_mode": "all-day",
           "target_mode": "timed"
         },
         {
+          "end_behavior": "editable inclusive date without an hour",
           "original_mode": "timed",
           "target_mode": "all-day"
         }
       ]
     },
     {
+      "name": "EVENTS-001-S46 Edit the end without changing the start or duplicating an event",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Dentist starts at 09:30 on 2027-02-06 with description Checkup"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner changes only Dentist end to 2027-02-07 08:45 and saves"
+        },
+        {
+          "keyword": "Then",
+          "text": "the saved interval is 2027-02-06 09:30 to 2027-02-07 08:45 in UTC"
+        },
+        {
+          "keyword": "And",
+          "text": "Dentist remains one event with description Checkup"
+        },
+        {
+          "keyword": "And",
+          "text": "the event is represented on 2027-02-06 and 2027-02-07"
+        }
+      ],
+      "examples": []
+    },
+    {
       "name": "EVENTS-001-S22 Move and customize only one recurring occurrence",
       "steps": [
         {
           "keyword": "Given",
-          "text": "Course repeats daily at 09:00 from 2027-06-01 for 5 occurrences with description Base"
+          "text": "Course repeats daily at 09:00 from 2027-06-01 without an ending choice with description Base"
         },
         {
           "keyword": "When",
@@ -118,11 +153,11 @@
         },
         {
           "keyword": "And",
-          "text": "Course starts at 09:00 on 2027-06-01, 2027-06-02, 2027-06-04 and 2027-06-05"
+          "text": "Course starts at 09:00 on 2027-06-01, 2027-06-02, 2027-06-04, 2027-06-05 and 2027-06-06"
         },
         {
           "keyword": "And",
-          "text": "no occurrence of the original series starts on 2027-06-06"
+          "text": "Course continues at 09:00 on 2027-06-07"
         }
       ],
       "examples": []
@@ -167,7 +202,11 @@
         },
         {
           "keyword": "And",
-          "text": "no occurrence of the original series starts on 2027-06-06"
+          "text": "the 2027-06-06 occurrence has title Renamed and description Shared at 09:00"
+        },
+        {
+          "keyword": "And",
+          "text": "the renamed original series continues on 2027-06-07 at 09:00 with description Shared"
         }
       ],
       "examples": [
@@ -230,7 +269,7 @@
         },
         {
           "keyword": "And",
-          "text": "no occurrence of the original series starts on 2027-06-06"
+          "text": "Course continues at 10:00 on 2027-06-06 and 2027-06-07"
         }
       ],
       "examples": [
@@ -281,22 +320,22 @@
       ]
     },
     {
-      "name": "EVENTS-001-S26 Recurrence edits keep the remaining occurrence budget unless changed",
+      "name": "EVENTS-001-S26 Recurrence interval edits keep an unbounded tail",
       "steps": [
         {
           "keyword": "Given",
-          "text": "Course repeats daily at 09:00 from 2027-06-01 for 5 occurrences with description Base"
+          "text": "Course repeats daily at 09:00 from 2027-06-01 without an ending choice with description Base"
         },
         {
           "keyword": "When",
-          "text": "the owner changes the recurrence interval to 2 days with scope \u003cscope\u003e from 2027-06-03 without changing the ending and saves",
+          "text": "the owner changes the recurrence interval to 2 days with scope \u003cscope\u003e from 2027-06-03 and saves without an ending choice",
           "parameters": [
             "scope"
           ]
         },
         {
           "keyword": "Then",
-          "text": "Course starts at 09:00 on exactly \u003cexpected_dates\u003e",
+          "text": "Course starts at 09:00 on exactly \u003cexpected_dates\u003e from 2027-06-01 through 2027-06-11",
           "parameters": [
             "expected_dates"
           ]
@@ -312,34 +351,34 @@
       "examples": [
         {
           "absent_date": "2027-06-02",
-          "expected_dates": "2027-06-01, 2027-06-03, 2027-06-05, 2027-06-07, 2027-06-09",
+          "expected_dates": "2027-06-01, 2027-06-03, 2027-06-05, 2027-06-07, 2027-06-09, 2027-06-11",
           "scope": "whole series"
         },
         {
           "absent_date": "2027-06-04",
-          "expected_dates": "2027-06-01, 2027-06-02, 2027-06-03, 2027-06-05, 2027-06-07",
+          "expected_dates": "2027-06-01, 2027-06-02, 2027-06-03, 2027-06-05, 2027-06-07, 2027-06-09, 2027-06-11",
           "scope": "this and future"
         }
       ]
     },
     {
-      "name": "EVENTS-001-S27 A new future count starts with the first affected occurrence",
+      "name": "EVENTS-001-S27 A future-scoped rule change preserves the prior days and continues",
       "steps": [
         {
           "keyword": "Given",
-          "text": "Course repeats daily at 09:00 from 2027-06-01 for 5 occurrences with description Base"
+          "text": "Course repeats daily at 09:00 from 2027-06-01 without an ending choice with description Base"
         },
         {
           "keyword": "When",
-          "text": "the owner sets the ending to after 2 occurrences with scope this and future from 2027-06-03 and saves"
+          "text": "the owner changes the recurrence from daily to weekly with scope this and future from 2027-06-03 and saves without an ending choice"
         },
         {
           "keyword": "Then",
-          "text": "Course starts at 09:00 on exactly 2027-06-01, 2027-06-02, 2027-06-03 and 2027-06-04"
+          "text": "Course starts at 09:00 on exactly 2027-06-01, 2027-06-02, 2027-06-03, 2027-06-10, 2027-06-17 and 2027-06-24 from 2027-06-01 through 2027-06-24"
         },
         {
           "keyword": "And",
-          "text": "no Course occurrence starts on 2027-06-05"
+          "text": "no Course occurrence starts on 2027-06-04 or 2027-06-11"
         }
       ],
       "examples": []
@@ -376,6 +415,14 @@
         {
           "field": "starting date",
           "value": "2027-06-02"
+        },
+        {
+          "field": "end date",
+          "value": "2027-06-04"
+        },
+        {
+          "field": "end time",
+          "value": "12:00"
         },
         {
           "field": "mode",

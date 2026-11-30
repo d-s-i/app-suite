@@ -1,0 +1,70 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s08.mjs Day
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S08-Day: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-fixture-Month-January.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-fixture-Month-February.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Alpha-creation.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Alpha-start-hours.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Alpha-start-minutes.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Alpha-start-chosen.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-typed-Alpha-title.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-after-Alpha-title-keyboard.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-typed-Alpha-description.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-after-Alpha-description-keyboard.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Alpha-saved-Day.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Beta-creation.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Beta-start-hours.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Beta-start-minutes.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Beta-start-chosen.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-typed-Beta-title.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-after-Beta-title-keyboard.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-typed-Beta-description.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-after-Beta-description-keyboard.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Beta-saved-Day.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Alpha-scroll-0.xml/.png
+QA-EVENTS-001-S08-Day: FAIL public timed chip for Alpha
+QA-EVENTS-001-S08-Day: CLEANUP_FAILURE public timed chip for Beta
+qa script exit=1
+
+RETRY: QA-only timedChip lookup omitted the public fixture time default; screenshots showed two correctly rendered 09:30 blocks. Deleted both synthetic events via GUI; product unchanged.
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s08.mjs Day
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S08-Day: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-fixture-Month-January.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-fixture-Month-February.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Alpha-creation.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Alpha-start-hours.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Alpha-start-minutes.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Alpha-start-chosen.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-typed-Alpha-title.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-after-Alpha-title-keyboard.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-typed-Alpha-description.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-after-Alpha-description-keyboard.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Alpha-saved-Day.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Beta-creation.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Beta-start-hours.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Beta-start-minutes.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-clock-Beta-start-chosen.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-typed-Beta-title.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-after-Beta-title-keyboard.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-typed-Beta-description.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-after-Beta-description-keyboard.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Beta-saved-Day.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Alpha-scroll-0.xml/.png
+QA-EVENTS-001-S08-Day: public block bounds Alpha=143,1047,608,1201 Beta=613,1047,1078,1201
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Alpha-details.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-after-Alpha-back.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Beta-details.xml/.png
+QA-EVENTS-001-S08-Day: PASS: both independently touchable side-by-side 09:30 blocks, First/Second details
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Beta-delete-warning.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Beta-deleted-Day.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-cleanup-Alpha-details.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Alpha-delete-warning.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-Alpha-deleted-Day.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-cleanup-drawer.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S08-Day: evidence QA-EVENTS-001-S08-Day-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S08-Day: cleanup PASS: Alpha and Beta deleted through public confirmation, Month January
+qa script exit=0

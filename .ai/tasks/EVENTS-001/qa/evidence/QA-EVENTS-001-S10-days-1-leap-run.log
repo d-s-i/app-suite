@@ -1,0 +1,76 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s10-s11.mjs S10-days-1-leap
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S10-days-1-leap: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-initial-Month.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-0.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-1.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-2.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-3.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-4.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-5.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-6.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-7.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-8.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-9.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-10.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-11.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-12.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Day-2028-02-28.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-new-editor.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-clock-Course-start-hours.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-clock-Course-start-minutes.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-clock-Course-start-chosen.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Course-rule-repeat-activated.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-typed-Course.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-ready-to-save.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-saved-Day-start.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-03-0.xml/.png
+QA-EVENTS-001-S10-days-1-leap: public Month starts in bounded window: 2028-02-28,2028-02-29,2028-03-01
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-02-0.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Day-2028-02-28.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-scroll-2028-02-28-0.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-details-2028-02-28.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-returned-Day-2028-02-28.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Day-2028-02-29.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-scroll-2028-02-29-0.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-details-2028-02-29.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-returned-Day-2028-02-29.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2028-03-0.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Day-2028-03-01.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-scroll-2028-03-01-0.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-details-2028-03-01.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-returned-Day-2028-03-01.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Day-2028-03-02.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-scroll-2028-03-02-0.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-details-2028-03-02.xml/.png
+QA-EVENTS-001-S10-days-1-leap: PASS: Day every 1, three exact starts + continuing 2028-03-02, 60 minutes
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-cleanup-current.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-cleanup-confirm.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-drawer-Month.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-Month-selected.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-0.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-1.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-2.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-3.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-4.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-5.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-6.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-7.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-8.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-9.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-10.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-11.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-12.xml/.png
+QA-EVENTS-001-S10-days-1-leap: evidence QA-EVENTS-001-S10-days-1-leap-page-2027-01-13.xml/.png
+QA-EVENTS-001-S10-days-1-leap: cleanup PASS: whole Course series deleted; Month January restored
+qa script exit=0

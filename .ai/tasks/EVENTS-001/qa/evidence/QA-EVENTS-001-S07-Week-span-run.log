@@ -1,0 +1,99 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s07-week-span.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S07-Week-span: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-fixture-Month-January.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-fixture-Month-February.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-timed-default.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-all-day.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-end-date-picker.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-range-Feb-6-to-8.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-typed-Span.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-ready-to-save.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-saved-Day-Feb-6.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-drawer-Week.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-selected-Week.xml/.png
+QA-EVENTS-001-S07-Week-span: FAIL Span must cover both Saturday and Sunday date columns without full-width spill
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-current.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-drawer-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-selected-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-Span-details.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-Span-confirm.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-drawer.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S07-Week-span: cleanup PASS: Span deleted through GUI, Month January restored
+check script exit=1
+
+RETRY: Week Sun header text bounds are narrower than its day column; original bar correctly covers Sat+Sun in screenshot. Oracle now derives column edges from header centers, product unchanged; Span was deleted via GUI.
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s07-week-span.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S07-Week-span: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-fixture-Month-January.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-fixture-Month-February.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-timed-default.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-all-day.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-end-date-picker.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-range-Feb-6-to-8.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-typed-Span.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-ready-to-save.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-saved-Day-Feb-6.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-drawer-Week.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-selected-Week.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-opened-from-Sunday.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-after-Sunday-back.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-drawer-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-selected-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-Day-Feb-8.xml/.png
+QA-EVENTS-001-S07-Week-span: FAIL Day Feb 8 selected
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-current.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-drawer-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-selected-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-Span-details.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-Span-confirm.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-drawer.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S07-Week-span: cleanup PASS: Span deleted through GUI, Month January restored
+check script exit=1
+
+RETRY: Feb 8 date-number accessibility rectangle straddled week boundary; tapping its center selected Feb 1. Tap the public number within the Feb 8 cell above the Span bar. Saved Span was GUI-deleted, product unchanged.
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s07-week-span.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S07-Week-span: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-fixture-Month-January.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-fixture-Month-February.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-timed-default.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-all-day.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-end-date-picker.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-range-Feb-6-to-8.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-typed-Span.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-ready-to-save.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-saved-Day-Feb-6.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-drawer-Week.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-selected-Week.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-opened-from-Sunday.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-after-Sunday-back.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-drawer-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-selected-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-Day-Feb-8.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-drawer-Week.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-selected-Week.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-opened-from-Monday-far-end.xml/.png
+QA-EVENTS-001-S07-Week-span: CHECK PASS: Feb 6–8 bar spans Sat/Sun then Mon; both far ends open original details
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-current.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-after-details-back.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-drawer-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-selected-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-Span-details.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-Span-confirm.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-drawer.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S07-Week-span: evidence QA-EVENTS-001-S07-Week-span-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S07-Week-span: cleanup PASS: Span deleted through GUI, Month January restored
+check script exit=0

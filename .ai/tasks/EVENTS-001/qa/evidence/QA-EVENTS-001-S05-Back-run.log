@@ -1,0 +1,25 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s05.mjs Back
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S05-Back: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-before.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-new-draft.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-picker-January.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-picker-February.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-start-February-6.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-clock-Draft-start-10-hours.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-clock-Draft-start-10-minutes.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-clock-Draft-start-10-chosen.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-typed-title.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-before-description.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-typed-description.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-ready-to-abandon.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-returned-January.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-Month-February.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-Day-February-6.xml/.png
+QA-EVENTS-001-S05-Back: PASS: Back discarded titled/dated/timed/description draft, original Month restored, no event on Feb 6
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-cleanup-current.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-cleanup-drawer.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S05-Back: evidence QA-EVENTS-001-S05-Back-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S05-Back: cleanup PASS: Month January, no saved Draft
+qa script exit=0

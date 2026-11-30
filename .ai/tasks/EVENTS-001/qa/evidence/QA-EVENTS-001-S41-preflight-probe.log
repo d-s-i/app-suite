@@ -1,0 +1,28 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+/system/bin/sh: emu: inaccessible or not found
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+
+Error: Command failed: adb -s emulator-5586 shell emu avd name
+/system/bin/sh: emu: inaccessible or not found
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:943:11)
+    at execFileSync (node:child_process:979:15)
+    at command (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/s41.mjs:13:41)
+    at readSetting (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/s41.mjs:16:31)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/s41.mjs:54:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 127,
+  signal: null,
+  output: [ null, '', '/system/bin/sh: emu: inaccessible or not found\n' ],
+  pid: 1024455,
+  stdout: '',
+  stderr: '/system/bin/sh: emu: inaccessible or not found\n'
+}
+
+Node.js v24.22.3

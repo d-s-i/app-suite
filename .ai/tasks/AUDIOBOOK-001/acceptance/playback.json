@@ -1,0 +1,171 @@
+{
+  "name": "AUDIOBOOK-001-F02 Listen and navigate within a book",
+  "scenarios": [
+    {
+      "name": "AUDIOBOOK-001-S05 Pause and resume a book",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas.mp3 is in the library and the player is paused at 00:01:00"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener starts playback"
+        },
+        {
+          "keyword": "Then",
+          "text": "the position advances and the remaining time decreases from 01:59:00"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener pauses playback"
+        },
+        {
+          "keyword": "Then",
+          "text": "the position stops advancing"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener resumes playback"
+        },
+        {
+          "keyword": "Then",
+          "text": "playback continues from the paused position"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "AUDIOBOOK-001-S06 Jump fifteen seconds in each direction",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas.mp3 is paused at 00:01:00"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener skips forward once"
+        },
+        {
+          "keyword": "Then",
+          "text": "the displayed position is 00:01:15"
+        },
+        {
+          "keyword": "And",
+          "text": "the displayed remaining time is 01:58:45"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener skips backward once"
+        },
+        {
+          "keyword": "Then",
+          "text": "the displayed position is 00:01:00"
+        },
+        {
+          "keyword": "And",
+          "text": "the displayed remaining time is 01:59:00"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "AUDIOBOOK-001-S07 Navigate the tracks of a folder",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the Récit book contains 01.mp3, 02.m4a and 03.mp3 in that order"
+        },
+        {
+          "keyword": "And",
+          "text": "the listener is playing 01.mp3"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener chooses the next chapter"
+        },
+        {
+          "keyword": "Then",
+          "text": "02.m4a is the playing chapter"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener selects 03.mp3 from the chapter list"
+        },
+        {
+          "keyword": "Then",
+          "text": "03.mp3 is the playing chapter"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener chooses the previous chapter"
+        },
+        {
+          "keyword": "Then",
+          "text": "02.m4a is the playing chapter"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "AUDIOBOOK-001-S08 Listen to a file without chapter information",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Voyage.m4a has no chapter information and is in the library"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener opens Voyage.m4a in the player"
+        },
+        {
+          "keyword": "Then",
+          "text": "the player offers continuous playback"
+        },
+        {
+          "keyword": "And",
+          "text": "the chapter list and chapter navigation controls are hidden"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "AUDIOBOOK-001-S09 Navigate chapters within a single file",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas.mp3 has three embedded chapters named Start, Middle and End"
+        },
+        {
+          "keyword": "And",
+          "text": "Start is playing"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener chooses the next chapter"
+        },
+        {
+          "keyword": "Then",
+          "text": "Middle is the playing chapter"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener selects End from the chapter list"
+        },
+        {
+          "keyword": "Then",
+          "text": "End is the playing chapter"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener chooses the previous chapter"
+        },
+        {
+          "keyword": "Then",
+          "text": "Middle is the playing chapter"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}

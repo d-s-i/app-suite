@@ -1,0 +1,183 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s13.mjs days-1
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S13-days-1: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-February.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-new-editor.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-typed-Course.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-before-Repeat.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-Every-1-Day.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-temporary-Week.xml/.png
+QA-EVENTS-001-S13-days-1: FAIL unit inline swipe must not open a popup/keyboard
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-current.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-abandoned-editor.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-drawer.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: cleanup PASS: Month January, no Course
+qa script exit=1
+
+RETRY: the editor itself has a public Cancel action; it is not evidence of a popup. The Week inline swipe succeeded, no product change.
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s13.mjs days-1
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S13-days-1: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-February.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-new-editor.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-typed-Course.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-before-Repeat.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-Every-1-Day.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-temporary-Week.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-returned-Day.xml/.png
+QA-EVENTS-001-S13-days-1: FAIL unit glides inline back to Day
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-current.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-abandoned-editor.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-drawer.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: cleanup PASS: Month January, no Course
+qa script exit=1
+
+RETRY: the reverse unit swipe started outside the 48dp visible adjuster (y=1203). Start at y=1218 inside its public target; product unchanged.
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s13.mjs days-1
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S13-days-1: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-February.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-new-editor.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-typed-Course.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-before-Repeat.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-Every-1-Day.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-temporary-Week.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-returned-Day.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-minimum-1.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-below-minimum.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-maximum-31.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-above-maximum.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-return-requested-interval.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-centered.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-scrolled-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-cancelled.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-direct-choice.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-direct-applied.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-popup.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-direct-applied.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-after-X-Day.xml/.png
+QA-EVENTS-001-S13-days-1: PASS: bounded inline drag 1–31, clamping, centered popup Cancel/direct taps, no saved Course
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-current.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-drawer.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: cleanup PASS: Month January, no Course
+qa script exit=0
+
+RECHECK of complete S13 procedure: number-popup first/last boundaries, scrolled Cancel and Select, direct number/unit taps, inline limits. Previous shorter pass is historical.
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s13.mjs days-1
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S13-days-1: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-February.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-new-editor.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-typed-Course.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-before-Repeat.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-Every-1-Day.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-temporary-Week.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-returned-Day.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-minimum-1.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-below-minimum.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-maximum-31.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-above-maximum.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-return-requested-interval.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-centered.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-first-outside-bound.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-0.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-1.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-2.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-3.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-4.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-5.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-6.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-7.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-outside-bound.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-boundaries-cancelled.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-cancel-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-scrolled-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-cancelled.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-select-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-select-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-pending-selected.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-direct-choice.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-restore-target-scroll-0.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-restore-target-outside-bound.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-direct-applied.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-popup-cancel-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-popup-scrolled-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-popup-cancelled.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-popup-direct-choice.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-direct-applied.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-after-X-Day.xml/.png
+QA-EVENTS-001-S13-days-1: PASS: bounded inline drag 1–31, clamping, centered popup Cancel/direct taps, no saved Course
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-current.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-drawer.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: cleanup PASS: Month January, no Course
+qa script exit=0
+
+FINAL RECHECK: unit popup must visibly center a changed pending option before Cancel, in addition to number endpoints/Select/direct taps; earlier result remains historical.
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s13.mjs days-1
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S13-days-1: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Month-February.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-fixture-Day-February-6.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-new-editor.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-typed-Course.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-before-Repeat.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-Every-1-Day.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-temporary-Week.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-returned-Day.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-minimum-1.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-below-minimum.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-maximum-31.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-above-maximum.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-return-requested-interval.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-centered.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-first-outside-bound.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-0.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-1.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-2.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-3.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-4.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-5.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-6.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-scroll-7.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-last-outside-bound.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-boundaries-cancelled.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-cancel-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-scrolled-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-cancelled.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-select-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-popup-select-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-pending-selected.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-direct-choice.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-restore-target-scroll-0.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-popup-restore-target-outside-bound.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-number-direct-applied.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-popup-cancel-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-popup-scrolled-pending.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-popup-cancelled.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-popup-direct-choice.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-unit-direct-applied.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-after-X-Day.xml/.png
+QA-EVENTS-001-S13-days-1: PASS: bounded inline drag 1–31, clamping, centered popup Cancel/direct taps, no saved Course
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-current.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-drawer.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S13-days-1: evidence QA-EVENTS-001-S13-days-1-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S13-days-1: cleanup PASS: Month January, no Course
+qa script exit=0

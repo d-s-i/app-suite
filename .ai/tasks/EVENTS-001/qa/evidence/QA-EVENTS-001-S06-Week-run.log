@@ -1,0 +1,17 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s06.mjs Week
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S06 [Week]: preflight PASS: isolated AOSP, Jan 20 UTC, en-US/24h offline without Play services
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-before.xml/.png
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-month-February.xml/.png
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-day-February-6.xml/.png
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-drawer-Week.xml/.png
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-selected-Week.xml/.png
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-scrolled-0.xml/.png
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-after-empty-slot-tap.xml/.png
+QA-EVENTS-001-S06 [Week]: PASS: tapped empty Week grid at 09:30 (865,736); same period, no editor/event
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-cleanup-view.xml/.png
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-drawer-Month.xml/.png
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-selected-Month.xml/.png
+QA-EVENTS-001-S06 [Week]: evidence QA-EVENTS-001-S06-Week-cleanup-month-January.xml/.png
+QA-EVENTS-001-S06 [Week]: cleanup PASS: Month January, no saved event
+qa script exit=0

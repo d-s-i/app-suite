@@ -2,9 +2,9 @@
   "schema_version": 1,
   "feature_name": "EVENTS-001-F07 Keep event time meaning across zones and clock changes",
   "summary": {
-    "step_occurrences": 57,
-    "unique_steps": 51,
-    "findings": 23
+    "step_occurrences": 78,
+    "unique_steps": 71,
+    "findings": 46
   },
   "findings": [
     {
@@ -47,7 +47,7 @@
               "section": "scenario",
               "scenario_index": 1,
               "scenario_name": "EVENTS-001-S33 Keep the origin clock time when DST offsets change",
-              "step_index": 6,
+              "step_index": 7,
               "keyword": "And"
             }
           ]
@@ -114,6 +114,13 @@
               "scenario_index": 5,
               "scenario_name": "EVENTS-001-S37 Choose the first repeated local hour only once",
               "step_index": 2,
+              "keyword": "When"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 5,
               "keyword": "When"
             }
           ]
@@ -197,6 +204,39 @@
       "score": 0.778
     },
     {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the second occurrence is 2027-03-28 01:30 to 2027-03-28 04:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the third occurrence is 2027-04-04 01:30 to 2027-04-04 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.727
+    },
+    {
       "kind": "possible-synonym",
       "confidence": "medium",
       "members": [
@@ -241,6 +281,72 @@
       "confidence": "medium",
       "members": [
         {
+          "text": "the owner opened event creation with + for Night on 2026-10-25",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 8,
+              "scenario_name": "EVENTS-001-S48 Reject a repeated end with no occurrence after the start",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "the owner opened event creation with + for Night on \u003cstart_date\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.7
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the computed duration is 60 elapsed minutes",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S37 Choose the first repeated local hour only once",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the saved duration is 60 elapsed minutes",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 7,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
           "text": "the owner changes the phone time zone to UTC",
           "locations": [
             {
@@ -263,6 +369,13 @@
               "scenario_name": "EVENTS-001-S37 Choose the first repeated local hour only once",
               "step_index": 2,
               "keyword": "When"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 5,
+              "keyword": "When"
             }
           ]
         },
@@ -271,7 +384,7 @@
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 6,
+              "scenario_index": 9,
               "scenario_name": "EVENTS-001-S38 Automatic midnight overlap is one occurrence",
               "step_index": 1,
               "keyword": "And"
@@ -315,6 +428,138 @@
       "reason": "step texts share many non-placeholder tokens and may describe the same concept",
       "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
       "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course continues at 00:30 on 2027-03-31",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 10,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course continues at 03:00 on 2027-04-11",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S33 Keep the origin clock time when DST offsets change",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.636
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course continues at 03:00 on 2027-04-11",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S33 Keep the origin clock time when DST offsets change",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course is represented at 03:00 on 2027-03-28 and 2027-04-04",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S33 Keep the origin clock time when DST offsets change",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.636
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course continues at 03:00 on 2027-04-11",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S33 Keep the origin clock time when DST offsets change",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course is represented at 04:00 on 2027-03-21",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S33 Keep the origin clock time when DST offsets change",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.636
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the first occurrence is 2027-03-21 01:30 to 2027-03-21 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 1,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the third occurrence is 2027-04-04 01:30 to 2027-04-04 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.636
     },
     {
       "kind": "possible-synonym",
@@ -395,6 +640,13 @@
               "scenario_name": "EVENTS-001-S37 Choose the first repeated local hour only once",
               "step_index": 2,
               "keyword": "When"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 5,
+              "keyword": "When"
             }
           ]
         }
@@ -408,11 +660,176 @@
       "confidence": "medium",
       "members": [
         {
-          "text": "Night is represented on 2027-01-15",
+          "text": "the fourth occurrence continues on 2027-04-11 01:30 to 2027-04-11 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the third occurrence is 2027-04-04 01:30 to 2027-04-04 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.615
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the computed interval is 2027-03-28 03:30 to 2027-03-28 04:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 5,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the second occurrence is 2027-03-28 01:30 to 2027-03-28 04:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.583
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the first occurrence is 2027-03-21 01:30 to 2027-03-21 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 1,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the second occurrence is 2027-03-28 01:30 to 2027-03-28 04:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.583
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "each computed duration is 60 elapsed minutes",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S33 Keep the origin clock time when DST offsets change",
+              "step_index": 7,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the saved duration is 60 elapsed minutes",
           "locations": [
             {
               "section": "scenario",
               "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 7,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.571
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the fourth occurrence continues on 2027-04-11 01:30 to 2027-04-11 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the second occurrence is 2027-03-28 01:30 to 2027-03-28 04:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.571
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Night is represented on 2027-01-15",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 9,
               "scenario_name": "EVENTS-001-S38 Automatic midnight overlap is one occurrence",
               "step_index": 4,
               "keyword": "And"
@@ -475,6 +892,13 @@
               "scenario_name": "EVENTS-001-S37 Choose the first repeated local hour only once",
               "step_index": 2,
               "keyword": "When"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 5,
+              "keyword": "When"
             }
           ]
         }
@@ -482,6 +906,39 @@
       "reason": "step texts share many non-placeholder tokens and may describe the same concept",
       "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
       "score": 0.556
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course continues at 00:30 on 2027-03-31",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 10,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course starts at 01:30 on 2027-03-28 and at 00:30 on 2027-03-29",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 8,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.538
     },
     {
       "kind": "possible-synonym",
@@ -554,6 +1011,105 @@
       "confidence": "medium",
       "members": [
         {
+          "text": "the owner chooses start 2026-10-25 03:00 and end 2026-10-25 02:30 in Europe/Paris and attempts to save",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 8,
+              "scenario_name": "EVENTS-001-S48 Reject a repeated end with no occurrence after the start",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner chooses start \u003cstart_date\u003e \u003cstart_time\u003e and end \u003cstart_date\u003e 02:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.533
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course continues at 00:30 on 2027-03-31",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 10,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course is represented at 03:00 on 2027-03-28 and 2027-04-04",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S33 Keep the origin clock time when DST offsets change",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course continues at 00:30 on 2027-03-31",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 10,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course is represented at 04:00 on 2027-03-21",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S33 Keep the origin clock time when DST offsets change",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
           "text": "Picnic is all-day on 2027-01-15",
           "locations": [
             {
@@ -620,6 +1176,72 @@
       "confidence": "medium",
       "members": [
         {
+          "text": "the computed interval is 2026-10-25 00:30 to 2026-10-25 01:30 in UTC",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "EVENTS-001-S37 Choose the first repeated local hour only once",
+              "step_index": 3,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the saved interval is \u003cstart_date\u003e 00:30 to \u003cstart_date\u003e 01:30 in UTC",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 6,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the computed interval is 2027-03-28 03:30 to 2027-03-28 04:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 5,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the third occurrence is 2027-04-04 01:30 to 2027-04-04 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
           "text": "the editing zone is identified as Asia/Tokyo",
           "locations": [
             {
@@ -639,6 +1261,105 @@
               "scenario_index": 0,
               "scenario_name": "EVENTS-001-S32 Convert display without changing the editing zone",
               "step_index": 5,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the first occurrence is 2027-03-21 01:30 to 2027-03-21 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 1,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the fourth occurrence continues on 2027-04-11 01:30 to 2027-04-11 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the first occurrence is 2027-03-21 01:30 to 2027-03-21 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 1,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the next occurrence is 2027-03-29 02:30 to 2027-03-29 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 6,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the next occurrence is 2027-03-29 02:30 to 2027-03-29 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 6,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the third occurrence is 2027-04-04 01:30 to 2027-04-04 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 3,
               "keyword": "And"
             }
           ]
@@ -676,7 +1397,7 @@
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 6,
+              "scenario_index": 9,
               "scenario_name": "EVENTS-001-S38 Automatic midnight overlap is one occurrence",
               "step_index": 1,
               "keyword": "And"
@@ -726,6 +1447,39 @@
       "confidence": "medium",
       "members": [
         {
+          "text": "the owner saves Course",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 4,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner saves Night",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "EVENTS-001-S47 Resolve a user-chosen end across a clock change",
+              "step_index": 3,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
           "text": "the phone time zone is Europe/Paris",
           "locations": [
             {
@@ -740,7 +1494,7 @@
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 6,
+              "scenario_index": 9,
               "scenario_name": "EVENTS-001-S38 Automatic midnight overlap is one occurrence",
               "step_index": 1,
               "keyword": "And"
@@ -773,7 +1527,7 @@
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 6,
+              "scenario_index": 9,
               "scenario_name": "EVENTS-001-S38 Automatic midnight overlap is one occurrence",
               "step_index": 2,
               "keyword": "When"
@@ -823,11 +1577,44 @@
       "confidence": "medium",
       "members": [
         {
+          "text": "the next occurrence is 2027-03-29 02:30 to 2027-03-29 03:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S36 Shift a nonexistent hour without drifting the recurrence clock",
+              "step_index": 6,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the second occurrence is 2027-03-28 01:30 to 2027-03-28 04:30 in Europe/Paris",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "EVENTS-001-S51 A recurring chosen duration remains elapsed time across DST",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.462
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
           "text": "Night is represented on 2027-01-15",
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 6,
+              "scenario_index": 9,
               "scenario_name": "EVENTS-001-S38 Automatic midnight overlap is one occurrence",
               "step_index": 4,
               "keyword": "And"
@@ -839,7 +1626,7 @@
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 6,
+              "scenario_index": 9,
               "scenario_name": "EVENTS-001-S38 Automatic midnight overlap is one occurrence",
               "step_index": 2,
               "keyword": "When"

@@ -18,14 +18,14 @@ Confirmed scope:
 
 ## Repository State
 
-- `apps/calendar-app/src/main/java/app/local/calendar/`: device-input adapter (`MainActivity`), pure date calculations (`CalendarDates`), month UI (`CalendarApp`), and timed UI (`TimedCalendar`). These consume the palette from `shared/design/`.
+- `apps/calendar-app/src/main/java/app/local/calendar/`: device-input adapter (`MainActivity`), pure date calculations (`CalendarDates`), Month grid (`MonthGrid`), timed views (`TimedCalendar`/`TimedGrid`), and app navigation (`CalendarApp`). These consume the palette from `shared/design/`.
 - `apps/calendar-app/src/test/`: deterministic JVM unit tests, separate from acceptance.
 - `apps/calendar-app/src/androidTest/`: regex-driven Compose acceptance step handlers.
 - `apps/calendar-app/tools/`: existing Node-built-in acceptance entrypoint generator and its tests; reuse `parse-gherkin`, never reimplement it.
 - `.ai/tasks/CAL-001/`: approved specification, features, public-interface QA procedure, generated acceptance output, and task evidence. Do not hand-edit `acceptance/generated/`.
 - `apps/calendar-app/build.gradle.kts` and the root Gradle wrapper: pinned build/dependencies. No CI is configured. The owner handles commits and pushes.
 
-Current implementation is CAL-001 empty views/navigation only. System Back from Day opens its containing Month (closing an open navigation drawer first); the owner removed the expansion arrow/dropdown mini-calendar. The product scope above includes later tasks; do not implement events, persistence, or reminders as incidental calendar work.
+Current implementation includes CAL-001 views/navigation, a read-only Proton-inspired event sheet with top 48dp Back/Edit/Delete icon actions, written date, time and optional recurrence on separate aligned lines beside one continuous title-to-recurrence brand bar, conditional nonblank description and no invented reminders, revised EVENTS-001-F01 creation with editable timed ends/inclusive all-day ranges and transactional v1–v5→v6 private storage upgrades, F02 fixed-color Proton-derived Month multiday bands, date-aligned Week all-day bars and timed Week/Day chips (with full Day/all-day access), F03 unbounded day/week recurrence with legacy finite rules preserved, F04 free unbounded monthly day/ordinal-weekday recurrence with clamping/first-match anchoring, F05 one-time/individual/whole/future scoped edits with consent before resetting affected exceptions, revised F06 one-occurrence/whole-series deletion, and F07 origin-zone timed events converted to the current phone zone with DST gap/fold and elapsed-duration handling. System Back from Day opens its containing Month (closing an open navigation drawer first). F05 start/mode edits preserve IDs and default ends; all 19 approved F05 development cases are implemented. Full PERSISTENCE-001 and reminders remain incomplete; F07 is verified in development but not on the owner's GrapheneOS phone or as a published APK. External QA is separate.
 
 ## Development and Verification Commands
 
@@ -33,8 +33,8 @@ Current implementation is CAL-001 empty views/navigation only. System Back from 
 - `./gradlew :calendar:testAcceptanceGenerator`: generator tests using Node built-ins.
 - `./gradlew :calendar:coverage --rerun-tasks`: native Node LCOV and JaCoCo JVM counters (not Android UI coverage); see root `docs/quality.md` for limitations and canonical quality commands.
 - `./gradlew :calendar:generateAcceptance`: existing parser IR to generated Kotlin entrypoints.
-- `./gradlew :calendar:acceptanceTest`: all 49 development UI acceptance cases on a connected dedicated offline AOSP test device without Play services.
-- `./gradlew :calendar:acceptanceTest -PacceptanceFeature=CAL-001-F01`: run one feature; valid selectors end in F01, F02, F03.
+- `./gradlew :calendar:acceptanceTest`: 49 CAL UI cases, 24 revised EVENTS-F01 cases, six F02, 13 F03, 15 F04, 19 F05, seven revised F06, 22 F07, 15 local-store, 11 editor-layout/selection tests, 14 month/week/timed/details/edit navigation and one Core-theme color test (196 total) on a dedicated offline AOSP test device without Play services.
+- `./gradlew :calendar:acceptanceTest -PacceptanceFeature=EVENTS-001-F06`: run the two-scope deletion feature; EVENTS-001-F01/F02/F03/F04/F05/F07 and CAL-001-F01/F02/F03 remain valid selectors.
 - `./gradlew :calendar:lintDebug`: Android lint; correctness errors remain fatal, update advisories remain warnings.
 - `./gradlew :calendar:assembleDebug`: build the debug APK.
 - `./gradlew :calendar:assembleRelease`: build a release APK with the owner's external signing key; fail if credentials are unavailable.
@@ -47,7 +47,7 @@ Requires JDK 17, SDK platform/build-tools 35, and Node + the existing `parse-ghe
 - Work one task feature at a time and preserve stable feature/scenario/QA IDs. Update the existing task state, not a parallel task copy.
 - Unit-test date logic before implementation; generated development acceptance must drive real UI actions/assertions and fail on unknown steps.
 - Development acceptance may inject device inputs via `CalendarEnvironment`. External QA must use only the public GUI and device Settings; do not conflate the two.
-- Keep the app free of network/calendar permissions and event storage in CAL-001. No Proton code/assets or new dependencies without approval.
+- Keep the app free of network/calendar permissions and event storage in CAL-001. No Proton code/assets or new dependencies without approval. Five upstream Proton Core 36.2.0 icon resources were subsequently authorized for private local use in `shared/design/`; retain their GPL notices and do not commit/push or distribute APKs that contain them before the owner reviews licensing for all consumers.
 - Release key creation is owner-approved. Never replace/regenerate it or fall back to debug signing for releases. Private credential state stays outside Git and the Nix store; only the public certificate fingerprint in `apps/calendar-app/release-certificate.sha256` belongs in Git. See README for backup/build instructions. Do not replace the emulator's debug signature or erase data to install a release.
 - Compile/target SDK is currently 35 and minSdk is 26; do not describe either as owner-confirmed platform support. Agent verification uses API-35 emulators; owner phone feedback is not equivalent to completed external QA.
 - Hour labels in Day/Week must remain complete on one line, including 24h format, fractional display densities, and enlarged fonts. Size the axis from unwrapped text plus separately pixel-rounded side padding; never hide overflow by clipping. Month toolbar titles use a locale-aware capital initial.

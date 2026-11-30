@@ -1,0 +1,57 @@
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S17-second-Tuesday: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-initial-Month.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-new-editor.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-start-date-picker.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-lower-bound-selected.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-all-day-enabled.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-repeat-activated.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-unit-popup.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-monthly-controls.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-pattern-popup.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-controls.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-pattern-inline-glide.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-pattern-restore-popup.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-pattern-inline-restored.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-ordinal-inline-glide.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-ordinal-restore-popup.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-ordinal-inline-restored.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-inline-glide.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-restore-popup.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-inline-restored.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-ordinal-initial-popup.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-ordinal-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-ordinal-cancelled.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-ordinal-reopened.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-ordinal-selected-Second.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-initial-popup.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-scrolled-pending.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-cancelled.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-reopened.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-to-Tuesday-0.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-weekday-selected-Tuesday.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-typed-Course.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-ready-to-save.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-returned-originating-Month.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-observation-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-observation-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: observed bounded Month starts 2027-01-12,2027-02-09,2027-03-09
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-details-month-2027-01-page-0.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-details-month-2027-01-page-1.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-details-2027-01-12.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-returned-Month-2027-01-12.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-details-month-2027-02-page-0.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-details-2027-02-09.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-returned-Month-2027-02-09.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-details-month-2027-03-page-0.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-details-2027-03-09.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: PASS: every 1 months, Second Tuesday, exact starts and saved rule
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-cleanup-current.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-cleanup-delete-scope.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-cleanup-confirm.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-drawer-Month.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-selected-Month.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-cleanup-origin-2027-01-page-0.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: evidence QA-EVENTS-001-S17-second-Tuesday-cleanup-origin-2027-01-page-1.xml/.png
+QA-EVENTS-001-S17-second-Tuesday: cleanup PASS: Entire series deleted and Month January restored

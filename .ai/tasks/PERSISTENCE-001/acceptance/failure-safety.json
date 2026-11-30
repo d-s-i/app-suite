@@ -1,0 +1,141 @@
+{
+  "name": "PERSISTENCE-001-F03 Do not claim success or destroy data on storage failures",
+  "scenarios": [
+    {
+      "name": "PERSISTENCE-001-S09 A failed event save keeps the attempted change for retry",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the app contains an event named Existing with description Original"
+        },
+        {
+          "keyword": "And",
+          "text": "the dedicated device cannot complete a local save"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner changes Existing description to Revised and taps Save"
+        },
+        {
+          "keyword": "Then",
+          "text": "the app reports that the save failed"
+        },
+        {
+          "keyword": "And",
+          "text": "the unsaved description Revised remains available for retry"
+        },
+        {
+          "keyword": "And",
+          "text": "the saved description Original remains unchanged"
+        },
+        {
+          "keyword": "When",
+          "text": "the device can save again and the owner retries Save"
+        },
+        {
+          "keyword": "Then",
+          "text": "Existing has saved description Revised"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "PERSISTENCE-001-S10 Back warns before discarding an edit that failed to save",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the app contains an event named Existing with description Original"
+        },
+        {
+          "keyword": "And",
+          "text": "the dedicated device cannot complete a local save"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner changes Existing description to Revised and taps Save"
+        },
+        {
+          "keyword": "And",
+          "text": "the owner presses system Back"
+        },
+        {
+          "keyword": "Then",
+          "text": "the app warns that Revised was not saved"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner chooses to continue editing"
+        },
+        {
+          "keyword": "Then",
+          "text": "the unsaved description Revised is still available for retry"
+        },
+        {
+          "keyword": "And",
+          "text": "the saved description remains Original"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "PERSISTENCE-001-S11 A failed deletion leaves the event in place",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the app contains an event named Existing"
+        },
+        {
+          "keyword": "And",
+          "text": "the dedicated device cannot complete a local deletion"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner requests deletion of Existing and confirms"
+        },
+        {
+          "keyword": "Then",
+          "text": "the app reports that deletion failed"
+        },
+        {
+          "keyword": "And",
+          "text": "Existing remains available with its original details"
+        },
+        {
+          "keyword": "When",
+          "text": "the device can save again and the owner retries deletion"
+        },
+        {
+          "keyword": "Then",
+          "text": "Existing is absent from the calendar"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "PERSISTENCE-001-S12 Unreadable saved data is reported without silently resetting it",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the dedicated device contains Calendar data the installed app cannot read"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner opens Calendar"
+        },
+        {
+          "keyword": "Then",
+          "text": "the app reports that saved data cannot be read"
+        },
+        {
+          "keyword": "And",
+          "text": "the app does not represent the unreadable data as an empty calendar ready to replace"
+        },
+        {
+          "keyword": "And",
+          "text": "the app does not automatically erase or replace the unreadable data"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}

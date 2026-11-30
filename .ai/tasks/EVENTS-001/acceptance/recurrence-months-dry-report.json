@@ -2,9 +2,9 @@
   "schema_version": 1,
   "feature_name": "EVENTS-001-F04 Select free monthly recurrence patterns",
   "summary": {
-    "step_occurrences": 19,
-    "unique_steps": 18,
-    "findings": 5
+    "step_occurrences": 27,
+    "unique_steps": 26,
+    "findings": 14
   },
   "findings": [
     {
@@ -12,7 +12,7 @@
       "confidence": "medium",
       "members": [
         {
-          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on day \u003cmonth_day\u003e ending after 3 occurrences",
+          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on day \u003cmonth_day\u003e without an ending choice",
           "locations": [
             {
               "section": "scenario",
@@ -24,7 +24,7 @@
           ]
         },
         {
-          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on the \u003cordinal\u003e \u003cweekday\u003e ending after 3 occurrences",
+          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on the \u003cordinal\u003e \u003cweekday\u003e without an ending choice",
           "locations": [
             {
               "section": "scenario",
@@ -74,23 +74,188 @@
       "score": 0.833
     },
     {
-      "kind": "possible-synonym",
+      "kind": "near-duplicate",
       "confidence": "medium",
       "members": [
         {
-          "text": "the owner creates all-day Course from 2027-01-30 every 1 months on day 31 ending on 2027-04-30",
+          "text": "the owner creates all-day Course from 2027-01-30 every 1 months on day 31 without an ending choice",
           "locations": [
             {
               "section": "scenario",
-              "scenario_index": 3,
-              "scenario_name": "EVENTS-001-S19 Include a clamped monthly occurrence on the end date",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S19 Continue after a clamped monthly occurrence",
               "step_index": 0,
               "keyword": "When"
             }
           ]
         },
         {
-          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on day \u003cmonth_day\u003e ending after 3 occurrences",
+          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on day \u003cmonth_day\u003e without an ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S16 Repeat a freely chosen numbered day without date drift",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.75
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the owner creates all-day Course from 2027-01-30 every 1 months on day 31 without an ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S19 Continue after a clamped monthly occurrence",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on the \u003cordinal\u003e \u003cweekday\u003e without an ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S17 Repeat a freely chosen ordinal weekday",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.75
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "its monthly rule still requests day 31 after the clamped months",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S19 Continue after a clamped monthly occurrence",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "its monthly rule still requests day \u003cmonth_day\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "EVENTS-001-S16 Repeat a freely chosen numbered day without date drift",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.6
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the owner creates all-day Course from 2027-01-20 every 2 months on the first Monday with a 3-date inclusive range and no ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner creates all-day Course from 2027-01-30 every 1 months on day 31 without an ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S19 Continue after a clamped monthly occurrence",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.565
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course occupies 2027-04-05 through 2027-04-07",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course occupies 2027-06-07 through 2027-06-09",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 3,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.556
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the owner creates all-day Course from 2027-01-20 every 2 months on the first Monday with a 3-date inclusive range and no ending choice",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 0,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on day \u003cmonth_day\u003e without an ending choice",
           "locations": [
             {
               "section": "scenario",
@@ -104,26 +269,26 @@
       ],
       "reason": "step texts share many non-placeholder tokens and may describe the same concept",
       "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
-      "score": 0.588
+      "score": 0.524
     },
     {
       "kind": "possible-synonym",
       "confidence": "medium",
       "members": [
         {
-          "text": "the owner creates all-day Course from 2027-01-30 every 1 months on day 31 ending on 2027-04-30",
+          "text": "the owner creates all-day Course from 2027-01-20 every 2 months on the first Monday with a 3-date inclusive range and no ending choice",
           "locations": [
             {
               "section": "scenario",
               "scenario_index": 3,
-              "scenario_name": "EVENTS-001-S19 Include a clamped monthly occurrence on the end date",
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
               "step_index": 0,
               "keyword": "When"
             }
           ]
         },
         {
-          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on the \u003cordinal\u003e \u003cweekday\u003e ending after 3 occurrences",
+          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on the \u003cordinal\u003e \u003cweekday\u003e without an ending choice",
           "locations": [
             {
               "section": "scenario",
@@ -137,40 +302,172 @@
       ],
       "reason": "step texts share many non-placeholder tokens and may describe the same concept",
       "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
-      "score": 0.588
+      "score": 0.524
     },
     {
       "kind": "possible-synonym",
       "confidence": "medium",
       "members": [
         {
-          "text": "Course is all-day on exactly 2027-01-31, 2027-02-28, 2027-03-31 and 2027-04-30",
+          "text": "Course also occupies 2027-08-02 through 2027-08-04",
           "locations": [
             {
               "section": "scenario",
               "scenario_index": 3,
-              "scenario_name": "EVENTS-001-S19 Include a clamped monthly occurrence on the end date",
-              "step_index": 1,
-              "keyword": "Then"
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 4,
+              "keyword": "And"
             }
           ]
         },
         {
-          "text": "the owner creates all-day Course from 2027-01-30 every 1 months on day 31 ending on 2027-04-30",
+          "text": "Course occupies 2027-02-01 through 2027-02-03",
           "locations": [
             {
               "section": "scenario",
               "scenario_index": 3,
-              "scenario_name": "EVENTS-001-S19 Include a clamped monthly occurrence on the end date",
-              "step_index": 0,
-              "keyword": "When"
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 1,
+              "keyword": "Then"
             }
           ]
         }
       ],
       "reason": "step texts share many non-placeholder tokens and may describe the same concept",
       "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
-      "score": 0.474
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course also occupies 2027-08-02 through 2027-08-04",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course occupies 2027-04-05 through 2027-04-07",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course continues on 2027-04-05 and 2027-06-07",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "EVENTS-001-S18 Find the first matching month without an ending window",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course is absent on 2027-02-04, 2027-04-08, 2027-06-10 and 2027-08-05",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 7,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Course continues on 2027-04-05 and 2027-06-07",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "EVENTS-001-S18 Find the first matching month without an ending window",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Course occupies 2027-04-05 through 2027-04-07",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "its monthly rule still requests day 31 after the clamped months",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "EVENTS-001-S19 Continue after a clamped monthly occurrence",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "its monthly rule still requests the \u003cordinal\u003e \u003cweekday\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "EVENTS-001-S17 Repeat a freely chosen ordinal weekday",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
     }
   ]
 }

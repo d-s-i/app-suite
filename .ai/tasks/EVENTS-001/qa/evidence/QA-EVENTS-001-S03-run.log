@@ -1,0 +1,29 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s03.mjs
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S03: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-before.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-Month-February.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-initial-Day.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-initial-timed-editor.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-clock-Dentist-start-hours.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-clock-Dentist-start-minutes.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-clock-Dentist-start-chosen.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-editable-End-date.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-after-End-date-cancel.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-editable-End-time.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-after-End-time-cancel.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-typed-Dentist.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-ready-to-save.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-saved-Day.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-find-Day.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-scroll-timed-0.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-details.xml/.png
+QA-EVENTS-001-S03: PASS: offline creation without GMS/login; editable +1h end, saved 09:30–10:30, no blank description
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-cleanup-current.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-cleanup-confirm.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-cleanup-drawer.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-cleanup-selected-Month.xml/.png
+QA-EVENTS-001-S03: evidence QA-EVENTS-001-S03-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S03: cleanup PASS: synthetic Dentist deleted via public confirmation, Month January
+qa script exit=0

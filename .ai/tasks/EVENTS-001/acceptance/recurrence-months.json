@@ -24,7 +24,7 @@
       "steps": [
         {
           "keyword": "When",
-          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on day \u003cmonth_day\u003e ending after 3 occurrences",
+          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on day \u003cmonth_day\u003e without an ending choice",
           "parameters": [
             "lower_bound",
             "interval",
@@ -40,11 +40,12 @@
         },
         {
           "keyword": "And",
-          "text": "Course is all-day on exactly \u003cfirst_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
+          "text": "Course is all-day on exactly \u003cfirst_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e in the inclusive window from \u003clower_bound\u003e to the third occurrence",
           "parameters": [
             "first_date",
             "second_date",
-            "third_date"
+            "third_date",
+            "lower_bound"
           ]
         },
         {
@@ -103,7 +104,7 @@
       "steps": [
         {
           "keyword": "When",
-          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on the \u003cordinal\u003e \u003cweekday\u003e ending after 3 occurrences",
+          "text": "the owner creates all-day Course from \u003clower_bound\u003e every \u003cinterval\u003e months on the \u003cordinal\u003e \u003cweekday\u003e without an ending choice",
           "parameters": [
             "lower_bound",
             "interval",
@@ -113,11 +114,12 @@
         },
         {
           "keyword": "Then",
-          "text": "Course is all-day on exactly \u003cfirst_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e",
+          "text": "Course is all-day on exactly \u003cfirst_date\u003e, \u003csecond_date\u003e and \u003cthird_date\u003e in the inclusive window from \u003clower_bound\u003e to the third occurrence",
           "parameters": [
             "first_date",
             "second_date",
-            "third_date"
+            "third_date",
+            "lower_bound"
           ]
         },
         {
@@ -196,7 +198,7 @@
       ]
     },
     {
-      "name": "EVENTS-001-S18 Reject a monthly window with no matching occurrence",
+      "name": "EVENTS-001-S18 Find the first matching month without an ending window",
       "steps": [
         {
           "keyword": "Given",
@@ -204,37 +206,75 @@
         },
         {
           "keyword": "When",
-          "text": "the owner selects every 2 months on the first Monday ending on 2027-01-31 and attempts to save"
+          "text": "the owner selects every 2 months on the first Monday without an ending choice and saves"
         },
         {
           "keyword": "Then",
-          "text": "the form identifies that no occurrence fits before the end date"
+          "text": "Course has no start from 2027-01-20 through 2027-01-31"
         },
         {
-          "keyword": "When",
-          "text": "the owner abandons the editor"
+          "keyword": "And",
+          "text": "Course first starts on 2027-02-01"
         },
         {
-          "keyword": "Then",
-          "text": "no event named Course exists"
+          "keyword": "And",
+          "text": "Course continues on 2027-04-05 and 2027-06-07"
         }
       ],
       "examples": []
     },
     {
-      "name": "EVENTS-001-S19 Include a clamped monthly occurrence on the end date",
+      "name": "EVENTS-001-S50 Monthly all-day occurrences retain the inclusive range length",
       "steps": [
         {
           "keyword": "When",
-          "text": "the owner creates all-day Course from 2027-01-30 every 1 months on day 31 ending on 2027-04-30"
+          "text": "the owner creates all-day Course from 2027-01-20 every 2 months on the first Monday with a 3-date inclusive range and no ending choice"
         },
         {
           "keyword": "Then",
-          "text": "Course is all-day on exactly 2027-01-31, 2027-02-28, 2027-03-31 and 2027-04-30"
+          "text": "Course occupies 2027-02-01 through 2027-02-03"
         },
         {
           "keyword": "And",
-          "text": "Course has no occurrence on 2027-05-31"
+          "text": "Course occupies 2027-04-05 through 2027-04-07"
+        },
+        {
+          "keyword": "And",
+          "text": "Course occupies 2027-06-07 through 2027-06-09"
+        },
+        {
+          "keyword": "And",
+          "text": "Course also occupies 2027-08-02 through 2027-08-04"
+        },
+        {
+          "keyword": "And",
+          "text": "each 3-date Month range is one clickable colored bar with one title"
+        },
+        {
+          "keyword": "And",
+          "text": "exactly 4 logical Course occurrences exist from 2027-02-01 through 2027-08-04"
+        },
+        {
+          "keyword": "And",
+          "text": "Course is absent on 2027-02-04, 2027-04-08, 2027-06-10 and 2027-08-05"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "EVENTS-001-S19 Continue after a clamped monthly occurrence",
+      "steps": [
+        {
+          "keyword": "When",
+          "text": "the owner creates all-day Course from 2027-01-30 every 1 months on day 31 without an ending choice"
+        },
+        {
+          "keyword": "Then",
+          "text": "Course is all-day on exactly 2027-01-31, 2027-02-28, 2027-03-31, 2027-04-30, 2027-05-31 and 2027-06-30 within 2027-01-30 through 2027-06-30"
+        },
+        {
+          "keyword": "And",
+          "text": "its monthly rule still requests day 31 after the clamped months"
         }
       ],
       "examples": []

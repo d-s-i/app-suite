@@ -1,0 +1,24 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s02.mjs Month
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S02-Month: preflight PASS: only events-001-f07-test, API 35, Etc/UTC 2027-01-20, en-US/24h, offline/no GMS
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-initial-Month.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-timed-default.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-all-day.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-date-picker-January.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-date-picker-February.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-selected-all-day-Feb-6.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-typed-Picnic.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-before-description.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-typed-description.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-ready-to-save.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-returned-originating-view.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-details.xml/.png
+QA-EVENTS-001-S02-Month: PASS: Month returns Feb 6 with Picnic; public details include Bring papers and single-date All day
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-cleanup-current.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-cleanup-confirm.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-cleanup-after-delete.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-drawer-Month.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-selected-Month.xml/.png
+QA-EVENTS-001-S02-Month: evidence QA-EVENTS-001-S02-Month-cleanup-Month-January.xml/.png
+QA-EVENTS-001-S02-Month: cleanup PASS: Picnic deleted with GUI confirmation; Month January
+qa script exit=0

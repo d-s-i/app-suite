@@ -1,0 +1,28 @@
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s01.mjs month-feb
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S01 [month-feb]: preflight PASS; row view=Month, view_date=February, expected_date=Monday, 1 February
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-before.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-month-february.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-editor.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-start-date-picker.xml/.png
+QA-EVENTS-001-S01 [month-feb]: FAIL PRODUCT_MISMATCH Start date must open a public date picker with 1 February 2027 selected
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-cleanup-editor.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-cleanup-view.xml/.png
+QA-EVENTS-001-S01 [month-feb]: CLEANUP_FAILURE PRODUCT_MISMATCH month not adjacent to January
+qa script exit=1
+
+RETRY (correct public picker aria label 01 February; earlier script assertion was wrong, product unchanged)
+COMMAND: ANDROID_SERIAL=emulator-5586 nix develop --no-update-lock-file /home/anon/nixos-config#android --command node .ai/tasks/EVENTS-001/qa/scripts/s01.mjs month-feb
+warning: Git tree '/home/anon/nixos-config' is dirty
+QA-EVENTS-001-S01 [month-feb]: preflight PASS; row view=Month, view_date=February, expected_date=Monday, 1 February
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-before.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-month-february.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-editor.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-start-date-picker.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-end-date-picker.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-after-X.xml/.png
+QA-EVENTS-001-S01 [month-feb]: PASS: Month, contextual Monday, 1 February, empty timed 08:00–09:00/no repeat, both date pickers, X
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-cleanup-view.xml/.png
+QA-EVENTS-001-S01 [month-feb]: evidence QA-EVENTS-001-S01-month-feb-month-january.xml/.png
+QA-EVENTS-001-S01 [month-feb]: cleanup PASS: Month January, no saved event
+qa script exit=0

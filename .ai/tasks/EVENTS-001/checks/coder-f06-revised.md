@@ -1,0 +1,19 @@
+# EVENTS-001 owner revision — unbounded new recurrences and two-scope deletion
+
+The owner explicitly removed recurrence ending selections for **new** events and approved only “This occurrence” or “Entire series” when deleting a recurring event. Previously saved finite UNTIL/COUNT records retain their original bounds and remain readable. Updated task/specification, active F03/F06 feature/QA scenarios (stable S10–S15/S49/S28–S31 IDs, prior results retained as historical), F03 generator expectations, and existing explicit `EventSteps` handlers. F04/F05 Gherkin still presuppose selectable endings/count budgets; they are marked `needs_revision`, not silently run or claimed implemented. Old F03 16-case evidence is historical; revised F03 has 13 cases, revised F06 seven.
+
+`EventEditor.kt` no longer renders Never/On date/After count or their fields; new day/week rules save unbounded. `Recurrence.kt` still reads and generates older bounded rules; read-only details display their historical limits, while new series details show only their repetition rule. Deletion through `EventDetails` requires confirmation: one-time event deletes its record; a recurring event presents only one-occurrence/whole-series choices. A one-occurrence cancellation records its **nominal date** and does not create a compensating tail or affect neighbours. Whole-series deletion removes the series and its cancellations. Cancel before confirmation changes nothing. SQLite's existing app-private storage migrates transactionally from v1/v2/v3 to v4, preserving existing IDs, ends and finite rules; no uninstall, clear, new external dependency or provider/calendar permission.
+
+Focused JVM and Android store tests cover unbounded new versus bounded legacy behavior, single-date cancellation and reopen, whole-series deletion preserving a neighbour, plus v3→v4 finite-rule migration. All F03/F06 acceptance fixtures use the existing public UI/step runner; generated Kotlin is never hand-edited. The F06 S31 historical moved-occurrence scenario was superseded by a public navigation/revisit cancellation check because F05 moved-occurrence editing is not implemented. No commitment about F05 edit scopes was silently made; this-and-future was removed **only from deletion**.
+
+Final commands from app-suite root in the existing Android SDK environment:
+
+```sh
+./gradlew :calendar:testDebugUnitTest :calendar:testAcceptanceGenerator :calendar:generateAcceptance :calendar:assembleDebug :calendar:lintDebug :design:lintDebug
+ANDROID_SERIAL=emulator-5582 ./gradlew :calendar:acceptanceTest -PacceptanceFeature=EVENTS-001-F03
+ANDROID_SERIAL=emulator-5582 ./gradlew :calendar:acceptanceTest -PacceptanceFeature=EVENTS-001-F06
+ANDROID_SERIAL=emulator-5582 ./gradlew :calendar:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.local.calendar.LocalEventsTest
+ANDROID_SERIAL=emulator-5582 ./gradlew :calendar:acceptanceTest
+```
+
+Results: **40 JVM**, **8 generator**, **113 Android** tests PASS (49 CAL, 24 F01, 6 F02, 13 revised F03, 7 revised F06, 7 local-store, 6 editor layout, 1 recurring Month navigation); lint 0 errors/8 existing update advisories. XML `checks/coder-f06-revised-tests.xml` holds fresh 113-case results. Dedicated offline AOSP `events-f01-test` AVD stopped after fixtures. Owner `android-dev` verified at emulator-5554; exact Calendar debug APK installed **in place** (Success; `firstInstallTime` unchanged), Calendar launched Status ok/RESUMED, public Month screenshot showed no storage-error banner and app left running. No data clear/wipe/uninstall, signing/identity change, release, commit or push. GPLv3+ Proton icons remain locally approved only, not cleared for repository/APK distribution. F04/F05 acceptance remains needs_revision and F07 not_started; external QA and Android-17 GrapheneOS remain unverified.

@@ -1,0 +1,85 @@
+{
+  "name": "AUDIOBOOK-001-F04 Control playback outside the app",
+  "scenarios": [
+    {
+      "name": "AUDIOBOOK-001-S13 Keep playing and use notification controls",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas.mp3 is playing in the audiobook app"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener switches to another app"
+        },
+        {
+          "keyword": "Then",
+          "text": "Atlas.mp3 keeps playing"
+        },
+        {
+          "keyword": "And",
+          "text": "the audiobook playback notification offers pause and resume controls"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener pauses playback from the notification"
+        },
+        {
+          "keyword": "Then",
+          "text": "playback pauses"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener resumes playback from the notification"
+        },
+        {
+          "keyword": "Then",
+          "text": "playback continues from the paused position"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "AUDIOBOOK-001-S14 Keep playing and use lock-screen controls",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas.mp3 is playing in the audiobook app"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener locks the phone and turns its screen off"
+        },
+        {
+          "keyword": "Then",
+          "text": "Atlas.mp3 keeps playing"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener turns the screen on without unlocking the phone"
+        },
+        {
+          "keyword": "Then",
+          "text": "the lock screen offers playback controls"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener pauses playback on the lock screen"
+        },
+        {
+          "keyword": "Then",
+          "text": "playback pauses"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener resumes playback on the lock screen"
+        },
+        {
+          "keyword": "Then",
+          "text": "playback continues from the paused position"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}
