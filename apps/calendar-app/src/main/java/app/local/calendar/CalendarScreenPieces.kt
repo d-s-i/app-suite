@@ -53,8 +53,10 @@ internal fun CalendarToolbar(screen: CalendarScreenState, session: CalendarSessi
                     style = TextStyle(color = colors.Ink, fontSize = 12.sp, fontWeight = FontWeight.Medium))
             }
         }
-        SuiteIconButton(SuiteIcons.Add, "New event", { session.beginCreation(screen) },
-            Modifier.testTag("create-event"), accentIcon = true, iconModifier = Modifier.testTag("create-event-icon"))
+        if (!session.storageError) {
+            SuiteIconButton(SuiteIcons.Add, "New event", { session.beginCreation(screen) },
+                Modifier.testTag("create-event"), accentIcon = true, iconModifier = Modifier.testTag("create-event-icon"))
+        }
     }
 }
 
@@ -79,9 +81,9 @@ internal fun BoxScope.CalendarStorageError(session: CalendarSession) {
 }
 
 @Composable
-internal fun CalendarEditorSheet(show: Boolean, screen: CalendarScreenState, session: CalendarSession,
+internal fun CalendarEditorSheet(overlay: CalendarOverlay, screen: CalendarScreenState, session: CalendarSession,
     environment: CalendarEnvironment, today: LocalDate, displayZone: ZoneId) {
-    if (show) EventEditor(creationDate(screen.view, screen.selected, screen.month, today),
+    if (overlay == CalendarOverlay.Editor) EventEditor(creationDate(screen.view, screen.selected, screen.month, today),
         editorZone(screen.editingEvent, displayZone), locale = environment.locale, today = today,
         onCancel = screen::cancelEditor,
         requiresReset = { session.needsReset(screen, it) },
@@ -90,17 +92,19 @@ internal fun CalendarEditorSheet(show: Boolean, screen: CalendarScreenState, ses
 }
 
 @Composable
-internal fun CalendarDetailsSheet(show: Boolean, screen: CalendarScreenState, session: CalendarSession,
-    visibleDetails: CalendarEvent?, locale: Locale, is24Hour: Boolean) {
-    if (show) EventDetails(currentDetails(visibleDetails, screen.details), locale = locale, is24Hour = is24Hour,
+internal fun CalendarDetailsSheet(overlay: CalendarOverlay, screen: CalendarScreenState, session: CalendarSession,
+    displayZone: ZoneId, locale: Locale, is24Hour: Boolean) {
+    if (overlay != CalendarOverlay.Details) return
+    val selected = requireNotNull(screen.details)
+    EventDetails(currentDetails(detailsForDisplay(session.events, selected, displayZone), selected), locale = locale, is24Hour = is24Hour,
         onClose = { screen.details = null }, onEdit = { screen.openEdit(it, session.events) },
         onDelete = { event, scope -> session.delete(event, scope, screen) })
 }
 
 @Composable
-internal fun CalendarDrawer(show: Boolean, screen: CalendarScreenState) {
+internal fun CalendarDrawer(overlay: CalendarOverlay, screen: CalendarScreenState, transfer: CalendarTransferState) {
     val colors = SuiteColors.current()
-    if (show) {
+    if (overlay == CalendarOverlay.Drawer) {
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.18f)).testTag("drawer-scrim")
             .clickable { screen.drawer = false })
         Column(Modifier.fillMaxHeight().width(280.dp).background(colors.Background).padding(20.dp).testTag("view-drawer")) {
@@ -112,6 +116,8 @@ internal fun CalendarDrawer(show: Boolean, screen: CalendarScreenState) {
                     .clickable { screen.changeView(item) }.padding(18.dp).testTag("choose-${item.name}"),
                     style = TextStyle(fontSize = 16.sp, color = drawerColor(selected, colors.Accent, colors.Ink)))
             }
+            EventButton("Export Calendar data", "transfer-export") { screen.drawer = false; transfer.export() }
+            EventButton("Import Calendar data", "transfer-import") { screen.drawer = false; transfer.selectImport() }
         }
     }
 }

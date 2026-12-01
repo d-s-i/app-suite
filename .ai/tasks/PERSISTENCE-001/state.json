@@ -1,47 +1,53 @@
 {
   "id": "PERSISTENCE-001",
   "title": "Preserve events and reminder settings in app-private local storage",
-  "status": "approved",
-  "current_role": "coder",
+  "status": "paused",
+  "current_role": "qa",
   "current_feature": null,
   "roles": {
     "init-task": "completed",
     "specifier": "completed",
-    "coder": "not_run",
-    "cleaner": "not_run",
-    "architect": "not_run",
-    "hardener": "not_run",
+    "coder": "completed",
+    "cleaner": "completed",
+    "architect": "completed",
+    "hardener": "completed",
     "qa": "not_run"
   },
   "checks": {
     "gherkin": "passed",
-    "crap": "not_run",
-    "dry": "not_run",
-    "mutation": "not_run",
-    "qa": "not_run"
+    "crap": "passed",
+    "dry": "passed",
+    "mutation": "passed_targeted",
+    "qa": "partial"
   },
   "open_questions": [],
   "features": {
     "PERSISTENCE-001-F01": {
-      "status": "not_started",
+      "status": "completed",
+      "s02_debug_fixture": "checks/s02-debug-reboot.md",
+      "development_acceptance": "checks/coder-f01.md",
+      "s03_debug_fixture": "checks/s03-debug-upgrade.md",
       "path": "features/local-data.feature",
       "expanded_cases": 5,
       "qa": "qa/procedure.md"
     },
     "PERSISTENCE-001-F02": {
-      "status": "not_started",
+      "status": "completed",
+      "timing_validation_follow_up": "checks/coder-f02-timing.md",
+      "development_acceptance": "checks/coder-f02.md",
       "path": "features/manual-transfer.feature",
       "expanded_cases": 5,
       "qa": "qa/procedure.md"
     },
     "PERSISTENCE-001-F03": {
-      "status": "not_started",
+      "status": "completed",
+      "development_acceptance": "checks/coder-f03.md",
       "path": "features/failure-safety.feature",
       "expanded_cases": 4,
       "qa": "qa/procedure.md"
     }
   },
-  "updated_at": "2026-11-25T18:08:06.829Z",
+  "updated_at": "2026-12-01T14:35:40Z",
   "confirmed_transfer": {
     "mode": "manual_local_import_export",
     "transport": "explicit user choice, no automatic sync or cloud implied",
@@ -82,5 +88,11 @@
     "scope": "Durable app-private data, manual validated replacement, disabled platform backup, failures and unreadable data; no storage technology chosen",
     "by": "owner",
     "feedback": "je valide"
+  },
+  "specification_revision": {
+    "scenario": "PERSISTENCE-001-S02",
+    "status": "approved",
+    "feedback": "Owner resumed with /coder PERSISTENCE-001",
+    "scope": "Verify restart retention of an unbounded daily series and one edited occurrence instead of creating a count-limited series"
   }
 }

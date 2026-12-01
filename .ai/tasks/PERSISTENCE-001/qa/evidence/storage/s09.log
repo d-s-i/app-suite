@@ -1,0 +1,18 @@
+Filesystem       1K-blocks   Used Available Use% Mounted on
+/dev/block/dm-43   6082144 365896   5574036   7% /data/user/0
+Filesystem       1K-blocks   Used Available Use% Mounted on
+/dev/block/dm-43   6082144 365896   5574036   7% /data/user/0
+Filesystem       1K-blocks    Used Available Use% Mounted on
+/dev/block/dm-43   6082144 5935840      4092 100% /data/user/0
+Filesystem       1K-blocks    Used Available Use% Mounted on
+/dev/block/dm-43   6082144 5939804       128 100% /data/user/0
+Filesystem       1K-blocks    Used Available Use% Mounted on
+/dev/block/dm-43   6082144 5939924         8 100% /data/user/0
+fallocate: /sdcard/Download/qa-storage-fill-0.bin: No space left on device
+Error: Command failed: adb -s emulator-5582 shell fallocate -l 8192 /sdcard/Download/qa-storage-fill-0.bin
+fallocate: /sdcard/Download/qa-storage-fill-0.bin: No space left on device
+
+Filesystem       1K-blocks    Used Available Use% Mounted on
+/dev/block/dm-43   6082144 5939932         0 100% /data/user/0
+fallocate: /sdcard/Download/qa-storage-failure-check.bin: No space left on device
+Guest ENOSPC confirmed using shared Downloads

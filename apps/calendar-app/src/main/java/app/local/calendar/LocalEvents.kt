@@ -43,7 +43,11 @@ internal fun seriesEditFor(before: CalendarEvent, nominal: LocalDate, edited: Ca
 }
 
 /** Calendar-owned private storage; never use the system Calendar Provider. */
-class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQLiteOpenHelper(context.applicationContext, name, null, 7) {
+class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQLiteOpenHelper(
+    context.applicationContext, name, null, 7,
+    // Android's default corruption handler deletes the database. Leave it intact instead.
+    { _ -> },
+) {
     private val eventFields = arrayOf("title", "description", "event_date", "event_time", "origin_zone",
         "end_date", "end_time", "recurrence_unit", "recurrence_interval", "recurrence_until",
         "recurrence_count", "recurrence_month_day", "recurrence_ordinal", "recurrence_weekday", "elapsed_minutes")
@@ -309,6 +313,32 @@ class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQL
             put("recurrence_weekday", event.recurrence?.monthTarget?.weekday?.name)
             put("elapsed_minutes", event.elapsedMinutes)
         }
+
+    internal fun <T> atomicSave(write: () -> T): T {
+        val db = writableDatabase
+        db.beginTransaction()
+        return try {
+            write().also { db.setTransactionSuccessful() }
+        } finally { db.endTransaction() }
+    }
+
+    internal fun replaceFromBackup(expected: List<CalendarEvent>, imported: List<CalendarEvent>) {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            check(all() == expected) { "Calendar changed since the recovery copy" }
+            for (table in listOf("occurrence_edits", "cancelled_occurrences", "series_revisions", "events")) {
+                db.delete(table, null, null)
+            }
+            imported.forEach { event ->
+                db.insertOrThrow("events", null, eventValues(event).apply { put("id", event.id) })
+                replaceEdits(db, event.id, event.occurrenceEdits)
+                replaceCancellations(db, event.id, event.cancelledDates)
+                replaceRevisions(db, event.id, event.futureRevisions)
+            }
+            db.setTransactionSuccessful()
+        } finally { db.endTransaction() }
+    }
 
     fun save(event: CalendarEvent): Long {
         val values = eventValues(event)

@@ -1,0 +1,7 @@
+/tmp/persistence-public.x79l9n/s08/qa-s08-plain.txt: 1 file pushed, 0 skipped. 0.1 MB/s (43 bytes in 0.000s)
+QA-PERSISTENCE-001-S08 plain-text observations PASS
+/sdcard/Download/qa-s08-valid.calbackup: 1 file pulled, 0 skipped. 0.1 MB/s (166 bytes in 0.001s)
+Truncated shared export: 166 → 165 bytes
+/tmp/persistence-public.x79l9n/s08/qa-s08-truncated.calbackup: 1 file pushed, 0 skipped. 2.8 MB/s (165 bytes in 0.000s)
+QA-PERSISTENCE-001-S08 truncated observations PASS
+QA-PERSISTENCE-001-S08 observations PASS; delete the synthetic qa-s08-*.calbackup files through Downloads

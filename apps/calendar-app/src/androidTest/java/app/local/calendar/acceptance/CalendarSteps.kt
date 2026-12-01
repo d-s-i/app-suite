@@ -15,6 +15,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import app.local.calendar.CalendarApp
 import app.local.calendar.CalendarEnvironment
+import app.local.calendar.LocalEvents
 import app.local.calendar.MainActivity
 import java.time.Clock
 import java.time.LocalDate
@@ -23,13 +24,17 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import java.util.UUID
 import kotlin.math.abs
+import org.junit.After
 import org.junit.Assert.*
 import org.junit.Rule
 
 /** Development acceptance adapter: fixed device inputs, real Compose UI actions and assertions. */
 open class CalendarSteps {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+    private val database = "cal-acceptance-${UUID.randomUUID()}.db"
+    private var store: LocalEvents? = null
     private var launched = false
     private lateinit var environment: CalendarEnvironment
     private val accent = Color(0xFF6D4AFF)
@@ -82,11 +87,25 @@ open class CalendarSteps {
     }
 
     private fun launch() {
-        ui.activityRule.scenario.onActivity { it.setContent {
-            CompositionLocalProvider(LocalDensity provides (displayDensity ?: LocalDensity.current)) { CalendarApp(environment) }
-        } }
+        ui.activityRule.scenario.onActivity { activity ->
+            // CAL-001 exercises an empty calendar, regardless of earlier emulator use.
+            val fixture = store ?: LocalEvents(activity, database).also { store = it }
+            activity.setContent {
+                CompositionLocalProvider(LocalDensity provides (displayDensity ?: LocalDensity.current)) {
+                    CalendarApp(environment, fixture)
+                }
+            }
+        }
         launched = true
         ui.waitForIdle()
+    }
+
+    @After fun closeFixture() {
+        val fixture = store ?: return
+        val context = ui.activity.applicationContext
+        ui.activityRule.scenario.close()
+        fixture.close()
+        context.deleteDatabase(database)
     }
     private fun ensureLaunched() { if (!launched) launch() }
     private fun choose(view: String) {

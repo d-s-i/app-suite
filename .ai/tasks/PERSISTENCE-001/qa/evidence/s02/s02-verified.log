@@ -1,0 +1,17 @@
+before: February 15, exactly one Course, all day, every day
+before: February 16, exactly one Custom, all day, every day
+before: February 17, exactly one Course, all day, every day
+before: February 18, exactly one Course, all day, every day
+adb: device 'emulator-5582' not found
+adb: device offline
+adb: device offline
+adb: device offline
+adb: device offline
+adb: device offline
+adb: device offline
+SetupIncomplete [Error]: Could not navigate to February 2028 from the restart fixture clock
+    at monthAfterLaunch (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/PERSISTENCE-001/qa/scripts/s02.mjs:72:9)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/PERSISTENCE-001/qa/scripts/s02.mjs:123:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)

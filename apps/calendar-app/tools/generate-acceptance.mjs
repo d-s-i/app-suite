@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 export function expandScenarios(ir) {
   const seen = new Set();
   return ir.scenarios.flatMap(scenario => {
-    const id = scenario.name.match(/^(?:CAL|EVENTS|AUDIOBOOK)-001-S\d+/)?.[0];
+    const id = scenario.name.match(/^(?:CAL|EVENTS|AUDIOBOOK|PERSISTENCE)-001-S\d+/)?.[0];
     if (!id || seen.has(id)) throw new Error(`Duplicate or missing scenario ID: ${scenario.name}`);
     seen.add(id);
     return expandRows(ir.background ?? [], scenario, id);
@@ -23,21 +23,30 @@ function expandRows(background, scenario, id) {
   });
 }
 const quote = text => JSON.stringify(text).replaceAll('$', '\\$');
+const persistenceRunners = new Map([
+  ['PERSISTENCE-001-F02', 'TransferSteps'],
+  ['PERSISTENCE-001-F03', 'FailureSteps'],
+]);
+function defaultRunner(featureId) {
+  if (featureId.startsWith('PERSISTENCE')) return persistenceRunners.get(featureId) ?? 'PersistenceSteps';
+  return featureId.startsWith('EVENTS') ? 'EventSteps' : 'CalendarSteps';
+}
 export function generateKotlin(ir, packageName = 'app.local.calendar.acceptance', baseClass = null) {
-  const featureId = ir.name.match(/^(?:CAL|EVENTS|AUDIOBOOK)-001-F\d+/)?.[0];
+  const featureId = ir.name.match(/^(?:CAL|EVENTS|AUDIOBOOK|PERSISTENCE)-001-F\d+/)?.[0];
   if (!featureId) throw new Error('Missing stable feature ID');
   const methods = expandScenarios(ir).map(c => `    @Test fun ${c.id.replaceAll('-', '')}_row${c.row}() = runScenario(${quote(c.id)}, listOf(\n${c.steps.map(s => `        ${quote(s.keyword)} to ${quote(s.text)}`).join(',\n')}\n    ))`).join('\n\n');
-  return `// Generated from approved Gherkin via parse-gherkin; do not edit.\npackage ${packageName}\n\nimport org.junit.Test\n\nclass ${featureId.replaceAll('-', '')}AcceptanceTest : ${baseClass ?? (featureId.startsWith('EVENTS') ? 'EventSteps' : 'CalendarSteps')}() {\n${methods}\n}\n`;
+  const runner = baseClass ?? defaultRunner(featureId);
+  return `// Generated from approved Gherkin via parse-gherkin; do not edit.\npackage ${packageName}\n\nimport org.junit.Test\n\nclass ${featureId.replaceAll('-', '')}AcceptanceTest : ${runner}() {\n${methods}\n}\n`;
 }
 function prepareOutput(output) {
   fs.mkdirSync(output, { recursive: true });
-  for (const file of fs.readdirSync(output).filter(f => /^(?:CAL|EVENTS)001F\d+AcceptanceTest\.kt$/.test(f))) fs.unlinkSync(path.join(output, file));
+  for (const file of fs.readdirSync(output).filter(f => /^(?:CAL|EVENTS|PERSISTENCE)001F\d+AcceptanceTest\.kt$/.test(f))) fs.unlinkSync(path.join(output, file));
 }
 function generateFeature(task, output, file) {
   const irPath = path.join(task, 'acceptance', file.replace('.feature', '.json'));
   execFileSync('parse-gherkin', [path.join(task, 'features', file), irPath], { stdio: 'inherit' });
   const ir = JSON.parse(fs.readFileSync(irPath, 'utf8'));
-  const featureId = ir.name.match(/^(?:CAL|EVENTS)-001-F\d+/)?.[0];
+  const featureId = ir.name.match(/^(?:CAL|EVENTS|PERSISTENCE)-001-F\d+/)?.[0];
   const kotlin = generateKotlin(ir);
   fs.writeFileSync(path.join(output, `${featureId.replaceAll('-', '')}AcceptanceTest.kt`), kotlin);
   console.log(`${featureId}: generated ${expandScenarios(ir).length} executable cases`);
@@ -61,5 +70,11 @@ function main() {
   generateFeature(events, eventOutput, 'editing.feature');
   generateFeature(events, eventOutput, 'deletion.feature');
   generateFeature(events, eventOutput, 'time-zones-and-boundaries.feature');
+  const persistence = path.join(root, '.ai/tasks/PERSISTENCE-001');
+  const persistenceOutput = path.join(persistence, 'acceptance/generated');
+  prepareOutput(persistenceOutput);
+  generateFeature(persistence, persistenceOutput, 'local-data.feature');
+  generateFeature(persistence, persistenceOutput, 'manual-transfer.feature');
+  generateFeature(persistence, persistenceOutput, 'failure-safety.feature');
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

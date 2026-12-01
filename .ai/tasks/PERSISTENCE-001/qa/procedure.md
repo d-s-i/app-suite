@@ -33,25 +33,27 @@ Delete Dentist through the app; restore device Settings, preserve evidence.
 
 # QA-PERSISTENCE-001-S02 — Restart with series exception
 
+Gherkin: PERSISTENCE-001-F01 / PERSISTENCE-001-S02.
+
 ## Purpose
-Verify restart retention of series rule/count and an individual override.
+Verify that a daily series with no end date and its single-occurrence title change survive a device restart.
 
 ## Preconditions
 Dedicated rebootable fixture; EVENTS-001 recurrence and per-occurrence editing available.
 
 ## Initial state
-Create all-day Course daily from February 15, 2028, ending after three; edit only February 16 title to Custom via the public GUI.
+Through Calendar’s + form, create an all-day event named Course on February 15, 2028, repeating every day with no end date. Edit the February 16 occurrence, choose the scope for that occurrence only, and save its title as Custom.
 
 ## Actions
-1. Verify February 15 Course, February 16 Custom, February 17 Course, and February 18 empty before reboot.
-2. Restart the dedicated device using its normal system controls, unlock, leave offline, launch Calendar.
-3. Visit February 15–18 and open the series/exception details.
+1. Before restarting, verify one occurrence on each date: Course on February 15, Custom on February 16 instead of Course, and Course on February 17 and 18.
+2. Restart the dedicated device using its normal system controls, unlock it, keep it offline, and open Calendar.
+3. Revisit February 15–18 and check the title and number of occurrences of this series on each date.
 
 ## Expected observations
-Same three scheduled positions and Custom only on February 16; no fourth position.
+Course appears once on each of February 15, 17 and 18. February 16 has exactly one occurrence of the series, titled Custom rather than Course.
 
 ## Failure conditions
-Missing, extra or lost override is FAIL; inability to reboot fixture is ENVIRONMENT_ERROR.
+A missing or duplicate occurrence or an incorrect title is FAIL; inability to restart the dedicated fixture is ENVIRONMENT_ERROR.
 
 ## Cleanup
 Delete the complete synthetic series via its public controls, retaining evidence and restoring settings.

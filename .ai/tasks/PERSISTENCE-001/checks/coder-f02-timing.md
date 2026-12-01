@@ -1,0 +1,9 @@
+# PERSISTENCE-001 F02 — Validation des données horaires
+
+Le lecteur `.calbackup` valide les données horaires avant de retourner la collection à importer : ordre temporel dans le fuseau d’origine, durée positive et calculable, dates et projection du premier départ récurrent sans dépassement. Ces contrôles s’appliquent aux événements, aux révisions et aux exceptions horaires (avec le fuseau du segment applicable). Le lecteur ne réécrit pas les données valides ; l’heure répétée à l’automne et les entrées historiques sans durée restent prises en charge. Format, schéma SQLite et Gherkin approuvé inchangés.
+
+- `:calendar:testDebugUnitTest --tests '*CalendarBackupTest' --offline` avant correction : échec attendu du test de rejet. Après correction, `:calendar:testDebugUnitTest :calendar:testAcceptanceGenerator :calendar:assembleDebug :calendar:lintDebug :calendar:acceptanceTest -PacceptanceFeature=PERSISTENCE-001-F02 --offline` : PASS (146 JVM, 12 générateur, compilation et lint, 6/6 F02 sur AOSP dédié hors ligne). La vérification Compose supplémentaire confirme le message d’erreur, l’absence d’actions de récupération/remplacement et la conservation des données après rejet d’un document bien formé dont le deuxième événement est invalide.
+- `:calendar:acceptanceTest --offline` : PASS, 209 réussis, 3 ignorés, 0 échec. Le test supplémentaire est découvert deux fois dans la suite complète (classe de base et classe générée) ; exécuté une fois avec le filtre F02. CAL-001-S02 a réussi sans changement. S02/S03 restent vérifiés via leurs fixtures distinctes ; S13 attend les rappels. Logs : `/tmp/f02-correction-{check,full}.log`.
+- Émulateur de test arrêté. APK debug installé en place sur `android-dev` (`emulator-5554`) et Calendar lancé. Aucune publication ni QA externe.
+
+Les résultats Cleaner antérieurs ne couvrent plus ce code : relancer couverture JVM et CRAP, DRY, scan des sites de mutation et rafraîchir la vue UML avant la nouvelle revue Architect.

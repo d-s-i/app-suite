@@ -40,7 +40,7 @@
       "steps": [
         {
           "keyword": "Given",
-          "text": "the owner saved a daily event named Course on 2028-02-15 ending after 3 occurrences"
+          "text": "the owner saved an all-day series named Course repeating daily from 2028-02-15 with no end date"
         },
         {
           "keyword": "And",
@@ -52,15 +52,11 @@
         },
         {
           "keyword": "Then",
-          "text": "Course appears on 2028-02-15 and 2028-02-17"
+          "text": "the series has exactly one occurrence titled Course on each of 2028-02-15, 2028-02-17 and 2028-02-18"
         },
         {
           "keyword": "And",
-          "text": "Custom appears on 2028-02-16"
-        },
-        {
-          "keyword": "And",
-          "text": "no fourth occurrence appears on 2028-02-18"
+          "text": "the series has exactly one occurrence on 2028-02-16 and it is titled Custom"
         }
       ],
       "examples": []

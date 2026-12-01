@@ -4,6 +4,7 @@ import java.time.LocalDate
 
 /** Calendar-owned operations needed by screen policy; SQLite stays at the implementation edge. */
 internal interface CalendarEventStore {
+    fun <T> atomicSave(write: () -> T): T = write()
     fun all(): List<CalendarEvent>
     fun save(event: CalendarEvent): Long
     fun editOccurrence(id: Long, nominal: LocalDate, edited: CalendarEvent): Boolean
@@ -14,6 +15,7 @@ internal interface CalendarEventStore {
 }
 
 internal class SqliteCalendarEventStore(private val store: LocalEvents) : CalendarEventStore {
+    override fun <T> atomicSave(write: () -> T): T = store.atomicSave(write)
     override fun all(): List<CalendarEvent> = store.all()
     override fun save(event: CalendarEvent): Long = store.save(event)
     override fun editOccurrence(id: Long, nominal: LocalDate, edited: CalendarEvent): Boolean =
@@ -44,7 +46,7 @@ internal class CalendarEventActions(private val store: CalendarEventStore) {
 
     fun save(event: CalendarEvent, original: CalendarEvent?, scope: EditScope?,
         confirmedReset: Boolean): List<CalendarEvent>? = try {
-        if (write(event, original, scope, confirmedReset)) store.all() else null
+        store.atomicSave { if (write(event, original, scope, confirmedReset)) store.all() else null }
     } catch (_: Exception) { null }
 
     fun delete(event: CalendarEvent, scope: DeleteScope, events: List<CalendarEvent>): List<CalendarEvent>? = try {

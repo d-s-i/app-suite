@@ -9,6 +9,8 @@ val taskRoot = rootProject.layout.projectDirectory.dir(".ai/tasks/CAL-001")
 val generatedAcceptance = taskRoot.dir("acceptance/generated")
 val eventTask = rootProject.layout.projectDirectory.dir(".ai/tasks/EVENTS-001")
 val generatedEvents = eventTask.dir("acceptance/generated")
+val persistenceTask = rootProject.layout.projectDirectory.dir(".ai/tasks/PERSISTENCE-001")
+val generatedPersistence = persistenceTask.dir("acceptance/generated")
 val acceptanceFeature = providers.gradleProperty("acceptanceFeature")
 // Credential state stays outside Git and the Nix store. Never fall back to debug signing.
 val releaseSigningDir = providers.environmentVariable("CALENDAR_SIGNING_DIR")
@@ -27,7 +29,7 @@ android {
         versionName = "0.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         acceptanceFeature.orNull?.let {
-            require(it.matches(Regex("CAL-001-F0[123]|EVENTS-001-F0[1234567]"))) { "Unknown acceptanceFeature: $it" }
+            require(it.matches(Regex("CAL-001-F0[123]|EVENTS-001-F0[1234567]|PERSISTENCE-001-F0[123]"))) { "Unknown acceptanceFeature: $it" }
             testInstrumentationRunnerArguments["class"] = "app.local.calendar.acceptance.${it.replace("-", "")}AcceptanceTest"
         }
     }
@@ -50,6 +52,7 @@ android {
     }
     sourceSets.getByName("androidTest").java.srcDir(generatedAcceptance)
     sourceSets.getByName("androidTest").java.srcDir(generatedEvents)
+    sourceSets.getByName("androidTest").java.srcDir(generatedPersistence)
     testOptions { animationsDisabled = true }
     // Keep correctness errors fatal; report SDK/library update advisories as warnings.
     lint { abortOnError = true }
@@ -95,9 +98,13 @@ val generateAcceptance by tasks.registering(Exec::class) {
     inputs.file(eventTask.file("features/editing.feature"))
     inputs.file(eventTask.file("features/deletion.feature"))
     inputs.file(eventTask.file("features/time-zones-and-boundaries.feature"))
+    inputs.file(persistenceTask.file("features/local-data.feature"))
+    inputs.file(persistenceTask.file("features/manual-transfer.feature"))
+    inputs.file(persistenceTask.file("features/failure-safety.feature"))
     inputs.file(project.file("tools/generate-acceptance.mjs"))
     outputs.dir(generatedAcceptance)
     outputs.dir(generatedEvents)
+    outputs.dir(generatedPersistence)
     outputs.upToDateWhen { false }
 }
 tasks.matching { it.name == "preDebugAndroidTestBuild" }.configureEach { dependsOn(generateAcceptance) }

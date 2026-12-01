@@ -1,0 +1,7 @@
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.calendar/.MainActivity
+TotalTime: 1129
+WaitTime: 1133
+Complete

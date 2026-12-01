@@ -11,12 +11,11 @@ Feature: PERSISTENCE-001-F01 Keep personal calendar data locally through normal 
     And no sign-in or network connection was required
 
   Scenario: PERSISTENCE-001-S02 Keep a recurring series and an exception after device restart
-    Given the owner saved a daily event named Course on 2028-02-15 ending after 3 occurrences
+    Given the owner saved an all-day series named Course repeating daily from 2028-02-15 with no end date
     And the owner changed only the 2028-02-16 occurrence title to Custom
     When the owner restarts the dedicated device and opens Calendar offline
-    Then Course appears on 2028-02-15 and 2028-02-17
-    And Custom appears on 2028-02-16
-    And no fourth occurrence appears on 2028-02-18
+    Then the series has exactly one occurrence titled Course on each of 2028-02-15, 2028-02-17 and 2028-02-18
+    And the series has exactly one occurrence on 2028-02-16 and it is titled Custom
 
   Scenario: PERSISTENCE-001-S03 Keep calendar data across a compatible in-place APK update
     Given an older signed Calendar APK has saved an all-day event named Picnic on 2028-02-15

@@ -1,5 +1,18 @@
 # Current Task
 
+- Task: PERSISTENCE-001 — Preserve events and reminder settings in app-private local storage
+- Paused with owner approval; independent QA remains partial and publication is not approved. S01–S08 passed. S09–S11 behaved as expected under real storage exhaustion, but formal QA is pending because setup used the shell. Resume S12 with an authentic unreadable dataset and S13 after REMINDERS-001. See `tasks/PERSISTENCE-001/qa/report.md`.
+- Targeted Hardener campaign passed for F02 import boundaries: 5/5 selected mutants killed; no full-app mutation claim. 148 JVM tests and 6/6 F02 acceptance cases passed. See `tasks/PERSISTENCE-001/checks/hardener.md`.
+- Architect completed. The S10 test fixture now dismisses the keyboard if needed before sending the real Android Back key. Latest full regression (Architect): 208 passed, 3 skipped, 0 failed, including S10 and CAL-001-S02. See `tasks/PERSISTENCE-001/checks/architect.md`.
+- Cleaner evidence remains current: 395 CRAP entries, none unknown, max 6; DRY and mutation-site scan passed; UML refreshed. Independent QA remains pending.
+- S03 fixture blocker cleared: the owner-approved dedicated offline debug upgrade from version code 2 to 3 retained Picnic. See `tasks/PERSISTENCE-001/checks/s03-debug-upgrade.md`. No production version or owner device changed.
+- Verification: generated F01 acceptance passed S01 and S04; S02/S03/S13 were skipped in instrumentation. S02 and S03 passed on dedicated offline debug fixtures; S13 is NOT_RUN pending REMINDERS-001. See `tasks/PERSISTENCE-001/checks/coder-f01.md` and `tasks/PERSISTENCE-001/checks/s02-debug-reboot.md`.
+- F02 verification: 5/5 generated cases on the dedicated offline AOSP emulator, plus a separate local Android document picker smoke test. Debug APK installed in place on `android-dev` and Calendar launched. See `tasks/PERSISTENCE-001/checks/coder-f02.md`.
+- F03 verification: all four generated fault-fixture cases passed; final full regression 207 passed, 3 skipped. Debug installed in place on `android-dev` and Calendar launched. See `tasks/PERSISTENCE-001/checks/coder-f03.md`.
+- Source: `tasks/PERSISTENCE-001/task.md`; tracking: `tasks/PERSISTENCE-001/state.json`.
+
+## Previous task tracking
+
 - Task: EVENTS-001 — Create, edit, and delete one-time and recurring events
 - Role: QA completed for approved F01–F07 public-GUI AOSP contract; targeted Hardener, Cleaner and post-Cleaner Architect completed
 - Status: ready_for_review; current_feature null; F01–F07 public QA 106/106 across all 51 IDs PASS on offline AOSP API-35; GrapheneOS and publication review separate

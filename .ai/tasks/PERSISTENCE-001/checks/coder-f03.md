@@ -1,0 +1,8 @@
+# PERSISTENCE-001-F03 — Development verification
+
+A failed save rolls back both the write and its post-write refresh. The editor keeps the draft and asks before discarding it via Back, × or Cancel. Failed deletions continue to show the original details and allow retry. An unreadable database is preserved, an error is visible, and the calendar grid and Create action are unavailable rather than showing an empty calendar.
+
+- `./gradlew :calendar:testDebugUnitTest :calendar:testAcceptanceGenerator :calendar:assembleDebug :calendar:lintDebug :calendar:acceptanceTest -PacceptanceFeature=PERSISTENCE-001-F03 --offline` passed with the project's Nix AAPT2 override: 143 JVM tests, 12 generator tests, Kotlin compilation, debug build, lint and four F03 cases. The final focused acceptance rerun passed after switching the S10 handler to send a real Back key once the activity has focus and the keyboard has closed.
+- `ANDROID_SERIAL=emulator-5586 ./gradlew :calendar:acceptanceTest --offline` final XML: 207 passed, zero failed, three skipped (S02 and S03 have separate approved debug fixtures; S13 requires reminder controls). Earlier runs exposed a misleading enabled Create action on unreadable storage and timing in the S10 Back handler. The final suite passed without removing their assertions.
+- Fault injection and unreadable bytes belong to isolated development fixtures. Public-interface QA with a genuine device storage failure or incompatible dataset remains NOT_RUN. The fixture AVD was stopped.
+- Debug APK installed in place on verified owner AVD `android-dev` (`emulator-5554`), Calendar launched with `Status: ok`. No release or phone test was run.

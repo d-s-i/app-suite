@@ -1,0 +1,21 @@
+{
+  "task": "PERSISTENCE-001",
+  "status": "partial",
+  "final": false,
+  "verified_public_cases": [
+    {"id": "S01", "result": "PASS", "evidence": "evidence/s01/"},
+    {"id": "S02", "result": "PASS", "evidence": "evidence/s02/"},
+    {"id": "S03", "result": "PASS", "evidence": "evidence/s03/", "scope": "archived debug APK upgrade, version codes 2 to 3"},
+    {"id": "S04", "result": "PASS", "evidence": "evidence/s04/"},
+    {"id": "S05", "result": "PASS", "evidence": ["evidence/s05-source/", "evidence/s05-destination/"]},
+    {"id": "S06", "result": "PASS", "evidence": "evidence/s06/"},
+    {"id": "S07", "result": "PASS", "evidence": "evidence/s07/"},
+    {"id": "S08", "example": "plain text", "result": "PASS", "evidence": "evidence/s08/plain-text-rejected.xml"},
+    {"id": "S08", "example": "truncated backup", "result": "PASS", "evidence": "evidence/s08/truncated-rejected.xml"}
+  ],
+  "pending_preparation": [
+    {"ids": ["S09", "S10", "S11"], "requires": "Operator approval of a bounded disposable offline AVD and genuine guest storage failure verified through the public QA procedure"},
+    {"ids": ["S12"], "requires": "Approved authentic unreadable dataset with public provenance; no internal corruption injection"},
+    {"ids": ["S13"], "requires": "REMINDERS-001 public controls"}
+  ]
+}

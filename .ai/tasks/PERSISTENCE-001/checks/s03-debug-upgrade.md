@@ -1,0 +1,7 @@
+# PERSISTENCE-001-S03 — Local debug upgrade fixture
+
+**PASS for this fixture (2026-11-30 UTC).** On fresh dedicated offline AOSP API 35 `persistence-s03-test` (`emulator-5590`, no Google Play services), Calendar's existing event-capable debug APK was installed at version code 2. Through Calendar's UI, Picnic was saved as an all-day event on February 15, 2028 and verified in details. The test-only debug APK at version code 3 was installed with `adb -s emulator-5590 install -r`, without clearing data or uninstalling, then launched offline. Calendar's UI still showed Picnic, Tuesday 15 February 2028, All day. No import or sign-in was performed. Android reported unchanged first-install time and version code 3 after the upgrade.
+
+`aapt dump badging` and `apksigner verify --print-certs` verified both APKs use `app.local.calendar` and the same debug certificate. `./gradlew :calendar:assembleDebug --offline` passed with the project Nix SDK AAPT2 override. The temporary version-code change and normal debug APK output were restored and byte-compared against their originals. No release key, phone, owner emulator, or production version was changed. The synthetic event was deleted through Calendar's UI and the dedicated emulator was stopped.
+
+Local evidence: `/tmp/persistence-s03.EFnqVG/` (build log, APK metadata, install/launch output, before/after UI XML and after screenshot). This is one manual fixture result, not a generated acceptance run or a release/GrapheneOS QA result. The rest of F01 remains unverified.

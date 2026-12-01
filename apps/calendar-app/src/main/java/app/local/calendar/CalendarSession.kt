@@ -16,13 +16,15 @@ internal class CalendarSession(private val store: CalendarEventStore) {
     var loaded by mutableStateOf(false)
         private set
 
+    val canDisplayEvents get() = loaded && !storageError
+
     fun load() {
         try { events = store.all() } catch (_: Exception) { storageError = true }
         finally { loaded = true }
     }
 
     fun beginCreation(screen: CalendarScreenState) {
-        if (loaded && !storageError) screen.creating = true
+        if (canDisplayEvents) screen.creating = true
     }
 
     fun needsReset(screen: CalendarScreenState, edited: CalendarEvent): Boolean =

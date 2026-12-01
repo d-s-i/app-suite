@@ -102,3 +102,17 @@ test('EVENTS F07 uses the existing runner for all twenty-two zone and boundary c
 test('rejects duplicate scenario IDs', () => {
   assert.throws(() => expandScenarios({ ...ir, scenarios: [ir.scenarios[0], ir.scenarios[0]] }), /Duplicate/);
 });
+
+test('PERSISTENCE F01 routes every approved scenario to the existing Android runner', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const feature = JSON.parse(await readFile(new URL('../../../.ai/tasks/PERSISTENCE-001/acceptance/local-data.json', import.meta.url)));
+  assert.deepEqual(expandScenarios(feature).map(({ id }) => id),
+    ['01', '02', '03', '13', '04'].map(n => `PERSISTENCE-001-S${n}`));
+  const kotlin = generateKotlin(feature);
+  assert.match(kotlin, /class PERSISTENCE001F01AcceptanceTest : PersistenceSteps/);
+  assert.match(generateKotlin({ ...feature, name: 'PERSISTENCE-001-F02 Transfer' }), /AcceptanceTest : TransferSteps/);
+  assert.match(generateKotlin({ ...feature, name: 'PERSISTENCE-001-F03 Failures' }), /AcceptanceTest : FailureSteps/);
+  assert.match(generateKotlin(feature, undefined, 'CustomSteps'), /AcceptanceTest : CustomSteps/);
+  assert.throws(() => generateKotlin({ ...feature, name: 'Invalid' }), /Missing stable feature ID/);
+  assert.match(kotlin, /@Test fun PERSISTENCE001S04_row1/);
+});

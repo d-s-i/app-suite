@@ -1,0 +1,21 @@
+{
+  "check": "S03 APK metadata only",
+  "baseline": {
+    "path": "/tmp/persistence-s03.EFnqVG/baseline.apk",
+    "id": "app.local.calendar",
+    "code": 2,
+    "signers": [
+      "24324e7bff5dd16cb5548385e58829fa9c9486bbd2446e39574953b1e76da89a"
+    ],
+    "sha256": "17bb7991a16780c4c1e0ed6699a07b74a8c58e554eef7c4c8f4fbea8a11bd8a4"
+  },
+  "candidate": {
+    "path": "/tmp/persistence-s03.EFnqVG/candidate.apk",
+    "id": "app.local.calendar",
+    "code": 3,
+    "signers": [
+      "24324e7bff5dd16cb5548385e58829fa9c9486bbd2446e39574953b1e76da89a"
+    ],
+    "sha256": "f6c1ea0e961ac1f0fb9c1a6feeecfcb11a5891356f62a773e15a3cf17e7040c7"
+  }
+}

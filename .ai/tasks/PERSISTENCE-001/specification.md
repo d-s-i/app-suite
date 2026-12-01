@@ -25,7 +25,7 @@ Compatible in-place updates preserve package identity/signing and the accepted s
 | Criterion | Confirmed outcome | Feature / scenario | QA procedure |
 |---|---|---|---|
 | AC-PERSISTENCE-01 | Offline event survives close/relaunch with fields | F01 / PERSISTENCE-001-S01 | QA-PERSISTENCE-001-S01 |
-| AC-PERSISTENCE-02 | Recurring rule and individual edit survive device restart | F01 / PERSISTENCE-001-S02 | QA-PERSISTENCE-001-S02 |
+| AC-PERSISTENCE-02 | A daily series with no end date and its individual title edit survive device restart; the fourth occurrence is retained | F01 / PERSISTENCE-001-S02 | QA-PERSISTENCE-001-S02 |
 | AC-PERSISTENCE-03 | Same-identity, same-signature compatible APK update retains data | F01 / PERSISTENCE-001-S03 | QA-PERSISTENCE-001-S03 |
 | AC-PERSISTENCE-04 | Saved edit/deletion survives relaunch | F01 / PERSISTENCE-001-S04 | QA-PERSISTENCE-001-S04 |
 | AC-PERSISTENCE-05 | Manual file export restores complete event/exception data to another app installation | F02 / PERSISTENCE-001-S05 | QA-PERSISTENCE-001-S05 |

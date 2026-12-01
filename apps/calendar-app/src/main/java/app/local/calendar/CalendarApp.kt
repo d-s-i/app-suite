@@ -17,34 +17,54 @@ import kotlin.math.abs
 enum class CalendarView { Month, Week, Day }
 
 @Composable
-fun CalendarApp(environment: CalendarEnvironment, testStore: LocalEvents? = null) {
+fun CalendarApp(environment: CalendarEnvironment, testStore: LocalEvents? = null) = CalendarApp(environment, testStore, null)
+
+@Composable
+internal fun CalendarApp(environment: CalendarEnvironment, testStore: LocalEvents?, picker: CalendarDocumentPicker?,
+    eventStore: CalendarEventStore? = null) {
     val context = LocalContext.current
     val store = remember(context, testStore) { testStore ?: LocalEvents(context) }
-    val session = remember(store) { CalendarSession(SqliteCalendarEventStore(store)) }
+    val session = rememberCalendarSession(store, eventStore)
+    val transfer = rememberCalendarTransfer(store, picker) { session.load() }
+    LaunchedEffect(store) { session.load() }
+    CalendarContent(environment, session, transfer)
+}
+
+@Composable
+private fun rememberCalendarSession(store: LocalEvents, eventStore: CalendarEventStore?): CalendarSession =
+    remember(store, eventStore) { CalendarSession(eventStore ?: SqliteCalendarEventStore(store)) }
+
+@Composable
+private fun CalendarContent(environment: CalendarEnvironment, session: CalendarSession, transfer: CalendarTransferState) {
     val now = calendarNow(environment.clock)
     val today = now.toLocalDate()
     val screen = remember { CalendarScreenState(today) }
-    LaunchedEffect(store) { session.load() }
     val displayZone = environment.clock.zone
     val displayEvents = remember(session.events, screen.view, screen.month, screen.selected, displayZone) {
         val (first, last) = displayRange(screen.view, screen.month, screen.selected)
         eventsForDisplay(session.events, first, last, displayZone)
     }
-    val visibleDetails = screen.details?.let { detailsForDisplay(session.events, it, displayZone) }
     val overlay = screen.overlay()
-    BackHandler(enabled = screen.canGoBack()) { screen.back() }
+    CalendarNavigationBack(screen, overlay)
     Box(Modifier.fillMaxSize().background(SuiteColors.current().Background)
         .windowInsetsPadding(WindowInsets.safeDrawing).testTag("calendar-app")) {
         Column(Modifier.fillMaxSize().testTag("view-${screen.view.name}")) {
             CalendarToolbar(screen, session, today, environment.locale)
-            CalendarViewport(screen, now, environment, displayEvents, Modifier.weight(1f)) { screen.details = it }
+            if (session.canDisplayEvents) {
+                CalendarViewport(screen, now, environment, displayEvents, Modifier.weight(1f)) { screen.details = it }
+            }
         }
         CalendarStorageError(session)
-        CalendarEditorSheet(overlay == CalendarOverlay.Editor, screen, session, environment, today, displayZone)
-        CalendarDetailsSheet(overlay == CalendarOverlay.Details, screen, session, visibleDetails,
-            environment.locale, environment.is24Hour)
-        CalendarDrawer(overlay == CalendarOverlay.Drawer, screen)
+        CalendarEditorSheet(overlay, screen, session, environment, today, displayZone)
+        CalendarDetailsSheet(overlay, screen, session, displayZone, environment.locale, environment.is24Hour)
+        CalendarDrawer(overlay, screen, transfer)
+        CalendarTransferDialog(transfer)
     }
+}
+
+@Composable
+private fun CalendarNavigationBack(screen: CalendarScreenState, overlay: CalendarOverlay) {
+    BackHandler(enabled = overlay != CalendarOverlay.Editor && screen.canGoBack()) { screen.back() }
 }
 
 internal fun pagingDirectionForSwipe(distance: Float, threshold: Float): Int? =
