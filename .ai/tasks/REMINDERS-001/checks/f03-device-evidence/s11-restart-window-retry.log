@@ -1,0 +1,23 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.calendar/.MainActivity
+TotalTime: 754
+WaitTime: 755
+Complete
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: app.local.calendar/.MainActivity
+TotalTime: 51
+WaitTime: 52
+Complete
+missed=1796154525 future=1796165325
+    RTC_WAKEUP #2: Alarm{c753523 type 0 origWhen 1796154525000 whenElapsed 34702 app.local.calendar}
+    RTC_WAKEUP #11: Alarm{dad2c7c type 0 origWhen 1796165325000 whenElapsed 10834703 app.local.calendar}
+timeout: failed to run command ‘adb’: No such file or directory
+OK: killing emulator, bye bye
+OK

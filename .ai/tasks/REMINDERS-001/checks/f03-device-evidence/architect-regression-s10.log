@@ -1,0 +1,11 @@
+184:12-02 03:47:50.895  1805  1819 E TestRunner: Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+185-12-02 03:47:50.895  1805  1819 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+186-12-02 03:47:50.895  1805  1819 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+187-12-02 03:47:50.895  1805  1819 E TestRunner: 	at app.local.calendar.acceptance.FailureSteps.runScenario$lambda$9(FailureSteps.kt:121)
+188-12-02 03:47:50.895  1805  1819 E TestRunner: 	at app.local.calendar.acceptance.FailureSteps.$r8$lambda$yg804tpj7l6P-prI7_PLg2n1lLU(Unknown Source:0)
+189-12-02 03:47:50.895  1805  1819 E TestRunner: 	at app.local.calendar.acceptance.FailureSteps$$ExternalSyntheticLambda16.invoke(D8$$SyntheticClass:0)
+190-12-02 03:47:50.895  1805  1819 E TestRunner: 	at app.local.calendar.acceptance.FailureSteps.runScenario(FailureSteps.kt:158)
+191-12-02 03:47:50.895  1805  1819 E TestRunner: 	... 53 more
+192-12-02 03:47:50.895  1805  1819 E TestRunner: ----- end exception -----
+193-12-02 03:47:50.898   422   422 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+194-12-02 03:47:50.900  1805  1819 I TestRunner: finished: PERSISTENCE001S10_row1(app.local.calendar.acceptance.PERSISTENCE001F03AcceptanceTest)

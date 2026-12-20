@@ -1,0 +1,31 @@
+1
+0
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.calendar/.MainActivity
+TotalTime: 1156
+WaitTime: 1157
+Complete
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: app.local.calendar/.MainActivity
+TotalTime: 48
+WaitTime: 53
+Complete
+missed=1796156004 future=1796166804
+    RTC_WAKEUP #3: Alarm{11cf2a5 type 0 origWhen 1796156004000 whenElapsed 56348 app.local.calendar}
+    RTC_WAKEUP #11: Alarm{c72fdb8 type 0 origWhen 1796166804000 whenElapsed 10856348 app.local.calendar}
+OK: killing emulator, bye bye
+OK
+Emulator process stopped at 1796155985, cold start requested at 1796156005
+unlock=1796156032 boot ids: ba315458-81d9-426e-a817-b2351ac931cd -> a3b62412-5cb5-490c-a66f-34d5f540c0af
+    State: RUNNING_UNLOCKED
+  Started users state: [0=RUNNING_UNLOCKED]
+
+OK: killing emulator, bye bye
+OK

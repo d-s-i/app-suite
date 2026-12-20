@@ -1,0 +1,10 @@
+target=2026-12-01T17:46:59Z epoch=1796147219
+Tue Dec  1 17:45:11 UTC 2026
+1
+-1|android|55|null|1000
+Tue Dec  1 17:45:35 UTC 2026
+Unknown command: is-user-unlocked
+-1|android|55|null|1000
+1796147220 0|app.local.calendar|1|6711:2026-12-01:2026-12-01T17:46:59Z|10148
+  mCurrentFocus=Window{cc7500f u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+PASS

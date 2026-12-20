@@ -1,0 +1,8 @@
+[1/1] elapsed — 2026-12-02T19:02:33.063Z
+SetupIncomplete [Error]: clock setup did not leave the expected lead time
+    at requireSetup (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/public-gui.mjs:9:59)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/scripts/s03.mjs:171:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+Stopped at elapsed (exit 4): review evidence before reusing fixture

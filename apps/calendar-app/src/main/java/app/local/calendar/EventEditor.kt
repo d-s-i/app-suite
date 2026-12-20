@@ -38,6 +38,7 @@ internal fun EventEditor(date: LocalDate, zone: String, locale: java.util.Locale
     var error by remember { mutableStateOf("") }
     var pendingReset by remember(existing?.id) { mutableStateOf<CalendarEvent?>(null) }
     var timeTarget by remember { mutableStateOf<String?>(null) }
+    var choosingReminders by remember(existing?.id) { mutableStateOf(false) }
     var failedWrite by remember(existing?.id) { mutableStateOf(false) }
     var warnBeforeDiscard by remember(existing?.id) { mutableStateOf(false) }
     fun requestClose() { if (failedWrite) warnBeforeDiscard = true else onCancel() }
@@ -69,6 +70,7 @@ internal fun EventEditor(date: LocalDate, zone: String, locale: java.util.Locale
         EditorTimeHints(draft, zone)
         EditorOriginZone(draft.allDay.value, zone)
         EditorRepeatFields(draft, date)
+        EditorReminderSummary(draft.reminders.value) { choosingReminders = true }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             FormIcon(SuiteIcons.Description, "event-description-icon")
             EventField("Description", description, { description = it }, "event-description", Modifier.weight(1f))
@@ -76,6 +78,7 @@ internal fun EventEditor(date: LocalDate, zone: String, locale: java.util.Locale
         EditorError(error)
         EventButton("Cancel", "event-cancel", ::requestClose)
     }
+    EditorReminderPicker(choosingReminders, draft) { choosingReminders = false }
     EditorDiscardPrompt(warnBeforeDiscard, onContinue = { warnBeforeDiscard = false }, onDiscard = onCancel)
     EditorResetPrompt(pendingReset, onConfirm = { candidate ->
         if (!saveCandidate(candidate, true)) error = "Could not save event. Please retry."

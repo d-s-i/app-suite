@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -114,6 +115,7 @@ internal fun MinuteEntry(minutes: String, onChange: (String) -> Unit) {
                 .padding(vertical = 10.dp).testTag("minute-input"),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             textStyle = TextStyle(color = colors.Ink, fontSize = 17.sp, textAlign = TextAlign.Center),
+            cursorBrush = SolidColor(colors.Ink),
             singleLine = true)
     }
 }

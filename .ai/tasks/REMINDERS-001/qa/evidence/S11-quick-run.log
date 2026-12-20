@@ -1,0 +1,18 @@
+Performing Streamed Install
+Success
+Deadline pair: 2026-12-03T16:55:00Z / 2026-12-03T17:00:00Z
+S11 fixture staged for 2026-12-03; no scenario verdict
+S11 fixture staged for 2026-12-03; no scenario verdict
+OK: killing emulator, bye bye
+OK
+Powered off at 2026-12-03T16:52:54Z
+Requesting cold start at 2026-12-03T16:55:03Z
+/sdcard/qa-s11-restart-quick-observe.mp4: 1 file pulled, 0 skipped. 159.5 MB/s (671971 bytes in 0.004s)
+Timestamped public shade video: /home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/evidence/S11-restart-quick-observe.mp4
+SetupIncomplete [Error]: replay control unavailable
+    at requireSetup (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/public-gui.mjs:9:59)
+    at tap (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/scripts/s03.mjs:53:22)
+    at click (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/scripts/s03.mjs:54:43)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/scripts/s03.mjs:442:19
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Quick check exit=4 at 2026-12-03T17:01:28Z

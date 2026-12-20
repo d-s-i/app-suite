@@ -11,7 +11,7 @@ app-suite/
 │   └── audiobook-app/       # :audiobook — incomplete local-player app
 ├── shared/
 │   └── design/              # :design — shared theme, colors, actions and icons; no app behavior
-├── docs/                    # design reuse, adding apps, owner publication
+├── docs/                    # design reuse, adding apps, release publication
 ├── .ai/                     # shared task tracking; original task IDs/artifacts preserved
 ├── gradle/                  # one wrapper for all modules
 ├── build.gradle.kts         # shared plugin versions

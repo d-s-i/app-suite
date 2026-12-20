@@ -1,0 +1,12 @@
+Starting: Intent { act=android.settings.AIRPLANE_MODE_SETTINGS }
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Performing Streamed Install
+Success
+S01 PASS
+S03/1 PASS
+S03/2 PASS
+S03/3 PASS
+S03/4 PASS
+S04/2028-02-20 PASS
+S04/2028-01-31 PASS
+S04/2028-03-01 PASS

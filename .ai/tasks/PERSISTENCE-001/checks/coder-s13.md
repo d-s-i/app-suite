@@ -1,0 +1,9 @@
+# Coder — PERSISTENCE-001-S13
+
+Les contrôles REMINDERS-001 étant disponibles, le scénario généré S13 n’est plus ignoré. Le pilote crée Dentist via l’éditeur, sélectionne les deux rappels, ferme et relance l’activité sur la même base SQLite hors ligne, puis vérifie toutes les options (exactement deux cochées). Il exporte via Calendar et importe dans une seconde base de test vide avec copie de récupération et confirmation. La seconde inspection vérifie les mêmes choix. Seul le sélecteur de documents est simulé, via des fichiers locaux ; ce n’est pas une recette publique ni un redémarrage du processus Android.
+
+- `parse-gherkin .ai/tasks/PERSISTENCE-001/features/local-data.feature /tmp/persistence-s13-ir.json` : PASS. Gherkin et générateur inchangés.
+- `ANDROID_SERIAL=emulator-5582 ./gradlew --no-daemon --max-workers=1 -Dorg.gradle.jvmargs=-Xmx640m :calendar:acceptanceTest -PacceptanceFeature=PERSISTENCE-001-F01 :calendar:testDebugUnitTest :calendar:testAcceptanceGenerator :calendar:lintDebug :calendar:assembleDebug --offline` (SDK Nix et AAPT2 Nix) : PASS. [XML](coder-s13.xml), [journal](coder-s13-gradle.log). F01 : 3 réussites, dont S13, 2 ignorés (S02/S03 selon le protocole d’instrumentation), 0 échec. JVM et APK debug à jour ; générateur et lint exécutés.
+- [Premier essai](coder-s13-first-attempt.log) : le pilote cherchait un bouton de détails après l’annulation de l’éditeur, déjà revenu au calendrier. Le pilote vérifie désormais la fermeture de ces deux surfaces ; aucune assertion de persistance n’a été assouplie.
+
+Aucun fichier produit modifié ni nouveau test JVM : le test unitaire de round-trip des choix existe déjà dans `CalendarBackupTest`. L’AVD de test a été arrêté. Pas d’installation propriétaire ni de publication. Les statuts de recette publique ne changent pas.

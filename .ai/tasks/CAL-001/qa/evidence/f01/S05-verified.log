@@ -1,0 +1,9 @@
+Starting: Intent { act=android.settings.AIRPLANE_MODE_SETTINGS }
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Performing Streamed Install
+Success
+S05-en-rUS-2028-02 PASS
+S05-en-rUS-2027-12 PASS
+Warning: Activity not started, its current task has been brought to the front
+S05-fr-rFR-2028-02 PASS
+S05-fr-rFR-2027-12 PASS

@@ -1,31 +1,77 @@
 {
   "id": "REMINDERS-001",
   "title": "Deliver multiple local advance reminders for events",
-  "status": "ready_for_specification",
-  "current_role": "specifier",
+  "status": "approved",
+  "current_role": null,
   "current_feature": null,
   "roles": {
     "init-task": "completed",
-    "specifier": "not_run",
-    "coder": "not_run",
-    "cleaner": "not_run",
-    "architect": "not_run",
-    "hardener": "not_run",
-    "qa": "not_run"
+    "specifier": "completed",
+    "coder": "completed",
+    "cleaner": "completed",
+    "architect": "completed",
+    "hardener": "completed",
+    "qa": "completed"
   },
   "checks": {
-    "gherkin": "not_run",
-    "crap": "not_run",
-    "dry": "not_run",
-    "mutation": "not_run",
-    "qa": "not_run"
+    "gherkin": "passed",
+    "crap": "passed",
+    "dry": "passed",
+    "mutation": "passed",
+    "qa": "passed"
   },
-  "open_questions": [
-    "What delivery timing tolerance is acceptable, and what should the app show if reliable scheduling is unavailable?",
-    "Should past-due reminders be skipped or delivered after downtime or event creation?",
-    "How should day/week/30-day offsets behave across daylight-saving changes?",
-    "What notification content and sound behavior should be used for privacy and minimalism?"
-  ],
-  "features": {},
-  "updated_at": "2026-11-23T23:36:18.416Z"
+  "open_questions": [],
+  "features": {
+    "REMINDERS-001-F01": {
+      "status": "completed",
+      "development_acceptance": "checks/coder-f01.md",
+      "path": "features/configuration.feature",
+      "expanded_cases": 2,
+      "qa": "qa/procedure.md"
+    },
+    "REMINDERS-001-F02": {
+      "status": "completed",
+      "coder_review": "checks/coder-f02.md",
+      "path": "features/delivery.feature",
+      "expanded_cases": 10,
+      "qa": "qa/procedure.md"
+    },
+    "REMINDERS-001-F03": {
+      "status": "completed",
+      "coder_review": "checks/coder-f03.md",
+      "path": "features/lifecycle.feature",
+      "expanded_cases": 8,
+      "qa": "qa/procedure.md"
+    }
+  },
+  "gherkin_validation": {
+    "status": "passed",
+    "scenario_definitions": 11,
+    "expanded_cases": 20,
+    "advisory_findings": 23,
+    "report": "checks/specifier.md"
+  },
+  "specification_approval": {
+    "status": "approved",
+    "path": "specification.md",
+    "feedback": "Owner invoked /coder REMINDERS-001"
+  },
+  "delivery_revision": {
+    "status": "confirmed",
+    "deep_sleep": "60-second upper bound waived only for actual Android deep-sleep deferral",
+    "lock_screen": "Android controls visibility; no Calendar toggle or PIN requirement",
+    "android_permissions": "POST_NOTIFICATIONS and SCHEDULE_EXACT_ALARM explicitly approved; RECEIVE_BOOT_COMPLETED approved for F03, including a restart on the disposable AOSP test AVD"
+  },
+  "specification_draft": "specification-draft.md",
+  "qa_progress": {
+    "status": "completed",
+    "passed": 20,
+    "total": 20,
+    "original_scope_passed": 18,
+    "revised_scope_passed": ["S05", "S11"],
+    "pending": [],
+    "result": "qa/result.json",
+    "note": "Owner approved narrowed AOSP criteria. Physical sound/vibration and the original same-event cold restart replay remain unverified. Publication not approved."
+  },
+  "updated_at": "2026-12-03T19:00:03Z"
 }

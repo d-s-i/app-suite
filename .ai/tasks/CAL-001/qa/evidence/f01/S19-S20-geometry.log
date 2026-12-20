@@ -1,0 +1,3 @@
+{"capture":"S10-24h","weekdayBounds":[43,275,98,314],"dateBounds":[45,327,95,379],"axisRightPx":140,"hour":"13:00","hourLabelBounds":[28,1968,112,2007],"hourLineCenterPx":1987,"layoutPaddingPx":28}
+{"capture":"S10-12h","weekdayBounds":[49,275,104,314],"dateBounds":[52,327,102,379],"axisRightPx":153,"hour":"1 PM","hourLabelBounds":[28,718,125,757],"hourLineCenterPx":737,"layoutPaddingPx":28}
+Public geometry only: nominal sp values and independent glyph advance comparison are not established.

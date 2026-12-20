@@ -1,0 +1,8 @@
+Tue Dec  1 17:46:10 UTC 2026
+    State: RUNNING_UNLOCKED
+  Started users state: [0=RUNNING_UNLOCKED]
+      tag=*walarm*:app.local.calendar/.ReminderAlarmReceiver
+      type=RTC_WAKEUP origWhen=2026-12-01 18:46:59.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+48s659ms app_standby=-33s427ms device_idle=-- battery_saver=-33s427ms
+      whenElapsed=+48s659ms maxWhenElapsed=+48s659ms
+  mCurrentFocus=Window{cc7500f u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}

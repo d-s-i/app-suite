@@ -1,0 +1,24 @@
+{
+  "headerPx": 66,
+  "horizontalStrokePx": 2.761904761904762,
+  "verticalStrokePx": 2.714285714285714,
+  "outlineWidthPx": 57.81927710843375,
+  "outlineHeightPx": 55,
+  "outlineRadiusPx": 13.8,
+  "outlineStrokePx": [
+    2.751381215469613,
+    2.751381215469613,
+    2.751381215469613,
+    2.751381215469613
+  ],
+  "onlyTodayAccent": true,
+  "darkestRed": {
+    "january": 112,
+    "february": 12,
+    "march": 112
+  },
+  "notMeasured": [
+    "nominal rendered font size",
+    "text baseline"
+  ]
+}

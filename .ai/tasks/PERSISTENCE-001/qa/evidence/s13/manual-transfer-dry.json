@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "feature_name": "PERSISTENCE-001-F02 Export and import a complete local backup on demand",
+  "summary": {
+    "step_occurrences": 26,
+    "unique_steps": 22,
+    "findings": 3
+  },
+  "findings": [
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the owner chooses \u003cfile_kind\u003e for import",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "PERSISTENCE-001-S08 Invalid imports cannot replace saved data",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner chooses that file for import",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "PERSISTENCE-001-S06 Import replaces existing data only after confirmation and a recovery copy",
+              "step_index": 2,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the owner chooses that file for import",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "PERSISTENCE-001-S06 Import replaces existing data only after confirmation and a recovery copy",
+              "step_index": 2,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner chooses that file for import but cancels replacement",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "PERSISTENCE-001-S07 Cancelling replacement preserves the current calendar",
+              "step_index": 2,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Calendar contains a timed event named Dentist with description Checkup on 2028-02-15 at 09:00",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "PERSISTENCE-001-S05 Export and restore the event collection on another device",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "Dentist appears with description Checkup at 09:00 on 2028-02-15",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "PERSISTENCE-001-S05 Export and restore the event collection on another device",
+              "step_index": 4,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.625
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.calendar/.MainActivity
+TotalTime: 757
+WaitTime: 759
+Complete
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: app.local.calendar/.MainActivity
+TotalTime: 43
+WaitTime: 46
+Complete
+missed=1796154559 future=1796165359
+    RTC_WAKEUP #2: Alarm{4e0adc type 0 origWhen 1796154559000 whenElapsed 32616 app.local.calendar}
+    RTC_WAKEUP #11: Alarm{bc310d1 type 0 origWhen 1796165359000 whenElapsed 10832615 app.local.calendar}
+reboot=1796154550 unlock=1796154572 boot ids: c52eeafe-2e3f-4159-88d9-467ef31125a3 -> 328fe068-2853-43bc-9523-98a2c7a8d0d3
+    State: RUNNING_UNLOCKED
+  Started users state: [0=RUNNING_UNLOCKED]
+    RTC_WAKEUP #11: Alarm{66bcb61 type 0 origWhen 1796165359000 whenElapsed 10801604 app.local.calendar}
+first observed: 1796165359 0|app.local.calendar|1|6711:2026-12-01:2026-12-01T22:49:19Z|10148
+  mCurrentFocus=Window{8eec265 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+PASS
+OK: killing emulator, bye bye
+OK

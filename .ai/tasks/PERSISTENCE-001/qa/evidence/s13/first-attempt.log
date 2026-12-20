@@ -1,0 +1,12 @@
+Starting: Intent { act=android.settings.AIRPLANE_MODE_SETTINGS }
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Performing Streamed Install
+Success
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=app.local.calendar/.MainActivity }
+SetupIncomplete [Error]: Calendar task not dismissed
+    at requireSetup (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/public-gui.mjs:9:59)
+    at s13 (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/PERSISTENCE-001/qa/scripts/transfer.mjs:230:5)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/PERSISTENCE-001/qa/scripts/transfer.mjs:248:31
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)

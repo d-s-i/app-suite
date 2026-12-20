@@ -1,0 +1,18 @@
+Starting: Intent { act=android.settings.AIRPLANE_MODE_SETTINGS }
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Performing Streamed Install
+Success
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=app.local.calendar/.MainActivity }
+original: d2a7e0fad638d91c9e0e51b59d3fb546757863378e0d1d884086e27dfd7b1dc1  databases/personal-calendar.db
+16+0 records in
+16+0 records out
+16 bytes (16 B) copied, 0.001 s, 16 K/s
+Before launch:
+f670d4f8cc0ca41539df7c0539211a41d811c607f072b652537fc3d7d986919a  databases/personal-calendar.db
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  databases/personal-calendar.db-journal
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=app.local.calendar/.MainActivity }
+S12 public observations passed: read error; no calendar grid or create action
+After launch:
+f670d4f8cc0ca41539df7c0539211a41d811c607f072b652537fc3d7d986919a  databases/personal-calendar.db
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  databases/personal-calendar.db-journal
+S12 PASS under approved synthetic fault setup

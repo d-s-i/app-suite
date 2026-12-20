@@ -115,6 +115,9 @@ open class FailureSteps {
             } catch (e: ComposeTimeoutException) {
                 throw AssertionError("Back not sent: windowFocused=$focused, imeVisible=$imeVisible, hideRequested=$hideRequested", e)
             }
+            // Root insets report the IME hidden before its input routing has settled.
+            // Wait before injecting one Back key pair; otherwise its down event can reach the IME.
+            android.os.SystemClock.sleep(350)
             android.os.ParcelFileDescriptor.AutoCloseInputStream(
                 instrumentation.uiAutomation.executeShellCommand("input keyevent KEYCODE_BACK"),
             ).use { it.readBytes() }

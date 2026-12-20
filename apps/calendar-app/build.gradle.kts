@@ -11,6 +11,8 @@ val eventTask = rootProject.layout.projectDirectory.dir(".ai/tasks/EVENTS-001")
 val generatedEvents = eventTask.dir("acceptance/generated")
 val persistenceTask = rootProject.layout.projectDirectory.dir(".ai/tasks/PERSISTENCE-001")
 val generatedPersistence = persistenceTask.dir("acceptance/generated")
+val remindersTask = rootProject.layout.projectDirectory.dir(".ai/tasks/REMINDERS-001")
+val generatedReminders = remindersTask.dir("acceptance/generated")
 val acceptanceFeature = providers.gradleProperty("acceptanceFeature")
 // Credential state stays outside Git and the Nix store. Never fall back to debug signing.
 val releaseSigningDir = providers.environmentVariable("CALENDAR_SIGNING_DIR")
@@ -25,11 +27,11 @@ android {
         applicationId = "app.local.calendar"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         acceptanceFeature.orNull?.let {
-            require(it.matches(Regex("CAL-001-F0[123]|EVENTS-001-F0[1234567]|PERSISTENCE-001-F0[123]"))) { "Unknown acceptanceFeature: $it" }
+            require(it.matches(Regex("CAL-001-F0[123]|EVENTS-001-F0[1234567]|PERSISTENCE-001-F0[123]|REMINDERS-001-F0[123]"))) { "Unknown acceptanceFeature: $it" }
             testInstrumentationRunnerArguments["class"] = "app.local.calendar.acceptance.${it.replace("-", "")}AcceptanceTest"
         }
     }
@@ -53,6 +55,7 @@ android {
     sourceSets.getByName("androidTest").java.srcDir(generatedAcceptance)
     sourceSets.getByName("androidTest").java.srcDir(generatedEvents)
     sourceSets.getByName("androidTest").java.srcDir(generatedPersistence)
+    sourceSets.getByName("androidTest").java.srcDir(generatedReminders)
     testOptions { animationsDisabled = true }
     // Keep correctness errors fatal; report SDK/library update advisories as warnings.
     lint { abortOnError = true }
@@ -104,7 +107,11 @@ val generateAcceptance by tasks.registering(Exec::class) {
     inputs.file(project.file("tools/generate-acceptance.mjs"))
     outputs.dir(generatedAcceptance)
     outputs.dir(generatedEvents)
+    inputs.file(remindersTask.file("features/configuration.feature"))
+    inputs.file(remindersTask.file("features/delivery.feature"))
+    inputs.file(remindersTask.file("features/lifecycle.feature"))
     outputs.dir(generatedPersistence)
+    outputs.dir(generatedReminders)
     outputs.upToDateWhen { false }
 }
 tasks.matching { it.name == "preDebugAndroidTestBuild" }.configureEach { dependsOn(generateAcceptance) }

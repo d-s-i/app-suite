@@ -1,0 +1,13 @@
+Performing Streamed Install
+Success
+Starting: Intent { act=android.settings.DATE_SETTINGS flg=0x10008000 }
+Starting: Intent { act=android.settings.APP_NOTIFICATION_SETTINGS (has extras) }
+Starting: Intent { act=android.settings.REQUEST_SCHEDULE_EXACT_ALARM dat=package: }
+/sdcard/qa-s09-occurrences-obsolete.mp4: 1 file pulled, 0 skipped. 135.9 MB/s (423067 bytes in 0.003s)
+Timestamped public shade video: /tmp/remqa-s09-bounded-video/S09-occurrences-obsolete.mp4
+SetupIncomplete [Error]: replay control unavailable
+    at requireSetup (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/public-gui.mjs:9:59)
+    at tap (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/scripts/s03.mjs:50:22)
+    at click (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/scripts/s03.mjs:51:43)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/scripts/s03.mjs:384:42
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

@@ -1,0 +1,15 @@
+Performing Streamed Install
+Success
+Starting: Intent { act=android.settings.DATE_SETTINGS flg=0x10008000 }
+Starting: Intent { act=android.settings.APP_NOTIFICATION_SETTINGS (has extras) }
+Starting: Intent { act=android.settings.REQUEST_SCHEDULE_EXACT_ALARM dat=package: }
+/sdcard/qa-s09-occurrences-obsolete.mp4: 1 file pulled, 0 skipped. 137.2 MB/s (413161 bytes in 0.003s)
+Timestamped public shade video: /tmp/remqa-s09-bounded-video/S09-occurrences-obsolete.mp4
+/sdcard/qa-s09-occurrences.mp4: 1 file pulled, 0 skipped. 147.8 MB/s (464518 bytes in 0.003s)
+Timestamped public shade video: /tmp/remqa-s09-bounded-video/S09-occurrences.mp4
+/sdcard/qa-s09-occurrences-april17.mp4: 1 file pulled, 0 skipped. 125.5 MB/s (477111 bytes in 0.004s)
+Timestamped public shade video: /tmp/remqa-s09-bounded-video/S09-occurrences-april17.mp4
+SetupIncomplete [Error]: First visible sample straddles the delivery-window boundary; finer public capture required
+    at requireSetup (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/public-gui.mjs:9:59)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/scripts/s03.mjs:458:3
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

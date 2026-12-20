@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "feature_name": "PERSISTENCE-001-F03 Do not claim success or destroy data on storage failures",
+  "summary": {
+    "step_occurrences": 28,
+    "unique_steps": 25,
+    "findings": 6
+  },
+  "findings": [
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the device can save again and the owner retries Save",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "PERSISTENCE-001-S09 A failed event save keeps the attempted change for retry",
+              "step_index": 6,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the device can save again and the owner retries deletion",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "PERSISTENCE-001-S11 A failed deletion leaves the event in place",
+              "step_index": 5,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.857
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the saved description Original remains unchanged",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "PERSISTENCE-001-S09 A failed event save keeps the attempted change for retry",
+              "step_index": 5,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the saved description remains Original",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "PERSISTENCE-001-S10 Back warns before discarding an edit that failed to save",
+              "step_index": 7,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.8
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the unsaved description Revised is still available for retry",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "PERSISTENCE-001-S10 Back warns before discarding an edit that failed to save",
+              "step_index": 6,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the unsaved description Revised remains available for retry",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "PERSISTENCE-001-S09 A failed event save keeps the attempted change for retry",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.75
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the app contains an event named Existing",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "PERSISTENCE-001-S11 A failed deletion leaves the event in place",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "the app contains an event named Existing with description Original",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "PERSISTENCE-001-S09 A failed event save keeps the attempted change for retry",
+              "step_index": 0,
+              "keyword": "Given"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "PERSISTENCE-001-S10 Back warns before discarding an edit that failed to save",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.714
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the dedicated device cannot complete a local deletion",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "PERSISTENCE-001-S11 A failed deletion leaves the event in place",
+              "step_index": 1,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "the dedicated device cannot complete a local save",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "PERSISTENCE-001-S09 A failed event save keeps the attempted change for retry",
+              "step_index": 1,
+              "keyword": "And"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "PERSISTENCE-001-S10 Back warns before discarding an edit that failed to save",
+              "step_index": 1,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.714
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the app reports that deletion failed",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "PERSISTENCE-001-S11 A failed deletion leaves the event in place",
+              "step_index": 3,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "the app reports that the save failed",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "PERSISTENCE-001-S09 A failed event save keeps the attempted change for retry",
+              "step_index": 3,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    }
+  ]
+}

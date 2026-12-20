@@ -77,7 +77,7 @@ function exportFile(kind) {
 function openImport(kind) {
   menu('Import Calendar data');
   let xml=snap(`${kind}-import-picker`);
-  const filename=kind === 's05-incoming' ? 'qa-s05-source-source.calbackup' : name(kind);
+  const filename=kind === 's05-incoming' ? 'qa-s05-source-source.calbackup' : kind==='s13-incoming' ? 'qa-s13-source-reminders.calbackup' : name(kind);
   if (!publicNode(xml,'text',filename,docs) && publicNode(xml,'content-desc','Show roots',docs)) {
     click(xml,'Show roots','content-desc',docs);
     click(tree(),'Downloads','text',docs);
@@ -200,13 +200,52 @@ function confirm(warning,kind) {
   const result=snap(`${kind}-result`);
   expectPublic(publicNode(result,'text','Calendar data imported'),'import not reported successful'); click(result,'OK');
 }
+function reminderChoices(label, selected) {
+  const xml=snap(label);
+  const choices=allNodes(xml,'app.local.calendar').filter(n=>n.includes('checkable="true"'));
+  expectPublic(choices.length===7 && choices.filter(n=>n.includes('checked="true"')).length===selected.length,'incorrect number of reminder selections');
+  for(const name of selected){
+    const [l,t,r,b]=nodeBounds(publicNode(xml,'text',name));
+    expectPublic(choices.some(n=>{const [a,c,d,e]=nodeBounds(n);return a<=l&&c<=t&&d>=r&&e>=b&&n.includes('checked="true"');}),`not selected: ${name}`);
+  }
+}
+function inspectReminders(label){
+  click(tree(),'Dentist'); click(tree(),'Edit','content-desc'); click(tree(),'Add reminder');
+  reminderChoices(label,['1 hour before','1 day before']);
+  click(tree(),'Done'); click(tree(),'Cancel');
+}
+function s13(){
+  const initial=snap('initial-month');
+  requireSetup(publicNode(initial,'content-desc','New event')&&!publicNode(initial,'text','Dentist'),'fresh Month required');
+  if(id==='s13-source'){
+    click(initial,'New event','content-desc'); field('Add a title','Dentist'); click(tree(),'All day','content-desc');
+    click(tree(),'Add reminder'); reminderChoices('before-selection',[]);
+    click(tree(),'1 hour before'); click(tree(),'1 day before'); reminderChoices('selected',['1 hour before','1 day before']);
+    click(tree(),'Done'); click(tree(),'Save');
+    input('keyevent','KEYCODE_APP_SWITCH'); pause();
+    const card=publicNode(snap('recents'),'content-desc','Calendar','com.android.launcher3');
+    requireSetup(card?.includes('id/task'),'Calendar task missing');
+    const [l,t,r,b]=nodeBounds(card), x=(l+r)>>1;
+    input('swipe',x,Math.round(t+(b-t)*.56),x,10,250); pause(900);
+    requireSetup(!publicNode(snap('recents-dismissed'),'content-desc','Calendar','com.android.launcher3')?.includes('id/task'),'Calendar task not dismissed');
+    sh('am','start','-a','android.intent.action.MAIN','-c','android.intent.category.LAUNCHER','-n','app.local.calendar/.MainActivity'); pause();
+    inspectReminders('after-relaunch'); exportFile('reminders');
+  }else{
+    confirm(openImport('s13-incoming'),'empty-recovery');
+    inspectReminders('after-import');
+  }
+  click(tree(),'Dentist'); remove(tree());
+  expectPublic(!publicNode(snap('event-cleanup'),'text','Dentist'),'test event not removed');
+  console.log(`${id}: public observations passed`);
+}
 try {
-  requireSetup(['s05-source','s05-destination','s05-source-cleanup','s06','s07','s08'].includes(id) && serial,'select an S05 stage, s06, s07 or s08 and set ANDROID_SERIAL');
-  const avd = id==='s05-destination' ? 'persistence-destination-qa' : 'persistence-public-qa';
+  requireSetup(['s13-source','s13-destination','s05-source','s05-destination','s05-source-cleanup','s06','s07','s08'].includes(id) && serial,'select an S05 stage, s06, s07 or s08 and set ANDROID_SERIAL');
+  const avd = id.startsWith('s13-') ? `persistence-${id}-qa` : id==='s05-destination' ? 'persistence-destination-qa' : 'persistence-public-qa';
   requireSetup(adb(['emu','avd','name']).split(/\r?\n/)[0]===avd,'wrong AVD');
   requireSetup(sh('getprop','sys.boot_completed')==='1' && sh('settings','get','global','airplane_mode_on')==='1' && /^Wi-Fi is disabled/m.test(sh('dumpsys','wifi')),'expected booted offline AVD');
   requireSetup(!sh('pm','list','packages','com.google.android.gms'),'Play services must be absent');
   mkdirSync(out,{recursive:true});
+  if(id.startsWith('s13-')) { s13(); process.exit(0); }
   february(); const initial=snap('initial-day');
   if (id==='s05-source') {
     prepareS05Source(initial);

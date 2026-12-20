@@ -1,0 +1,20 @@
+Starting: Intent { act=android.settings.AIRPLANE_MODE_SETTINGS }
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Performing Streamed Install
+Success
+initial font_scale=1.0
+step 1 font_scale=1.15
+step 2 font_scale=1.3
+step 3 font_scale=1.5
+step 4 font_scale=1.8
+font_scale=1.8; Physical density: 440
+S23/24h/Day/1.8: all 23 labels captured; inspect pixels before verdict
+S23/24h/Week/1.8: all 23 labels captured; inspect pixels before verdict
+SetupIncomplete [Error]: replay control unavailable
+    at requireSetup (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/public-gui.mjs:9:59)
+    at tap (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/CAL-001/qa/scripts/f01.mjs:11:22)
+    at click (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/CAL-001/qa/scripts/f01.mjs:12:43)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/CAL-001/qa/scripts/f01.mjs:222:24
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)

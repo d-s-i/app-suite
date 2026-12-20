@@ -1,0 +1,16 @@
+AOSP API 35, single disposable AVD, 1024 MiB guest RAM.
+Before launch: available RAM 9378 MiB; swap free 1157 MiB.
+Guard: available RAM > 2200000 KiB and swap free > 250000 KiB.
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+INFO         | Boot completed in 24725 ms
+S04 driver (setup only):
+MEMORY_GUARD
+OK: killing emulator, bye bye
+OK
+After stop:
+               total        used        free      shared  buff/cache   available
+Mem:           15898        5795        6183         262        4510       10103
+Swap:           4095        4047          48
+List of devices attached
+
+2026-12-01T21:07:12Z

@@ -99,6 +99,16 @@ test('EVENTS F07 uses the existing runner for all twenty-two zone and boundary c
   assert.match(source, /@Test fun EVENTS001S51_row1/);
 });
 
+test('REMINDERS lifecycle emits eight cases through ReminderLifecycleSteps', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const feature = JSON.parse(await readFile(new URL('../../../.ai/tasks/REMINDERS-001/acceptance/lifecycle.json', import.meta.url)));
+  assert.deepEqual(expandScenarios(feature).map(({ id, row }) => [id, row]),
+    [[6, 1], [7, 1], [8, 1], [8, 2], [8, 3], [9, 1], [10, 1], [11, 1]]
+      .map(([id, row]) => [`REMINDERS-001-S${String(id).padStart(2, '0')}`, row]));
+  assert.match(generateKotlin(feature), /class REMINDERS001F03AcceptanceTest : ReminderLifecycleSteps/);
+  assert.match(generateKotlin({ ...feature, name: 'REMINDERS-001-F02 Delivery' }), /AcceptanceTest : ReminderDeliverySteps/);
+});
+
 test('rejects duplicate scenario IDs', () => {
   assert.throws(() => expandScenarios({ ...ir, scenarios: [ir.scenarios[0], ir.scenarios[0]] }), /Duplicate/);
 });

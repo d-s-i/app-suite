@@ -1,0 +1,15 @@
+Starting: Intent { act=android.settings.AIRPLANE_MODE_SETTINGS }
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Performing Streamed Install
+Success
+initial font_scale=1.0
+step 1 font_scale=1.15
+step 2 font_scale=1.3
+step 3 font_scale=1.5
+step 4 font_scale=1.8
+font_scale=1.8; Physical density: 440
+S23/24h/Day/1.8: all 23 labels captured; inspect pixels before verdict
+S23/24h/Week/1.8: all 23 labels captured; inspect pixels before verdict
+Warning: Activity not started, its current task has been brought to the front
+S23/12h/Day/1.8: all 23 labels captured; inspect pixels before verdict
+S23/12h/Week/1.8: all 23 labels captured; inspect pixels before verdict

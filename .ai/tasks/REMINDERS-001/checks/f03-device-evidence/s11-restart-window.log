@@ -1,0 +1,20 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.calendar/.MainActivity
+TotalTime: 754
+WaitTime: 756
+Complete
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: app.local.calendar/.MainActivity
+WaitTime: 29
+Complete
+missed=1796154484 future=1796165284
+
+OK: killing emulator, bye bye
+OK

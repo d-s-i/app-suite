@@ -1,0 +1,6 @@
+SetupIncomplete [Error]: remove prior Course in Calendar
+    at requireSetup (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/EVENTS-001/qa/scripts/public-gui.mjs:9:59)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/REMINDERS-001/qa/scripts/s03.mjs:221:23
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)

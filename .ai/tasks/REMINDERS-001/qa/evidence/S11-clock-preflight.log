@@ -1,0 +1,39 @@
+Starting: Intent { act=android.settings.DATE_SETTINGS flg=0x10008000 }
+file:///home/anon/Documents/Workspace/app-suite/[eval1]:12
+if(!month)throw Error("Missing picker month");
+                ^
+
+Error: Missing picker month
+    at file:///home/anon/Documents/Workspace/app-suite/[eval1]:12:17
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:223:26
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:220:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/.ai/tasks/EVENTS-001/qa/scripts/public-gui.mjs' imported from data:text/javascript,import%20%7B%20execFileSync%2C%20spawn%2C%20spawnSync%20%7D%20from%20'node%3Achild_process'%3B%0Aimport%20%7B%20fileURLToPath%20%7D%20from%20'node%3Aurl'%3B%0Aimport%20%7B%20mkdirSync%2C%20writeFileSync%2C%20appendFileSync%20%7D%20from%20'node%3Afs'%3B%0Aimport%20%7B%20allNodes%2C%20nodeBounds%2C%20pause%2C%20expectPublic%2C%20requireSetup%2C%20ProductMismatch%20%7D%20from%20'file%3A%2F%2F%2F.ai%2Ftasks%2FEVENTS-001%2Fqa%2Fscripts%2Fpublic-gui.mjs'%3B%0A%0Aconst%20serial%3Dprocess.env.ANDROID_SERIAL%3B%0Aconst%20ui%20%3D%20'app.local.calendar'%2C%20settings%20%3D%20'com.android.settings'%2C%20system%20%3D%20'com.android.systemui'%3B%0Aconst%20adb%20%3D%20(...args)%20%3D%3E%20execFileSync('adb'%2C%5B'-s'%2Cserial%2C...args%5D%2C%7Bencoding%3A'utf8'%2Ctimeout%3A15000%7D).trim()%3B%0Aconst%20shell%20%3D%20(...args)%20%3D%3E%20adb('shell'%2C...args)%3B%0Aconst%20view%20%3D%20()%20%3D%3E%20%7B%20const%20xml%3Dadb('exec-out'%2C'uiautomator'%2C'dump'%2C'%2Fdev%2Ftty')%3B%20requireSetup(xml.includes('%3Chierarchy')%2C'public%20UI%20snapshot%20unavailable')%3B%20return%20xml%3B%20%7D%3B%0Aconst%20get%20%3D%20(n%2Ck)%20%3D%3E%20n.match(new%20RegExp(%60%5C%5Cb%24%7Bk%7D%3D%22(%5B%5E%22%5D*)%22%60))%3F.%5B1%5D%3B%0Afunction%20pick(xml%2Clabel%2Cpkg%3Dui%2Ck%3D'text')%20%7B%20return%20allNodes(xml%2Cpkg).find(n%3D%3Eget(n%2Ck)%3D%3D%3Dlabel)%3B%20%7D%0Afunction%20tap(node)%20%7B%20requireSetup(node%2C'replay%20control%20unavailable')%3B%20const%20%5Bx%2Cy%2Cr%2Cb%5D%3DnodeBounds(node)%3B%20requireSetup(r%3Ex%26%26b%3Ey%2C'control%20not%20visible')%3B%20shell('input'%2C'tap'%2CString((x%2Br)%3E%3E1)%2CString((y%2Bb)%3E%3E1))%3B%20pause(340)%3B%20%7D%0Aconst%20click%20%3D%20(label%2Cpkg%2Ck%2Cxml%3Dview())%20%3D%3E%20tap(pick(xml%2Clabel%2Cpkg%2Ck))%3B%0Afunction%20openSettings()%7B%20shell('am'%2C'start'%2C'-f'%2C'0x10008000'%2C'-a'%2C'android.settings.DATE_SETTINGS')%3B%20pause()%3B%20%7D%0Afunction%20setDate(iso%2Cpkg%2Cxml)%7B%0A%20%20const%20%5Byear%2Cmonth%2Cday%5D%3Diso.split('-')%3B%0A%20%20const%20current%3DallNodes(xml%2Cpkg).map(n%3D%3Eget(n%2C'content-desc')).find(t%3D%3E%2F%5E%5Cd%5Cd%20%5Cw%2B%20%5Cd%7B4%7D%24%2F.test(t%3F%3F''))%3B%0A%20%20requireSetup(current%2C'date%20picker%20month%20must%20be%20observable')%3B%0A%20%20const%20parts%3Dcurrent.split('%20')%3B%0A%20%20if(parts%5B2%5D!%3D%3Dyear)%7B%20click(parts%5B2%5D%2Cpkg%2C'text'%2Cxml)%3B%20click(year%2Cpkg)%3B%20xml%3Dview()%3B%20%7D%0A%20%20const%20desired%3Dnew%20Intl.DateTimeFormat('en-GB'%2C%7Bmonth%3A'long'%2CtimeZone%3A'UTC'%7D).format(new%20Date(iso))%3B%0A%20%20const%20months%3DArray.from(%7Blength%3A12%7D%2C(_%2Ci)%3D%3Enew%20Intl.DateTimeFormat('en-GB'%2C%7Bmonth%3A'long'%2CtimeZone%3A'UTC'%7D).format(new%20Date(Date.UTC(2028%2Ci%2C15))))%3B%0A%20%20const%20diff%3DNumber(month)-1-months.indexOf(parts%5B1%5D)%3B%0A%20%20if(diff!%3D%3D0)%7B%0A%20%20%20%20const%20%5Bx%2Cy%2Cr%2Cb%5D%3DnodeBounds(pick(xml%2Cdiff%3C0%3F'Previous%20month'%3A'Next%20month'%2Cpkg%2C'content-desc'))%3B%0A%20%20%20%20for(let%20i%3D0%3Bi%3CMath.abs(diff)%3Bi%2B%2B)%7B%20shell('input'%2C'tap'%2CString((x%2Br)%3E%3E1)%2CString((y%2Bb)%3E%3E1))%3B%20pause(270)%3B%20%7D%0A%20%20%7D%0A%20%20click(%60%24%7Bday%7D%20%24%7Bdesired%7D%20%24%7Byear%7D%60%2Cpkg%2C'content-desc')%3B%20click('OK'%2Cpkg)%3B%0A%7D%0A%0AopenSettings()%3B%20click(%22Date%22%2Csettings)%3B%20setDate(%222028-04-15%22%2Csettings%2Cview())%3B
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///.ai/tasks/EVENTS-001/qa/scripts/public-gui.mjs'
+}
+
+Node.js v24.22.3
+before power-off: guest=2028-04-15T16:27:43Z host=2026-12-03T16:27:43Z
+0df61a61-89e3-4847-8b58-d6deb772c7ca
+emulator fully stopped: 2026-12-03T16:27:45Z
+after cold boot: guest=2026-12-03T16:28:12Z host=2026-12-03T16:28:12Z
+c276d12a-08bb-403a-865d-adf8fa1f19c2
+SETUP INCOMPLETE: fixture lost test date across shutdown

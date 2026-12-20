@@ -21,14 +21,31 @@ fun CalendarApp(environment: CalendarEnvironment, testStore: LocalEvents? = null
 
 @Composable
 internal fun CalendarApp(environment: CalendarEnvironment, testStore: LocalEvents?, picker: CalendarDocumentPicker?,
-    eventStore: CalendarEventStore? = null) {
+    eventStore: CalendarEventStore? = null, reminderResume: Int = 0) {
     val context = LocalContext.current
     val store = remember(context, testStore) { testStore ?: LocalEvents(context) }
     val session = rememberCalendarSession(store, eventStore)
     val transfer = rememberCalendarTransfer(store, picker) { session.load() }
     LaunchedEffect(store) { session.load() }
+    RefreshSavedReminders(store, session, reminderResume, usesLocalReminderStore(testStore, eventStore))
     CalendarContent(environment, session, transfer)
 }
+
+private fun usesLocalReminderStore(testStore: LocalEvents?, eventStore: CalendarEventStore?) =
+    testStore == null && eventStore == null
+
+@Composable
+private fun RefreshSavedReminders(store: LocalEvents, session: CalendarSession, resume: Int, usesLocalStore: Boolean) {
+    val context = LocalContext.current.applicationContext
+    val access = LocalReminderAccess.current
+    if (!reminderRefreshEnabled(session.loaded, usesLocalStore, access)) return
+    LaunchedEffect(store, session.events, access, resume) {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { AndroidReminders.refresh(context) }
+    }
+}
+
+internal fun reminderRefreshEnabled(loaded: Boolean, usesLocalStore: Boolean, access: ReminderAccess?) =
+    loaded && usesLocalStore && access != null
 
 @Composable
 private fun rememberCalendarSession(store: LocalEvents, eventStore: CalendarEventStore?): CalendarSession =

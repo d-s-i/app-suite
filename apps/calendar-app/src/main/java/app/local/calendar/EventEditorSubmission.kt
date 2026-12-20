@@ -14,7 +14,7 @@ internal fun EventEditorState.prepareSubmission(zone: String, existing: Calendar
         ?: return EditorSubmission.Error(invalidEventMessage(title.value, startDate.value, endDate.value,
             allDay.value, startHour.value))
     val candidate = editorCandidate(event, repeatUnit.value, repeatInterval.value, monthlyTarget.value, existing)
-        ?: return EditorSubmission.Error("Check recurrence interval")
+        ?.copy(reminders = reminders.value) ?: return EditorSubmission.Error("Check recurrence interval")
     return if (requiresReset(candidate)) EditorSubmission.Reset(candidate) else EditorSubmission.Ready(candidate)
 }
 

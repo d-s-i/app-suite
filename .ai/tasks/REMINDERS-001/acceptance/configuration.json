@@ -1,0 +1,65 @@
+{
+  "name": "REMINDERS-001-F01 Configure advance reminders for events",
+  "scenarios": [
+    {
+      "name": "REMINDERS-001-S01 Save several distinct reminders on one event",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the owner opens a new event"
+        },
+        {
+          "keyword": "Then",
+          "text": "no reminder is selected"
+        },
+        {
+          "keyword": "And",
+          "text": "the available delays are 1 hour, 4 hours, 1 day, 3 days, 1 week, 2 weeks and 1 month"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner selects 1 hour and 1 day and saves the event"
+        },
+        {
+          "keyword": "Then",
+          "text": "reopening the editor shows exactly 1 hour and 1 day once each"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner removes the 1 hour reminder and saves the event"
+        },
+        {
+          "keyword": "Then",
+          "text": "reopening the editor shows only the 1 day reminder"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "REMINDERS-001-S02 Reminder choices belong to the entire series",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Course is a daily series with a 1 hour reminder and a title exception named Custom on its second occurrence"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner changes the reminder choices from Custom to 4 hours and 1 week"
+        },
+        {
+          "keyword": "Then",
+          "text": "the reminder change applies to the entire series, with no reminder change limited to an occurrence or future occurrences"
+        },
+        {
+          "keyword": "And",
+          "text": "both Course and Custom show exactly the 4 hours and 1 week reminders"
+        },
+        {
+          "keyword": "And",
+          "text": "their titles remain different"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}

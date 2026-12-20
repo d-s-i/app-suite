@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "feature_name": "REMINDERS-001-F01 Configure advance reminders for events",
+  "summary": {
+    "step_occurrences": 12,
+    "unique_steps": 12,
+    "findings": 1
+  },
+  "findings": [
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "the owner removes the 1 hour reminder and saves the event",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "REMINDERS-001-S01 Save several distinct reminders on one event",
+              "step_index": 5,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "the owner selects 1 hour and 1 day and saves the event",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "REMINDERS-001-S01 Save several distinct reminders on one event",
+              "step_index": 3,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    }
+  ]
+}

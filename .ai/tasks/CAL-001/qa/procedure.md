@@ -2,7 +2,7 @@
 
 ## Environment and execution rules
 
-- Target: owner-reported Pixel 9 Pro, Android 17 / GrapheneOS; install the future target APK through normal Android installation. No application APK exists yet, so product QA is NOT_RUN at specification time.
+- Original target: owner-reported Pixel 9 Pro, Android 17 / GrapheneOS. The owner approved a separate public QA campaign on a fresh, disposable offline AOSP API 35 emulator with fixture settings changed only on that instance. Its verdict does not cover GrapheneOS. A reference session using the pinned Proton APK was approved without account creation, sign-in or data transfer; this does not waive the same-scale comparison criteria.
 - Use only the launcher, app GUI, Android Settings, screenshots, and public device clock. No database writes, test-only APIs, private functions, or synthetic event injection.
 - Use a dedicated test profile/device with no personal data. Fresh-install/reset actions require operator approval. Restore original date/time, automatic time/zone settings, locale, hour format, network, theme, display/font scale after the session.
 - Default fixture: no events, 2028-02-15 in UTC, English United States, 24-hour time, portrait, light appearance, default display/font scale. Set these through Android Settings before launch and verify the displayed device date. A running clock need not be frozen; only the current-time indicator case compares the observed current minute.
@@ -10,7 +10,7 @@
 - Dates in these instructions use ISO notation to identify cells unambiguously; do not require ISO strings to appear in the UI. Use the visible localized month/day/year and the known Monday-first positions.
 - To reach a fixture date: choose Month in the navigation drawer, swipe the month grid until its month/year matches, then tap the identified date. For Week, subsequently choose Week. View selection is the public drawer interaction specified here, not an internal mode flag.
 - For each Scenario Outline, run every row independently and record input row values with the stable scenario/QA ID. No feature may be accepted based on only one row.
-- Visual QA needs same-scale empty-calendar reference captures of the pinned Proton 2.34.2 APK for typography comparison. Obtain captures through its public GUI in an operator-approved reference session, with Monday start, same locale/clock/theme/scaling. Do not create/use a Proton account or upload data without permission. The target app must not require such an account. Reference captures are not currently available.
+- Owner-approved alternative (2026-12-03): use the measurements from the pinned official Proton 2.34.2 source as the reference for measurable checks on Calendar captures. Do not claim rendered visual parity. Checks not established by those measurements and the Calendar observations remain without a verdict. The original route for a rendered typography comparison requires same-scale empty-calendar reference captures of the pinned Proton 2.34.2 APK. Obtain captures through its public GUI in an operator-approved reference session, with Monday start, same locale/clock/theme/scaling. Do not create/use a Proton account or upload data without permission. The target app must not require such an account. Reference captures are not currently available.
 - For density-based geometry, compare screenshots at the documented device density and default scale. Convert dp to physical pixels with device density and allow only unavoidable rounding to the nearest physical pixel, not arbitrary visual tolerances. Nominal sp sizes require the reference typography comparison, not measuring glyph bounding-box height as if it were sp.
 
 ## Classification and evidence
@@ -73,13 +73,13 @@ The target APK is installed, the shared environment rules above can be establish
 
 ## Initial state
 
-Month displays February 2028; device date 2028-02-15, English United States, UTC; default display/font scales and light appearance. Approved reference captures for the same display configuration are available for typography comparison.
+Month displays February 2028; device date 2028-02-15, English United States, UTC; default display/font scales and light appearance. Use the pinned source dimensions under the approved alternative above; no same-scale Proton screenshots are required for measurements that can be established independently.
 
 ## Actions
 
 1. Open Month using its drawer entry; swipe to February 2028 if necessary.
 2. Capture the calendar region through the device screenshot interface; record screen density, font scale, and display scale from the test environment.
-3. Measure grid/header/outline geometry in the screenshot using density conversion; compare rendered date-number typography against the same-scale pinned reference capture.
+3. Measure grid/header/outline geometry using density conversion and the pinned source dimensions. The retained S01 capture can be audited with `node .ai/tasks/CAL-001/qa/scripts/month-geometry.mjs`. It fits the corner radius from the captured antialiased arc. For type size, centering and baseline, run `node .ai/tasks/CAL-001/qa/scripts/font-reference.mjs <pinned-source>/app/src/main/assets/fonts/Roboto-Medium.ttf`; its reference rasters use the approved source font and dimensions, not screenshots of Proton.
 4. Inspect the date numbers belonging to January/March and today versus the other February dates.
 
 ## Expected observations
@@ -618,7 +618,7 @@ Month displays February 2028 with today selected.
 
 1. Open the navigation drawer and choose Day.
 2. Inspect the weekday/date label above the time column and the blank header area above the event grid.
-3. Compare typography at default font/display scale using the pinned reference font metrics or approved reference captures.
+3. Compare typography at default font/display scale using the pinned reference font metrics or approved reference captures. `node .ai/tasks/CAL-001/qa/scripts/timed-typography-geometry.mjs` measures the positions in the public captures, not the nominal font size.
 
 ## Expected observations
 
@@ -653,7 +653,7 @@ Run both CAL-001-S20 Examples rows independently in English United States; Day d
 
 1. Set Android hour format to the Examples row using public Settings, then open the app and select Day.
 2. Scroll to the hour thirteen hours after midnight and verify the row hour_label.
-3. Inspect hour labels and lines; measure the column against the widest formatted label and reference 12sp typography at the recorded density.
+3. Inspect hour labels and lines; measure the column against the widest formatted label and reference 12sp typography at the recorded density. `node .ai/tasks/CAL-001/qa/scripts/timed-typography-geometry.mjs` verifies centering and layout padding in both formats, not the nominal font size or independent glyph advances.
 
 ## Expected observations
 
@@ -748,7 +748,7 @@ Verify the owner's reported 24h wrapping defect is fixed without clipping or rep
 
 ## Preconditions
 
-Use a dedicated phone-sized test environment (verified: 1080x2400 physical pixels, density 2.75 / 440 dpi), UTC, English United States, date 2028-02-15, no events. Configure normal/enlarged font levels and 12h/24h through public device Settings for each Examples row. The fixture must provide the stated 1.0/1.6 scale levels; if those exact conditions cannot be established, record ENVIRONMENT_ERROR rather than substitute an unrecorded setup. No private app/test-only APIs.
+Use a dedicated phone-sized test environment (verified: 1080x2400 physical pixels, density 2.75 / 440 dpi), UTC, English United States, date 2028-02-15, no events. Configure normal/enlarged font levels and 12h/24h through public device Settings for each Examples row. For this AOSP public replay, the owner approved replacing 1.6 with 1.8 on 2026-12-04 because 1.6 is not offered in public Settings. Keep the four 1.0 rows unchanged and record the actual scale for all four enlarged rows. Replay with `ANDROID_SERIAL=emulator-5582 bash .ai/tasks/CAL-001/qa/scripts/f01-fixture.sh font-enlarged` in a unit limited to five minutes, then inspect the captures. This approval does not change the original Gherkin or the instrumented regression. No private app/test-only APIs.
 
 ## Initial state
 

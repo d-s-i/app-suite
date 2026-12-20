@@ -1,0 +1,12 @@
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/dry.edn
+DUPLICATE score=0.86
+  apps/calendar-app/src/main/java/app/local/calendar/LocalEvents.kt:110-116
+  apps/calendar-app/src/main/java/app/local/calendar/LocalEvents.kt:123-128
+
+DUPLICATE score=0.86
+  apps/calendar-app/src/main/java/app/local/calendar/LocalEvents.kt:110-116
+  apps/calendar-app/src/main/java/app/local/calendar/LocalEvents.kt:130-134
+
+DUPLICATE score=0.86
+  apps/calendar-app/src/main/java/app/local/calendar/LocalEvents.kt:123-128
+  apps/calendar-app/src/main/java/app/local/calendar/LocalEvents.kt:130-134

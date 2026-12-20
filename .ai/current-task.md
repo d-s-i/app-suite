@@ -1,7 +1,23 @@
 # Current Task
 
+- Task: CAL-001 — Public QA preparation, starting with F01. Focused development regression passed 49/49 on AOSP API 35. Public QA completed: 49/49 passed on the approved disposable AOSP fixture (F01 13/13, F02 23/23, F03 13/13). The approved scope uses source-based typography comparison and scale 1.8 instead of 1.6 for S23. GrapheneOS, rendered Proton parity and publication remain outside this verdict. See `tasks/CAL-001/qa/report.md` and `tasks/CAL-001/qa/result.json`.
+
+## Previous task tracking
+
+- Task: REMINDERS-001 — Deliver multiple local advance reminders for events
+- Cleaner completed: full CRAP threshold and DRY checks passed; final single-pass Android Gradle regression 222 passed, 10 skipped, 0 failures. The 7 REMINDERS cases skipped by default passed separately. See `tasks/REMINDERS-001/checks/cleaner.md`.
+- Architect completed: no structural change needed. PERSISTENCE-001-S10 passed after the test-only IME settling fix; full Android run 222 passed, 10 skipped, 0 failures. See `tasks/REMINDERS-001/checks/architect.md`.
+- Hardener completed: 19/20 mutants killed in the reminder scheduling and encoding scope, with the remaining mutant proven equivalent. See `tasks/REMINDERS-001/checks/hardener.md`.
+- Independent QA completed on the owner-approved AOSP API 35 scope: 18 cases passed their original criteria and S05/S11 passed the revised criteria. Physical sound/vibration, the original same-event cold restart replay, and GrapheneOS are not verified. Publication is not authorized. See `tasks/REMINDERS-001/qa/report.md` and `tasks/REMINDERS-001/qa/result.json`.
+- Role: coder; F02 completed in development: 10/10 across the focused suite (8 passed, 2 staged S04 cases skipped) and the two separate staged S04 runs (2 passed). Full Android suite: 219 passed, 5 skipped, none failed. No production code change or new deployment in this pass. See `tasks/REMINDERS-001/checks/coder-f02.md`.
+- F03 completed in development: 7 generated acceptance cases passed across separate runs; S11 passed a separate offline AOSP cold shutdown/startup check and remains skipped in instrumentation. Final Android regression: 222 passed, 10 skipped, 0 failures. Public QA and GrapheneOS remain unverified; no publication. See `tasks/REMINDERS-001/checks/coder-f03.md`.
+- F01 verification: 2/2 focused acceptance and 210 passed, 3 skipped, 0 failed in the full Android run. Debug APK installed in place and launched on `android-dev`. See `tasks/REMINDERS-001/checks/coder-f01.md`.
+- Specification: `tasks/REMINDERS-001/specification.md`; public QA: `tasks/REMINDERS-001/qa/procedure.md`; parser and advisory checks: `tasks/REMINDERS-001/checks/specifier.md` (11 scenarios, 20 expanded cases).
+
+## Previous task tracking
+
 - Task: PERSISTENCE-001 — Preserve events and reminder settings in app-private local storage
-- Paused with owner approval; independent QA remains partial and publication is not approved. S01–S08 passed. S09–S11 behaved as expected under real storage exhaustion, but formal QA is pending because setup used the shell. Resume S12 with an authentic unreadable dataset and S13 after REMINDERS-001. See `tasks/PERSISTENCE-001/qa/report.md`.
+- Independent AOSP QA completed (14/14) under the approved scope. S09–S11 use shell preparation of genuine guest storage exhaustion; S12 uses approved synthetic SQLite header damage and verifies the visible error and unchanged files. Natural corruption and incompatible signed upgrades were not tested. Publication is not approved. See `tasks/PERSISTENCE-001/qa/report.md`.
 - Targeted Hardener campaign passed for F02 import boundaries: 5/5 selected mutants killed; no full-app mutation claim. 148 JVM tests and 6/6 F02 acceptance cases passed. See `tasks/PERSISTENCE-001/checks/hardener.md`.
 - Architect completed. The S10 test fixture now dismisses the keyboard if needed before sending the real Android Back key. Latest full regression (Architect): 208 passed, 3 skipped, 0 failed, including S10 and CAL-001-S02. See `tasks/PERSISTENCE-001/checks/architect.md`.
 - Cleaner evidence remains current: 395 CRAP entries, none unknown, max 6; DRY and mutation-site scan passed; UML refreshed. Independent QA remains pending.

@@ -89,7 +89,7 @@ open class EventSteps {
     }
     private fun fill(tag: String, text: String) { node(tag).performScrollTo().performTextReplacement(text) }
     private fun press(tag: String) {
-        if (tag.startsWith("details-")) node(tag).performClick()
+        if (tag.startsWith("details-") || tag == "reminder-done") node(tag).performClick()
         else node(tag).performScrollTo().performClick()
     }
     private fun openEvent(text: String) {
@@ -327,14 +327,16 @@ open class EventSteps {
     }
     private fun monthTitles(day: String): List<String> = monthSnapshot(day).first
     fun runScenario(id: String, steps: List<Pair<String, String>>) {
-        require(id.startsWith("EVENTS-001-"))
+        val reminders = id.startsWith("REMINDERS-001-")
+        require(reminders || id.startsWith("EVENTS-001-"))
         val today = steps.firstOrNull { it.second.startsWith("the phone date is ") }?.second?.removePrefix("the phone date is ")
             ?: steps.firstNotNullOfOrNull { Regex("\\d{4}-\\d{2}-\\d{2}").find(it.second)?.value }
-            ?: error("$id: no fixture date")
-        val zone = steps.first { it.second.startsWith("the phone time zone is ") }.second.removePrefix("the phone time zone is ")
+            ?: (if (reminders) "2028-02-15" else error("$id: no fixture date"))
+        val zone = if (reminders) "UTC" else steps.first { it.second.startsWith("the phone time zone is ") }
+            .second.removePrefix("the phone time zone is ")
         environment = CalendarEnvironment(Clock.fixed(LocalDate.parse(today).atTime(12, 0).atZone(ZoneId.of(zone)).toInstant(), ZoneId.of(zone)), Locale.US, true)
         open()
-        register()
+        if (reminders) registerReminders() else register()
         var phase = "Given"
         for ((keyword, text) in steps) {
             if (keyword != "And") phase = keyword
@@ -344,6 +346,73 @@ open class EventSteps {
             catch (error: Throwable) { throw AssertionError("$id: $phase $text", error) }
         }
     }
+    private fun registerReminders() {
+        val first = "2028-02-15"
+        val second = "2028-02-16"
+        fun options() { if (!present("reminder-choices")) press("event-reminders") }
+        fun selected(labels: Set<String>) {
+            if (!present("reminder-choices")) {
+                node("event-reminders").assert(hasText("Add reminder") or hasAnyDescendant(hasText("Add reminder")))
+                if (labels.isEmpty()) node("event-reminder-list").assertDoesNotExist()
+                else {
+                    val rows = hasAnyAncestor(hasTestTag("event-reminder-list")) and
+                        SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text)
+                    ui.onAllNodes(rows, useUnmergedTree = true).assertCountEquals(labels.size)
+                    labels.forEach { ui.onNode(rows and hasText("$it before"), useUnmergedTree = true).assertExists() }
+                }
+            }
+            options()
+            for (delay in app.local.calendar.ReminderDelay.entries) {
+                val choice = node("reminder-${delay.name}")
+                if (delay.label in labels) choice.assertIsOn() else choice.assertIsOff()
+            }
+        }
+        fun chooseLabels(labels: List<String>) {
+            options()
+            for (label in labels) press("reminder-${app.local.calendar.ReminderDelay.entries.single { it.label == label }.name}")
+        }
+        fun save() { press("reminder-done"); press("event-save"); node("event-editor").assertDoesNotExist() }
+        fun editDentist() { openTimedAt(first, "Dentist"); press("details-edit") }
+        step("Given the owner opens a new event") { node("create-event").performClick() }
+        step("Then no reminder is selected") { selected(emptySet()) }
+        step("Then the available delays are (.+)") {
+            val expected = it.groupValues[1].replace(" and ", ", ").split(", ")
+            options()
+            assertEquals(expected.size, ui.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.ToggleableState), useUnmergedTree = true)
+                .filter(hasAnyAncestor(hasTestTag("reminder-choices"))).fetchSemanticsNodes().size)
+            expected.forEach { label -> ui.onNodeWithText("$label before", useUnmergedTree = true).assertExists() }
+        }
+        step("When the owner selects (.+) and (.+) and saves the event") {
+            chooseLabels(it.groupValues.drop(1)); press("reminder-done")
+            fill("event-title", "Dentist"); fill("event-hour", "09:00"); press("event-save")
+        }
+        step("Then reopening the editor shows exactly (.+) and (.+) once each") {
+            editDentist(); selected(it.groupValues.drop(1).toSet())
+        }
+        step("When the owner removes the (.+) reminder and saves the event") { chooseLabels(it.groupValues.drop(1)); save() }
+        step("Then reopening the editor shows only the (.+) reminder") { editDentist(); selected(setOf(it.groupValues[1])) }
+        step("Given (.+) is a daily series with a (.+) reminder and a title exception named (.+) on its second occurrence") {
+            assertEquals("Course", it.groupValues[1]); createCourse(first, "1", "days")
+            editTimedAt(second, "this occurrence"); fill("event-title", it.groupValues[3]); chooseLabels(listOf(it.groupValues[2])); save()
+        }
+        step("When the owner changes the reminder choices from (.+) to (.+) and (.+)") {
+            editTimedAt(second, "this occurrence", it.groupValues[1]); chooseLabels(listOf("1 hour", it.groupValues[2], it.groupValues[3]))
+            ui.onNodeWithText("Reminders for the entire series", useUnmergedTree = true).assertExists(); save()
+        }
+        step("Then the reminder change applies to the entire series, with no reminder change limited to an occurrence or future occurrences") {
+            assertEquals(setOf(app.local.calendar.ReminderDelay.FourHours, app.local.calendar.ReminderDelay.OneWeek), store.all().single().reminders)
+        }
+        step("Then both (.+) and (.+) show exactly the (.+) and (.+) reminders") {
+            for ((date, title) in listOf(first to it.groupValues[1], second to it.groupValues[2])) {
+                editTimedAt(date, "this occurrence", title); selected(it.groupValues.drop(3).toSet())
+                press("reminder-done"); press("event-cancel")
+            }
+        }
+        step("Then their titles remain different") {
+            openTimedAt(first, "Course"); press("details-back"); openTimedAt(second, "Custom")
+        }
+    }
+
     private fun register() {
         step("Given the calendar contains no events") { assertFalse(label("Picnic") || label("Dentist") || label("Draft")) }
         step("Given the phone time zone is (.+)") {

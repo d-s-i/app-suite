@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "feature_name": "REMINDERS-001-F02 Deliver private local notifications",
+  "summary": {
+    "step_occurrences": 21,
+    "unique_steps": 21,
+    "findings": 1
+  },
+  "findings": [
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Dentist starts at 12:00 on 2028-04-15 in the current phone zone with description Checkup and a 1 hour reminder",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "REMINDERS-001-S05 Respect Android settings that hide lock-screen notifications",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "Dentist starts on 2028-04-15 at 12:00 UTC with only a \u003cdelay\u003e reminder",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "REMINDERS-001-S03 Deliver each advance delay without Calendar on screen",
+              "step_index": 2,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.556
+    }
+  ]
+}

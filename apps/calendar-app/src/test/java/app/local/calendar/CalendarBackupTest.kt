@@ -20,6 +20,13 @@ class CalendarBackupTest {
     private fun encode(events: List<CalendarEvent>) = ByteArrayOutputStream().also { CalendarBackup.write(it, events) }.toByteArray()
     private fun read(bytes: ByteArray) = CalendarBackup.read(ByteArrayInputStream(bytes))
 
+    @Test fun roundTripsReminderChoicesOnOneEventAndOnTheSeriesRoot() {
+        val reminders = setOf(ReminderDelay.OneHour, ReminderDelay.OneDay)
+        val events = listOf(dentist.copy(reminders = reminders), series.copy(reminders = reminders))
+        assertEquals(events, read(encode(events)))
+        assertEquals(reminders, events.last().inheritedOccurrence(date.plusDays(3))!!.reminders)
+    }
+
     @Test fun preservesCompleteRecordsAndEmptyBackups() {
         assertEquals(listOf(dentist, series), read(encode(listOf(dentist, series))))
         assertEquals(emptyList<CalendarEvent>(), read(encode(emptyList())))
@@ -67,7 +74,7 @@ class CalendarBackupTest {
 
     @Test fun rejectsInvalidHeaderVersionTruncationAndTrailingData() {
         val valid = encode(listOf(series))
-        val unsupported = valid.copyOf().apply { this[7] = 2 }
+        val unsupported = valid.copyOf().apply { this[7] = 3 }
         for (invalid in listOf("plain text".toByteArray(), unsupported, valid.copyOf(valid.size - 1), valid + 1.toByte())) {
             assertTrue(runCatching { read(invalid) }.isFailure)
         }

@@ -1,0 +1,26 @@
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: app.local.calendar/.MainActivity
+WaitTime: 344
+Complete
+missed=1796161205 future=1796172005
+    RTC_WAKEUP #4: Alarm{89f59ab type 0 origWhen 1796161205000 whenElapsed 68016 app.local.calendar}
+    RTC_WAKEUP #15: Alarm{c69856f type 0 origWhen 1796172005000 whenElapsed 10868016 app.local.calendar}
+OK: killing emulator, bye bye
+OK
+Emulator process stopped at 1796161174, cold start requested at 1796161206
+Running as unit: remverify-cold-resume.service; invocation ID: 11aa6e518b2e4bbbb2031451bd7f6468
+unlock=1796161232 boot ids: 6d5466c6-3563-4fcc-bb36-f41d8a189bf7 -> 1fc99c01-3e44-4f4a-af51-1de4786184bc
+package:app.local.calendar.test
+package:app.local.calendar
+    State: RUNNING_UNLOCKED
+  Started users state: [0=RUNNING_UNLOCKED]
+    User 0: ceDataInode=352438 deDataInode=49216 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+Uid mode: SCHEDULE_EXACT_ALARM: allow
+    RTC_WAKEUP #12: Alarm{aacc0f8 type 0 origWhen 1796172005000 whenElapsed 10795378 app.local.calendar}
+Skipping the gap before the future delivery window with the fixture clock
+first observed: 1796172005 0|app.local.calendar|1|6711:2026-12-02:2026-12-02T00:40:05Z|10148
+  mCurrentFocus=Window{fe8a86 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+PASS

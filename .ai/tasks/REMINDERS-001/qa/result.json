@@ -1,0 +1,39 @@
+{
+  "task": "REMINDERS-001",
+  "status": "PASS",
+  "scope": "Independent public-interface QA on offline AOSP API 35 with owner-approved narrowed criteria for S05 and S11",
+  "executed": {
+    "QA-REMINDERS-001-S01": {"result": "PASS", "evidence": "evidence/S01.log"},
+    "QA-REMINDERS-001-S02": {"result": "PASS", "evidence": "evidence/S02.log"},
+    "QA-REMINDERS-001-S03/1-hour": {"result": "PASS", "evidence": "evidence/S03-1h-shade.log"},
+    "QA-REMINDERS-001-S03/4-hours": {"result": "PASS", "evidence": "evidence/S03-4h-timed.mp4"},
+    "QA-REMINDERS-001-S03/1-day": {"result": "PASS", "evidence": "evidence/S03-1d-timed.mp4"},
+    "QA-REMINDERS-001-S03/3-days": {"result": "PASS", "evidence": "evidence/S03-3d-timed.mp4"},
+    "QA-REMINDERS-001-S03/1-week": {"result": "PASS", "evidence": "evidence/S03-1w-timed.mp4"},
+    "QA-REMINDERS-001-S03/2-weeks": {"result": "PASS", "evidence": "evidence/S03-2w-timed.mp4"},
+    "QA-REMINDERS-001-S03/1-month": {"result": "PASS", "evidence": "evidence/S03-1m-timed.mp4"},
+    "QA-REMINDERS-001-S04/deny-notifications": {"result": "PASS", "evidence": "evidence/S04-deny-notifications-timed.mp4"},
+    "QA-REMINDERS-001-S04/deny-exact-alarms": {"result": "PASS", "evidence": "evidence/S04-deny-exact-alarms-timed.mp4"},
+    "QA-REMINDERS-001-S06": {"result": "PASS", "evidence": "evidence/S06-spring-shade.log", "video": "evidence/S06-spring-timed.mp4"},
+    "QA-REMINDERS-001-S07": {"result": "PASS", "evidence": "evidence/S07-all-day-zone-shade.log", "video": "evidence/S07-all-day-zone-timed.mp4"},
+    "QA-REMINDERS-001-S08/move": {"result": "PASS", "evidence": "evidence/S08-move-shade.log", "video": "evidence/S08-move-timed.mp4"},
+    "QA-REMINDERS-001-S08/remove": {"result": "PASS", "evidence": "evidence/S08-remove-shade.log", "video": "evidence/S08-remove-timed.mp4"},
+    "QA-REMINDERS-001-S08/delete": {"result": "PASS", "evidence": "evidence/S08-delete-shade.log", "video": "evidence/S08-delete-timed.mp4"},
+    "QA-REMINDERS-001-S09": {"result": "PASS", "evidence": "evidence/S09-occurrences-shade.log", "videos": ["evidence/S09-occurrences-bounded.mp4", "evidence/S09-occurrences-april17-bounded.mp4"]},
+    "QA-REMINDERS-001-S10": {"result": "PASS", "evidence": "evidence/S10-elapsed-shade.log", "video": "evidence/S10-elapsed-timed.mp4"}
+  },
+  "approved_scope_revision": {
+    "approved_on": "2026-12-03",
+    "QA-REMINDERS-001-S05": {"result": "PASS", "scope": "Lock-screen visibility, unlocked notification content, and Android Silent setting", "not_verified": "Physical absence of sound and vibration", "evidence": "evidence/S05-locked-shade.log"},
+    "QA-REMINDERS-001-S11": {"result": "PASS", "scope": "Cold restart with two separate events and two targets five minutes apart", "not_verified": "Original public replay with two reminders on one event", "evidence": "evidence/S11-restart-quick-observe-shade.log", "video": "evidence/S11-restart-quick-observe.mp4"},
+    "S11_clock_preflight": "evidence/S11-clock-preflight.log",
+    "S11_stage": "evidence/S11-stage.log",
+    "S11_targeted_restart": "evidence/S11-quick-run.log"
+  },
+  "partial_evidence": {
+    "QA-REMINDERS-001-S05": {"visual_checks": "verified", "sound_and_vibration": "unverified", "evidence": "evidence/S05-locked-shade.log", "unlocked_shade": "evidence/S05-locked-shade-preflight.xml", "audio_diagnostic": "evidence/S05-audio-preflight.log"}
+  },
+  "regression": {"total": 232, "passed": 222, "skipped": 10, "failed": 0, "evidence": "evidence/S08-regression-repeat.xml"},
+  "regression_incident": {"id": "CAL-001-S16", "first_run": "evidence/S08-regression.xml", "isolated_retry": "evidence/S08-regression-retry.xml", "reproduced": false},
+  "grapheneos": "not verified"
+}

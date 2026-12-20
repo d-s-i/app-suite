@@ -12,7 +12,7 @@ import java.time.ZoneId
 
 /** Unknown or future schema versions must fail closed, never silently rewrite private data. */
 internal fun isSupportedDbUpgrade(oldVersion: Int, newVersion: Int): Boolean =
-    oldVersion in 1..6 && newVersion == 7
+    newVersion in 7..8 && oldVersion in 1 until newVersion
 
 /** V1 stored only starts; the v2 end is the same actual elapsed hour used by the original upgrade. */
 internal fun legacyV1End(date: LocalDate, time: LocalTime?, zone: String): Pair<LocalDate, LocalTime?> {
@@ -44,7 +44,7 @@ internal fun seriesEditFor(before: CalendarEvent, nominal: LocalDate, edited: Ca
 
 /** Calendar-owned private storage; never use the system Calendar Provider. */
 class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQLiteOpenHelper(
-    context.applicationContext, name, null, 7,
+    context.applicationContext, name, null, 8,
     // Android's default corruption handler deletes the database. Leave it intact instead.
     { _ -> },
 ) {
@@ -53,7 +53,7 @@ class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQL
         "recurrence_count", "recurrence_month_day", "recurrence_ordinal", "recurrence_weekday", "elapsed_minutes")
 
     override fun onCreate(db: SQLiteDatabase) {
-        db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL, event_date TEXT NOT NULL, event_time TEXT, origin_zone TEXT NOT NULL, end_date TEXT NOT NULL, end_time TEXT, recurrence_unit TEXT, recurrence_interval INTEGER, recurrence_until TEXT, recurrence_count INTEGER, recurrence_month_day INTEGER, recurrence_ordinal INTEGER, recurrence_weekday TEXT, elapsed_minutes INTEGER)")
+        db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL, event_date TEXT NOT NULL, event_time TEXT, origin_zone TEXT NOT NULL, end_date TEXT NOT NULL, end_time TEXT, recurrence_unit TEXT, recurrence_interval INTEGER, recurrence_until TEXT, recurrence_count INTEGER, recurrence_month_day INTEGER, recurrence_ordinal INTEGER, recurrence_weekday TEXT, elapsed_minutes INTEGER, reminder_mask INTEGER NOT NULL DEFAULT 0)")
         db.execSQL("CREATE TABLE cancelled_occurrences (series_id INTEGER NOT NULL, nominal_date TEXT NOT NULL, PRIMARY KEY(series_id, nominal_date))")
         db.execSQL("CREATE TABLE occurrence_edits (series_id INTEGER NOT NULL, nominal_date TEXT NOT NULL, title TEXT, description TEXT, actual_date TEXT, actual_time TEXT, end_date TEXT, end_time TEXT, elapsed_minutes INTEGER, PRIMARY KEY(series_id, nominal_date))")
         db.execSQL("CREATE TABLE series_revisions (series_id INTEGER NOT NULL, nominal_date TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL, event_date TEXT NOT NULL, event_time TEXT, origin_zone TEXT NOT NULL, end_date TEXT NOT NULL, end_time TEXT, recurrence_unit TEXT, recurrence_interval INTEGER, recurrence_until TEXT, recurrence_count INTEGER, recurrence_month_day INTEGER, recurrence_ordinal INTEGER, recurrence_weekday TEXT, elapsed_minutes INTEGER, PRIMARY KEY(series_id, nominal_date))")
@@ -68,9 +68,19 @@ class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQL
         migrateV3Cancellations(db, oldVersion)
         migrateV4MonthlyTargets(db, oldVersion)
         migrateV5ScopedEdits(db, oldVersion)
+        migrateElapsedMinutes(db, oldVersion)
+        migrateReminderMask(db, newVersion)
+    }
+
+    private fun migrateElapsedMinutes(db: SQLiteDatabase, oldVersion: Int) {
+        if (oldVersion >= 7) return
         db.execSQL("ALTER TABLE events ADD COLUMN elapsed_minutes INTEGER")
         db.execSQL("ALTER TABLE series_revisions ADD COLUMN elapsed_minutes INTEGER")
         db.execSQL("ALTER TABLE occurrence_edits ADD COLUMN elapsed_minutes INTEGER")
+    }
+
+    private fun migrateReminderMask(db: SQLiteDatabase, newVersion: Int) {
+        if (newVersion >= 8) db.execSQL("ALTER TABLE events ADD COLUMN reminder_mask INTEGER NOT NULL DEFAULT 0")
     }
 
     private fun migrateV1Ends(db: SQLiteDatabase, oldVersion: Int) {
@@ -177,12 +187,13 @@ class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQL
         val cancelled = readCancelled(db)
         val edits = readEdits(db)
         val revisions = readRevisions(db)
-        return db.query("events", arrayOf("id", *eventFields), null, null, null, null,
+        return db.query("events", arrayOf("id", *eventFields, "reminder_mask"), null, null, null, null,
             "event_date, event_time, id").use { rows ->
             buildList {
                 while (rows.moveToNext()) {
                     val id = rows.getLong(0)
                     add(eventFromColumns(rows, 1, id).copy(
+                        reminders = remindersFromMask(rows.getInt(1 + eventFields.size)),
                         cancelledDates = cancelled[id].orEmpty().toSet(),
                         occurrenceEdits = edits[id].orEmpty().toMap(),
                         futureRevisions = revisions[id].orEmpty().toList()))
@@ -206,18 +217,30 @@ class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQL
     /** Commit a single field-level exception without changing the series row or other positions. */
     fun editOccurrence(id: Long, nominal: LocalDate, edited: CalendarEvent): Boolean {
         val change = recurringSeries(id)?.let { occurrenceEditFor(it, nominal, edited) } ?: return false
-        return storeOccurrence(id, nominal, change)
+        return storeOccurrence(id, nominal, change, edited.reminders)
     }
 
-    private fun storeOccurrence(id: Long, nominal: LocalDate, change: OccurrenceEdit): Boolean {
+    private fun storeOccurrence(id: Long, nominal: LocalDate, change: OccurrenceEdit, reminders: Set<ReminderDelay>): Boolean {
         val db = writableDatabase
         db.beginTransaction()
         return try {
-            val inserted = db.insertWithOnConflict("occurrence_edits", null,
-                occurrenceValues(id, nominal, change), SQLiteDatabase.CONFLICT_REPLACE) > 0
-            if (inserted) db.setTransactionSuccessful()
+            val inserted = writeOccurrenceException(db, id, nominal, change)
+            if (inserted) {
+                check(db.update("events", ContentValues().apply { put("reminder_mask", reminders.reminderMask()) },
+                    "id=?", arrayOf(id.toString())) == 1)
+                db.setTransactionSuccessful()
+            }
             inserted
         } finally { db.endTransaction() }
+    }
+
+    private fun writeOccurrenceException(db: SQLiteDatabase, id: Long, nominal: LocalDate, change: OccurrenceEdit): Boolean {
+        if (change == OccurrenceEdit()) {
+            db.delete("occurrence_edits", "series_id=? AND nominal_date=?", arrayOf(id.toString(), nominal.toString()))
+            return true
+        }
+        return db.insertWithOnConflict("occurrence_edits", null, occurrenceValues(id, nominal, change),
+            SQLiteDatabase.CONFLICT_REPLACE) > 0
     }
 
     private fun replaceRevisions(db: SQLiteDatabase, id: Long, revisions: List<SeriesRevision>) {
@@ -250,14 +273,14 @@ class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQL
         confirmReset: Boolean = false): Boolean {
         val after = recurringSeries(id)?.let { seriesEditFor(it, nominal, edited, scope, confirmReset) }
             ?: return false
-        return storeSeries(id, after)
+        return storeSeries(id, after.copy(reminders = edited.reminders))
     }
 
     private fun storeSeries(id: Long, after: CalendarEvent): Boolean {
         val db = writableDatabase
         db.beginTransaction()
         return try {
-            check(db.update("events", eventValues(after), "id=?", arrayOf(id.toString())) == 1)
+            check(db.update("events", rootValues(after), "id=?", arrayOf(id.toString())) == 1)
             replaceRevisions(db, id, after.futureRevisions)
             replaceEdits(db, id, after.occurrenceEdits)
             replaceCancellations(db, id, after.cancelledDates)
@@ -331,7 +354,7 @@ class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQL
                 db.delete(table, null, null)
             }
             imported.forEach { event ->
-                db.insertOrThrow("events", null, eventValues(event).apply { put("id", event.id) })
+                db.insertOrThrow("events", null, rootValues(event).apply { put("id", event.id) })
                 replaceEdits(db, event.id, event.occurrenceEdits)
                 replaceCancellations(db, event.id, event.cancelledDates)
                 replaceRevisions(db, event.id, event.futureRevisions)
@@ -340,8 +363,10 @@ class LocalEvents(context: Context, name: String = "personal-calendar.db") : SQL
         } finally { db.endTransaction() }
     }
 
+    private fun rootValues(event: CalendarEvent) = eventValues(event).apply { put("reminder_mask", event.reminders.reminderMask()) }
+
     fun save(event: CalendarEvent): Long {
-        val values = eventValues(event)
+        val values = rootValues(event)
         val db = writableDatabase
         db.beginTransaction()
         return try {

@@ -15,7 +15,7 @@ Calendar and a still-incomplete Audiobook app currently exist. See README.md, do
 - Implement only approved behavior, one task feature at a time. Ask before implementation changes outside approved scope or before adding any external dependency. Preserve existing user work.
 - Reuse existing code, tests, parser and acceptance pipeline. No second parser/runner, hand-editing generated acceptance, or executable external-QA scripts as incidental work.
 - MONOREPO-001 explicitly reuses existing tests; owner declined new tests. No second/fake app, CI, events, storage, reminders or visual redesign in this migration.
-- Never commit or push. The owner handles commits, pushes and publication. Retain `d-s-i/calendar` without renaming/deleting/modifying it; new destination is `d-s-i/app-suite`.
+- Never commit or push; only the owner commits and pushes. At the owner's explicit request for a specific Calendar release, the assistant may create its GitHub release and attach the verified signed APK in `d-s-i/app-suite`, using only a reviewed commit already pushed by the owner and following `docs/publishing-calendar.md`. Never publish to, rename, delete, or otherwise modify `d-s-i/calendar`.
 - Never publish credentials or place them in Git or the Nix store. Never regenerate Calendar's release key, change its identity, fall back to debug signing or erase data to bypass a failure.
 - Do not run broad CRAP/DRY cleanup, source/Gherkin mutation or property tests unless explicitly requested under the appropriate role.
 

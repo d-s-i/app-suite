@@ -1,0 +1,113 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+INSTRUMENTATION_STATUS: class=app.local.calendar.acceptance.PERSISTENCE001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+app.local.calendar.acceptance.PERSISTENCE001F03AcceptanceTest:
+INSTRUMENTATION_STATUS: test=PERSISTENCE001S10_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.calendar.acceptance.PERSISTENCE001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: PERSISTENCE-001-S10: When the owner presses system Back
+	at app.local.calendar.acceptance.FailureSteps.runScenario(FailureSteps.kt:159)
+	at app.local.calendar.acceptance.PERSISTENCE001F03AcceptanceTest.PERSISTENCE001S10_row1(PERSISTENCE001F03AcceptanceTest.kt:18)
+	... 51 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.calendar.acceptance.FailureSteps.runScenario$lambda$9(FailureSteps.kt:121)
+	at app.local.calendar.acceptance.FailureSteps.$r8$lambda$yg804tpj7l6P-prI7_PLg2n1lLU(Unknown Source:0)
+	at app.local.calendar.acceptance.FailureSteps$$ExternalSyntheticLambda16.invoke(D8$$SyntheticClass:0)
+	at app.local.calendar.acceptance.FailureSteps.runScenario(FailureSteps.kt:158)
+	... 53 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in PERSISTENCE001S10_row1(app.local.calendar.acceptance.PERSISTENCE001F03AcceptanceTest):
+java.lang.AssertionError: PERSISTENCE-001-S10: When the owner presses system Back
+	at app.local.calendar.acceptance.FailureSteps.runScenario(FailureSteps.kt:159)
+	at app.local.calendar.acceptance.PERSISTENCE001F03AcceptanceTest.PERSISTENCE001S10_row1(PERSISTENCE001F03AcceptanceTest.kt:18)
+	... 51 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.calendar.acceptance.FailureSteps.runScenario$lambda$9(FailureSteps.kt:121)
+	at app.local.calendar.acceptance.FailureSteps.$r8$lambda$yg804tpj7l6P-prI7_PLg2n1lLU(Unknown Source:0)
+	at app.local.calendar.acceptance.FailureSteps$$ExternalSyntheticLambda16.invoke(D8$$SyntheticClass:0)
+	at app.local.calendar.acceptance.FailureSteps.runScenario(FailureSteps.kt:158)
+	... 53 more
+
+INSTRUMENTATION_STATUS: test=PERSISTENCE001S10_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.calendar.acceptance.REMINDERS001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+app.local.calendar.acceptance.REMINDERS001F01AcceptanceTest:
+INSTRUMENTATION_STATUS: test=REMINDERS001S01_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.calendar.acceptance.REMINDERS001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=REMINDERS001S01_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.calendar.acceptance.REMINDERS001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=REMINDERS001S02_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.calendar.acceptance.REMINDERS001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=REMINDERS001S02_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.calendar.AndroidReminderDeliveryTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+app.local.calendar.AndroidReminderDeliveryTest:
+INSTRUMENTATION_STATUS: test=savedEventTriggersOneRealAndroidNotification
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.calendar.AndroidReminderDeliveryTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=savedEventTriggersOneRealAndroidNotification
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 31.741
+There was 1 failure:
+1) PERSISTENCE001S10_row1(app.local.calendar.acceptance.PERSISTENCE001F03AcceptanceTest)
+java.lang.AssertionError: PERSISTENCE-001-S10: When the owner presses system Back
+	at app.local.calendar.acceptance.FailureSteps.runScenario(FailureSteps.kt:159)
+	at app.local.calendar.acceptance.PERSISTENCE001F03AcceptanceTest.PERSISTENCE001S10_row1(PERSISTENCE001F03AcceptanceTest.kt:18)
+	... 51 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.calendar.acceptance.FailureSteps.runScenario$lambda$9(FailureSteps.kt:121)
+	at app.local.calendar.acceptance.FailureSteps.$r8$lambda$yg804tpj7l6P-prI7_PLg2n1lLU(Unknown Source:0)
+	at app.local.calendar.acceptance.FailureSteps$$ExternalSyntheticLambda16.invoke(D8$$SyntheticClass:0)
+	at app.local.calendar.acceptance.FailureSteps.runScenario(FailureSteps.kt:158)
+	... 53 more
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

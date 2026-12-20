@@ -1,0 +1,157 @@
+{
+  "name": "REMINDERS-001-F02 Deliver private local notifications",
+  "background": [
+    {
+      "keyword": "Given",
+      "text": "the dedicated phone is offline and has no Google Play services"
+    },
+    {
+      "keyword": "And",
+      "text": "Android is not deferring alarms due to deep sleep during this test"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "REMINDERS-001-S03 Deliver each advance delay without Calendar on screen",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the phone is on and has been unlocked since startup"
+        },
+        {
+          "keyword": "And",
+          "text": "the Android access needed for reminders is granted"
+        },
+        {
+          "keyword": "And",
+          "text": "Dentist starts on 2028-04-15 at 12:00 UTC with only a \u003cdelay\u003e reminder",
+          "parameters": [
+            "delay"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "the phone clock reaches \u003ctarget\u003e with Calendar in the background",
+          "parameters": [
+            "target"
+          ]
+        },
+        {
+          "keyword": "Then",
+          "text": "exactly one reminder for Dentist arrives between \u003ctarget\u003e and 60 seconds after it inclusive, not before",
+          "parameters": [
+            "target"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "delay": "1 hour",
+          "target": "2028-04-15 11:00 UTC"
+        },
+        {
+          "delay": "4 hours",
+          "target": "2028-04-15 08:00 UTC"
+        },
+        {
+          "delay": "1 day",
+          "target": "2028-04-14 12:00 UTC"
+        },
+        {
+          "delay": "3 days",
+          "target": "2028-04-12 12:00 UTC"
+        },
+        {
+          "delay": "1 week",
+          "target": "2028-04-08 12:00 UTC"
+        },
+        {
+          "delay": "2 weeks",
+          "target": "2028-04-01 12:00 UTC"
+        },
+        {
+          "delay": "1 month",
+          "target": "2028-03-16 12:00 UTC"
+        }
+      ]
+    },
+    {
+      "name": "REMINDERS-001-S04 An unavailable Android access does not erase reminder choices",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Dentist has a future 1 hour reminder and \u003caccess\u003e is unavailable in Android",
+          "parameters": [
+            "access"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "the owner opens Dentist reminder settings"
+        },
+        {
+          "keyword": "Then",
+          "text": "the 1 hour reminder is still selected"
+        },
+        {
+          "keyword": "And",
+          "text": "Calendar reports that delivery is unavailable and offers to open Android settings"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner opens Android settings from that notice and grants the missing access before the target time"
+        },
+        {
+          "keyword": "Then",
+          "text": "the same reminder is delivered within 60 seconds after its target time, not before, without editing Dentist again"
+        }
+      ],
+      "examples": [
+        {
+          "access": "notification delivery"
+        },
+        {
+          "access": "reliable reminder timing"
+        }
+      ]
+    },
+    {
+      "name": "REMINDERS-001-S05 Respect Android settings that hide lock-screen notifications",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Dentist starts at 12:00 on 2028-04-15 in the current phone zone with description Checkup and a 1 hour reminder"
+        },
+        {
+          "keyword": "And",
+          "text": "Android access is granted and Android is configured to hide notifications on the lock screen"
+        },
+        {
+          "keyword": "And",
+          "text": "Android is configured for silent reminders without vibration"
+        },
+        {
+          "keyword": "When",
+          "text": "the target time passes while the phone is locked after its first unlock since startup"
+        },
+        {
+          "keyword": "Then",
+          "text": "no Dentist reminder is displayed on the lock screen, not even a generic notification"
+        },
+        {
+          "keyword": "And",
+          "text": "the reminder makes no sound and does not vibrate"
+        },
+        {
+          "keyword": "When",
+          "text": "the owner unlocks the phone after the 60-second delivery window and opens the notification shade"
+        },
+        {
+          "keyword": "Then",
+          "text": "the reminder shows Dentist and the occurrence date and time, without Checkup"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}

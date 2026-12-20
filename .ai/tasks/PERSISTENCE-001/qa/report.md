@@ -2,13 +2,13 @@
 
 ## Status
 
-**QA partielle mise en pause avec l’accord du propriétaire — S01 à S08 PASS ; campagne non terminée et publication non autorisée.** Après autorisation, le candidat debug a été installé sur un AOSP API 35 neuf, dédié et hors ligne (`persistence-public-qa`). Un redémarrage a été déclenché depuis le menu Android visible. Le téléphone et `android-dev` n’ont pas été modifiés.
+**PASS — 14 cas sur 14 sur AOSP API 35, avec les exceptions de préparation approuvées pour S09–S12.** Publication non autorisée. Après autorisation, le candidat debug a été installé sur un AOSP API 35 neuf, dédié et hors ligne (`persistence-public-qa`). Un redémarrage a été déclenché depuis le menu Android visible. Le téléphone et `android-dev` n’ont pas été modifiés.
 
 ## QA scenarios
 
-S01 à S08 sont classés sur observations publiques. Pour les autres scénarios, aucun résultat primaire n’est attribué tant que leur préparation n’est pas terminée. Aucun `result.json` final n’a été créé.
+Les 14 cas sont classés sur observations publiques. Pour S12, la non-modification des fichiers est confirmée en plus par comparaison d’empreintes sur la fixture jetable. `result.json` enregistre le verdict et son périmètre.
 
-| ID | Scenario | Preparation outstanding | Evidence |
+| ID | Scenario | Result | Evidence |
 |---|---|---|---|
 | S01 | Persistance après fermeture via Récents | **PASS** | [Preuves S01](evidence/s01/) : Dentist, 15 février 2028, 09:00–10:00, Checkup après relance depuis le lanceur. |
 | S04 | Persistance d’une modification et d’une suppression | **PASS** | [Preuves S04](evidence/s04/) : Keep apparaît une fois avec Updated ; Remove reste absent après relance. |
@@ -18,9 +18,11 @@ S01 à S08 sont classés sur observations publiques. Pour les autres scénarios,
 | S06 | Remplacement et restauration | **PASS** | [Preuves S06](evidence/s06/) : avertissement, copie accessible dans Downloads, remplacement sans fusion, restauration de Existing avec sa description et retrait de Imported. |
 | S07 | Annulation de l’import | **PASS** | [Preuves S07](evidence/s07/) : deux exports créés dans Downloads ; annulation au dialogue et maintien de Existing avec Original details, sans Imported. |
 | S08 | Refus de fichiers invalides et tronqués | **PASS, deux cas** | [Preuves S08](evidence/s08/) : erreur visible dans les deux cas, aucune action de remplacement ou de récupération, seul Existing reste affiché avec Original details. |
-| S09–S11 | Échec de sauvegarde/suppression et nouvelle tentative | Fixture hors ligne jetable, méthode de panne de stockage réelle sûre et approbation explicite | Ne pas substituer l’injection d’erreurs des tests de développement |
-| S12 | Données locales illisibles | Jeu de données réellement incompatible ou illisible obtenu par une voie publique et approuvée | Aucun jeu conforme identifié ; un mauvais fichier d’import ne convient pas |
-| S13 | Conservation des réglages de rappel | Dépendance REMINDERS-001 (contrôles publics), ou décision explicite de report de ce cas | Pas de réglage utilisable dans le candidat |
+| S09 | Échec de sauvegarde, brouillon conservé, nouvelle tentative | **PASS** | [Erreur et brouillon](evidence/storage/save-full.xml), [nouvelle tentative](evidence/storage/retry-success.xml), [Original après abandon et relance](evidence/storage/discard-original-reopened.xml). |
+| S10 | Avertissement à l’abandon d’un brouillon non sauvegardé | **PASS** | [Retour système](evidence/storage/back-warning.xml), [Revised toujours éditable](evidence/storage/continue-editing.xml), [Original après relance](evidence/storage/discard-original-reopened.xml). |
+| S11 | Échec de suppression et nouvelle tentative | **PASS** | [Erreur et détails intacts](evidence/storage/delete-full.xml), [absence après nouvel essai](evidence/storage/delete-retry.xml) et [après relance](evidence/storage/delete-closed-reopened.xml). |
+| S12 | Données locales illisibles | **PASS sur panne provoquée approuvée** | [Événement avant panne](evidence/s12/saved-before-fault.xml), [erreur au lancement](evidence/s12/launch-with-unreadable-data.xml), [empreintes et journal](evidence/s12/run.log). |
+| S13 | Conservation des réglages de rappel | **PASS** | [Après relance](evidence/s13-source/after-relaunch.xml), [après import sur une seconde installation](evidence/s13-destination/after-import.xml), [journal](evidence/s13/run.log). |
 
 ## Failures
 
@@ -66,7 +68,7 @@ Après autorisation, le même APK debug (`6efa52a470f11a537516875e5854d52f55e53b
 
 Couverture fraîche (`:calendar:coverage --rerun-tasks --offline`) via la suite Nix reconstruite : **148 tests JVM, 12 tests générateur**, CRAP **395 fonctions, zéro inconnue, max 6**, DRY exit 0. `:calendar:lintDebug :calendar:assembleDebug :calendar:generateAcceptance --offline`, `parse-gherkin` et `check-gherkin-dry` sur les trois fichiers, `node --check` sur les scripts QA et `git diff --check` ont réussi. Sorties : `/tmp/persistence-qa-close.OnYvdz/`. Ces résultats hôte ne remplacent ni les scénarios publics ni la régression Android instrumentée. Aucun appareil connecté ou modifié dans cette passe ; aucune nouvelle exécution Android ni vérification d'un APK release.
 
-## S09–S11 — panne réelle observée, écart au protocole de préparation
+## S09–S11 — revue des preuves après approbation de la préparation
 
 Après autorisation, essai sur `persistence-storage-qa`, AOSP API 35 hors ligne, avec le candidat debug. L’émulateur a imposé un volume invité de 6 Gio malgré la demande de 2 Gio. L’allocation de fichiers synthétiques non initialisés dans Downloads (`fallocate`) a consommé de vrais blocs dans le système de fichiers invité sans écrire leur contenu sur l’hôte. `df -k /data` a montré 0 bloc disponible, et une nouvelle allocation a renvoyé `No space left on device`. Aucun accès aux données privées de Calendar. L’AVD n’occupait que 553 Mio sur l’hôte avant suppression.
 
@@ -74,14 +76,22 @@ Après autorisation, essai sur `persistence-storage-qa`, AOSP API 35 hors ligne,
 - **S10** : bouton Retour système, avertissement visible, Continue editing conserve Revised. L’abandon explicite et la réouverture laissent Original intact.
 - **S11** : erreur de suppression visible, Original reste dans les détails. Après libération d’espace dans Files, la suppression a réussi et l’absence d’Existing a été confirmée après fermeture et réouverture de Calendar.
 
-[Traces légères](evidence/storage/) : XML publics et journaux de l’OS. La préparation de la pénurie s’est faite par le shell de l’émulateur et non par les contrôles publics exigés par la procédure. La panne et les réactions ont été observées, mais ces résultats ne sont pas classés PASS au titre du protocole indépendant strict. Aucun écart produit observé. L’AVD, le remplissage et l’intégralité de son répertoire temporaire (dont les captures et le script d’essai) ont été supprimés ; seules les petites preuves du rapport sont conservées. Téléphone et `android-dev` intacts.
+[Traces légères](evidence/storage/) : XML publics et journaux de l’OS. Le 3 décembre, le propriétaire a explicitement approuvé le shell pour la seule préparation de cette panne. Les relevés `df` et les erreurs `ENOSPC` attestent la saturation réelle ; les actions Calendar, les observations et la libération d’espace dans Files restent publiques. La revue des assertions et des captures n’a identifié aucun contrôle manquant. `node .ai/tasks/PERSISTENCE-001/qa/scripts/storage-evidence.mjs` — exit 0, [sortie complète](evidence/storage/evidence-review.log). Ce script contrôle les traces retenues, pas un rejeu Android. Aucun écart produit observé. L’AVD, le remplissage et l’intégralité de son répertoire temporaire (dont les captures et le script d’essai) ont été supprimés ; seules les petites preuves du rapport sont conservées. Téléphone et `android-dev` intacts.
+
+## Reprise S13 — 3 décembre 2026
+
+`ANDROID_SERIAL=emulator-5582 bash .ai/tasks/PERSISTENCE-001/qa/scripts/s13-fixture.sh` (SDK Nix sur le PATH, unité bornée à 5 min, 3 min 31 s effectives, exit 0). Deux AVD AOSP API 35 neufs, hors ligne et lancés successivement. Créer Dentist et sélectionner 1 h et 1 j ; retirer Calendar de Récents puis le relancer. Vérifier exactement ces deux choix. Export via DocumentsUI, transfert de l’export synthétique de 136 octets via Downloads, import via DocumentsUI sur une seconde installation vide, copie de récupération et confirmation. Vérifier de nouveau exactement les deux choix. Les deux événements ont été supprimés par Calendar ; les fichiers synthétiques ont disparu avec les deux instances jetables. Aucun accès aux données privées.
+
+Le premier geste dans Récents n’a pas retiré la carte ; le second démarrage a capturé l’UI trop tôt. Le geste et le délai de lancement ont été corrigés puis le rejeu intégral a réussi. Pas d’écart produit. [Premier essai](evidence/s13/first-attempt.log) · [Sortie complète](evidence/s13/run.log). Seuls des scripts QA et le suivi ont changé.
+
+`parse-gherkin` et `check-gherkin-dry` ont été rejoués pour les trois features ; `node --check`, `bash -n` et `git diff --check` : succès. Régression de développement pertinente du même candidat réutilisée sans relance : [acceptation F01](../checks/coder-s13.xml) 3 réussites, 2 ignorés, 0 échec ; JVM, générateur, lint et build debug documentés dans le [journal Gradle](../checks/coder-s13-gradle.log). Le nouveau test S13 de développement ne remplace pas ce rejeu public. CRAP et DRY historiques non réexécutés, code produit inchangé pendant cette passe.
 
 ## Remaining issues
 
-[Suivi intermédiaire](progress.json) : neuf cas publics réussis (huit identifiants, deux exemples pour S08). Chaque chemin de preuve a été vérifié. Ce fichier n’est pas le verdict final et ne classe pas les scénarios en attente.
+[Résultats](result.json) : 14 cas réussis sur le périmètre approuvé. Pour S12, `ANDROID_SERIAL=emulator-5582 bash .ai/tasks/PERSISTENCE-001/qa/scripts/s12-fixture.sh` a tourné dans une unité bornée à 3 min (57 s, code 0). Après création de l’événement synthétique via Calendar, seuls les 16 octets d’en-tête ont été remplacés sur l’AVD jetable. Au lancement normal : erreur de lecture, ni grille ni action de création. Base et journal ont conservé les mêmes SHA-256 avant et après le lancement ; l’AVD a été arrêté et supprimé. Aucune panne naturelle ou mise à niveau signée incompatible n’a été reproduite.
 
-S09–S11 : observations conformes sous panne réelle documentées ci-dessus ; verdict formel en attente d’une préparation réalisée par l’interface publique, ou de l’approbation explicite du parcours de préparation par le shell. S12 : aucun jeu de données incompatible authentique approuvé identifié. S13 : contrôles REMINDERS-001 absents. Aucune classification primaire ajoutée pour ces scénarios ; aucun `result.json` final. Ne pas utiliser `android-dev` ni le téléphone pour ces essais. Pas de publication.
+Aucun changement de code produit, de test de développement ou de configuration. Régressions documentées réutilisées. GrapheneOS et publication hors de ce verdict.
 
 ## Human decisions required
 
-Pour S09–S11, décider si le parcours de préparation par le shell sur l’AVD jetable est acceptable, ou faire préparer la pénurie par les contrôles publics avant de répéter l’essai. Pour S12, fournir et approuver un jeu de données réellement incompatible obtenu par un parcours public ; pour S13, attendre REMINDERS-001.
+Le propriétaire a approuvé séparément la panne provoquée pour S12 sur l’AVD jetable. Aucune décision restante pour la clôture AOSP sur ce périmètre. Publication non autorisée.

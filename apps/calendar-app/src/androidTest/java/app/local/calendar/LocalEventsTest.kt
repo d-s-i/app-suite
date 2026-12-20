@@ -153,8 +153,9 @@ class LocalEventsTest {
                 old.version = 4
             }
             LocalEvents(context, name).use { store ->
-                assertEquals(7, store.readableDatabase.version)
+                assertEquals(8, store.readableDatabase.version)
                 val saved = store.all().single()
+                assertTrue(saved.reminders.isEmpty())
                 assertEquals(78L, saved.id)
                 assertEquals("Do not lose", saved.description)
                 assertEquals(RecurrenceRule(RecurrenceUnit.Days, 1, count = 3), saved.recurrence)
@@ -278,8 +279,9 @@ class LocalEventsTest {
                 old.version = 5
             }
             LocalEvents(context, name).use { store ->
-                assertEquals(7, store.readableDatabase.version)
+                assertEquals(8, store.readableDatabase.version)
                 val event = store.all().single()
+                assertTrue(event.reminders.isEmpty())
                 assertEquals(92L, event.id)
                 assertEquals("Keep", event.description)
                 assertEquals(3, event.recurrence?.count)
@@ -362,8 +364,9 @@ class LocalEventsTest {
                 old.version = 6
             }
             LocalEvents(context, name).use { store ->
-                assertEquals(7, store.readableDatabase.version)
+                assertEquals(8, store.readableDatabase.version)
                 val series = store.all().single()
+                assertTrue(series.reminders.isEmpty())
                 assertEquals(123L, series.id)
                 assertEquals("Custom", series.occurrenceEdits[LocalDate.parse("2027-06-02")]?.title)
                 assertEquals(LocalDate.parse("2027-06-03"), series.futureRevisions.single().from)

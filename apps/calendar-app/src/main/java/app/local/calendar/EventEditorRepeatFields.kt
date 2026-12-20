@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -81,6 +82,7 @@ private fun MonthlyInterval(draft: EventEditorState) {
         Modifier.width(64.dp).height(48.dp).background(SuiteColors.current().Soft, ProtonTheme.shapes.medium)
             .testTag("event-repeat-month-interval"),
         textStyle = ProtonTheme.typography.defaultNorm,
+        cursorBrush = SolidColor(SuiteColors.current().Ink),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true,
         decorationBox = { field -> Box(Modifier.fillMaxSize().padding(start = 12.dp, end = 8.dp),
             contentAlignment = Alignment.CenterStart) { field() } })

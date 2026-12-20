@@ -10,6 +10,7 @@ import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,6 +65,7 @@ internal fun EventField(label: String, value: String, onChange: (String) -> Unit
                 .then(fieldSemantics(label, onTap)),
             textStyle = TextStyle(color = colors.Ink, fontSize = presentation.fontSize,
                 textAlign = fieldTextAlign(presentation.timeAction)),
+            cursorBrush = SolidColor(colors.Ink),
             visualTransformation = fieldTransformation(display),
             singleLine = presentation.singleLine,
             decorationBox = { inner -> FieldDecoration(label, presentation.showHint,

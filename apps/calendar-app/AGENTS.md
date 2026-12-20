@@ -63,7 +63,7 @@ Requires JDK 17, SDK platform/build-tools 35, and Node + the existing `parse-ghe
 
 - Ask for confirmation before implementation changes; the precise boundary of approval is not yet defined. Creation of this instruction file was requested explicitly.
 - Present the proposed change, dependencies, permissions, and verification approach before seeking approval.
-- Do not commit or push; the owner handles both.
+- Do not commit or push; the owner handles both. Only on the owner's explicit request for a specific release may the assistant publish the verified signed Calendar APK in `d-s-i/app-suite`, from a reviewed commit the owner has already pushed and after completing the root publication checklist.
 - Distinguish verified repository facts, owner-approved decisions, and proposals. Never silently turn a proposal into a requirement.
 - After approved changes, report changed files, checks actually performed, and anything not verified. Do not claim device testing without performing it.
 

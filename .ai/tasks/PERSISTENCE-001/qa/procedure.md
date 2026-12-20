@@ -233,6 +233,8 @@ Remove synthetic data/files via public UI after evidence is preserved.
 
 # QA-PERSISTENCE-001-S09 — Failed save and retry
 
+Owner-approved exception (2026-12-03), also applicable to S10 and S11: the shell may prepare and verify genuine guest storage exhaustion on the disposable offline AOSP emulator using synthetic files in shared Downloads. No app-private access or injected failures. Calendar actions and assertions remain public GUI only; free space through Files. Retained public captures may be reviewed without a live replay using `node .ai/tasks/PERSISTENCE-001/qa/scripts/storage-evidence.mjs`. This exception does not apply to S12.
+
 ## Purpose
 Verify a real storage failure never claims success or loses a pending edit.
 
@@ -308,6 +310,8 @@ False success, partial deletion, lost details or failed retry under restored con
 Restore original storage/Settings and retain evidence; do not clear app data.
 
 # QA-PERSISTENCE-001-S12 — Unreadable local data reports error without reset
+
+Owner-approved exception (2026-12-03) for the disposable offline AOSP emulator only: create a synthetic event through Calendar, stop the app, and damage only the header of that installation’s SQLite database. Launch Calendar normally and observe the public UI. Compare file hashes before and after the launch to verify non-modification, then discard the disposable fixture. This checks an induced failure, not naturally unreadable data or an incompatible signed upgrade. Replay from the repository root with `ANDROID_SERIAL=emulator-5582 bash .ai/tasks/PERSISTENCE-001/qa/scripts/s12-fixture.sh` in a unit limited to three minutes; set the SDK and `adb` on PATH. The original fixture requirements below remain the baseline outside this exception.
 
 ## Purpose
 Do not portray corrupted/incompatible data as an empty calendar ready for new writes.

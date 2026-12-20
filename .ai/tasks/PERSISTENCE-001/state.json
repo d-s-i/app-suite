@@ -1,8 +1,8 @@
 {
   "id": "PERSISTENCE-001",
   "title": "Preserve events and reminder settings in app-private local storage",
-  "status": "paused",
-  "current_role": "qa",
+  "status": "ready_for_review",
+  "current_role": null,
   "current_feature": null,
   "roles": {
     "init-task": "completed",
@@ -11,14 +11,14 @@
     "cleaner": "completed",
     "architect": "completed",
     "hardener": "completed",
-    "qa": "not_run"
+    "qa": "completed"
   },
   "checks": {
     "gherkin": "passed",
     "crap": "passed",
     "dry": "passed",
     "mutation": "passed_targeted",
-    "qa": "partial"
+    "qa": "passed_approved_aosp_scope"
   },
   "open_questions": [],
   "features": {
@@ -26,6 +26,7 @@
       "status": "completed",
       "s02_debug_fixture": "checks/s02-debug-reboot.md",
       "development_acceptance": "checks/coder-f01.md",
+      "s13_development_acceptance": "checks/coder-s13.md",
       "s03_debug_fixture": "checks/s03-debug-upgrade.md",
       "path": "features/local-data.feature",
       "expanded_cases": 5,
@@ -47,7 +48,15 @@
       "qa": "qa/procedure.md"
     }
   },
-  "updated_at": "2026-12-01T14:35:40Z",
+  "qa_progress": {
+    "status": "completed",
+    "passed": 14,
+    "total": 14,
+    "pending_preparation": [],
+    "scope": "Offline AOSP API 35; S12 uses owner-approved induced SQLite header damage, not naturally unreadable data",
+    "result": "qa/result.json"
+  },
+  "updated_at": "2026-12-03T20:32:52Z",
   "confirmed_transfer": {
     "mode": "manual_local_import_export",
     "transport": "explicit user choice, no automatic sync or cloud implied",

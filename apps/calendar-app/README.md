@@ -79,13 +79,40 @@ adb -s <test-serial> shell wm density 440
 
 Clock/locale/hour format and density/font-scale inputs are injected at the real UI environment boundary. Actions/assertions operate on rendered Compose content, geometry and pixels. This is **not** external Settings/GrapheneOS QA or rendered Proton parity. The public-GUI QA procedure remains at `.ai/tasks/CAL-001/qa/procedure.md`; its execution is not implied by these tests.
 
-For PERSISTENCE-001 F01, run `ANDROID_SERIAL=<test-serial> ./gradlew :calendar:acceptanceTest -PacceptanceFeature=PERSISTENCE-001-F01`. The existing generator reads `local-data.feature` and emits entrypoints under `.ai/tasks/PERSISTENCE-001/acceptance/generated/`; `PersistenceSteps.kt` drives S01/S04 through Compose using an isolated SQLite file across activity launches. The report marks S02/S03 skipped because reboot and APK replacement terminate instrumentation, and S13 skipped pending reminder controls. An exit code of zero is not full F01 verification. See the task's `checks/` for the separate S03 debug upgrade result.
+For PERSISTENCE-001 F01, run `ANDROID_SERIAL=<test-serial> ./gradlew :calendar:acceptanceTest -PacceptanceFeature=PERSISTENCE-001-F01`. The existing generator reads `local-data.feature` and emits entrypoints under `.ai/tasks/PERSISTENCE-001/acceptance/generated/`; `PersistenceSteps.kt` drives S01/S04 through Compose using an isolated SQLite file across activity launches. S13 drives the reminder editor, activity relaunch, and export/import into a separate empty test database through the existing file-picker boundary. S02/S03 remain skipped because reboot and APK replacement terminate instrumentation. An exit code of zero is not full F01 verification. See the task's `checks/` for the separate S03 debug upgrade result.
 
 For PERSISTENCE-001 F02, run `ANDROID_SERIAL=<test-serial> ./gradlew :calendar:acceptanceTest -PacceptanceFeature=PERSISTENCE-001-F02`. The same generator consumes `manual-transfer.feature`; `TransferSteps.kt` uses Compose and isolated SQLite databases with the file picker boundary backed by local files. This is not a two-device public QA run.
 
 For PERSISTENCE-001 F03, run `ANDROID_SERIAL=<test-serial> ./gradlew :calendar:acceptanceTest -PacceptanceFeature=PERSISTENCE-001-F03`. `FailureSteps.kt` uses a private, isolated SQLite fixture and injects write failures at the Calendar storage boundary; it also checks that unreadable fixture bytes stay intact. These development tests do not establish or verify a real device-wide storage failure.
 
 Reports: `apps/calendar-app/build/test-results/`, `apps/calendar-app/build/reports/androidTests/`, `apps/calendar-app/build/reports/lint-results-debug.html`. Historical evidence remains under `.ai/tasks/CAL-001/checks/`; current migration evidence under `.ai/tasks/MONOREPO-001/checks/`.
+
+For REMINDERS-001 F01, run `ANDROID_SERIAL=<test-serial> ./gradlew :calendar:acceptanceTest -PacceptanceFeature=REMINDERS-001-F01`. Calendar's event editor now saves multiple distinct reminder choices; a reminder change made from an occurrence applies to the whole series. SQLite schema v8 adds choices without assigning them to existing events. `.calbackup` v2 carries configured reminders; backups with no reminders still use v1, and both versions can be imported. F01 configures choices only; it does not schedule or deliver notifications.
+
+For REMINDERS-001 F02, use the existing selector `-PacceptanceFeature=REMINDERS-001-F02`. S03 and S05 run in the normal suite on the dedicated offline `events-001-f07-test` AOSP AVD. S05 observes Android's lock-screen accessibility tree through the full delivery window and checks the Android alert event log; it does not measure physical sound or vibration. S04 is deliberately skipped unless staged: revoking either permission during instrumentation can terminate Calendar and the test process with it.
+
+To run the two generated S04 cases, install both debug APKs on the **disposable offline AVD only** and run one case per instrumentation invocation. These commands reuse the same generated Kotlin and AndroidJUnitRunner. Only the initial denial is staged by the host; the test uses Calendar and Android Settings for the grant.
+
+```sh
+export ANDROID_SERIAL=<dedicated-test-serial>
+test "$(adb emu avd name | tr -d '\r' | head -n 1)" = events-001-f07-test || exit 1
+./gradlew :calendar:assembleDebug :calendar:assembleDebugAndroidTest --offline
+adb install -r apps/calendar-app/build/outputs/apk/debug/calendar-debug.apk
+adb install -r apps/calendar-app/build/outputs/apk/androidTest/debug/calendar-debug-androidTest.apk
+runner=app.local.calendar.test/androidx.test.runner.AndroidJUnitRunner
+suite=app.local.calendar.acceptance.REMINDERS001F02AcceptanceTest
+app=app.local.calendar
+adb shell cmd appops set --uid "$app" SCHEDULE_EXACT_ALARM allow
+adb shell pm revoke "$app" android.permission.POST_NOTIFICATIONS
+adb shell am instrument -w -e class "${suite}#REMINDERS001S04_row1" -e reminderAccessFixture notifications "$runner"
+adb shell pm grant "$app" android.permission.POST_NOTIFICATIONS
+adb shell cmd appops set --uid "$app" SCHEDULE_EXACT_ALARM deny
+adb shell am instrument -w -e class "${suite}#REMINDERS001S04_row2" -e reminderAccessFixture exact-alarms "$runner"
+```
+
+Require `OK (1 test)` in **each** instrumentation result; `adb` exit zero alone does not establish a pass. Discard the fixture after the run. Do not apply these commands to `android-dev` or to the owner's phone.
+
+For REMINDERS-001 F03, run `ANDROID_SERIAL=<test-serial> ./gradlew :calendar:acceptanceTest -PacceptanceFeature=REMINDERS-001-F03 --offline` on the disposable offline `events-001-f07-test` AVD. The generator emits eight cases from `lifecycle.feature`. Add `-Pandroid.testInstrumentationRunnerArguments.reminderDeviceClock=true` to exercise S06, S07, S09 and the S08 move row. This changes the device clock and time zone and skips only the gaps between observation windows; start from a clean disposable fixture and discard it after the run. Never use this option on the owner emulator or phone. To run S08 move without changing the clock, use `-Pandroid.testInstrumentationRunnerArguments.reminderLongWindow=true` instead. S11 remains skipped by instrumentation because reboot stops its process; see the F03 report for the separate restart experiment. These development tests are not public QA.
 
 ## Owner emulator delivery
 

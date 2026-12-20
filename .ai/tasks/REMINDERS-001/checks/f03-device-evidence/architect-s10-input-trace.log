@@ -1,0 +1,16 @@
+Without IME settling delay:
+12-02 04:10:26.492  1714  1714 I S10Trace: activity key=1 callbacks=true
+FAILURES!!!
+With 350 ms settling delay:
+12-02 04:12:01.067  1690  1690 I S10Trace: activity key=0 callbacks=true
+12-02 04:12:01.072  1690  1690 I S10Trace: activity key=1 callbacks=true
+12-02 04:12:01.072  1690  1690 I S10Trace: editor back failedWrite=true
+12-02 04:12:05.036  1818  1818 I S10Trace: activity key=0 callbacks=true
+12-02 04:12:05.037  1818  1818 I S10Trace: activity key=1 callbacks=true
+12-02 04:12:05.037  1818  1818 I S10Trace: editor back failedWrite=true
+12-02 04:12:08.989  1880  1880 I S10Trace: activity key=0 callbacks=true
+12-02 04:12:08.990  1880  1880 I S10Trace: activity key=1 callbacks=true
+12-02 04:12:08.990  1880  1880 I S10Trace: editor back failedWrite=true
+OK (1 test)
+OK (1 test)
+OK (1 test)

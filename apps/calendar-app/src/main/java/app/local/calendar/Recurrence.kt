@@ -118,7 +118,7 @@ private fun CalendarEvent.visibleSegment(segment: SeriesRevision, lastNominal: L
     windowStart: LocalDate, windowEnd: LocalDate): List<CalendarEvent> {
     val segmentEnd = minOf(windowEnd, lastNominal)
     if (segmentEnd < segment.from) return emptyList()
-    val template = segment.template.copy(id = id, futureRevisions = emptyList(), occurrenceEdits = emptyMap(),
+    val template = segment.template.copy(id = id, reminders = reminders, futureRevisions = emptyList(), occurrenceEdits = emptyMap(),
         cancelledDates = cancelledDates)
     val base = template.unmodifiedOccurrencesIn(windowStart, segmentEnd)
         .filter { it.nominalDate != null && it.nominalDate >= segment.from }

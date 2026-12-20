@@ -2,23 +2,23 @@
   "id": "CAL-001",
   "title": "Browse empty month, week, and day calendar views",
   "status": "ready_for_review",
-  "current_role": "coder",
+  "current_role": null,
   "current_feature": null,
   "roles": {
     "init-task": "completed",
     "specifier": "completed",
     "coder": "completed",
-    "cleaner": "not_run",
-    "architect": "not_run",
+    "cleaner": "completed",
+    "architect": "completed",
     "hardener": "not_run",
-    "qa": "not_run"
+    "qa": "completed"
   },
   "checks": {
     "gherkin": "passed",
-    "crap": "not_run",
-    "dry": "not_run",
-    "mutation": "not_run",
-    "qa": "not_run"
+    "crap": "passed_012_refactor",
+    "dry": "passed",
+    "mutation": "passed_scan",
+    "qa": "passed_approved_aosp_scope"
   },
   "open_questions": [],
   "features": {
@@ -80,7 +80,15 @@
       ]
     }
   },
-  "updated_at": "2026-11-24T03:57:47.887Z",
+  "qa_progress": {
+    "status": "completed",
+    "public_cases_executed": 49,
+    "public_cases_total": 49,
+    "result": "qa/result.json",
+    "note": "49/49 on approved AOSP scope. Source-based typography comparison, not visual parity; S23 enlarged public rows use approved 1.8. GrapheneOS and publication outside verdict.",
+    "public_cases_passed": 49
+  },
+  "updated_at": "2026-12-19T04:20:00Z",
   "gherkin_validation": {
     "status": "passed",
     "parser": "parse-gherkin",

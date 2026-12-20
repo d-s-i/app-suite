@@ -21,6 +21,8 @@ class LocalEventsUpgradeTest {
     @Test fun onlyEarlierKnownVersionsMayUpgradeToSeven() {
         for (version in 1..6) assertTrue(isSupportedDbUpgrade(version, 7))
         for (version in listOf(0, 7, 8)) assertFalse(isSupportedDbUpgrade(version, 7))
-        for (version in listOf(0, 6, 8)) assertFalse(isSupportedDbUpgrade(5, version))
+        for (version in listOf(0, 6, 9)) assertFalse(isSupportedDbUpgrade(5, version))
+        for (version in 1..7) assertTrue(isSupportedDbUpgrade(version, 8))
+        for (version in listOf(0, 8, 9)) assertFalse(isSupportedDbUpgrade(version, 8))
     }
 }

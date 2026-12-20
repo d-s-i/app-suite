@@ -1,0 +1,50 @@
+# REMINDERS-001-F02 — Livraison implémentée, vérification partielle
+
+Après approbation des permissions, ajout de `POST_NOTIFICATIONS` et `SCHEDULE_EXACT_ALARM`, du récepteur Android non exporté, de la planification et de l’accès aux réglages depuis l’éditeur. Les notifications ne contiennent pas la description et délèguent la visibilité à Android. Aucun accès réseau ni nouvelle dépendance.
+
+- `:calendar:testDebugUnitTest :calendar:testAcceptanceGenerator :calendar:assembleDebug :calendar:lintDebug --offline` : PASS, 151 tests JVM et 12 tests générateur. Le test JVM couvre les sept délais et groupe les rappels dont la cible est identique.
+- `:calendar:acceptanceTest '-Pandroid.testInstrumentationRunnerArguments.class=app.local.calendar.AndroidReminderDeliveryTest' --offline` : PASS 1/1 sur AOSP dédié hors ligne ; une vraie notification Android reçue dans la fenêtre. La fixture accorde les accès avant l’essai ; elle ne vérifie pas le parcours de refus/rétablissement ni l’affichage sur l’écran verrouillé.
+- `:calendar:acceptanceTest --offline` : PASS pour la suite configurée, 211 réussis, 3 ignorés, 0 échec. Les 10 cas Gherkin F02 n’y sont pas encore raccordés : F02 n’est pas validée. La gestion des cibles rapprochées lors d’une livraison différée par Android reste à couvrir ; la planification ne garde actuellement qu’une prochaine alarme.
+- Installation debug en place et lancement réussis sur `android-dev` (`emulator-5554`). AVD de test arrêté. Aucune QA publique, publication ou vérification GrapheneOS. F03 non commencée. Logs : `/tmp/rem-f02-{smoke,full}.log`.
+
+## Reprise de F02 — 2026-12-01
+
+`ReminderDelivery.kt` groupe les rappels par instant. `AndroidReminders.kt` enregistre plusieurs alarmes indépendantes et conserve les cibles échues déjà confiées à Android sans créer de rattrapage pour des cibles jamais enregistrées. La file est bornée à 256 cibles, et les alarmes suivantes sont ajoutées à chaque livraison. Un test JVM vérifie la conservation d’une seconde cible lorsque la première est retardée ; aucune reproduction de Doze sur téléphone physique.
+
+Le générateur existant raccorde `delivery.feature` à `ReminderDeliverySteps.kt`, avec le sélecteur `-PacceptanceFeature=REMINDERS-001-F02`. Les sept variantes S03 ont réussi sur AOSP hors ligne : les dates Gherkin sont translatées vers des cibles proches de l’heure réelle pour exercer l’alarme et la notification Android. Aucun Gherkin modifié. Les deux variantes S04 et S05 restent ignorées, jamais comptées comme réussies. L’essai S04 n’a pas réussi à provoquer l’état notifications interdites avec AppOps ; retirer l’accès aux alarmes exactes a arrêté le processus d’instrumentation (`schedule_exact_alarm revoked` dans logcat). Il faut une fixture qui puisse modifier les accès sans interrompre le test, ainsi qu’une fixture vérifiable pour la visibilité et le silence sur écran verrouillé.
+
+- `:calendar:testDebugUnitTest :calendar:testAcceptanceGenerator :calendar:assembleDebug :calendar:lintDebug :calendar:acceptanceTest --offline` : PASS sur le périmètre exécuté (152 JVM, 12 générateur ; Android 218 réussis, 6 ignorés, 0 échec). F02 : 7 réussis, 3 ignorés. Logs : `/tmp/rem-f02r-{check,access,full}.log`.
+- APK installé en place et Calendar lancé sur `android-dev` (`emulator-5554`). AVD de test arrêté. Aucune QA publique ou vérification GrapheneOS. F02 reste `needs_revision`, F03 non commencée.
+
+## Vérifications manuelles de S04 et S05 — 2026-12-01
+
+Essais hors instrumentation sur `events-001-f07-test`, AOSP API 35 hors ligne, avec l’APK debug existant et un événement synthétique saisi par l’interface de Calendar. L’horloge n’a pas été modifiée ; les cibles ont été choisies à quelques minutes de l’heure réelle. [Traces](f02-device-evidence/).
+
+- **S04, alarmes exactes** : retrait de l’accès pour l’UID depuis ADB sur l’AVD de test ; après réouverture, le choix 1 h était toujours coché et Calendar signalait l’accès manquant. Le lien a ouvert le réglage Android. L’accès a été rétabli dans ce réglage sans enregistrer l’éditeur. Notification observée à la cible de 17:52.
+- **S04, notifications** : retrait de la permission depuis ADB ; après réouverture, le choix 1 h était toujours coché et Calendar signalait le refus. Le lien a ouvert les réglages de notifications de Calendar ; le bouton Android a rétabli l’accès sans nouvel enregistrement de l’événement. Notification observée à la cible de 17:55.
+- **S05** : affichage des notifications sur l’écran verrouillé désactivé dans Android ; canal Event reminders réglé sur Silent (« No sound or vibration »). Notification observée à 18:04:01 pour la cible de 18:04, avec le verrouillage Android actif. La capture de l’écran verrouillé ne montre pas le rappel. Après déverrouillage, le volet montre `DentistFixture`, la date et 19:04, sans `Checkup`. Le relevé Android de cette notification indique une importance basse. Déverrouillage à 18:04:12 : la fenêtre entière d’une minute sur l’écran verrouillé n’a pas été observée et le son/la vibration n’ont pas été mesurés directement.
+
+Les deux variantes S04 ont donné les observations attendues en vérification manuelle ; S05 reste une vérification partielle. Ces essais ne modifient pas les résultats Gherkin : les trois cas restent ignorés par le runner. Aucun changement de code ni nouvelle régression Gradle dans cette passe, pas de QA publique ou GrapheneOS. AVD de test arrêté, `android-dev` inchangé. F02 reste `needs_revision`, F03 non commencée.
+
+## Automatisation de S04 et S05 — 2026-12-01
+
+- **S04** : les deux cas Kotlin générés passent dans deux invocations du même AndroidJUnitRunner. La permission est retirée avant de lancer chaque invocation, pour éviter l’arrêt du processus de test. Le test ouvre le rappel enregistré, vérifie le choix et l’avertissement, accorde l’accès dans les réglages ouverts par Calendar, puis observe le rappel d’origine dans la fenêtre prévue sans réenregistrer l’événement. Les deux invocations sont documentées dans le README Calendar ; elles ne sont pas incluses dans le bilan du lancement Gradle sans préparation.
+- **S05** : le test active le verrouillage Android et le canal Silent, observe l’arbre d’accessibilité de SystemUI de part et d’autre de la cible jusqu’à la fin des 60 secondes, contrôle les événements d’alerte Android, puis vérifie la présence du titre et de la date/heure sans la description dans le volet déverrouillé. Il ne mesure pas physiquement le son ou la vibration.
+- **Résultats** : F02 **10/10** en cumul (Gradle 8 réussis, 2 ignorés ; invocations S04 2 réussis). Régression Android **219 réussis, 5 ignorés, 0 échec** (2 S04 et 3 PERSISTENCE). Génération depuis le Gherkin inchangé, 12 tests générateur, lint et build debug/test OK. Bilan JVM existant : 152 réussis, tâche Gradle à jour. [Preuves F02](f02-device-evidence/). Logs de régression : `/tmp/rem-f02-auto-regression.log`.
+- **Incidents de fixture corrigés** : premier lancement hors configuration Nix `aapt2`, réveil trop rapproché de la mise en veille, et activation des commandes Settings différente selon le réglage. Aucun changement de code de production, déploiement, recette publique ni test GrapheneOS. AVD jetable arrêté. F02 terminée en développement ; F03 non commencée.
+
+## Revue préalable (historique)
+
+F01 reste vérifiée. Aucun code F02 ni scénario d’acceptation exécutable ajouté. Le générateur Calendar et `parse-gherkin` sont disponibles ; F02 n’est pas encore enregistrée comme cible Gradle. `parse-gherkin features/delivery.feature <temp>/delivery.json` a réussi et la sortie correspond à `acceptance/delivery.json`. Aucun build ni test Android n’a été relancé dans cette passe documentaire.
+
+## Décision nécessaire avant implémentation
+
+- La spécification ne choisit pas les permissions Android. Proposition sans dépendance : `POST_NOTIFICATIONS` (Android 13+) et l’accès utilisateur `SCHEDULE_EXACT_ALARM` (Android 12+), avec un lien vers les réglages quand un accès manque. Pas de permission réseau, d’intégration Google, ni de remplacement silencieux par des alarmes imprécises.
+- La fenêtre de 60 s s’applique actuellement dès lors que le téléphone est allumé, a été déverrouillé depuis le démarrage et que les accès sont accordés. Ces conditions n’excluent pas la veille profonde. La documentation Android impose une limite par application aux alarmes `setExactAndAllowWhileIdle` dans Doze. Deux événements rapprochés peuvent donc être incompatibles avec une garantie générale de 60 s utilisant cette approche. `setAlarmClock` est documenté comme une alarme très visible : ne pas substituer ce comportement aux rappels privés sans accord.
+- Le masquage natif `VISIBILITY_SECRET` est documenté pour un écran de verrouillage sécurisé. L’absence d’affichage doit être vérifiée sur l’appareil cible, et ne doit pas être présentée comme garantie sur tout type d’écran de verrouillage sans validation.
+
+Proposition à confirmer : maintenir la fenêtre de 60 s comme contrat dans les conditions où Android permet la livraison ponctuelle, préciser dans la spécification comment traiter la veille profonde et les rappels rapprochés, et vérifier S05 sur un écran de verrouillage sécurisé avec notifications visibles par ailleurs. Si aucun affichage sur les écrans non sécurisés est également requis, préciser le comportement de la livraison dans ce cas au lieu de choisir silencieusement entre confidentialité et ponctualité.
+
+Décisions confirmées : exception à la borne de 60 s lorsque Android retarde effectivement le rappel en veille profonde ; visibilité sur l’écran verrouillé gérée par Android, sans option Calendar ni exigence de PIN. La spécification, S05 et sa procédure QA ont été révisées en conséquence. Seule l’approbation des permissions proposées reste en attente.
+
+Références : [Doze et App Standby](https://developer.android.com/training/monitoring-device-state/doze-standby), [alarmes Android](https://developer.android.com/develop/background-work/services/alarms), [Notification.VISIBILITY_SECRET](https://developer.android.com/reference/android/app/Notification#VISIBILITY_SECRET).

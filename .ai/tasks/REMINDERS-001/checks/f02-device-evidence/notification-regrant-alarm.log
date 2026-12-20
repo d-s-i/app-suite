@@ -1,0 +1,8 @@
+      tag=*walarm*:app.local.calendar/.ReminderAlarmReceiver
+      type=RTC_WAKEUP origWhen=2026-12-01 17:55:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+1m0s363ms app_standby=-719ms device_idle=-- battery_saver=-719ms
+--
+          type=RTC_WAKEUP tag=*walarm*:app.local.calendar/.ReminderAlarmReceiver 
+          policyWhenElapsed: requester=+1m0s362ms app_standby=-24s3ms device_idle=-- battery_saver=-23s503ms
+      #2: Reason=exact_alarm_permission_revoked elapsed=-3m34s312ms rtc=2026-12-01 17:50:25.326
+--

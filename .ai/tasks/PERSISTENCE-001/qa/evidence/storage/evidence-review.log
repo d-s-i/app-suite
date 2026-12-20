@@ -1,0 +1,3 @@
+S09 evidence: ENOSPC, error and retained draft, successful retry, Original retained on independent discard/relaunch
+S10 evidence: Back warning, retained Revised, Original after discard/relaunch
+S11 evidence: ENOSPC and intact original details, event absent after retry and relaunch

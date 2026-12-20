@@ -1,0 +1,10 @@
+Starting: Intent { act=android.settings.AIRPLANE_MODE_SETTINGS }
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Performing Streamed Install
+Success
+initial font_scale=1.0
+step 1 font_scale=1.15
+step 2 font_scale=1.3
+step 3 font_scale=1.5
+step 4 font_scale=1.8
+step 5 font_scale=2.0

@@ -1,4 +1,4 @@
-# Publishing Calendar from app-suite — owner actions
+# Publishing Calendar from app-suite
 
 Destination: **`d-s-i/app-suite`**, a new repository. Keep **`d-s-i/calendar`** at
 its existing address; do not rename, delete, archive or publish changes there as
@@ -6,12 +6,20 @@ part of this migration. Current release: [Calendar 0.1.1](https://github.com/d-s
 
 ## Before publishing
 
-- Choose repository visibility and the Calendar release tag with the owner.
+Only the owner commits and pushes source. At the owner's explicit request for a
+specific Calendar release, the assistant may create that GitHub release and
+attach the verified signed APK (and optionally its public checksum) in
+`d-s-i/app-suite`. This does not authorize committing or pushing source, or
+publishing from uncommitted changes. Without that request, the owner publishes.
+
+- Confirm repository visibility and the specific Calendar release tag with the owner.
+- Review and satisfy the GPL and other distribution obligations for included
+  Proton Core and Proton Calendar components before pushing affected source or
+  publishing the APK. Private local-use approval does not cover distribution.
 - Confirm every release/installed version that the new release must replace.
-  The checkout still has `versionName = "0.1.1"`, `versionCode = 2`; these were
-  preserved, not selected as a new publication version. Do not publish an update
-  over code 2 until an approved higher code/name is set in `apps/calendar-app/build.gradle.kts`,
-  rebuilt and verified. The tag must agree with that version.
+  Set an approved `versionName` and a `versionCode` higher than those builds in
+  `apps/calendar-app/build.gradle.kts`. Rebuild and verify; the release tag must
+  match `versionName`.
 - Verify a secure external backup of the existing Calendar signing credentials.
   Do not create a new key for this repository or copy credentials into it.
 - Review **all** intended files: the checkout includes pre-existing uncommitted
@@ -54,7 +62,8 @@ The agent has made no commits/pushes and has not created either remote repositor
 
 ## Build and attach the signed APK
 
-After selecting the update version and committing the reviewed source, follow
+After the owner commits and pushes the reviewed source and approved version,
+build from that exact commit with no local source changes included. Follow
 [the Calendar build/signing instructions](../apps/calendar-app/README.md#signed-release-for-github--obtainium).
 Run the full documented verification set including the existing CAL-001 UI
 acceptance on a separate offline emulator. Then:
@@ -64,7 +73,8 @@ acceptance on a separate offline emulator. Then:
 sha256sum apps/calendar-app/build/outputs/apk/release/calendar-release.apk
 ```
 
-Create the approved tag/release in `d-s-i/app-suite` at the reviewed commit and
+On GitHub, create the approved tag/release in `d-s-i/app-suite` at that
+already-pushed, reviewed commit (do not push a local tag), and
 attach **only the verified release APK** (and optionally its public checksum),
 not `calendar-debug.apk`, an unsigned APK, an AAR or any signing files. Application ID
 must remain `app.local.calendar`, non-debuggable and signed by the existing pin

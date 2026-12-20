@@ -1,0 +1,15 @@
+Starting: Intent { act=android.settings.AIRPLANE_MODE_SETTINGS }
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Performing Streamed Install
+Success
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=app.local.calendar/.MainActivity }
+s13-source: public observations passed
+/sdcard/Download/qa-s13-source-reminders.calbackup: 1 file pulled, 0 skipped. 0.1 MB/s (136 bytes in 0.001s)
+df3054dfe548b785769d63d13ee62d2b755622e249933e69718a250df5208478  /tmp/persist-s13-public.III1yT/qa-s13-source-reminders.calbackup
+Starting: Intent { act=android.settings.AIRPLANE_MODE_SETTINGS }
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Performing Streamed Install
+Success
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=app.local.calendar/.MainActivity }
+/tmp/persist-s13-public.III1yT/qa-s13-source-reminders.calbackup: 1 file pushed, 0 skipped. 1.0 MB/s (136 bytes in 0.000s)
+s13-destination: public observations passed

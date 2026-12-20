@@ -13,15 +13,17 @@ import java.time.ZoneId
 /** Versioned Calendar document, independent of the private database schema. */
 internal object CalendarBackup {
     private const val MAGIC = 0x43414C42 // CALB
-    private const val VERSION = 1
+    private const val VERSION = 2
 
     fun write(output: OutputStream, events: List<CalendarEvent>) {
         val out = DataOutputStream(output.buffered())
         out.writeInt(MAGIC)
-        out.writeInt(VERSION)
+        val version = if (events.any { it.reminders.isNotEmpty() }) VERSION else 1
+        out.writeInt(version)
         out.items(events) { event ->
             writeLong(event.id)
             fields(event)
+            if (version >= 2) writeInt(event.reminders.reminderMask())
             items(event.cancelledDates) { text(it.toString()) }
             items(event.occurrenceEdits.entries) { (nominal, edit) ->
                 text(nominal.toString()); text(edit.title); text(edit.description)
@@ -34,17 +36,17 @@ internal object CalendarBackup {
 
     fun read(input: InputStream): List<CalendarEvent> {
         val reader = DataInputStream(input.buffered())
-        reader.verifyHeader()
+        val version = reader.readVersion()
         val identities = mutableSetOf<Long>()
-        val events = reader.items { event(identities) }
+        val events = reader.items { event(identities, version) }
         require(reader.read() == -1) { "Unexpected trailing data" }
         return events
     }
 
-    private fun DataInputStream.event(identities: MutableSet<Long>): CalendarEvent {
+    private fun DataInputStream.event(identities: MutableSet<Long>, version: Int): CalendarEvent {
         val id = readLong()
         require(id > 0 && identities.add(id))
-        val root = fields(id)
+        val root = fields(id).let { if (version >= 2) it.copy(reminders = remindersFromMask(readInt())) else it }
         val cancelled = items { date() }.toSetChecked()
         val edits = items { edit() }
         require(edits.map { it.first }.toSet().size == edits.size)
@@ -68,8 +70,9 @@ internal object CalendarBackup {
         return nominal to OccurrenceEdit(title, description, t.date, t.time, t.endDate, t.endTime, t.elapsed)
     }
 
-    private fun DataInputStream.verifyHeader() {
-        require(readInt() == MAGIC && readInt() == VERSION) { "Unsupported Calendar file" }
+    private fun DataInputStream.readVersion(): Int {
+        require(readInt() == MAGIC) { "Unsupported Calendar file" }
+        return readInt().also { require(it in 1..VERSION) { "Unsupported Calendar file" } }
     }
 
     private fun validateSeriesMetadata(event: CalendarEvent, cancelled: Set<LocalDate>,

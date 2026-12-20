@@ -1,0 +1,386 @@
+{
+  "task": "CAL-001",
+  "status": "PASS",
+  "final": true,
+  "public_cases_total": 49,
+  "executed": [
+    {
+      "id": "S01",
+      "result": "PASS",
+      "evidence": "evidence/f01/S01.xml"
+    },
+    {
+      "id": "S03",
+      "row": 1,
+      "start": "2028-01",
+      "result": "PASS",
+      "evidence": "evidence/f01/S03-1.xml"
+    },
+    {
+      "id": "S03",
+      "row": 2,
+      "start": "2027-03",
+      "result": "PASS",
+      "evidence": "evidence/f01/S03-2.xml"
+    },
+    {
+      "id": "S03",
+      "row": 3,
+      "start": "2027-12",
+      "result": "PASS",
+      "evidence": "evidence/f01/S03-3.xml"
+    },
+    {
+      "id": "S03",
+      "row": 4,
+      "start": "2028-01",
+      "result": "PASS",
+      "evidence": "evidence/f01/S03-4.xml"
+    },
+    {
+      "id": "S04",
+      "date": "2028-02-20",
+      "result": "PASS",
+      "evidence": "evidence/f01/S04-2028-02-20.xml"
+    },
+    {
+      "id": "S04",
+      "date": "2028-01-31",
+      "result": "PASS",
+      "evidence": "evidence/f01/S04-2028-01-31.xml"
+    },
+    {
+      "id": "S04",
+      "date": "2028-03-01",
+      "result": "PASS",
+      "evidence": "evidence/f01/S04-2028-03-01.xml"
+    },
+    {
+      "id": "S05",
+      "locale": "en-rUS",
+      "month": "2028-02",
+      "result": "PASS",
+      "evidence": "evidence/f01/S05-en-rUS-2028-02.xml"
+    },
+    {
+      "id": "S05",
+      "locale": "en-rUS",
+      "month": "2027-12",
+      "result": "PASS",
+      "evidence": "evidence/f01/S05-en-rUS-2027-12.xml"
+    },
+    {
+      "id": "S05",
+      "locale": "fr-rFR",
+      "month": "2028-02",
+      "result": "PASS",
+      "evidence": "evidence/f01/S05-fr-rFR-2028-02.xml"
+    },
+    {
+      "id": "S05",
+      "locale": "fr-rFR",
+      "month": "2027-12",
+      "result": "PASS",
+      "evidence": "evidence/f01/S05-fr-rFR-2027-12.xml"
+    },
+    {
+      "id": "S11",
+      "row": "1",
+      "result": "PASS",
+      "evidence": "evidence/f01/S11-1.xml"
+    },
+    {
+      "id": "S11",
+      "row": "2",
+      "result": "PASS",
+      "evidence": "evidence/f01/S11-2.xml"
+    },
+    {
+      "id": "S11",
+      "row": "3",
+      "result": "PASS",
+      "evidence": "evidence/f01/S11-3.xml"
+    },
+    {
+      "id": "S11",
+      "row": "4",
+      "result": "PASS",
+      "evidence": "evidence/f01/S11-4.xml"
+    },
+    {
+      "id": "S12",
+      "row": "Month",
+      "result": "PASS",
+      "evidence": "evidence/f01/S12-Month.xml"
+    },
+    {
+      "id": "S12",
+      "row": "Week",
+      "result": "PASS",
+      "evidence": "evidence/f01/S12-Week.xml"
+    },
+    {
+      "id": "S12",
+      "row": "Day",
+      "result": "PASS",
+      "evidence": "evidence/f01/S12-Day.xml"
+    },
+    {
+      "id": "S14",
+      "result": "PASS",
+      "evidence": "evidence/f01/S14.xml"
+    },
+    {
+      "id": "S16",
+      "row": "February",
+      "result": "PASS",
+      "evidence": "evidence/f01/S16-February.xml"
+    },
+    {
+      "id": "S16",
+      "row": "March",
+      "result": "PASS",
+      "evidence": "evidence/f01/S16-March.xml"
+    },
+    {
+      "id": "S18",
+      "result": "PASS",
+      "evidence": "evidence/f01/S18.xml"
+    },
+    {
+      "id": "S17",
+      "row": "Week",
+      "result": "PASS",
+      "evidence": "evidence/f01/S17-Week.xml"
+    },
+    {
+      "id": "S17",
+      "row": "Day",
+      "result": "PASS",
+      "evidence": "evidence/f01/S17-Day.xml"
+    },
+    {
+      "id": "S07",
+      "row": "Week",
+      "result": "PASS",
+      "evidence": "evidence/f01/S07-Week-bottom.xml"
+    },
+    {
+      "id": "S07",
+      "row": "Day",
+      "result": "PASS",
+      "evidence": "evidence/f01/S07-Day-bottom.xml"
+    },
+    {
+      "id": "S08",
+      "result": "PASS",
+      "evidence": "evidence/f01/S08.xml"
+    },
+    {
+      "id": "S10",
+      "row": "24h",
+      "result": "PASS",
+      "evidence": "evidence/f01/S10-24h.xml"
+    },
+    {
+      "id": "S06",
+      "row": "Day",
+      "result": "PASS",
+      "evidence": "evidence/f01/S17-Day.xml",
+      "geometry": "evidence/f01/timed-geometry.log"
+    },
+    {
+      "id": "S06",
+      "row": "Week",
+      "result": "PASS",
+      "evidence": "evidence/f01/S17-Week.xml",
+      "geometry": "evidence/f01/timed-geometry.log"
+    },
+    {
+      "id": "S22",
+      "row": "Day",
+      "result": "PASS",
+      "evidence": "evidence/f01/S17-Day.xml",
+      "geometry": "evidence/f01/timed-geometry.log",
+      "screenshots": [
+        "evidence/f01/S17-Day.png",
+        "evidence/f01/S07-Day-top.png",
+        "evidence/f01/S07-Day-bottom.png"
+      ]
+    },
+    {
+      "id": "S22",
+      "row": "Week",
+      "result": "PASS",
+      "evidence": "evidence/f01/S17-Week.xml",
+      "geometry": "evidence/f01/timed-geometry.log",
+      "screenshots": [
+        "evidence/f01/S17-Week.png",
+        "evidence/f01/S07-Week-top.png",
+        "evidence/f01/S07-Week-bottom.png"
+      ]
+    },
+    {
+      "id": "S10",
+      "row": "12h",
+      "result": "PASS",
+      "evidence": "evidence/f01/S10-12h.xml"
+    },
+    {
+      "id": "S15",
+      "row": "Day",
+      "result": "PASS",
+      "evidence": "evidence/f01/S15-Day.xml",
+      "geometry": "evidence/f01/clock-geometry.log"
+    },
+    {
+      "id": "S15",
+      "row": "Week",
+      "result": "PASS",
+      "evidence": "evidence/f01/S15-Week.xml",
+      "geometry": "evidence/f01/clock-geometry.log"
+    },
+    {
+      "id": "S21",
+      "result": "PASS",
+      "evidence": "evidence/f01/S21-initial.xml",
+      "geometry": "evidence/f01/clock-geometry.log"
+    },
+    {
+      "id": "S23",
+      "row": "Day",
+      "format": "24h",
+      "font_scale": 1,
+      "result": "PASS",
+      "evidence": "evidence/f01/S23-24h-Day-0.xml",
+      "visual_evidence": "evidence/f01/S23-default-labels.png",
+      "run_log": "evidence/f01/font-default.log"
+    },
+    {
+      "id": "S23",
+      "row": "Day",
+      "format": "12h",
+      "font_scale": 1,
+      "result": "PASS",
+      "evidence": "evidence/f01/S23-12h-Day-0.xml",
+      "visual_evidence": "evidence/f01/S23-default-labels.png",
+      "run_log": "evidence/f01/font-default.log"
+    },
+    {
+      "id": "S23",
+      "row": "Week",
+      "format": "24h",
+      "font_scale": 1,
+      "result": "PASS",
+      "evidence": "evidence/f01/S23-24h-Week-0.xml",
+      "visual_evidence": "evidence/f01/S23-default-labels.png",
+      "run_log": "evidence/f01/font-default.log"
+    },
+    {
+      "id": "S23",
+      "row": "Week",
+      "format": "12h",
+      "font_scale": 1,
+      "result": "PASS",
+      "evidence": "evidence/f01/S23-12h-Week-0.xml",
+      "visual_evidence": "evidence/f01/S23-default-labels.png",
+      "run_log": "evidence/f01/font-default.log"
+    },
+    {
+      "id": "S23",
+      "row": "Day",
+      "format": "24h",
+      "font_scale": 1.8,
+      "replaces_font_scale": 1.6,
+      "result": "PASS",
+      "evidence": "evidence/f01/S23-enlarged-24h-Day-0.xml",
+      "visual_evidence": "evidence/f01/S23-enlarged-labels.png",
+      "run_log": "evidence/f01/font-enlarged.log"
+    },
+    {
+      "id": "S23",
+      "row": "Day",
+      "format": "12h",
+      "font_scale": 1.8,
+      "replaces_font_scale": 1.6,
+      "result": "PASS",
+      "evidence": "evidence/f01/S23-enlarged-12h-Day-0.xml",
+      "visual_evidence": "evidence/f01/S23-enlarged-labels.png",
+      "run_log": "evidence/f01/font-enlarged.log"
+    },
+    {
+      "id": "S23",
+      "row": "Week",
+      "format": "24h",
+      "font_scale": 1.8,
+      "replaces_font_scale": 1.6,
+      "result": "PASS",
+      "evidence": "evidence/f01/S23-enlarged-24h-Week-0.xml",
+      "visual_evidence": "evidence/f01/S23-enlarged-labels.png",
+      "run_log": "evidence/f01/font-enlarged.log"
+    },
+    {
+      "id": "S23",
+      "row": "Week",
+      "format": "12h",
+      "font_scale": 1.8,
+      "replaces_font_scale": 1.6,
+      "result": "PASS",
+      "evidence": "evidence/f01/S23-enlarged-12h-Week-0.xml",
+      "visual_evidence": "evidence/f01/S23-enlarged-labels.png",
+      "run_log": "evidence/f01/font-enlarged.log"
+    },
+    {
+      "id": "S02",
+      "result": "PASS",
+      "evidence": "evidence/f01/S01.xml",
+      "geometry": "evidence/f01/S02-geometry.json",
+      "font_reference": "evidence/f01/font-reference.log"
+    },
+    {
+      "id": "S19",
+      "result": "PASS",
+      "evidence": "evidence/f01/S21-initial.xml",
+      "geometry": "evidence/f01/S19-S20-geometry.log",
+      "font_reference": "evidence/f01/font-reference.log"
+    },
+    {
+      "id": "S20",
+      "row": "24h",
+      "result": "PASS",
+      "evidence": "evidence/f01/S10-24h.xml",
+      "geometry": "evidence/f01/S19-S20-geometry.log",
+      "font_reference": "evidence/f01/font-reference.log"
+    },
+    {
+      "id": "S20",
+      "row": "12h",
+      "result": "PASS",
+      "evidence": "evidence/f01/S10-12h.xml",
+      "geometry": "evidence/f01/S19-S20-geometry.log",
+      "font_reference": "evidence/f01/font-reference.log"
+    }
+  ],
+  "pending_setup": [],
+  "prerequisites": [],
+  "development_regression": {
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "evidence/regression/acceptance.xml"
+  },
+  "report": "report.md",
+  "scope": "Owner-approved offline disposable AOSP API 35; GrapheneOS excluded",
+  "reference_evidence": "evidence/f01/proton-reference-offline.xml",
+  "reference_method": {
+    "approved_on": "2026-12-03",
+    "commit": "113b3df2a64cc2d95443ac962216e93f3710a2ca",
+    "visual_parity_claimed": false
+  },
+  "approved_s23_scale": {
+    "approved_on": "2026-12-04",
+    "original": 1.6,
+    "tested": 1.8,
+    "scope": "public AOSP enlarged rows only"
+  }
+}

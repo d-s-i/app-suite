@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.calendar.acceptance.REMINDERS001F03AcceptanceTest" tests="8" failures="0" errors="0" skipped="5" time="350.035" timestamp="2026-12-01T18:05:01" hostname="localhost">
+  <properties>
+    <property name="device" value="events-001-f07-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":calendar" />
+  </properties>
+  <testcase name="REMINDERS001S06_row1" classname="app.local.calendar.acceptance.REMINDERS001F03AcceptanceTest" time="0.042">
+    <skipped />
+  </testcase>
+  <testcase name="REMINDERS001S07_row1" classname="app.local.calendar.acceptance.REMINDERS001F03AcceptanceTest" time="0.003">
+    <skipped />
+  </testcase>
+  <testcase name="REMINDERS001S08_row1" classname="app.local.calendar.acceptance.REMINDERS001F03AcceptanceTest" time="0.003">
+    <skipped />
+  </testcase>
+  <testcase name="REMINDERS001S08_row2" classname="app.local.calendar.acceptance.REMINDERS001F03AcceptanceTest" time="109.371" />
+  <testcase name="REMINDERS001S08_row3" classname="app.local.calendar.acceptance.REMINDERS001F03AcceptanceTest" time="119.841" />
+  <testcase name="REMINDERS001S09_row1" classname="app.local.calendar.acceptance.REMINDERS001F03AcceptanceTest" time="0.002">
+    <skipped />
+  </testcase>
+  <testcase name="REMINDERS001S10_row1" classname="app.local.calendar.acceptance.REMINDERS001F03AcceptanceTest" time="120.03" />
+  <testcase name="REMINDERS001S11_row1" classname="app.local.calendar.acceptance.REMINDERS001F03AcceptanceTest" time="0.028">
+    <skipped />
+  </testcase>
+</testsuite>

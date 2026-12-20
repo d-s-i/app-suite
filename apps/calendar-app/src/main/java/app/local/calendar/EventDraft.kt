@@ -29,6 +29,7 @@ data class CalendarEvent(
     val futureRevisions: List<SeriesRevision> = emptyList(),
     /** Generated positions retain their original date even when individually moved. Not stored on the series row. */
     val nominalDate: LocalDate? = null,
+    val reminders: Set<ReminderDelay> = emptySet(),
 )
 
 fun eventDateLabel(value: String, locale: Locale, compact: Boolean): String = runCatching {
@@ -54,6 +55,22 @@ internal fun eventDetailsDate(event: CalendarEvent, locale: Locale): String {
     val start = eventDateLabel(event.date.toString(), locale, compact = false)
     return if (event.date == event.endDate) start
         else "$start – ${eventDateLabel(event.endDate.toString(), locale, compact = false)}"
+}
+
+/** Différence en jours calendaires entre aujourd'hui et la date de l'événement. */
+internal fun daysUntil(date: LocalDate, today: LocalDate): Long =
+    Duration.between(today.atStartOfDay(), date.atStartOfDay()).toDays()
+
+/** Libellé relatif de la date d'un rappel : Aujourd'hui, Demain, Hier, Dans X jours, sinon date complète. */
+internal fun relativeEventDateLabel(date: LocalDate, today: LocalDate, locale: Locale): String {
+    val days = daysUntil(date, today)
+    return when {
+        days == 0L -> "Today"
+        days == 1L -> "Tomorrow"
+        days in 2L..7L -> "In $days days"
+        days == -1L -> "Yesterday"
+        else -> eventDateLabel(date.toString(), locale, compact = false)
+    }
 }
 
 internal fun eventDetailsTime(event: CalendarEvent, locale: Locale, is24Hour: Boolean): String {

@@ -3,6 +3,7 @@ package app.local.calendar
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.YearMonth
+import java.util.Locale
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -203,5 +204,33 @@ class EventDraftTest {
         val event = requireNotNull(validateEvent("Night", "2027-02-06", false, "23:30"))
         assertEquals(LocalDate.parse("2027-02-07"), event.endDate)
         assertEquals(LocalTime.of(0, 30), event.endTime)
+    }
+
+    @Test fun relativeLabelCoversTodayTomorrowAndYesterday() {
+        val today = LocalDate.parse("2028-02-15")
+        assertEquals("Today", relativeEventDateLabel(today, today, Locale.ENGLISH))
+        assertEquals("Tomorrow", relativeEventDateLabel(today.plusDays(1), today, Locale.ENGLISH))
+        assertEquals("Yesterday", relativeEventDateLabel(today.minusDays(1), today, Locale.ENGLISH))
+    }
+
+    @Test fun relativeLabelUsesCountdownForUpToAWeek() {
+        val today = LocalDate.parse("2028-02-15")
+        for (days in 2L..7L) {
+            assertEquals("In $days days", relativeEventDateLabel(today.plusDays(days), today, Locale.ENGLISH))
+        }
+    }
+
+    @Test fun relativeLabelFallsBackToFullDateBeyondAWeekOrBeforeYesterday() {
+        val today = LocalDate.parse("2028-02-15")
+        assertEquals("Wednesday 23 February 2028", relativeEventDateLabel(today.plusDays(8), today, Locale.ENGLISH))
+        assertEquals("Monday 7 February 2028", relativeEventDateLabel(today.minusDays(8), today, Locale.ENGLISH))
+    }
+
+    @Test fun daysUntilIsZeroForSameDayAndNegativeForPastDates() {
+        val today = LocalDate.parse("2028-02-15")
+        assertEquals(0L, daysUntil(today, today))
+        assertEquals(1L, daysUntil(today.plusDays(1), today))
+        assertEquals(-1L, daysUntil(today.minusDays(1), today))
+        assertEquals(30L, daysUntil(today.plusDays(30), today))
     }
 }
