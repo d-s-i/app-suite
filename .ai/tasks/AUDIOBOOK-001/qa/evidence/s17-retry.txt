@@ -1,0 +1,5 @@
+s03: text and count observations passed; inspect screenshot for visual cover oracle
+first: QEMU PCM 2080768 → 3022848, 255 Hz fraction 1.000, RMS 64.97
+seek-third: QEMU PCM 3022848 → 4067328, 395 Hz fraction 1.000, RMS 65.03
+seek-first: QEMU PCM 4067328 → 5193728, 255 Hz fraction 1.000, RMS 64.97
+s17: PASS

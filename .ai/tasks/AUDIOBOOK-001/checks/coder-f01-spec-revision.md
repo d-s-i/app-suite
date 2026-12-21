@@ -1,0 +1,25 @@
+# AUDIOBOOK-001-F01 — Revised development acceptance
+
+The `/coder AUDIOBOOK-001` invocation identifies the revised task as approved for this implementation pass. This pass only changes `apps/audiobook-app/src/androidTest/java/app/local/audiobook/acceptance/AudiobookSteps.kt` and tracking. S04 now checks that seeking is unavailable and that attempted touches do not change the stored position. S19 exercises the Android launcher entry, checks the packaged book artwork for that entry, and opens Audiobooks from the drawer. Visual inspection of the rendered launcher icon remains public QA. No production or Gherkin source changed.
+
+- `nix develop .#android -c ./gradlew :audiobook:generateAcceptance :audiobook:testDebugUnitTest :audiobook:lintDebug :audiobook:assembleDebug :audiobook:assembleDebugAndroidTest --max-workers=1 --console=plain` — PASS. Generated F01 includes S19 and the revised S04 step; both APKs built. Unit task used the existing passing 8-case output.
+- F01 `:audiobook:acceptanceTest` — NOT RUN. Only `android-dev` was connected, and host swap free was 419–421 MiB. No dedicated AVD was booted at that headroom and no tests, fixtures, or APK installation were performed on the owner's AVD in this test-only pass.
+- Next: run `ANDROID_SERIAL=<verified-dedicated-test-serial> ./gradlew :audiobook:acceptanceTest -PaudiobookAcceptanceFeature=AUDIOBOOK-001-F01` when the test AVD can run safely. F02/F03 handlers for the revision were not touched, per sequential feature rule. The revised 26-case suite is not ready to run end-to-end. No public QA or publication.
+
+## Owner-authorized isolated AVD retry
+
+Stopped `android-dev` with the canonical helper without wiping it; swap initially recovered to about 1.9 GiB. Booted only `monorepo-001-test` and verified its offline settings. During the focused F01 Gradle invocation, the guard stopped the test emulator at 2,653,076 KiB available RAM; `connectedDebugAndroidTest` reported `No connected devices!`, before any case. A lighter retry with the built APKs was stopped during boot at 724,736 KiB free swap, before installing or running instrumentation. These are environment interruptions, not scenario results. The owner emulator was restarted through the canonical helper and verified booted as `android-dev`; Android launcher was foreground. Calendar was not reopened in this pass because swap fell below the guard. No APK installed on the owner emulator and no owner data was erased.
+
+## Retry after freeing memory (2026-12-21)
+
+With about 7.9 GiB available RAM and 2.3 GiB free swap at preflight, ran the built APKs on the single verified offline `monorepo-001-test` AVD, without Gradle running concurrently. `adb -s emulator-5588 shell am instrument -w -e class app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest app.local.audiobook.test/androidx.test.runner.AndroidJUnitRunner` completed with 5 tests and 1 failure despite the shell command returning zero: S01–S04 passed; S19 timed out looking for the Audiobooks launcher entry, before confirming the icon or launching via the entry. Cause unverified; this is not evidence that the icon or installed app is missing. Raw output: `/tmp/audiobooks-f01-retry-run.log`. A follow-up launcher diagnostic boot hit the swap guard before observation. The dedicated AVD was stopped; `android-dev` was already off at preflight and was left untouched. No app or assertion changes, public QA or publication. F01 remains unvalidated as a whole; diagnose S19 before advancing to F02.
+
+## S19 launcher diagnosis
+
+On the dedicated AVD, `wm size` reported 320×640 physical with a 1080×1920 override. Replaying the test's swipe on that effective viewport (`540,1632` to `540,384`, 350 ms) left Launcher3 on `workspace`; `apps_view` did not appear. A separate swipe (`160,594` to `160,128`, 350 ms) opened `apps_view` and exposed the `Audiobooks` entry in the public accessibility tree. Merely moving the original centered swipe start from 85% to 93% did not open the drawer. Evidence: `/tmp/audiobooks-launcher-exact-85.xml`, `/tmp/audiobooks-launcher-exact-93.xml`, `/tmp/audiobooks-launcher-594.xml`. Next: replace the drawer-opening gesture with a verified interaction and wait explicitly for the drawer, then rerun S19 and all of F01. No test or production code changed in this diagnostic.
+
+## S19 correction and F01 verification
+
+`AudiobookSteps.kt` now uses the verified workspace swipe, waits for Launcher3 to be idle before sending it, and waits for the visible apps list before looking up Audiobooks. An intermediate run without the idle wait still failed to open the drawer. No production source or Gherkin changed.
+
+`:audiobook:assembleDebugAndroidTest` passed. On the dedicated offline `monorepo-001-test` AVD, AndroidJUnitRunner reported `OK (1 test)` for S19 alone and `OK (5 tests)` for full F01. Raw output: `/tmp/audiobooks-s19-idle-targeted.log` and `/tmp/audiobooks-s19-idle-f01.log`. The test AVD was stopped; `android-dev` was already off and was not modified. This is development acceptance, not independent QA. F02/F03 are next.

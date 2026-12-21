@@ -1,0 +1,21 @@
+
+app.local.audiobook.acceptance.PlaybackRecoveryTest:
+Error in failedStartStopsServiceAndKeepsUnavailableBookAtItsSavedPosition(app.local.audiobook.acceptance.PlaybackRecoveryTest):
+java.lang.AssertionError: The stopped service must leave the book marked unavailable
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at app.local.audiobook.acceptance.PlaybackRecoveryTest.failedStartStopsServiceAndKeepsUnavailableBookAtItsSavedPosition(PlaybackRecoveryTest.kt:34)
+
+
+Time: 5.566
+There was 1 failure:
+1) failedStartStopsServiceAndKeepsUnavailableBookAtItsSavedPosition(app.local.audiobook.acceptance.PlaybackRecoveryTest)
+java.lang.AssertionError: The stopped service must leave the book marked unavailable
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at app.local.audiobook.acceptance.PlaybackRecoveryTest.failedStartStopsServiceAndKeepsUnavailableBookAtItsSavedPosition(PlaybackRecoveryTest.kt:34)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

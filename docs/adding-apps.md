@@ -10,14 +10,14 @@ logical module names explicitly rather than inferring them from folder names.
    `project(":<name>").projectDir = file("apps/<name>")` in root
    [`settings.gradle.kts`](../settings.gradle.kts). Use the application, Kotlin
    Android and Compose plugins already pinned in the root build. Reuse the
-   approved JDK/SDK and dependency versions; ask before adding external dependencies.
+   repository-owned, locked JDK/Android SDK in `nix develop .#android` (currently API 35 and 36), and approved dependency versions; ask before adding external dependencies.
    Do not copy Calendar's task-specific acceptance adapter into a new app.
 2. **Assign identity.** Choose an independently owned `namespace` and a unique
    `applicationId`, different from `app.local.calendar`. Add that app's own
    manifest/activity/resources and launcher label/icon. Never change Calendar's
    identity to accommodate it. Start with minSdk 26 and compile/target 35 only
    if appropriate for the new product; these are Calendar's build settings,
-   not confirmed support requirements for every future app.
+   not confirmed support requirements for every future app. Audiobook uses compileSdk 36 to satisfy its approved Media3 dependency while targetSdk remains 35; do not make all apps target 36 by inference.
 3. **Consume the same design system.** Add `implementation(project(":design"))`, wrap
    the Compose root in `SuiteTheme`, use `SuiteColors.current()` for semantic colors,
    `SuiteTextAction` for equivalent text actions, and `SuiteIcons` with `SuiteIcon`

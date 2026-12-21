@@ -1,0 +1,177 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :audiobook:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :audiobook:preBuild UP-TO-DATE
+> Task :audiobook:preDebugBuild UP-TO-DATE
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:writeDebugAarMetadata
+> Task :audiobook:checkDebugAarMetadata
+> Task :design:processDebugNavigationResources
+> Task :audiobook:processDebugNavigationResources
+> Task :audiobook:compileDebugNavigationResources
+> Task :audiobook:generateDebugResValues
+> Task :design:generateDebugResValues
+> Task :design:generateDebugResources
+> Task :design:packageDebugResources
+> Task :audiobook:mapDebugSourceSetPaths
+> Task :audiobook:generateDebugResources
+> Task :audiobook:mergeDebugResources
+> Task :audiobook:packageDebugResources
+> Task :audiobook:parseDebugLocalResources
+> Task :audiobook:createDebugCompatibleScreenManifests
+> Task :audiobook:extractDeepLinksDebug
+> Task :design:extractDeepLinksDebug
+> Task :design:processDebugManifest
+> Task :audiobook:processDebugMainManifest
+> Task :audiobook:processDebugManifest
+> Task :audiobook:processDebugManifestForPackage
+> Task :design:compileDebugLibraryResources
+> Task :design:parseDebugLocalResources
+> Task :design:generateDebugRFile
+> Task :audiobook:processDebugResources
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugKotlin
+> Task :design:javaPreCompileDebug
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibCompileToJarDebug
+
+> Task :audiobook:compileDebugKotlin
+w: file:///home/anon/Documents/Workspace/app-suite/apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackService.kt:254:14 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///home/anon/Documents/Workspace/app-suite/apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackService.kt:255:14 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///home/anon/Documents/Workspace/app-suite/apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackService.kt:256:14 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+
+> Task :audiobook:javaPreCompileDebug
+> Task :audiobook:compileDebugJavaWithJavac NO-SOURCE
+> Task :audiobook:bundleDebugClassesToRuntimeJar
+> Task :audiobook:bundleDebugClassesToCompileJar
+> Task :audiobook:compileDebugUnitTestKotlin
+> Task :audiobook:preDebugUnitTestBuild UP-TO-DATE
+> Task :audiobook:javaPreCompileDebugUnitTest
+> Task :audiobook:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :audiobook:processDebugJavaRes
+> Task :audiobook:processDebugUnitTestJavaRes
+> Task :design:bundleLibRuntimeToJarDebug
+> Task :design:processDebugJavaRes
+> Task :audiobook:testDebugUnitTest
+> Task :audiobook:coverage
+
+BUILD SUCCESSFUL in 1m 18s
+40 actionable tasks: 40 executed
+CRAP Report
+===========
+Languages: kotlin
+
+Function                        Namespace                                             CC    Cov%     CRAP
+---------------------------------------------------------------------------------------------------------
+SuiteWheelPicker                app.suite.design.SuiteWheelPickerKt                    5   0.0%     30.0
+refresh                         app.local.audiobook.BookCatalog                        4   0.0%     20.0
+finishTrack                     app.local.audiobook.PlaybackService                    4   0.0%     20.0
+onStartCommand                  app.local.audiobook.PlaybackService                    4   0.0%     20.0
+restorePlaybackAfterSeek        app.local.audiobook.PlaybackService                    4   0.0%     20.0
+Modifier.timelineGestures       app.local.audiobook.PlayerTimelineKt                   4   0.0%     20.0
+displayName                     app.local.audiobook.BookCatalog                        3   0.0%     12.0
+AudiobookApp                    app.local.audiobook.MainActivityKt                     3   0.0%     12.0
+acceptMetadata                  app.local.audiobook.PlaybackService                    3   0.0%     12.0
+dispatch                        app.local.audiobook.PlaybackService                    3   0.0%     12.0
+loadTrack                       app.local.audiobook.PlaybackService                    3   0.0%     12.0
+openBook                        app.local.audiobook.PlaybackService                    3   0.0%     12.0
+position                        app.local.audiobook.PlaybackService                    3   0.0%     12.0
+save                            app.local.audiobook.PlaybackService                    3   0.0%     12.0
+updateNotification              app.local.audiobook.PlaybackService                    3   0.0%     12.0
+run                             app.local.audiobook.PlaybackService.anonymous@40:24    3   0.0%     12.0
+PlayerChapterHeader             app.local.audiobook.PlayerScreenKt                     3   0.0%     12.0
+importFile                      app.local.audiobook.BookCatalog                        2   0.0%      6.0
+importFolder                    app.local.audiobook.BookCatalog                        2   0.0%      6.0
+metadata                        app.local.audiobook.BookCatalog                        2   0.0%      6.0
+save                            app.local.audiobook.BookCatalog                        2   0.0%      6.0
+playerChapters                  app.local.audiobook.BookRulesKt                        6 100.0%      6.0
+ColumnScope.LibraryContents     app.local.audiobook.LibraryContentsKt                  2   0.0%      6.0
+LibraryCard                     app.local.audiobook.LibraryContentsKt                  2   0.0%      6.0
+AudiobookHeader                 app.local.audiobook.MainActivityKt                     2   0.0%      6.0
+Cover                           app.local.audiobook.MainActivityKt                     2   0.0%      6.0
+Label                           app.local.audiobook.MainActivityKt                     2   0.0%      6.0
+loadCover                       app.local.audiobook.MainActivityKt                     2   0.0%      6.0
+seekBook                        app.local.audiobook.MainActivityKt                     2   0.0%      6.0
+skipBook                        app.local.audiobook.MainActivityKt                     2   0.0%      6.0
+command                         app.local.audiobook.PlaybackService                    2   0.0%      6.0
+navigateChapter                 app.local.audiobook.PlaybackService                    2   0.0%      6.0
+openAt                          app.local.audiobook.PlaybackService                    2   0.0%      6.0
+resumePlayback                  app.local.audiobook.PlaybackService                    2   0.0%      6.0
+seekTo                          app.local.audiobook.PlaybackService                    2   0.0%      6.0
+send                            app.local.audiobook.PlaybackService.Companion          2   0.0%      6.0
+onCreate.onPlaybackStateChanged app.local.audiobook.PlaybackService.anonymous@55:25    2   0.0%      6.0
+PlayPauseButton                 app.local.audiobook.PlayerScreenKt                     2   0.0%      6.0
+PlayerScreen                    app.local.audiobook.PlayerScreenKt                     2   0.0%      6.0
+VisibleChapterList              app.local.audiobook.PlayerScreenKt                     2   0.0%      6.0
+DrawScope.drawTimeline          app.local.audiobook.PlayerTimelineKt                   2   0.0%      6.0
+PlayerTimeline                  app.local.audiobook.PlayerTimelineKt                   2   0.0%      6.0
+Modifier.inlineChoiceGestures   app.suite.design.SuiteWheelPickerKt                    2   0.0%      6.0
+SuiteChoicePopup                app.suite.design.SuiteWheelPickerKt                    2   0.0%      6.0
+activeColor                     app.suite.design.SuiteWheelPickerKt                    2   0.0%      6.0
+choiceLabel                     app.suite.design.SuiteWheelPickerKt                    2   0.0%      6.0
+timelineSeekPosition            app.local.audiobook.BookRulesKt                        5  96.7%      5.0
+acceptsPlaybackRequest          app.local.audiobook.BookRulesKt                        5 100.0%      5.0
+embeddedChapters                app.local.audiobook.ChapterMetadataKt                  5 100.0%      5.0
+labelTypography                 app.local.audiobook.MainActivityKt                     5 100.0%      5.0
+chapterDestination              app.local.audiobook.BookRulesKt                        4 100.0%      4.0
+chapterSeekPosition             app.local.audiobook.BookRulesKt                        4 100.0%      4.0
+playCommand                     app.local.audiobook.BookRulesKt                        4 100.0%      4.0
+afterImport                     app.local.audiobook.LibraryState                       4 100.0%      4.0
+importSelection                 app.local.audiobook.LibraryStateKt                     4 100.0%      4.0
+afterSeek                       app.local.audiobook.PlaybackTransitions                4 100.0%      4.0
+trackCompleted                  app.local.audiobook.PlaybackTransitions                4 100.0%      4.0
+displayAuthor                   app.local.audiobook.BookRulesKt                        2  26.1%      3.6
+folderTracks                    app.local.audiobook.BookRulesKt                        3 100.0%      3.0
+resumePosition                  app.local.audiobook.BookRulesKt                        3 100.0%      3.0
+savedProgressFraction           app.local.audiobook.BookRulesKt                        3 100.0%      3.0
+transportPlaySize               app.local.audiobook.PlayerScreenKt                     3 100.0%      3.0
+embeddedChapterTarget           app.local.audiobook.BookRulesKt                        2  72.3%      2.1
+displayTitle                    app.local.audiobook.BookRulesKt                        2  91.3%      2.0
+all                             app.local.audiobook.BookCatalog                        1   0.0%      2.0
+chapterAt                       app.local.audiobook.BookRulesKt                        2 100.0%      2.0
+formatSpeed                     app.local.audiobook.BookRulesKt                        2 100.0%      2.0
+libraryCountLabel               app.local.audiobook.BookRulesKt                        2 100.0%      2.0
+planBookSeek                    app.local.audiobook.BookRulesKt                        2 100.0%      2.0
+playerProgress                  app.local.audiobook.BookRulesKt                        2 100.0%      2.0
+progressFraction                app.local.audiobook.BookRulesKt                        2 100.0%      2.0
+skipAction                      app.local.audiobook.BookRulesKt                        2 100.0%      2.0
+skippedSavedBook                app.local.audiobook.BookRulesKt                        2 100.0%      2.0
+timelineCanSeek                 app.local.audiobook.BookRulesKt                        2 100.0%      2.0
+onCreate                        app.local.audiobook.MainActivity                       1   0.0%      2.0
+AudiobookApp.importBook         app.local.audiobook.MainActivityKt                     1   0.0%      2.0
+action                          app.local.audiobook.PlaybackService                    1   0.0%      2.0
+controlFromSession              app.local.audiobook.PlaybackService                    1   0.0%      2.0
+onBind                          app.local.audiobook.PlaybackService                    1   0.0%      2.0
+onCreate                        app.local.audiobook.PlaybackService                    1   0.0%      2.0
+onDestroy                       app.local.audiobook.PlaybackService                    1   0.0%      2.0
+pausePlayback                   app.local.audiobook.PlaybackService                    1   0.0%      2.0
+playbackNotification            app.local.audiobook.PlaybackService                    1   0.0%      2.0
+prefix                          app.local.audiobook.PlaybackService                    1   0.0%      2.0
+skipPlayback                    app.local.audiobook.PlaybackService                    1   0.0%      2.0
+updateMediaSession              app.local.audiobook.PlaybackService                    1   0.0%      2.0
+onCreate.onMetadata             app.local.audiobook.PlaybackService.anonymous@55:25    1   0.0%      2.0
+onCreate.onTracksChanged        app.local.audiobook.PlaybackService.anonymous@55:25    1   0.0%      2.0
+onCreate.onPause                app.local.audiobook.PlaybackService.anonymous@68:29    1   0.0%      2.0
+onCreate.onPlay                 app.local.audiobook.PlaybackService.anonymous@68:29    1   0.0%      2.0
+onCreate.onSkipToNext           app.local.audiobook.PlaybackService.anonymous@68:29    1   0.0%      2.0
+onCreate.onSkipToPrevious       app.local.audiobook.PlaybackService.anonymous@68:29    1   0.0%      2.0
+opening                         app.local.audiobook.PlaybackTransitions                2 100.0%      2.0
+visibleWhen                     app.local.audiobook.PlayerChapters                     2 100.0%      2.0
+displayedPosition               app.local.audiobook.PlayerProgress                     2 100.0%      2.0
+PlayerCover                     app.local.audiobook.PlayerScreenKt                     1   0.0%      2.0
+SkipButton                      app.local.audiobook.PlayerScreenKt                     1   0.0%      2.0
+TransportRow                    app.local.audiobook.PlayerScreenKt                     1   0.0%      2.0
+embeddedChapterAt               app.local.audiobook.BookRulesKt                        1 100.0%      1.0
+formatDuration                  app.local.audiobook.BookRulesKt                        1 100.0%      1.0
+seekBy                          app.local.audiobook.BookRulesKt                        1 100.0%      1.0
+trackStartMs                    app.local.audiobook.BookRulesKt                        1 100.0%      1.0
+refreshed                       app.local.audiobook.LibraryState                       1 100.0%      1.0
+select                          app.local.audiobook.LibraryState                       1 100.0%      1.0
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/crap.edn
+CRAP threshold exceeded: 30.0 > 6.0

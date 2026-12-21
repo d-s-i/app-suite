@@ -58,6 +58,56 @@
       ]
     },
     {
+      "name": "AUDIOBOOK-001-S18 Adjust speed on the multiplier or with the wheel",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Voyage.m4a is open at 1× and has no chapters"
+        },
+        {
+          "keyword": "Then",
+          "text": "the speed control at rest shows only 1× without a border or side chevrons"
+        },
+        {
+          "keyword": "And",
+          "text": "it is on the transport row immediately to the right of forward 15 seconds"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener swipes up directly on the multiplier"
+        },
+        {
+          "keyword": "Then",
+          "text": "a multiplier greater than 1× is displayed without opening a chooser"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener taps the multiplier"
+        },
+        {
+          "keyword": "Then",
+          "text": "a vertically scrollable speed wheel opens"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener selects 0.75× from the wheel"
+        },
+        {
+          "keyword": "Then",
+          "text": "the wheel closes and the multiplier shows 0.75×"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener swipes down directly on the multiplier"
+        },
+        {
+          "keyword": "Then",
+          "text": "a multiplier less than 0.75× is displayed without opening a chooser"
+        }
+      ],
+      "examples": []
+    },
+    {
       "name": "AUDIOBOOK-001-S11 Resume each book at its own saved position",
       "steps": [
         {

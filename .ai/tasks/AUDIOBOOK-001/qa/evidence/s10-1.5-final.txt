@@ -1,0 +1,4 @@
+s01: text and count observations passed; inspect screenshot for visual cover oracle
+S10 1.5×: monotonic 59.967s, 10 → 100 sec, progression 90s, expected 90s
+PCM duration: 59.861 s
+s10: PASS

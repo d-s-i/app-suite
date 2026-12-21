@@ -1,6 +1,13 @@
 Feature: AUDIOBOOK-001-F01 Add and browse local audiobooks
   The listener adds a local file or a folder of tracks as one book.
 
+  Scenario: AUDIOBOOK-001-S19 Identify Audiobooks in the launcher
+    Given the audiobook app is installed
+    When the listener opens the Android app drawer
+    Then the app is listed as Audiobooks with a book icon
+    When the listener opens Audiobooks from that entry
+    Then the audiobook library is displayed
+
   Scenario: AUDIOBOOK-001-S01 Add a local file with bibliographic information
     Given the local file Atlas.mp3 has title Atlas, author Alice Martin, cover art and a duration of 02:00:00
     When the listener adds Atlas.mp3 to the library
@@ -28,4 +35,5 @@ Feature: AUDIOBOOK-001-F01 Add and browse local audiobooks
     And the listener reopens the library
     Then Voyage.m4a remains in the library with the message Fichier introuvable
     And starting Voyage.m4a does not begin playback
+    And the timeline does not allow seeking in Voyage.m4a
     And its saved position remains 00:01:00

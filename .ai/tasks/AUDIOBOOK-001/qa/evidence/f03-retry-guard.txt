@@ -1,0 +1,5 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Memory guard
+MemAvailable:    8266720 kB
+SwapFree:         854152 kB
+/tmp/audio-qa-s04-wav-session.sh: line 15: kill: (3600179) - No such process

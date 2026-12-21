@@ -1,0 +1,10 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+/tmp/audiobooks-qa-media.W96NQu/Atlas.mp3: 1 file pushed, 0 skipped. 508.5 MB/s (7200723 bytes in 0.014s)
+/tmp/audiobooks-qa-media.W96NQu/Voyage.m4a: 1 file pushed, 0 skipped. 337.0 MB/s (923691 bytes in 0.003s)
+/tmp/audiobooks-qa-media.W96NQu/Récit/: 5 files pushed, 0 skipped. 0.4 MB/s (396886 bytes in 1.023s)
+7 files pushed, 0 skipped. 7.8 MB/s (8521300 bytes in 1.041s)
+Memory guard
+MemAvailable:    8670160 kB
+SwapFree:         838616 kB

@@ -1,0 +1,19 @@
+# AUDIOBOOK-001 — Right-hand total time and ±15-second controls (2026-12-20)
+
+## Owner decision and change
+
+Owner requested the **total duration** on the right of the player timeline rather than remaining time, and reported ±15-second buttons not moving the displayed time. Source inspection established one concrete issue: `PlaybackService.send` discarded all non-`open` actions while no book was active, so skips before first Play were no-ops. The visible `15` caption was also outside its clickable icon. The root cause of any report **while actively playing** has not been independently reproduced; previously targeted F02 skips passed after playback started.
+
+- `apps/audiobook-app/src/main/java/app/local/audiobook/PlayerScreen.kt`: right label now displays `book.duration` and has the truthful `total-duration` tag. Both the skip icon and `15` caption form one 48dp-minimum accessible action. The existing active playback service actions are preserved; callbacks support the pre-play path.
+- `apps/audiobook-app/src/main/java/app/local/audiobook/MainActivity.kt`: for the active book, ±15 s still dispatches the existing service command; before Play or while another book is active, it uses the latest saved position from `BookCatalog`, clamps via existing `seekBy`, saves and refreshes the UI. Repeated rapid taps therefore accumulate rather than reusing a stale Compose book snapshot.
+- `apps/audiobook-app/src/test/java/app/local/audiobook/BookRulesTest.kt`: repeat-skip/clamp/total-duration assertions. `apps/audiobook-app/src/androidTest/java/app/local/audiobook/acceptance/PlayerTimeControlsTest.kt`: focused real-UI test for pre-play, paused and icon/caption touches and the constant right-hand total. The older `TimelineSeekTest.kt` focused test was updated to assert the newly requested total. Neither old Gherkin files nor generated entrypoints were changed.
+
+## Checks and unresolved contract
+
+- `nix develop .#android -c ./gradlew :audiobook:testDebugUnitTest :audiobook:lintDebug :audiobook:assembleDebug :audiobook:compileDebugAndroidTestKotlin --max-workers=1 --console=plain` — PASS. Following the focused test addition, `:audiobook:testDebugUnitTest` — PASS **8/8** (fresh report), lint/build had already passed after the same production sources. Android instrumentation was **compiled, not executed** on the latest source.
+- The approved AUDIOBOOK-001-F02-S05/S06 Gherkin and `qa/procedure.md` explicitly assert *remaining time* (01:59:00, 01:58:45), now contradicted by the owner's explicit request for **total duration**. The Coder did not rewrite or weaken those scenarios. The Specifier must revise these IDs and the QA procedure and add a scenario for timeline seeking before a current-source acceptance PASS or public QA can be reported.
+- Test AVD was **not started** after this change: host swap free was measured at roughly 1.6 GiB while the owner emulator was running, below the established safe concurrent-AVD headroom once the dedicated AVD boots. Previous dedicated test use had nearly exhausted 4 GiB swap. This is an environment/verification blocker, not evidence that the revised skip controls fail. The earlier seek-at-end correction also still lacks its post-fix device retest.
+
+## Owner debug delivery (not a QA result)
+
+The repository-owned debug APK was newer than the changed production files and was installed in place at the owner's `android-dev` / `emulator-5554` with `adb install -r`: **Success**. Audiobook and then Calendar both launched/topResumed; Calendar was left open. `app.local.audiobook` firstInstallTime stayed `2026-11-25 21:40:02`, with no uninstall, wipe, signature switch, destructive fixture or owner-phone test. This allows owner inspection **without** certifying the skip behavior or completion of AUDIOBOOK-001. No release-signing credentials, commits, pushes or publication.

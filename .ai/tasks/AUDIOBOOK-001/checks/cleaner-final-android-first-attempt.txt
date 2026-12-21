@@ -1,0 +1,32 @@
+
+app.local.audiobook.PlayerLayoutTest:......
+app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest:.....
+app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest:........
+app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest:...........
+app.local.audiobook.acceptance.AUDIOBOOK001F04AcceptanceTest:..
+app.local.audiobook.acceptance.PlayerTimeControlsTest:.
+app.local.audiobook.acceptance.TimelineSeekTest:
+Error in naturalTrackEndAdvancesPlaybackAndFinalTrackSavesTheBookEnd(app.local.audiobook.acceptance.TimelineSeekTest):
+java.lang.AssertionError: expected:<195000> but was:<195240>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at app.local.audiobook.acceptance.TimelineSeekTest.naturalTrackEndAdvancesPlaybackAndFinalTrackSavesTheBookEnd(TimelineSeekTest.kt:51)
+...
+
+Time: 225.874
+There was 1 failure:
+1) naturalTrackEndAdvancesPlaybackAndFinalTrackSavesTheBookEnd(app.local.audiobook.acceptance.TimelineSeekTest)
+java.lang.AssertionError: expected:<195000> but was:<195240>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at app.local.audiobook.acceptance.TimelineSeekTest.naturalTrackEndAdvancesPlaybackAndFinalTrackSavesTheBookEnd(TimelineSeekTest.kt:51)
+
+FAILURES!!!
+Tests run: 37,  Failures: 1
+
+
+Generated code coverage data to /data/user/0/app.local.audiobook/files/coverage.ec

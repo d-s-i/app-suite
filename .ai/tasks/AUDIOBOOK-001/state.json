@@ -2,43 +2,100 @@
   "id": "AUDIOBOOK-001",
   "title": "Écouter et reprendre des livres audio locaux dans une application dédiée",
   "status": "in_progress",
-  "current_role": "coder",
-  "current_feature": "AUDIOBOOK-001-F01",
+  "current_role": "qa",
+  "current_feature": null,
   "roles": {
     "init-task": "completed",
     "specifier": "completed",
-    "coder": "blocked",
-    "cleaner": "not_run",
-    "architect": "not_run",
-    "hardener": "not_run",
-    "qa": "not_run"
+    "coder": "completed",
+    "cleaner": "completed",
+    "architect": "completed",
+    "hardener": "completed",
+    "qa": "completed"
   },
   "checks": {
     "gherkin": "passed",
-    "crap": "not_run",
-    "dry": "not_run",
-    "mutation": "not_run",
-    "qa": "not_run"
+    "crap": "qa_regression_exit_0_106_measured_zero_above_6_max_6_combined_JVM_Android",
+    "dry": "qa_regression_exit_0_no_candidates",
+    "mutation": "targeted_18_of_18_killed_no_survivors_no_timeouts",
+    "qa": "passed_26_of_26_normal_debug_on_offline_AOSP"
   },
   "open_questions": [
-    "Hors scénarios actuels : que faire si une piste d'un dossier manque ou si un dossier ne contient aucune piste compatible ?",
-    "Autoriser AndroidX Media3 comme nouvelle dépendance pour la lecture et les chapitres MP3/M4A, ou refuser et conserver la lecture Android native avec un parseur de chapitres local ?"
+    "Hors scénarios actuels : que faire si une piste d'un dossier manque ou si un dossier ne contient aucune piste compatible ?"
   ],
   "features": {
-    "AUDIOBOOK-001-F01": { "status": "needs_revision", "path": "features/library.feature", "expanded_cases": 4, "qa": "qa/procedure.md" },
-    "AUDIOBOOK-001-F02": { "status": "not_started", "path": "features/playback.feature", "expanded_cases": 5, "qa": "qa/procedure.md" },
-    "AUDIOBOOK-001-F03": { "status": "not_started", "path": "features/progress.feature", "expanded_cases": 10, "qa": "qa/procedure.md" },
-    "AUDIOBOOK-001-F04": { "status": "not_started", "path": "features/background-playback.feature", "expanded_cases": 2, "qa": "qa/procedure.md" }
+    "AUDIOBOOK-001-F01": { "status": "completed", "path": "features/library.feature", "expanded_cases": 5, "qa": "qa/procedure.md" },
+    "AUDIOBOOK-001-F02": { "status": "completed", "path": "features/playback.feature", "expanded_cases": 8, "qa": "qa/procedure.md" },
+    "AUDIOBOOK-001-F03": { "status": "completed", "path": "features/progress.feature", "expanded_cases": 11, "qa": "qa/procedure.md" },
+    "AUDIOBOOK-001-F04": { "status": "completed", "path": "features/background-playback.feature", "expanded_cases": 2, "qa": "qa/procedure.md" }
   },
-  "updated_at": "2026-12-04T01:37:05Z",
+  "updated_at": "2026-12-21T19:18:13Z",
+  "qa_report": "qa/report.md",
+  "qa_result": "qa/result.json",
+  "hardener_report": "checks/hardener.md",
+  "hardener_verification": {"recovery": "fixed_and_focused_android_test_passed", "mutation": "scoped_18_of_18_killed_79_other_sites_not_executed", "s19": "passed_1_of_1", "android": "normal_debug_38_of_38_passed_dedicated_lock_restored"},
+  "combined_coverage_experiment": {"status": "verified_combined_report_threshold_not_met", "android": "36_of_36_passed_on_dedicated_avd_retry", "report": "checks/combined-coverage-experiment.md"},
+  "architect_report": "checks/architect-post-cleaner.md",
+  "architect_post_cleaner_verification": {"jvm": "29_passed", "build_lint": "passed", "android": "normal_debug_apk_37_of_37_passed_on_dedicated_offline_AVD; original_lock_restored; owner_AVD_restarted_with_Calendar_open", "source_changes": "none"},
+  "architect_verification": {"jvm": "28_passed", "build_lint": "passed", "android": "blocked_before_avd_boot_insufficient_swap"},
+  "cleaner_report": "checks/cleaner-final.md",
+  "cleaner_android_followup": "37_of_37_passed_dedicated_offline_AVD_lock_restored",
+  "f01_revision_verification": {
+    "status": "android_5_of_5_passed",
+    "targeted_s19": "passed_1_of_1",
+    "environment": "Dedicated offline AOSP test AVD; no public QA",
+    "report": "checks/coder-f01-spec-revision.md"
+  },
+  "specification_revision": {
+    "status": "approved_for_coder_pass",
+    "changed_features": ["AUDIOBOOK-001-F01", "AUDIOBOOK-001-F02", "AUDIOBOOK-001-F03"],
+    "new_scenarios": ["AUDIOBOOK-001-S15", "AUDIOBOOK-001-S16", "AUDIOBOOK-001-S17", "AUDIOBOOK-001-S18", "AUDIOBOOK-001-S19"]
+  },
+  "transport_alignment": {
+    "status": "built_and_delivered_ui_tests_not_run",
+    "report": "checks/coder-transport-alignment.md"
+  },
+  "speed_followup": {
+    "status": "inline_on_320dp_built_delivered_not_device_verified",
+    "report": "checks/coder-speed-inline.md",
+    "layout": "factor without border directly right of +15s, chapter controls moved around chapter title; no below-row fallback",
+    "android_tests": "compiled_not_run_on_changed_speed_UI",
+    "owner_debug_delivery": "installed_in_place_on_verified_android-dev; Audiobook_and_Calendar_launch_pass; firstInstallTime_unchanged"
+  },
+  "display_skip_followup": {
+    "status": "blocked_pending_spec_revision_and_device_regression",
+    "report": "checks/coder-total-time-skips.md",
+    "unit_tests": "passed_8",
+    "android_tests": "compiled_not_run_on_changed_source",
+    "owner_debug_delivery": "installed_in_place_on_verified_android-dev; Audiobook_and_Calendar_launch_pass; firstInstallTime_unchanged"
+  },
+  "seek_followup": {
+    "status": "blocked_unverified_after_end_position_fix",
+    "report": "checks/coder-timeline-seek.md",
+    "unit_tests": "passed_7",
+    "instrumentation": "targeted_pre_end_fix_only; no current-source Android PASS",
+    "owner_debug_delivery": "installed_in_place_on_verified_android-dev_emulator-5554_at_owner_request; launch_Audiobook_and_Calendar_pass; firstInstallTime_unchanged; no_owner_fixture_or_acceptance_test",
+    "specification": "S16/S17 and public QA revised; awaiting owner approval"
+  },
+  "development_acceptance": {
+    "status": "passed",
+    "cases": 26,
+    "layout_cases": 6,
+    "total_tests": 36,
+    "report": "checks/coder-revised-android-results.txt",
+    "coder_report": "checks/coder-f02-f03-spec-revision.md",
+    "visual_revision": "checks/coder-visual-polish.md",
+    "environment": "Dedicated offline AOSP API 35 monorepo-001-test with temporary Swipe lock; restored to None and stopped",
+    "limitations": "S12 development restarts app/service, not phone; S10 shorter timing than external QA; S04 synthetic unavailable file; audible output and GrapheneOS unverified"
+  },
   "gherkin_validation": {
     "status": "passed",
     "parser": "parse-gherkin",
     "dry_checker": "check-gherkin-dry",
     "dry_review": "completed_with_intentional_findings",
-    "advisory_findings": 25,
-    "report": "checks/specifier.md",
-    "scenario_definitions": 14,
-    "expanded_cases": 21
+    "advisory_findings": 42,
+    "report": "checks/specifier-playback-revision.md",
+    "scenario_definitions": 19,
+    "expanded_cases": 26
   }
 }

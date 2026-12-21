@@ -1,0 +1,3 @@
+s02: text and count observations passed; inspect screenshot for visual cover oracle
+playing: QEMU PCM 10440704 → 11419648, 710 Hz fraction 1.000, RMS 68.53
+s08: PASS

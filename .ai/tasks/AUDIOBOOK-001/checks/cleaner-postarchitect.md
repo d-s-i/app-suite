@@ -1,0 +1,13 @@
+# AUDIOBOOK-001 — Cleaner after Architect
+
+**REVISE.** Canonical full-scope CRAP exit 2 at 6: 104 functions measured, 17 above 6, max 30. Fresh post-Architect baseline before this cleanup: 103 measured, 19 above 6, max 30. Scope is Audiobook production plus `SuiteWheelPicker`; no source exclusion or threshold/coverage policy change. [Function-level report](cleaner-postarchitect-crap.txt).
+
+`PlayerScreen.kt` pairs the play/pause icon with its matching accessible label and names the existing compact transport sizing rule. `TransportLayoutTest.kt` tests narrow width, enlarged font, and the exact boundary. `PlayPauseButton` 12→6, `TransportRow` 12→2, and `transportPlaySize` scores 3 at 100%. The Architect-side policies `importSelection`, `opening`, `trackCompleted`, and `afterSeek` each score ≤4 with 100% measured JVM instruction coverage. No Gherkin, QA, dependency, or shared design source change.
+
+DRY exit 0 with no candidates; mutation scan exit 0, max 90 sites/file, no mutants executed. UML diagram and CRAP/coverage overlay refreshed. Baseline 28 JVM tests, final 29/29 JVM, lint and both debug APK builds passed. Dedicated Android preflight blocked before boot, with 1,307,344 KiB free swap at final check versus 1,500,000 KiB required. No Android assertion ran; the test AVD lock setting still needs checking/restoring on safe boot. In-place installation succeeded on verified `android-dev` (`emulator-5554`), original first-install time unchanged, Calendar foreground confirmed. No fixtures or instrumentation used on owner AVD.
+
+## Residuals and decision
+
+All report 0% JVM; this does not measure Android instrumentation. Shared `SuiteWheelPicker` (30) is unchanged and requires verification with both consumers before modifying it. `BookCatalog.refresh`, timeline gestures, and `PlaybackService.onStartCommand`, `finishTrack`, and `restorePlaybackAfterSeek` score 20. The latter two previously scored 12 before Architect: the policy decisions now score 4 each, but the platform effect dispatch retains distinct branches to preserve callback order. The 12-point residuals are `displayName`, `AudiobookApp`, `PlayerChapterHeader`, `acceptMetadata`, `dispatch`, `loadTrack`, `openBook`, `position`, `save`, `updateNotification`, and the playback ticker `run`. The full inventory is linked above.
+
+Do not fragment platform effect dispatch further solely to satisfy the metric. Request a decision on whether to verify real Android execution in one combined, validated JaCoCo report as proposed in `architect.md`. No coverage-policy change is implemented. Android regression, Hardener and independent QA remain separate gates.

@@ -28,6 +28,22 @@ Permettre à une personne d'écouter ses livres audio dans une nouvelle applicat
 
 À partir de la capture Audible fournie par le propriétaire (`~/Images/Screenshots/screenshot-2026-11-28_04-06-22-39bfb62d.png`), reprendre l'organisation spatiale, pas les visuels ni les ressources Audible : grande couverture centrée, accès aux chapitres sous la couverture, progression et temps, commande Lecture/Pause centrale, sauts ±15 secondes de part et d'autre, précédent/suivant chapitre aux extrémités si disponibles, vitesse en bas à gauche. Ne pas reprendre les options Clips, voiture ou minuterie. « Stop » signifie pause conservant la position. Cette demande concerne l'UI du lecteur ; elle ne valide pas les autres scénarios de l'application encore incomplets.
 
+## Raffinement visuel validé ultérieurement
+
+Le propriétaire a demandé une interface plus soignée pour **la bibliothèque et le lecteur**, sans nouvelle fonctionnalité. Utiliser le thème, la palette, la typographie, les icônes et les commandes partagés via `:design`, tout en gardant les surfaces de livre/progression spécifiques à Audiobook. Préserver les actions, tags de test, durées et positions validés. La capture Audible reste une référence d'organisation spatiale uniquement : aucune couverture, ressource ou composant Audible n'est copié. Ce raffinement ne dispense pas de QA externe et ne change pas les scénarios Gherkin approuvés.
+
+## Nouvelle demande : déplacement sur la ligne de temps
+
+Le propriétaire a précisé qu'il veut « revenir en arrière dans la lecture de l'audio » **sur la ligne de temps** : permettre de toucher ou faire glisser la barre pour choisir un instant, au lieu de se limiter aux sauts de 15 secondes. Le lecteur doit pouvoir chercher dans le livre entier, notamment à travers les pistes d'un dossier, sans perdre l'état de lecture/pause, et garder la nouvelle position comme les autres progressions locales. Les fichiers indisponibles ne doivent pas être lus/cherchés. Cette extension explicite est implémentée comme suivi d'AUDIOBOOK-001-F02 ; les Gherkin et la procédure QA d'origine ne couvrent pas encore cette interaction. Le Specifier devra créer un contrat d'acceptation/QA traçable avant de déclarer cette extension acceptée. Ne pas modifier silencieusement les scénarios existants.
+
+## Correction d'affichage et de saut demandée ensuite
+
+Le propriétaire veut que le temps affiché **à droite** de la ligne de temps soit la durée totale du livre, et non le temps restant. Il signale aussi que les commandes ±15 secondes n'actualisent pas le temps. L'interface doit permettre le saut avant la première lecture et rendre le chiffre « 15 » tactile avec son icône ; pendant la lecture ou la pause, les sauts existants doivent continuer de modifier la position conservée. Ce choix **remplace** l'ancien contrat de temps restant de F02-S05/S06 et de la procédure QA associée ; ces sources doivent être révisées par le Specifier, sans adapter silencieusement les assertions côté Coder. La spécification du déplacement direct sur la ligne de temps reste aussi en attente.
+
+## Simplification du contrôle de vitesse demandée ensuite
+
+Le propriétaire précise que l'intitulé « Vitesse » est trop envahissant : **conserver le choix des huit vitesses**, mais afficher uniquement le multiplicateur courant (« 1× », « 1,5× »…). Présenter ce choix comme un petit bouton sobre utilisant la commande Proton partagée. Le propriétaire a ensuite demandé de le placer **à côté de l'avance de 15 secondes** dans la rangée de transport, plutôt qu'à côté de Chapitres ou sur une ligne entière. Sur son `android-dev` (320dp de largeur), la première disposition adaptative l'a pourtant placé dessous : il a confirmé vouloir le voir **sur la même rangée**, sans bordure. Les commandes Chapitre précédent/suivant peuvent être regroupées autour du titre de chapitre pour libérer la rangée de transport ; le multiplicateur reste un petit contrôle textuel utilisant la typographie et les couleurs Proton partagées, avec une cible tactile d'au moins 48dp. Ce déplacement n'autorise aucun changement des huit vitesses ni des autres comportements. Les livres sans chapitres conservent l'accès à la vitesse. Aucun changement de vitesse par défaut, de liste de choix ni de logique de lecture n'est demandé ; les Gherkin F03 décrivent toujours la valeur affichée, pas le mot « Vitesse ».
+
 ## Hors périmètre proposé
 
 - Marque-pages, minuterie de sommeil, téléchargement, catalogue distant, streaming et synchronisation entre appareils (présentés comme évolutions ultérieures dans la discussion).
@@ -48,9 +64,13 @@ Permettre à une personne d'écouter ses livres audio dans une nouvelle applicat
 
 Ces décisions précisent les cas d'usage et doivent être arbitrées avant de figer les scénarios correspondants ; elles ne bloquent pas le début du travail du specifier.
 
-## Question d'architecture
+## Décision de dépendance postérieure à la spécification
 
-Quel mécanisme Android de lecture en arrière-plan et de contrôle système répondra aux comportements validés, avec les permissions et dépendances strictement nécessaires ? Ne pas choisir ici.
+Le propriétaire a explicitement autorisé l'ajout d'AndroidX Media3 (« Ok go je valide ») pour poursuivre le lecteur et la prise en charge des chapitres MP3/M4A. Il a ensuite confirmé que l'outillage Android partagé devait être déclaré dans le monorepo plutôt que dans sa configuration personnelle lorsqu'il peut y rester. Le devshell versionné à la racine fournit les plateformes 35 et 36 ; Audiobook utilise `compileSdk 36` avec `targetSdk 35` inchangé. Le helper `android start` reste dans la configuration personnelle car il pilote l'émulateur persistant de l'utilisateur. Cette autorisation n'est ni une validation des comportements non testés ni une permission de publier ou de modifier Calendar.
+
+## Question d'architecture historique
+
+Quel mécanisme Android de lecture en arrière-plan et de contrôle système répondra aux comportements validés, avec les permissions et dépendances strictement nécessaires ? Ne pas choisir ici à l'initialisation.
 
 ## Rôle suivant
 

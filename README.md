@@ -8,12 +8,13 @@ Android application monorepo for independent Kotlin/Compose apps with shared pre
 app-suite/
 ├── apps/
 │   ├── calendar-app/        # :calendar — app, tests, app-specific tools and signing pin
-│   └── audiobook-app/       # :audiobook — incomplete local-player app
+│   └── audiobook-app/       # :audiobook — local player; external QA pending
 ├── shared/
 │   └── design/              # :design — shared theme, colors, actions and icons; no app behavior
 ├── docs/                    # design reuse, adding apps, release publication
 ├── .ai/                     # shared task tracking; original task IDs/artifacts preserved
 ├── gradle/                  # one wrapper for all modules
+├── flake.nix / flake.lock    # shared JDK/Android SDK development shell
 ├── build.gradle.kts         # shared plugin versions
 └── settings.gradle.kts      # module registration and repository policy
 ```
@@ -21,7 +22,7 @@ app-suite/
 | Module | Guide | Boundary |
 | --- | --- | --- |
 | `:calendar` | [Calendar build, tests and delivery](apps/calendar-app/README.md) | Own Android identity, data, permissions, version, signing and acceptance tools |
-| `:audiobook` | [Task status](.ai/tasks/AUDIOBOOK-001/checks/coder.md) | Independent local player, still incomplete; no approved release signing |
+| `:audiobook` | [Audiobook build, tests and status](apps/audiobook-app/README.md) | Independent local player; playback controls under verification, previous 21-case development pass is historical; external QA and release signing pending |
 | `:design` | [Reuse the design](docs/design.md) | Shared theme, colors, text/icon actions and icon vocabulary, private-local-use Core presentation libraries; no app navigation, data or signing |
 
 [Add an independent app](docs/adding-apps.md) · [Publish Calendar](docs/publishing-calendar.md) · [Coverage and quality checks](docs/quality.md) · [Architecture](.ai/architecture.md).
@@ -29,14 +30,14 @@ Both actual apps use the shared visual vocabulary; this does not imply a generic
 
 ## Build environment
 
-Run commands from this repository root. Requires JDK 17, Android SDK platform 35/build-tools 35.0.0, Node, the existing `parse-gherkin` command and `ANDROID_HOME` (or local `sdk.dir`). On the owner's NixOS machine:
+Run commands from this repository root. The **repository-owned**, locked development shell supplies JDK 17, Android SDK platforms 35 and 36, build-tools 35.0.0, AOSP test images and `ANDROID_HOME`:
 
 ```sh
-nix develop ~/nixos-config#android
-./gradlew :calendar:assembleDebug
+nix develop .#android
+./gradlew :calendar:assembleDebug :audiobook:assembleDebug
 ```
 
-Use the single checked-in wrapper and pinned versions. No per-app Gradle wrapper, replacement parser, Material dependency, Play services or shared private signing state.
+Calendar remains at `compileSdk 35`; Audiobook uses `compileSdk 36` for its owner-approved Media3 dependency while retaining `targetSdk 35`. Node and the existing `parse-gherkin` command are also required for acceptance generation. The owner's personal persistent `android-dev` emulator is still started via the canonical `android start` helper in `~/nixos-config/common/android-shell.sh`; its lifecycle is user configuration, not an app build dependency. Use the single checked-in wrapper and pinned versions. No per-app Gradle wrapper, replacement parser, Play services or shared private signing state.
 
 ## Verify
 

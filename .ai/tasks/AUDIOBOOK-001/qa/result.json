@@ -1,0 +1,253 @@
+{
+  "task": "AUDIOBOOK-001",
+  "status": "PASS",
+  "candidate": {
+    "type": "normal debug APK",
+    "sha256": "1f3d8c22f425c6e6b7297df70ee9f96d4dd97f61ed99f22e648c278d815aba4e"
+  },
+  "device": "dedicated offline monorepo-001-test, AOSP API 35",
+  "executed": [
+    {
+      "id": "AUDIOBOOK-001-S01",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s01-imported.png",
+        "evidence/s01-imported.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S02",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s02-imported.png",
+        "evidence/s02-imported.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S03",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s03-imported.png",
+        "evidence/s03-chapters.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S04",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s04-audio-playing.xml",
+        "evidence/s04-audio-before.xml",
+        "evidence/s04-audio-moved.xml",
+        "evidence/s04-audio-after.png",
+        "evidence/s04-audio-oracle.txt",
+        "evidence/s04-audio-restored.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S05",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s05-resumed.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S06",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s06-rewind.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S07",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s07-previous.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S08",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s08-playing.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S09",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s09-previous.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S10",
+      "example": "0.25×",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s10-0.25-resume.txt",
+        "evidence/s10-0.25-before.xml",
+        "evidence/s10-0.25-after.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S10",
+      "example": "0.5×",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s10-0.5-resume.txt",
+        "evidence/s10-0.5-before.xml",
+        "evidence/s10-0.5-after.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S10",
+      "example": "0.75×",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s10-0.75-final.txt",
+        "evidence/s10-0.75-before.xml",
+        "evidence/s10-0.75-after.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S10",
+      "example": "1×",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s10-1-final.txt",
+        "evidence/s10-1-before.xml",
+        "evidence/s10-1-after.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S10",
+      "example": "1.25×",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s10-1.25-final.txt",
+        "evidence/s10-1.25-before.xml",
+        "evidence/s10-1.25-after.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S10",
+      "example": "1.5×",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s10-1.5-final.txt",
+        "evidence/s10-1.5-before.xml",
+        "evidence/s10-1.5-after.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S10",
+      "example": "1.75×",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s10-1.75-final.txt",
+        "evidence/s10-1.75-before.xml",
+        "evidence/s10-1.75-after.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S10",
+      "example": "2×",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s10-2-retry-final.txt",
+        "evidence/s10-2-before.xml",
+        "evidence/s10-2-after.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S11",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s11-atlas-reopened.xml",
+        "evidence/s11-voyage-reopened.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S12",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s12-before.xml",
+        "evidence/s12-power-menu.xml",
+        "evidence/s12-restored.xml",
+        "evidence/s12-playing.xml",
+        "evidence/s12-s14-audio.txt"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S13",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s13-shade.xml",
+        "evidence/s13-held-1.xml",
+        "evidence/s13-held-2.xml",
+        "evidence/s13-resumed.xml",
+        "evidence/s12-s14-audio.txt"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S14",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s14-locked.xml",
+        "evidence/s14-paused.xml",
+        "evidence/s14-resumed.xml",
+        "evidence/s14-held-1.xml",
+        "evidence/s14-held-2.xml",
+        "evidence/s14-keyguard.txt",
+        "evidence/s12-s14-audio.txt"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S15",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s15-rewind.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S16",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s16-end.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S17",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s17-advancing.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S18",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s18-initial.png",
+        "evidence/s18-up.xml",
+        "evidence/s18-wheel.xml",
+        "evidence/s18-selected.xml",
+        "evidence/s18-down-retry.xml"
+      ]
+    },
+    {
+      "id": "AUDIOBOOK-001-S19",
+      "result": "PASS",
+      "evidence": [
+        "evidence/s19-drawer.png",
+        "evidence/s19-drawer.xml",
+        "evidence/s19-library.png",
+        "evidence/s19-library.xml"
+      ]
+    }
+  ],
+  "regression": {
+    "jvm": "30 passed",
+    "android_development": "38 passed on coverage build",
+    "crap": "exit 0; 106 functions, max 6",
+    "dry": "exit 0; no candidates"
+  }
+}

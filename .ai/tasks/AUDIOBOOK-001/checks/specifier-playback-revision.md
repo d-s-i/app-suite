@@ -1,0 +1,7 @@
+# AUDIOBOOK-001 — Specification revision for owner review
+
+Owner decisions in the conversation supersede remaining time (S05/S06), require a touchable timeline and operable ±15-second controls, clarify the speed selector, and specify launcher branding. Revised the existing F01–F03 files without renumbering scenarios; added S15–S19. F04 is unchanged. `specification.md` maps each criterion to its scenario and `qa/procedure.md` maps each scenario to a public-interface procedure.
+
+Ran `parse-gherkin <feature-file> <json-output>` and `check-gherkin-dry <json-ir> <report-output>` for all four features; both commands succeeded in each case. IR and advisory reports are in `acceptance/`. Findings (library 4, playback 28, progress 7, background 3) were reviewed. Repeated actions/assertions in S06, S07, S09, S15 and S16 occur at separate checkpoints and are intentional. Other similarities express different values, directions, actions, or states; no irrelevant Examples columns were added. There are 19 scenario definitions and 26 expanded cases. No Android tests, source quality tools or external QA ran. No production source, generated executable entrypoints or step handlers were changed.
+
+Out of scope: empty/unsupported-only folders, partially missing folders, behavior of a later Play at exact end, release signing and distribution. The midpoint window accounts for touch placement and whole-second display; no exact swipe increment is specified. Await owner approval before coding or adapting automation.

@@ -1,0 +1,22 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Lock screen disabled set to false
+      showing=false
+
+app.local.audiobook.PlayerLayoutTest:......
+app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest:.....
+app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest:........
+app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest:...........
+app.local.audiobook.acceptance.AUDIOBOOK001F04AcceptanceTest:..
+app.local.audiobook.acceptance.PlayerTimeControlsTest:.
+app.local.audiobook.acceptance.TimelineSeekTest:....
+
+Time: 227.998
+
+OK (37 tests)
+
+
+Lock screen disabled set to true
+true

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.audiobook.acceptance.AUDIOBOOK001F04AcceptanceTest" tests="2" failures="0" errors="0" skipped="0" time="13.857" timestamp="2026-12-20T15:55:24" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":audiobook" />
+  </properties>
+  <testcase name="AUDIOBOOK001S13_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F04AcceptanceTest" time="7.098" />
+  <testcase name="AUDIOBOOK001S14_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F04AcceptanceTest" time="6.268" />
+</testsuite>

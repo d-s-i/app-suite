@@ -1,119 +1,145 @@
 package app.local.audiobook
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import app.suite.design.SuiteColors
-import app.suite.design.SuiteTextAction
-import app.suite.design.SuiteIconButton
-import app.suite.design.SuiteIcons
+import app.suite.design.*
+import me.proton.core.compose.theme.ProtonTheme
 
 /** Audible-inspired placement only: no third-party artwork, components or assets. */
 @Composable
-internal fun PlayerScreen(book: AudioBook, speed: Float, onSpeed: (Float) -> Unit, modifier: Modifier = Modifier) {
+internal fun PlayerScreen(book: AudioBook, speed: Float, onSpeed: (Float) -> Unit,
+    onSeek: (Long) -> Unit, onSkip: (Long) -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val colors = SuiteColors.current()
-    val active = PlaybackService.activeBook.value == book.id
-    val playing = active && PlaybackService.playing.value
-    val position = if (active) PlaybackService.elapsed.value else book.position
-    val hasChapters = book.folder && book.tracks.size > 1
+    val progress = playerProgress(book, PlaybackService.activeBook.value,
+        PlaybackService.playing.value, PlaybackService.elapsed.value)
+    var previewPosition by remember(book.id) { mutableStateOf<Long?>(null) }
+    val position = progress.displayedPosition(previewPosition)
     var showChapters by remember(book.id) { mutableStateOf(false) }
-    var showSpeeds by remember(book.id) { mutableStateOf(false) }
-    val currentChapter = if (active) PlaybackService.chapter.value else chapterAt(book.tracks.map { it.duration }, position)
+    val chapters = playerChapters(book, PlaybackService.chapter.value.takeIf { progress.active }, position,
+        PlaybackService.embeddedChapters.value)
 
     Column(modifier.fillMaxSize().testTag("player-screen")) {
-        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-            val size = minOf(maxWidth * 0.72f, maxHeight * 0.85f, 260.dp)
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Cover(book.coverUri, size)
-                Spacer(Modifier.height(12.dp))
-                Label(book.author, size = 14)
-            }
+        PlayerCover(book, Modifier.weight(1f))
+        PlayerChapterHeader(book.missing, chapters, { showChapters = !showChapters }) {
+            PlaybackService.send(context, it)
         }
-        if (hasChapters && !book.missing) {
-            SuiteTextAction("Chapitres · ${book.tracks[currentChapter.coerceIn(book.tracks.indices)].name}", {
-                showChapters = !showChapters
-                showSpeeds = false
-            }, Modifier.fillMaxWidth().testTag("open-chapters"))
-        }
-        if (book.missing) Label("Fichier introuvable", Modifier.padding(vertical = 12.dp))
-
-        val fraction = if (book.duration > 0) (position.toFloat() / book.duration).coerceIn(0f, 1f) else 0f
-        Spacer(Modifier.height(16.dp))
-        Box(Modifier.fillMaxWidth().height(5.dp).background(colors.Line).testTag("progress")) {
-            Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(colors.Accent))
-        }
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            Label(formatDuration(position), Modifier.testTag("elapsed"), 14)
-            Label(formatDuration((book.duration - position).coerceAtLeast(0)), Modifier.testTag("remaining"), 14)
-        }
+        PlayerTimeline(book, position, onSeek) { previewPosition = it }
         Spacer(Modifier.height(16.dp))
         if (!book.missing) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween) {
-                if (hasChapters) SuiteIconButton(SuiteIcons.Chapter, "Chapitre précédent",
-                    { PlaybackService.send(context, "previous") }, Modifier.testTag("previous-chapter"), mirrored = true)
-                else Spacer(Modifier.width(48.dp))
-                SkipButton("Reculer de 15 secondes", "backward", mirrored = true) {
-                    PlaybackService.send(context, "backward")
-                }
-                SuiteIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
-                    if (playing) "Pause" else "Lire",
-                    { PlaybackService.send(context, if (active) if (playing) "pause" else "resume" else "open", book.id) },
-                    Modifier.testTag("play-pause"), size = 68.dp, iconSize = 30.dp, emphasized = true)
-                SkipButton("Avancer de 15 secondes", "forward") {
-                    PlaybackService.send(context, "forward")
-                }
-                if (hasChapters) SuiteIconButton(SuiteIcons.Chapter, "Chapitre suivant",
-                    { PlaybackService.send(context, "next") }, Modifier.testTag("next-chapter"))
-                else Spacer(Modifier.width(48.dp))
-            }
-            Spacer(Modifier.height(16.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
-                SuiteTextAction("${speed}×  Vitesse", {
-                    showSpeeds = !showSpeeds
-                    showChapters = false
-                }, Modifier.testTag("open-speeds"))
-            }
-            if (showChapters && hasChapters) {
-                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 180.dp).testTag("chapter-list")) {
-                    itemsIndexed(book.tracks) { index, track ->
-                        SuiteTextAction(track.name, {
-                            PlaybackService.chapter.value = index
-                            PlaybackService.send(context, "chapter")
-                            showChapters = false
-                        }, Modifier.fillMaxWidth().testTag("chapter-$index"), emphasized = index == currentChapter)
-                    }
-                }
-            }
-            if (showSpeeds) {
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("speed-list")) {
-                    SPEEDS.forEach { value ->
-                        SuiteTextAction("${value}×", {
-                            onSpeed(value)
-                            showSpeeds = false
-                        }, Modifier.testTag("speed-$value"), emphasized = speed == value)
-                    }
-                }
+            TransportRow(speed, progress.playing,
+                onSpeed = { onSpeed(it); showChapters = false }, onSkip = onSkip,
+                onPlay = { PlaybackService.send(context, playCommand(progress.active, progress.playing), book.id) })
+            VisibleChapterList(showChapters, chapters) { index ->
+                PlaybackService.chapter.value = index
+                PlaybackService.send(context, "chapter")
+                showChapters = false
             }
         }
     }
 }
 
 @Composable
-private fun SkipButton(description: String, tag: String, mirrored: Boolean = false, onClick: () -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        SuiteIconButton(SuiteIcons.Skip, description, onClick, Modifier.testTag(tag), mirrored = mirrored)
-        Label("15", size = 14)
+private fun PlayerCover(book: AudioBook, modifier: Modifier) {
+    val colors = SuiteColors.current()
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        val size = minOf(maxWidth * 0.72f, maxHeight * 0.85f, 260.dp)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.border(1.dp, colors.Line, ProtonTheme.shapes.medium).padding(6.dp)) {
+                Cover(book.coverUri, size)
+            }
+            Spacer(Modifier.height(16.dp))
+            Label(book.author, size = 14, secondary = true)
+        }
+    }
+}
+
+@Composable
+private fun PlayerChapterHeader(missing: Boolean, chapters: PlayerChapters, onToggle: () -> Unit, onNavigate: (String) -> Unit) {
+    if (missing) {
+        Label("Fichier introuvable", Modifier.padding(vertical = 12.dp), size = 14)
+    } else if (chapters.hasNavigation) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            SuiteIconButton(SuiteIcons.Chapter, "Chapitre précédent",
+                { onNavigate("previous") }, Modifier.testTag("previous-chapter"), mirrored = true)
+            val name = chapters.names[chapters.current.coerceIn(chapters.names.indices)]
+            SuiteTextAction("Chapitres · $name", onToggle,
+                Modifier.weight(1f).background(SuiteColors.current().Soft, ProtonTheme.shapes.medium).testTag("open-chapters"))
+            SuiteIconButton(SuiteIcons.Chapter, "Chapitre suivant",
+                { onNavigate("next") }, Modifier.testTag("next-chapter"))
+        }
+    }
+}
+
+@Composable
+private fun VisibleChapterList(expanded: Boolean, chapters: PlayerChapters, onSelect: (Int) -> Unit) {
+    if (!chapters.visibleWhen(expanded)) return
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 180.dp)
+        .background(SuiteColors.current().Soft, ProtonTheme.shapes.medium).testTag("chapter-list")) {
+        itemsIndexed(chapters.names) { index, title ->
+            SuiteTextAction(title, { onSelect(index) }, Modifier.fillMaxWidth().testTag("chapter-$index"),
+                emphasized = index == chapters.current)
+        }
+    }
+}
+
+private val SPEED_LABELS = SPEEDS.map(::formatSpeed)
+
+internal fun transportPlaySize(width: Dp, fontScale: Float): Dp =
+    if (width < 300.dp || fontScale > 1.3f) 56.dp else 68.dp
+
+@Composable
+private fun TransportRow(speed: Float, playing: Boolean, onSpeed: (Float) -> Unit,
+    onSkip: (Long) -> Unit, onPlay: () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val fontScale = LocalDensity.current.fontScale
+        val playSize = transportPlaySize(maxWidth, fontScale)
+        val rowHeight = (12.dp + (22 * fontScale).dp) * 2
+        Row(Modifier.fillMaxWidth().heightIn(min = rowHeight), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f).padding(end = 4.dp), contentAlignment = Alignment.CenterEnd) {
+                SkipButton("Reculer de 15 secondes", "backward", rowHeight, mirrored = true) { onSkip(-15_000L) }
+            }
+            PlayPauseButton(playing, playSize, onPlay)
+            Row(Modifier.weight(1f).padding(start = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                SkipButton("Avancer de 15 secondes", "forward", rowHeight) { onSkip(15_000L) }
+                SuiteWheelPicker(SPEED_LABELS, SPEEDS.indexOf(speed).coerceAtLeast(0),
+                    onSelect = { index -> onSpeed(SPEEDS[index]) },
+                    tag = "speed-label", modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                    title = "Vitesse de lecture", showIndicator = false)
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlayPauseButton(playing: Boolean, size: Dp, onClick: () -> Unit) {
+    val (icon, description) = if (playing) SuiteIcons.Pause to "Pause" else SuiteIcons.Play to "Lire"
+    SuiteIconButton(icon, description, onClick,
+        Modifier.testTag("play-pause"), size = size, iconSize = 30.dp, emphasized = true)
+}
+
+@Composable
+private fun SkipButton(description: String, tag: String, height: Dp,
+    mirrored: Boolean = false, onClick: () -> Unit) {
+    // Center the glyph on the transport axis, not the combined glyph-and-caption stack.
+    Box(Modifier.width(48.dp).height(height).semantics { contentDescription = description }
+        .clickable(role = Role.Button, onClick = onClick).testTag(tag), contentAlignment = Alignment.Center) {
+        SuiteIcon(SuiteIcons.Skip, Modifier.testTag("$tag-icon"), mirrored = mirrored)
+        Label("15", Modifier.align(Alignment.BottomCenter), size = 14, secondary = true)
     }
 }

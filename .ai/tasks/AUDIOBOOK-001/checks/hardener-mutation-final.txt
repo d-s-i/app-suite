@@ -1,0 +1,73 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
++ (/home/anon/Documents/Workspace/app-suite) nix develop .#android -c ./gradlew :audiobook:coverage --rerun-tasks --max-workers=1 -Dorg.gradle.jvmargs=-Xmx768m
++ (/home/anon/Documents/Workspace/app-suite) bash /tmp/audio-mutate.t92X8X/test-fast.sh
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-c4356e1f-b003-45d5-bb1f-0f9c383bf82d/worker-0) bash /tmp/audio-mutate.t92X8X/test-fast.sh
+apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:33 0 -> 1
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-c4356e1f-b003-45d5-bb1f-0f9c383bf82d/worker-0) bash /tmp/audio-mutate.t92X8X/test-fast.sh
+apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:120 0 -> 1
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-c4356e1f-b003-45d5-bb1f-0f9c383bf82d/worker-0) bash /tmp/audio-mutate.t92X8X/test-fast.sh
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.BookRulesKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlaybackTransitions.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlayerChapters.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlayerProgress.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarBackup.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarEventActions.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarEventActionsKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.EventDraftKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.LocalEvents.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.LocalEventsKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.MonthlyTarget.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.OccurrenceEdit.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.RecurrenceKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.RecurrenceRule.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.ReminderDelayKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.ReminderDeliveryKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SeriesEditChanges.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SeriesEditingKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SqliteCalendarEventStore.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.TimedEventLayoutKt.edn
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:22 == -> !=
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:33 > -> >=
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:33 0 -> 1
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:33 && -> ||
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:33 >= -> >
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:33 0 -> 1
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:116 0 -> 1
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:116 0 -> 1
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:119 - -> +
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:119 0 -> 1
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:120 > -> >=
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:120 0 -> 1
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:120 && -> ||
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/BookRules.kt:120 == -> !=
+Function               Namespace                           Killed  Survived  Uncovered  Sites   Score
+-----------------------------------------------------------------------------------------------------
+acceptsPlaybackRequest app.local.audiobook.BookRulesKt          0         0          0      5    n/a
+chapterAt              app.local.audiobook.BookRulesKt          0         0          0      3    n/a
+chapterDestination     app.local.audiobook.BookRulesKt          0         0          0      6    n/a
+chapterSeekPosition    app.local.audiobook.BookRulesKt          0         0          0      0    n/a
+displayAuthor          app.local.audiobook.BookRulesKt          0         0          0      0    n/a
+displayTitle           app.local.audiobook.BookRulesKt          0         0          0      0    n/a
+displayedPosition      app.local.audiobook.PlayerProgress       0         0          0      0    n/a
+embeddedChapterAt      app.local.audiobook.BookRulesKt          0         0          0      2    n/a
+embeddedChapterTarget  app.local.audiobook.BookRulesKt          0         0          0      5    n/a
+folderTracks           app.local.audiobook.BookRulesKt          0         0          0      5    n/a
+formatDuration         app.local.audiobook.BookRulesKt          0         0          0      4    n/a
+formatSpeed            app.local.audiobook.BookRulesKt          0         0          0      1    n/a
+libraryCountLabel      app.local.audiobook.BookRulesKt          0         0          0      2    n/a
+playCommand            app.local.audiobook.BookRulesKt          0         0          0      1    n/a
+playerChapters         app.local.audiobook.BookRulesKt          0         0          0      4    n/a
+playerProgress         app.local.audiobook.BookRulesKt          0         0          0      4    n/a
+progressFraction       app.local.audiobook.BookRulesKt          0         0          0      3    n/a
+savedProgressFraction  app.local.audiobook.BookRulesKt          0         0          0      5    n/a
+seekBy                 app.local.audiobook.BookRulesKt          0         0          0      3    n/a
+skipAction             app.local.audiobook.BookRulesKt          0         0          0      2    n/a
+timelineCanSeek        app.local.audiobook.BookRulesKt          0         0          0      4    n/a
+timelineSeekPosition   app.local.audiobook.BookRulesKt          0         0          0     16    n/a
+trackStartMs           app.local.audiobook.BookRulesKt          0         0          0      0    n/a
+visibleWhen            app.local.audiobook.PlayerChapters       0         0          0      1    n/a
+planBookSeek           app.local.audiobook.BookRulesKt          8         0          0      8 100.0%
+resumePosition         app.local.audiobook.BookRulesKt          5         0          0      5 100.0%
+skippedSavedBook       app.local.audiobook.BookRulesKt          1         0          0      1 100.0%
+-----------------------------------------------------------------------------------------------------
+Total                                                          14         0          0     90  100.0%

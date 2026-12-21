@@ -2,6 +2,32 @@
   "name": "AUDIOBOOK-001-F01 Add and browse local audiobooks",
   "scenarios": [
     {
+      "name": "AUDIOBOOK-001-S19 Identify Audiobooks in the launcher",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "the audiobook app is installed"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener opens the Android app drawer"
+        },
+        {
+          "keyword": "Then",
+          "text": "the app is listed as Audiobooks with a book icon"
+        },
+        {
+          "keyword": "When",
+          "text": "the listener opens Audiobooks from that entry"
+        },
+        {
+          "keyword": "Then",
+          "text": "the audiobook library is displayed"
+        }
+      ],
+      "examples": []
+    },
+    {
       "name": "AUDIOBOOK-001-S01 Add a local file with bibliographic information",
       "steps": [
         {
@@ -101,6 +127,10 @@
         {
           "keyword": "And",
           "text": "starting Voyage.m4a does not begin playback"
+        },
+        {
+          "keyword": "And",
+          "text": "the timeline does not allow seeking in Voyage.m4a"
         },
         {
           "keyword": "And",

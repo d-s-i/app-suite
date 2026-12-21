@@ -1,0 +1,24 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Lock screen disabled set to false
+      showing=false
+
+app.local.audiobook.PlayerLayoutTest:......
+app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest:.....
+app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest:........
+app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest:...........
+app.local.audiobook.acceptance.AUDIOBOOK001F04AcceptanceTest:..
+app.local.audiobook.acceptance.PlayerTimeControlsTest:.
+app.local.audiobook.acceptance.TimelineSeekTest:...
+
+Time: 207.766
+
+OK (36 tests)
+
+
+Generated code coverage data to /data/user/0/app.local.audiobook/files/coverage.ec
+Lock screen disabled set to true
+true

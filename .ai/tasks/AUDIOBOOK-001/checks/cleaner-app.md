@@ -1,0 +1,12 @@
+# AUDIOBOOK-001 — Cleaner app shell
+
+**REVISE.** Full-scope canonical CRAP at 6: exit 2, 95 functions measured, 20 above 6 (previously 22/92), max 30. Scope unchanged: Audiobook production and the shared SuiteWheelPicker. No exclusions, dependency, threshold, behavior or coverage-policy changes. [Full function-level inventory](cleaner-app-crap.txt).
+
+- `MainActivity.kt`: cohesive header owns back action and title; `AudiobookApp` 30→12 and `AudiobookHeader` 6. `labelTypography` 30→5 at 100% measured JVM coverage; covered existing size/style mapping without changing it.
+- `BookRules.kt`: active skips route by direction; inactive skips update the latest saved book or use the selection as fallback. `skipBook` 20→6. Added assertions in `BookRulesTest.kt` and `LabelTypographyTest.kt`.
+- Baseline 19/19 and final 21/21 JVM tests; lint and both debug APK builds passed. DRY exit 0, no duplicate candidates. Mutation scan exit 0, max 90 sites/file; no mutants executed. UML diagram and CRAP/coverage overlay refreshed. No missing tools.
+- Dedicated Android preflight failed before boot (888,836 KiB free swap at baseline; 283,760 KiB final against 1,500,000 KiB required). No assertions ran. Check/restore the test AVD lock setting on next safe boot. Installed the debug APK in place on verified `android-dev` (`emulator-5554`), original first-install time unchanged, Calendar foreground confirmed. No fixtures or instrumentation used on owner AVD.
+
+## Remaining 20 breaches and next decision
+
+All predate this round. `SuiteWheelPicker` 30 needs shared UI verification in both consuming apps. Android library/Compose: `refresh`, `importBook`, and timeline gestures 20; `AudiobookApp`, `displayName`, `PlayPauseButton`, `PlayerChapterHeader`, and `TransportRow` 12. Service: `onStartCommand` and `openBook` 20; `acceptMetadata`, `dispatch`, `finishTrack`, `loadTrack`, `position`, `restorePlaybackAfterSeek`, `save`, `updateNotification`, and ticker `run` 12. All report 0% JVM; instrumentation does not contribute to the current coverage report. Request approval to tackle the app-local library/import and playback transition boundaries as Architect, retaining public interfaces and module graph. Also ask whether JVM-only coverage should remain policy or real instrumentation may contribute through a combined, verified JaCoCo report. Shared picker changes, independent QA and hardening remain separate.

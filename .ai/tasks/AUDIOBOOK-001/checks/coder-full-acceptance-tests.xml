@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest" tests="21" failures="0" errors="0" skipped="0" time="160.792" timestamp="2026-12-20T15:58:39" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":audiobook" />
+  </properties>
+  <testcase name="AUDIOBOOK001S01_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest" time="2.667" />
+  <testcase name="AUDIOBOOK001S02_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest" time="2.357" />
+  <testcase name="AUDIOBOOK001S03_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest" time="2.337" />
+  <testcase name="AUDIOBOOK001S04_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest" time="2.461" />
+  <testcase name="AUDIOBOOK001S05_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest" time="6.321" />
+  <testcase name="AUDIOBOOK001S06_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest" time="2.439" />
+  <testcase name="AUDIOBOOK001S07_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest" time="2.439" />
+  <testcase name="AUDIOBOOK001S08_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest" time="3.74" />
+  <testcase name="AUDIOBOOK001S09_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest" time="2.486" />
+  <testcase name="AUDIOBOOK001S10_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="13.716" />
+  <testcase name="AUDIOBOOK001S10_row2" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="14.363" />
+  <testcase name="AUDIOBOOK001S10_row3" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="14.066" />
+  <testcase name="AUDIOBOOK001S10_row4" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="14.115" />
+  <testcase name="AUDIOBOOK001S10_row5" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="14.618" />
+  <testcase name="AUDIOBOOK001S10_row6" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="13.816" />
+  <testcase name="AUDIOBOOK001S10_row7" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="13.867" />
+  <testcase name="AUDIOBOOK001S10_row8" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="14.368" />
+  <testcase name="AUDIOBOOK001S11_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="4.469" />
+  <testcase name="AUDIOBOOK001S12_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="3.64" />
+  <testcase name="AUDIOBOOK001S13_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F04AcceptanceTest" time="5.37" />
+  <testcase name="AUDIOBOOK001S14_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F04AcceptanceTest" time="6.577" />
+</testsuite>

@@ -1,0 +1,32 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Lock screen disabled set to false
+      showing=false
+
+app.local.audiobook.PlayerLayoutTest:......
+app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest:....
+Error in AUDIOBOOK001S19_row1(app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest):
+java.lang.AssertionError: AUDIOBOOK-001-S19: When the listener opens the Android app drawer
+	at app.local.audiobook.acceptance.AudiobookSteps.runScenario(AudiobookSteps.kt:55)
+	at app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest.AUDIOBOOK001S19_row1(AUDIOBOOK001F01AcceptanceTest.kt:7)
+	... 52 trimmed
+Caused by: java.lang.AssertionError: Launcher3 app drawer did not open after 'input swipe 160 594 160 128 350' on Point(1080, 1920): [Search, Gallery, Gallery, Home, Phone, Phone, Messaging, Messaging, WebView Browser Tester, WebView Browser Tester, Camera, Camera]
+	at app.local.audiobook.acceptance.AudiobookSteps.registerLibrarySteps$lambda$1(AudiobookSteps.kt:202)
+	at app.local.audiobook.acceptance.AudiobookSteps.$r8$lambda$O7YGAVSwO5gjBZWVTk0X5_-tujI(Unknown Source:0)
+	at app.local.audiobook.acceptance.AudiobookSteps$$ExternalSyntheticLambda97.invoke(D8$$SyntheticClass:0)
+	at app.local.audiobook.acceptance.AudiobookSteps.runScenario(AudiobookSteps.kt:54)
+	... 54 more
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.audiobook.acceptance.AudiobookSteps.registerLibrarySteps$lambda$1(AudiobookSteps.kt:196)
+	... 57 more
+
+app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest:........
+app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest:Memory guard
+MemAvailable:    2941828 kB
+SwapFree:        2926952 kB
+adb: device offline

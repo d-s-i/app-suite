@@ -11,21 +11,22 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.suite.design.SuiteColors
 import app.suite.design.SuiteTheme
-import app.suite.design.SuiteTextAction
 import app.suite.design.SuiteIcon
 import app.suite.design.SuiteIconButton
 import app.suite.design.SuiteIcons
@@ -35,6 +36,42 @@ import me.proton.core.compose.theme.defaultNorm
 import me.proton.core.compose.theme.defaultSmallNorm
 import kotlinx.coroutines.delay
 
+internal fun labelTypography(size: Int, headline: TextStyle, small: TextStyle, body: TextStyle): TextStyle = when (size) {
+    24 -> headline
+    14 -> small
+    16, 18 -> body
+    else -> body.copy(fontSize = size.sp)
+}
+
+private fun loadCover(context: android.content.Context, uri: String) = try {
+    val retriever = MediaMetadataRetriever()
+    try {
+        retriever.setDataSource(context, Uri.parse(uri))
+        retriever.embeddedPicture?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }
+    } finally { retriever.release() }
+} catch (_: Exception) { null }
+
+private fun seekBook(context: android.content.Context, catalog: BookCatalog, book: AudioBook,
+    requested: Long, onLocalSave: () -> Unit) {
+    val bounded = requested.coerceIn(0L, book.duration.coerceAtLeast(0))
+    if (PlaybackService.activeBook.value == book.id) PlaybackService.send(context, "seek", book.id, bounded)
+    else {
+        catalog.save(book.copy(position = bounded))
+        onLocalSave()
+    }
+}
+
+private fun skipBook(context: android.content.Context, catalog: BookCatalog, book: AudioBook,
+    delta: Long, onLocalSave: () -> Unit) {
+    if (PlaybackService.activeBook.value == book.id) {
+        PlaybackService.send(context, skipAction(delta))
+    } else {
+        // Read the latest saved position so rapid taps accumulate even before playback starts.
+        catalog.save(skippedSavedBook(catalog.all(), book, delta))
+        onLocalSave()
+    }
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,92 +80,76 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-internal fun Label(text: String, modifier: Modifier = Modifier, size: Int = 18) {
+internal fun Label(text: String, modifier: Modifier = Modifier, size: Int = 18,
+    secondary: Boolean = false, lines: Int = Int.MAX_VALUE) {
     val typography = ProtonTheme.typography
-    val style = when (size) {
-        24 -> typography.headlineNorm
-        14 -> typography.defaultSmallNorm
-        16, 18 -> typography.defaultNorm
-        else -> typography.defaultNorm.copy(fontSize = size.sp)
-    }
-    BasicText(text, modifier, style = style)
+    val style = labelTypography(size, typography.headlineNorm, typography.defaultSmallNorm, typography.defaultNorm)
+    BasicText(text, modifier, style = if (secondary) style.copy(color = SuiteColors.current().Muted) else style,
+        maxLines = lines, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
 internal fun Cover(uri: String?, size: androidx.compose.ui.unit.Dp = 64.dp) {
     val context = LocalContext.current
-    val image = remember(uri) {
-        if (uri == null) null else try {
-            val r = MediaMetadataRetriever()
-            try {
-                r.setDataSource(context, Uri.parse(uri))
-                r.embeddedPicture?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }
-            } finally { r.release() }
-        } catch (_: Exception) { null }
+    val image = remember(uri) { uri?.let { loadCover(context, it) } }
+    if (image == null) {
+        val colors = SuiteColors.current()
+        Box(Modifier.size(size).clip(ProtonTheme.shapes.medium)
+            .background(Brush.verticalGradient(listOf(colors.Soft, colors.Accent.copy(alpha = 0.18f))))
+            .testTag("generic-cover"), contentAlignment = Alignment.Center) {
+            SuiteIcon(SuiteIcons.Play, size = minOf(size * 0.35f, 48.dp), accent = true)
+        }
+    } else Image(image, "Couverture", Modifier.size(size).clip(ProtonTheme.shapes.medium).testTag("book-cover"),
+        contentScale = ContentScale.Crop)
+}
+
+@Composable
+private fun AudiobookHeader(book: AudioBook?, onBack: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        val title = if (book == null) "Bibliothèque" else {
+            SuiteIconButton(SuiteIcons.Back, "Retour à la bibliothèque",
+                onBack, Modifier.testTag("back-to-library"))
+            book.title
+        }
+        Label(title, Modifier.weight(1f), 24, lines = 2)
     }
-    if (image == null) Box(Modifier.size(size).background(SuiteColors.current().Soft, ProtonTheme.shapes.medium)
-        .testTag("generic-cover"), contentAlignment = Alignment.Center) {
-        SuiteIcon(SuiteIcons.AudioFile, size = minOf(size * 0.35f, 48.dp))
-    }
-    else Image(image, "Couverture", Modifier.size(size).testTag("book-cover"))
 }
 
 @Composable
 fun AudiobookApp() {
     val context = LocalContext.current
     val catalog = remember(context) { BookCatalog(context) }
-    var books by remember { mutableStateOf(catalog.refresh()) }
-    var selected by remember { mutableStateOf<String?>(null) }
-    var message by remember { mutableStateOf<String?>(null) }
+    var library by remember { mutableStateOf(LibraryState(catalog.refresh())) }
     var speed by remember { mutableFloatStateOf(catalog.speed) }
-    var clock by remember { mutableLongStateOf(0L) }
-    val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) try {
-            context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            catalog.importFile(uri); books = catalog.refresh(); message = null
-        } catch (e: Exception) { message = e.message ?: "Import impossible" }
-    }
-    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) try {
-            context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            catalog.importFolder(uri); books = catalog.refresh(); message = null
-        } catch (e: Exception) { message = e.message ?: "Import impossible" }
-    }
-    LaunchedEffect(Unit) { while (true) { delay(500); clock++; books = catalog.refresh() } }
-    val book = books.firstOrNull { it.id == selected }
-    Column(Modifier.fillMaxSize().background(SuiteColors.current().Background)
-        .windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp).testTag("audiobook-app")) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            if (book != null) SuiteIconButton(SuiteIcons.Back, "Retour à la bibliothèque",
-                { selected = null }, Modifier.testTag("back-to-library"))
-            Label(if (book == null) "Bibliothèque" else book.title, Modifier.weight(1f), 24)
+    fun importBook(uri: Uri?, read: (Uri) -> AudioBook) {
+        val outcome = importSelection(uri) { selectedUri ->
+            context.contentResolver.takePersistableUriPermission(selectedUri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            read(selectedUri)
+            catalog.refresh()
         }
+        library = library.afterImport(outcome)
+    }
+    val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { importBook(it, catalog::importFile) }
+    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { importBook(it, catalog::importFolder) }
+    LaunchedEffect(Unit) { while (true) { delay(500); library = library.refreshed(catalog.refresh()) } }
+    val book = library.selectedBook
+    val colors = SuiteColors.current()
+    Column(Modifier.fillMaxSize().background(colors.Background)
+        .windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp).testTag("audiobook-app")) {
+        AudiobookHeader(book) { library = library.select(null) }
         if (book == null) {
-            Column(horizontalAlignment = Alignment.Start) {
-                SuiteTextAction("Ajouter un fichier", { filePicker.launch(arrayOf("audio/mpeg", "audio/mp4", "audio/x-m4a", "*/*")) },
-                    Modifier.testTag("add-file"))
-                SuiteTextAction("Ajouter un dossier", { folderPicker.launch(null) }, Modifier.testTag("add-folder"))
-            }
-            message?.let { Label(it) }
-            LazyColumn {
-                items(books, key = { it.id }) { item ->
-                    Row(Modifier.fillMaxWidth().clickable { selected = item.id }.padding(vertical = 10.dp)
-                        .testTag("book-${item.title}"), verticalAlignment = Alignment.CenterVertically) {
-                        Cover(item.coverUri)
-                        Column(Modifier.padding(start = 12.dp)) {
-                            Label(item.title)
-                            Label(item.author, size = 14)
-                            Label(formatDuration(item.duration), size = 14)
-                            if (item.missing) Label("Fichier introuvable", size = 14)
-                        }
-                    }
-                }
-            }
+            LibraryContents(library.books, library.importMessage, { library = library.select(it) },
+                { filePicker.launch(arrayOf("audio/mpeg", "audio/mp4", "audio/x-m4a", "*/*")) },
+                { folderPicker.launch(null) })
         } else {
             PlayerScreen(book, speed, onSpeed = { value ->
                 speed = value
                 catalog.speed = value
                 PlaybackService.send(context, "speed")
+            }, onSeek = { requested ->
+                seekBook(context, catalog, book, requested) { library = library.refreshed(catalog.refresh()) }
+            }, onSkip = { delta ->
+                skipBook(context, catalog, book, delta) { library = library.refreshed(catalog.refresh()) }
             }, modifier = Modifier.weight(1f))
         }
     }

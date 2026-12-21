@@ -1,0 +1,39 @@
++ (/home/anon/Documents/Workspace/app-suite) nix develop .#android -c ./gradlew :audiobook:coverage --rerun-tasks --max-workers=1 -Dorg.gradle.jvmargs=-Xmx768m
++ (/home/anon/Documents/Workspace/app-suite) bash /tmp/audio-mutate.t92X8X/test.sh
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-c14a3ba0-377b-4de9-aab9-e9a23001f9bd/worker-0) bash /tmp/audio-mutate.t92X8X/test.sh
+apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackTransitions.kt:19 == -> !=
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-c14a3ba0-377b-4de9-aab9-e9a23001f9bd/worker-0) bash /tmp/audio-mutate.t92X8X/test.sh
+apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackTransitions.kt:20 < -> <=
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-c14a3ba0-377b-4de9-aab9-e9a23001f9bd/worker-0) bash /tmp/audio-mutate.t92X8X/test.sh
+apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackTransitions.kt:20 + -> -
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-c14a3ba0-377b-4de9-aab9-e9a23001f9bd/worker-0) bash /tmp/audio-mutate.t92X8X/test.sh
+apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackTransitions.kt:20 1 -> 0
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-c14a3ba0-377b-4de9-aab9-e9a23001f9bd/worker-0) bash /tmp/audio-mutate.t92X8X/test.sh
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlaybackTransitions.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarBackup.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarEventActions.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarEventActionsKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.EventDraftKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.LocalEvents.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.LocalEventsKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.MonthlyTarget.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.OccurrenceEdit.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.RecurrenceKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.RecurrenceRule.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.ReminderDelayKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.ReminderDeliveryKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SeriesEditChanges.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SeriesEditingKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SqliteCalendarEventStore.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.TimedEventLayoutKt.edn
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackTransitions.kt:19 == -> !=
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackTransitions.kt:20 < -> <=
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackTransitions.kt:20 + -> -
+KILLED    apps/audiobook-app/src/main/java/app/local/audiobook/PlaybackTransitions.kt:20 1 -> 0
+Function       Namespace                                Killed  Survived  Uncovered  Sites   Score
+--------------------------------------------------------------------------------------------------
+afterSeek      app.local.audiobook.PlaybackTransitions       0         0          0      0    n/a
+opening        app.local.audiobook.PlaybackTransitions       0         0          0      3    n/a
+trackCompleted app.local.audiobook.PlaybackTransitions       4         0          0      4 100.0%
+--------------------------------------------------------------------------------------------------
+Total                                                        4         0          0      7  100.0%

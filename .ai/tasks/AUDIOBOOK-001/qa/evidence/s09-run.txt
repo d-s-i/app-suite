@@ -1,0 +1,6 @@
+s01: text and count observations passed; inspect screenshot for visual cover oracle
+first: QEMU PCM 20389888 → 21315584, 430 Hz fraction 1.000, RMS 64.99
+next: QEMU PCM 21323776 → 22360064, 560 Hz fraction 1.000, RMS 64.98
+chosen: QEMU PCM 22863872 → 23904256, 670 Hz fraction 1.000, RMS 65.00
+previous: QEMU PCM 23912448 → 24965120, 560 Hz fraction 1.000, RMS 64.98
+s09: PASS

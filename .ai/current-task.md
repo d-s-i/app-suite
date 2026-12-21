@@ -1,5 +1,9 @@
 # Current Task
 
+- Task: AUDIOBOOK-001 — Cleaner PASS : CRAP combiné JVM + Android, 106 fonctions mesurées, zéro au-dessus de 6, max 6. 29/29 JVM, 37/37 Android sur l’AVD dédié, lint, builds, DRY et scan réussis. Voir `tasks/AUDIOBOOK-001/checks/cleaner-final.md`. Architect PASS, sans changement de code : 37/37 sur l’APK debug normal, sans couverture JaCoCo ; verrouillage de l’AVD de test restauré et Calendar rouvert sur `android-dev`. Voir `tasks/AUDIOBOOK-001/checks/architect-post-cleaner.md`. Hardening, QA indépendante et préparation à la publication restent à faire.
+
+## Previous task tracking
+
 - Task: CAL-001 — Public QA preparation, starting with F01. Focused development regression passed 49/49 on AOSP API 35. Public QA completed: 49/49 passed on the approved disposable AOSP fixture (F01 13/13, F02 23/23, F03 13/13). The approved scope uses source-based typography comparison and scale 1.8 instead of 1.6 for S23. GrapheneOS, rendered Proton parity and publication remain outside this verdict. See `tasks/CAL-001/qa/report.md` and `tasks/CAL-001/qa/result.json`.
 
 ## Previous task tracking

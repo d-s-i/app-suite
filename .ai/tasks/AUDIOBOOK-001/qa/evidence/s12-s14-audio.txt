@@ -1,0 +1,9 @@
+s12-play: offsets 107524096 → 108093440; PCM 3.228s; RMS 61.580
+s13-bg: offsets 87371776 → 88080384; PCM 4.017s; RMS 64.997
+s13-pause: offsets 92262400 → 92463104; PCM 1.138s; RMS 0.000
+s13-resume: offsets 92463104 → 93159424; PCM 3.947s; RMS 65.600
+s14-off: offsets 99909632 → 100614144; PCM 3.994s; RMS 69.943
+s14-pause: offsets 104607744 → 104607744; PCM 0.000s; RMS no samples emitted
+s14-resume: offsets 104607744 → 105304064; PCM 3.947s; RMS 65.338
+S12 guest boot ID before: 9d8bf7a5-2f2a-48f5-86cf-e1077ee0e1d3
+S12 guest boot ID after: a464562c-b41c-48b8-af41-2d7929f0056c

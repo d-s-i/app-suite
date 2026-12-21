@@ -18,6 +18,19 @@ Feature: AUDIOBOOK-001-F03 Choose speed and resume each book
       | 1.75× |
       | 2× |
 
+  Scenario: AUDIOBOOK-001-S18 Adjust speed on the multiplier or with the wheel
+    Given Voyage.m4a is open at 1× and has no chapters
+    Then the speed control at rest shows only 1× without a border or side chevrons
+    And it is on the transport row immediately to the right of forward 15 seconds
+    When the listener swipes up directly on the multiplier
+    Then a multiplier greater than 1× is displayed without opening a chooser
+    When the listener taps the multiplier
+    Then a vertically scrollable speed wheel opens
+    When the listener selects 0.75× from the wheel
+    Then the wheel closes and the multiplier shows 0.75×
+    When the listener swipes down directly on the multiplier
+    Then a multiplier less than 0.75× is displayed without opening a chooser
+
   Scenario: AUDIOBOOK-001-S11 Resume each book at its own saved position
     Given Atlas.mp3 was paused at 00:01:00
     And Voyage.m4a was paused at 00:02:00

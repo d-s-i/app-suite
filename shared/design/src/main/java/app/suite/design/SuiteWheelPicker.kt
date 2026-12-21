@@ -80,7 +80,7 @@ private fun Modifier.inlineChoiceGestures(optionsSize: Int, stepPixels: Float,
 @Composable
 fun SuiteWheelPicker(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit,
     tag: String, modifier: Modifier = Modifier, startPadding: Dp = 12.dp, displayValue: String? = null,
-    step: Dp = 16.dp, title: String = "Choose value") {
+    step: Dp = 16.dp, title: String = "Choose value", showIndicator: Boolean = true) {
     require(options.isNotEmpty())
     var dragging by remember { mutableStateOf(false) }
     var popupOpen by remember { mutableStateOf(false) }
@@ -99,11 +99,11 @@ fun SuiteWheelPicker(options: List<String>, selectedIndex: Int, onSelect: (Int) 
                 (options.size - 2).coerceAtLeast(0))
             stateDescription = "Selected: ${choiceLabel(displayValue, options, currentIndex)}. Swipe up or down to change"
             setProgress { value -> currentSelect(value.toInt().coerceIn(options.indices)); true }
-        }, contentAlignment = Alignment.CenterStart) {
+        }, contentAlignment = if (showIndicator) Alignment.CenterStart else Alignment.Center) {
         BasicText(choiceLabel(displayValue, options, selectedIndex.coerceIn(options.indices)),
-            Modifier.testTag(tag).padding(start = startPadding, end = 16.dp),
+            Modifier.testTag(tag).then(if (showIndicator) Modifier.padding(start = startPadding, end = 16.dp) else Modifier),
             style = ProtonTheme.typography.defaultNorm)
-        Canvas(Modifier.align(Alignment.CenterEnd).padding(end = 6.dp).size(8.dp, 14.dp)) {
+        if (showIndicator) Canvas(Modifier.align(Alignment.CenterEnd).padding(end = 6.dp).size(8.dp, 14.dp)) {
             val stroke = 1.2.dp.toPx()
             val mid = size.width / 2
             val indicator = activeColor(dragging, colors.iconAccent, colors.iconHint)

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" tests="10" failures="0" errors="0" skipped="0" time="117.039" timestamp="2026-12-20T15:00:49" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":audiobook" />
+  </properties>
+  <testcase name="AUDIOBOOK001S10_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="14.921" />
+  <testcase name="AUDIOBOOK001S10_row2" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="14.037" />
+  <testcase name="AUDIOBOOK001S10_row3" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="13.466" />
+  <testcase name="AUDIOBOOK001S10_row4" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="13.792" />
+  <testcase name="AUDIOBOOK001S10_row5" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="13.466" />
+  <testcase name="AUDIOBOOK001S10_row6" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="13.462" />
+  <testcase name="AUDIOBOOK001S10_row7" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="13.239" />
+  <testcase name="AUDIOBOOK001S10_row8" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="13.363" />
+  <testcase name="AUDIOBOOK001S11_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="3.723" />
+  <testcase name="AUDIOBOOK001S12_row1" classname="app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest" time="3.014" />
+</testsuite>

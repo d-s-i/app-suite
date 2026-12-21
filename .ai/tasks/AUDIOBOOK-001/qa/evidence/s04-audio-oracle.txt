@@ -1,0 +1,5 @@
+QEMU output PCM s16le stereo 44100 Hz
+Samples window byte offsets (observed file sizes before/after each interval):
+positive: 1044480 to 1982464
+negative: 3678208 to 3678208
+Positive reference: 710 Hz Voyage tone; peak -49.25 dBFS. Negative interval covers reopening, timeline tap/drag and 4 seconds wait: no PCM bytes emitted.

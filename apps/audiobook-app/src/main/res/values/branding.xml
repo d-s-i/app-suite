@@ -1,0 +1,4 @@
+<resources>
+    <string name="audiobooks_app_name" translatable="false">Audiobooks</string>
+    <color name="audiobooks_launcher_background">#6D4AFF</color>
+</resources>

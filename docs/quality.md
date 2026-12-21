@@ -5,7 +5,7 @@ Run from the app-suite repository root. These checks reuse the canonical Nix-man
 ## Coverage
 
 ```sh
-nix develop ~/nixos-config#android --command bash -c './gradlew :calendar:coverage --rerun-tasks'
+nix develop .#android --command bash -c './gradlew :calendar:coverage --rerun-tasks'
 ```
 
 This task uses the standard Gradle JaCoCo plugin (the locally available version 0.8.13) and Node 24's built-in test coverage reporter, not a custom counter/report converter:
@@ -23,7 +23,7 @@ No application/runtime dependency or Android permission is added. JaCoCo instrum
 The latest Cleaner recheck verified the corrected reader in the deployed canonical commands. From the repository root:
 
 ```sh
-crap "nix develop ~/nixos-config#android --command bash -c './gradlew :calendar:coverage --rerun-tasks'" \
+crap "nix develop .#android --command bash -c './gradlew :calendar:coverage --rerun-tasks'" \
   apps/calendar-app/src/main shared/design/src/main \
   apps/calendar-app/tools/generate-acceptance.mjs --threshold 6
 

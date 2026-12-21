@@ -1,0 +1,161 @@
+
+app.local.audiobook.PlayerLayoutTest:
+Error in playerOrderAtNormalTextScale(app.local.audiobook.PlayerLayoutTest):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout$default(PlayerLayoutTest.kt:40)
+	at app.local.audiobook.PlayerLayoutTest.playerOrderAtNormalTextScale(PlayerLayoutTest.kt:88)
+
+Error in longMultiplierFitsNextToForwardOnNarrowScreen(app.local.audiobook.PlayerLayoutTest):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.longMultiplierFitsNextToForwardOnNarrowScreen(PlayerLayoutTest.kt:90)
+
+Error in chapterlessBookKeepsCompactMultiplierNextToForwardAndSpeedChoices(app.local.audiobook.PlayerLayoutTest):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.chapterlessBookKeepsCompactMultiplierNextToForwardAndSpeedChoices(PlayerLayoutTest.kt:100)
+
+Error in timelineAccessibilityCanSeekExactlyAndMissingFileCannot(app.local.audiobook.PlayerLayoutTest):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout$default(PlayerLayoutTest.kt:40)
+	at app.local.audiobook.PlayerLayoutTest.timelineAccessibilityCanSeekExactlyAndMissingFileCannot(PlayerLayoutTest.kt:127)
+
+Error in tappingOrDraggingTheTimelineRequestsTheVisiblePosition(app.local.audiobook.PlayerLayoutTest):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout$default(PlayerLayoutTest.kt:40)
+	at app.local.audiobook.PlayerLayoutTest.tappingOrDraggingTheTimelineRequestsTheVisiblePosition(PlayerLayoutTest.kt:116)
+
+Error in playerOrderAtLargeTextScale(app.local.audiobook.PlayerLayoutTest):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout$default(PlayerLayoutTest.kt:40)
+	at app.local.audiobook.PlayerLayoutTest.playerOrderAtLargeTextScale(PlayerLayoutTest.kt:89)
+
+app.local.audiobook.acceptance.AUDIOBOOK001F01AcceptanceTest:.....
+app.local.audiobook.acceptance.AUDIOBOOK001F02AcceptanceTest:........
+app.local.audiobook.acceptance.AUDIOBOOK001F03AcceptanceTest:...........
+app.local.audiobook.acceptance.AUDIOBOOK001F04AcceptanceTest:..
+app.local.audiobook.acceptance.PlayerTimeControlsTest:.
+app.local.audiobook.acceptance.TimelineSeekTest:...
+
+Time: 254.456
+There were 6 failures:
+1) playerOrderAtNormalTextScale(app.local.audiobook.PlayerLayoutTest)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout$default(PlayerLayoutTest.kt:40)
+	at app.local.audiobook.PlayerLayoutTest.playerOrderAtNormalTextScale(PlayerLayoutTest.kt:88)
+2) longMultiplierFitsNextToForwardOnNarrowScreen(app.local.audiobook.PlayerLayoutTest)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.longMultiplierFitsNextToForwardOnNarrowScreen(PlayerLayoutTest.kt:90)
+3) chapterlessBookKeepsCompactMultiplierNextToForwardAndSpeedChoices(app.local.audiobook.PlayerLayoutTest)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.chapterlessBookKeepsCompactMultiplierNextToForwardAndSpeedChoices(PlayerLayoutTest.kt:100)
+4) timelineAccessibilityCanSeekExactlyAndMissingFileCannot(app.local.audiobook.PlayerLayoutTest)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout$default(PlayerLayoutTest.kt:40)
+	at app.local.audiobook.PlayerLayoutTest.timelineAccessibilityCanSeekExactlyAndMissingFileCannot(PlayerLayoutTest.kt:127)
+5) tappingOrDraggingTheTimelineRequestsTheVisiblePosition(app.local.audiobook.PlayerLayoutTest)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout$default(PlayerLayoutTest.kt:40)
+	at app.local.audiobook.PlayerLayoutTest.tappingOrDraggingTheTimelineRequestsTheVisiblePosition(PlayerLayoutTest.kt:116)
+6) playerOrderAtLargeTextScale(app.local.audiobook.PlayerLayoutTest)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:87)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:63)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at app.local.audiobook.PlayerLayoutTest.bounds(PlayerLayoutTest.kt:38)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout(PlayerLayoutTest.kt:56)
+	at app.local.audiobook.PlayerLayoutTest.checkLayout$default(PlayerLayoutTest.kt:40)
+	at app.local.audiobook.PlayerLayoutTest.playerOrderAtLargeTextScale(PlayerLayoutTest.kt:89)
+
+FAILURES!!!
+Tests run: 36,  Failures: 6
+
+
+Generated code coverage data to /data/user/0/app.local.audiobook/files/coverage.ec

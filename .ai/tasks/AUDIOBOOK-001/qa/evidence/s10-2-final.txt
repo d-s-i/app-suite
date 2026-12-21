@@ -1,0 +1,16 @@
+s01: text and count observations passed; inspect screenshot for visual cover oracle
+S10 2×: monotonic 59.979s, 14 → 135 sec, progression 121s, expected 120s
+PCM duration: 59.884 s
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/qa/scripts/paused-player.mjs:14
+function expect(ok, message) { if (!ok) throw Error(`PUBLIC MISMATCH: ${message}`); }
+                                              ^
+
+Error: PUBLIC MISMATCH: selected multiplier 1×
+    at expect (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/qa/scripts/paused-player.mjs:14:47)
+    at speed (file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/qa/scripts/paused-player.mjs:101:7)
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/AUDIOBOOK-001/qa/scripts/paused-player.mjs:128:34
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
