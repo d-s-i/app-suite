@@ -2,6 +2,10 @@
 
 Independent local MP3/M4A player. The app owns `app.local.audiobook`, private library/progress, media service and file/folder permissions; `:design` supplies shared presentation only. The product is **not released or accepted**. No release-signing credentials have been approved or configured; do not treat a debug APK as a release.
 
+## Library folder (development update)
+
+From the library, open the settings gear at the top right and choose **Dossier de bibliothèque**. For a layout such as `Audiobooks/Livre/piste.mp3`, select `Audiobooks` once. Each direct subfolder with MP3/M4A tracks becomes a separate book; tracks are ordered by filename. The app remembers the folder, checks it at launch, and offers **Actualiser** in Settings. Rescans add newly discovered books without discarding existing entries or their saved positions. Manual file and book-folder imports remain available. This change is not in published 0.1.0.
+
 ## Build and tests
 
 JVM coverage: `./gradlew :audiobook:coverage --rerun-tasks` in the Android shell writes JaCoCo XML to `build/reports/jacoco/debug/jacoco.xml` under this app. It does not include Android instrumentation coverage. See the [Cleaner report](../../.ai/tasks/AUDIOBOOK-001/checks/cleaner.md) for the latest CRAP, DRY and Android regression results.

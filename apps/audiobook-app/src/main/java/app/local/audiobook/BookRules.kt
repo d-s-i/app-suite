@@ -4,8 +4,11 @@ import java.util.Locale
 import kotlin.math.roundToLong
 
 data class TrackCandidate(val name: String, val directory: Boolean)
+internal fun isAudioTrack(name: String, directory: Boolean): Boolean =
+    !directory && (name.endsWith(".mp3", true) || name.endsWith(".m4a", true))
+
 fun folderTracks(items: List<TrackCandidate>): List<TrackCandidate> = items.filter {
-    !it.directory && (it.name.endsWith(".mp3", true) || it.name.endsWith(".m4a", true))
+    isAudioTrack(it.name, it.directory)
 }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
 
 fun displayTitle(metadata: String?, fallback: String) = metadata?.takeIf(String::isNotBlank) ?: fallback

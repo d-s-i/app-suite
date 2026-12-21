@@ -1,5 +1,11 @@
 package app.local.audiobook
 
+internal data class LibraryScan(val name: String, val books: List<AudioBook>)
+
+// A rescan only adds books. Existing records keep their progress and manual imports.
+internal fun mergeDiscoveredBooks(saved: List<AudioBook>, found: List<AudioBook>): List<AudioBook> =
+    (saved + found).distinctBy(AudioBook::id)
+
 internal data class LibraryState(
     val books: List<AudioBook>,
     val selectedId: String? = null,

@@ -56,8 +56,12 @@ logical module names explicitly rather than inferring them from folder names.
    not executable commands for an existing second product. Add app-specific
    tests/acceptance only as required by its approved task.
 8. **Deliver independently.** Document that app's exact commands, APK identity,
-   output paths, certificate pin and release version. Review the artifact before
-   the owner commits/pushes and publishes. Future multi-app release asset/tag and
+   output paths, certificate pin and release version. Verify the signed APK
+   before uploading. The owner confirms installation and launch after publication,
+   via Obtainium when applicable; record the result only after owner feedback.
+   The agent does not need to install or launch the signed APK before upload.
+   Follow root `AGENTS.md` for commit, push and publication permissions.
+   Future multi-app release asset/tag and
    Obtainium organization is not decided here; never assume all APKs belong to
    one update stream. Calendar publication instructions are in
    [the publication guide](publishing-calendar.md).

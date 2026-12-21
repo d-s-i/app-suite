@@ -33,8 +33,9 @@ class BookCatalog(private val context: Context) {
         }
     }
 
-    fun save(book: AudioBook) {
-        val books = all().filterNot { it.id == book.id } + book
+    fun save(book: AudioBook) = saveBooks(all().filterNot { it.id == book.id } + book)
+
+    private fun saveBooks(books: List<AudioBook>) {
         val data = JSONArray()
         books.forEach { b ->
             val tracks = JSONArray()
@@ -75,28 +76,57 @@ class BookCatalog(private val context: Context) {
             if (info.third) uri.toString() else null, track.duration, listOf(track), false).also(::save)
     }
 
+    val libraryFolder: Uri? get() = prefs.getString("libraryFolder", null)?.let(Uri::parse)
+    val libraryFolderName: String? get() = prefs.getString("libraryFolderName", null)
+
+    internal fun scanLibrary(root: Uri, knownIds: Set<String>): LibraryScan {
+        val rootId = DocumentsContract.getTreeDocumentId(root)
+        val rootName = displayName(DocumentsContract.buildDocumentUriUsingTree(root, rootId))
+        val authority = requireNotNull(root.authority)
+        val books = directChildren(root, rootId).filter { it.directory }.mapNotNull { child ->
+            // Match the ID used if the user picks this same book folder manually.
+            val id = DocumentsContract.buildTreeDocumentUri(authority, child.id).toString()
+            if (id in knownIds) null else readFolder(root, child.id, id, child.name)
+        }
+        return LibraryScan(rootName, books)
+    }
+
+    internal fun saveLibraryScan(root: Uri, scan: LibraryScan) {
+        val saved = all()
+        val merged = mergeDiscoveredBooks(saved, scan.books)
+        if (merged.size != saved.size) saveBooks(merged)
+        prefs.edit().putString("libraryFolder", root.toString()).putString("libraryFolderName", scan.name).apply()
+    }
+
     fun importFolder(uri: Uri): AudioBook {
-        val tree = DocumentsContract.getTreeDocumentId(uri)
-        val children = DocumentsContract.buildChildDocumentsUriUsingTree(uri, tree)
-        val entries = mutableListOf<Pair<TrackCandidate, Uri>>()
+        val id = DocumentsContract.getTreeDocumentId(uri)
+        val name = displayName(DocumentsContract.buildDocumentUriUsingTree(uri, id))
+        return requireNotNull(readFolder(uri, id, uri.toString(), name)) { "Aucune piste MP3/M4A" }.also(::save)
+    }
+
+    private data class ChildDocument(val id: String, val name: String, val directory: Boolean)
+
+    private fun directChildren(uri: Uri, parent: String): List<ChildDocument> {
+        val children = DocumentsContract.buildChildDocumentsUriUsingTree(uri, parent)
+        val entries = mutableListOf<ChildDocument>()
         context.contentResolver.query(children, arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID,
             DocumentsContract.Document.COLUMN_DISPLAY_NAME, DocumentsContract.Document.COLUMN_MIME_TYPE), null, null, null)?.use { cursor ->
             while (cursor.moveToNext()) {
-                val name = cursor.getString(1)
-                val candidate = TrackCandidate(name, cursor.getString(2) == DocumentsContract.Document.MIME_TYPE_DIR)
-                entries += candidate to DocumentsContract.buildDocumentUriUsingTree(uri, cursor.getString(0))
+                entries += ChildDocument(cursor.getString(0), cursor.getString(1),
+                    cursor.getString(2) == DocumentsContract.Document.MIME_TYPE_DIR)
             }
+        } ?: error("Dossier inaccessible")
+        return entries
+    }
+
+    private fun readFolder(uri: Uri, parent: String, id: String, name: String): AudioBook? {
+        val candidates = directChildren(uri, parent).filter { isAudioTrack(it.name, it.directory) }
+            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
+        if (candidates.isEmpty()) return null
+        val tracks = candidates.map { child ->
+            metadata(DocumentsContract.buildDocumentUriUsingTree(uri, child.id), child.name).first
         }
-        val tracks = folderTracks(entries.map { it.first }).map { candidate ->
-            val child = entries.first { it.first == candidate }.second
-            metadata(child, candidate.name).first
-        }
-        require(tracks.isNotEmpty()) { "Aucune piste MP3/M4A" }
-        val rootDocument = DocumentsContract.buildDocumentUriUsingTree(uri, tree)
-        val book = AudioBook(uri.toString(), displayName(rootDocument), "Auteur inconnu", null,
-            tracks.sumOf { it.duration }, tracks, true)
-        save(book)
-        return book
+        return AudioBook(id, name, "Auteur inconnu", null, tracks.sumOf { it.duration }, tracks, true)
     }
 
     private fun displayName(uri: Uri): String {

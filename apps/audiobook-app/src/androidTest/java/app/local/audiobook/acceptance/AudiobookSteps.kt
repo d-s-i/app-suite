@@ -69,7 +69,7 @@ open class AudiobookSteps {
         resolver.call(fixtureControl, "setUnavailable", "Voyage.m4a", Bundle().apply { putBoolean("hidden", hidden) })
     }
 
-    private fun resetFixture() {
+    protected fun resetFixture() {
         // Dedicated test device only; never run development acceptance on the owner's AVD.
         val avd = instrumentation.uiAutomation.executeShellCommand("getprop ro.boot.qemu.avd_name")
             .use { fd -> android.os.ParcelFileDescriptor.AutoCloseInputStream(fd).bufferedReader().readText().trim() }
@@ -127,6 +127,18 @@ open class AudiobookSteps {
             injectTap(bounds.centerX().toFloat(), bounds.centerY().toFloat())
         } else check(button.performAction(AccessibilityNodeInfo.ACTION_CLICK)) { "Picker click rejected: $text" }
     }
+    protected fun chooseLibraryRootFixture() {
+        tag("library-settings").performClick()
+        tag("choose-library-folder").performClick()
+        ui.waitUntil(10_000) { instrumentation.uiAutomation.rootInActiveWindow?.packageName?.toString() == "com.android.documentsui" }
+        if (find("Files in Audiobook fixtures") == null) {
+            click("Show roots")
+            click("Audiobook fixtures")
+        }
+        click("USE THIS FOLDER")
+        click("ALLOW")
+    }
+
     private fun chooseFixture(name: String, folder: Boolean = false) {
         tag(if (folder) "add-folder" else "add-file").performClick()
         ui.waitUntil(10_000) { instrumentation.uiAutomation.rootInActiveWindow?.packageName?.toString() == "com.android.documentsui" }

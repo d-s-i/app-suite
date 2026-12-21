@@ -1,0 +1,7 @@
+# AUDIOBOOK-001 — Library folder follow-up
+
+Owner approved a settings gear at the top right of the library and a remembered root such as `Audiobooks/Livre/piste.mp3`. The root is chosen through Android’s document tree picker. One direct subfolder with direct MP3/M4A tracks becomes one book; tracks retain filename order. No recursive discovery. A launch scan or manual refresh adds new books and does not replace existing entries or their saved positions. Manual imports remain available. No new dependency or change to published 0.1.0.
+
+Verification: 31 JVM tests, lint, debug build and instrumentation APK build passed via `nix develop .#android --offline -c ./gradlew --offline :audiobook:testDebugUnitTest :audiobook:lintDebug :audiobook:assembleDebug :audiobook:assembleDebugAndroidTest --max-workers=1 -Dorg.gradle.jvmargs=-Xmx768m`. The dedicated offline AVD was stopped during boot by the swap guard (894,412 KiB free); the new `LibraryFolderTest` compiled but was not executed. An owner-authorized single-emulator retry was blocked before boot: even with `android-dev` stopped, free swap was 164,996 KiB (minimum 1,500,000 KiB). `android-dev` was restarted with Calendar in the foreground. Prior QA and CRAP/DRY evidence remains evidence for 0.1.0, not for this change.
+
+Delivery: debug APK installed in place on verified `android-dev` (`emulator-5554`); first install timestamp unchanged, Calendar launch succeeded and its window was focused. No data wipe, commit, push or release.

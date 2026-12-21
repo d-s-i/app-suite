@@ -17,6 +17,15 @@ class LibraryStateTest {
         assertEquals("Erreur précédente", absent.importMessage)
     }
 
+    @Test fun rescanningPreservesProgressAndManualBooksWithoutDuplicates() {
+        val listening = book.copy(position = 45_000)
+        val manual = book.copy(id = "manual")
+        val discovered = book.copy(id = "discovered")
+        val merged = mergeDiscoveredBooks(listOf(listening, manual), listOf(book, discovered, discovered))
+        assertEquals(listOf(listening, manual, discovered), merged)
+        assertEquals(merged, mergeDiscoveredBooks(merged, listOf(book, discovered)))
+    }
+
     @Test fun cancellationLeavesStateUntouchedAndNeverRunsTheImport() {
         val outcome = importSelection<String>(null) { error("Import must not run") }
         assertSame(previous, previous.afterImport(outcome))

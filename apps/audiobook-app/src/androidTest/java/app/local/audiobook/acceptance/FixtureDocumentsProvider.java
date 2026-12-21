@@ -84,7 +84,10 @@ public final class FixtureDocumentsProvider extends DocumentsProvider {
         cell(row, cursor, DocumentsContract.Document.COLUMN_SIZE, directory(id) ? 0 : null);
     }
     @Override public boolean isChildDocument(String parentDocumentId, String documentId) {
-        return java.util.Arrays.asList(children(parentDocumentId)).contains(documentId);
+        for (String child : children(parentDocumentId)) {
+            if (child.equals(documentId) || (directory(child) && isChildDocument(child, documentId))) return true;
+        }
+        return false;
     }
     @Override public ParcelFileDescriptor openDocument(String documentId, String mode, CancellationSignal signal) throws FileNotFoundException {
         if (directory(documentId) || hidden(documentId) || !"r".equals(mode)) throw new FileNotFoundException(documentId);

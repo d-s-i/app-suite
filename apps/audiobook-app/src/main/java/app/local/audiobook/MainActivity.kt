@@ -6,6 +6,7 @@ import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -27,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.suite.design.SuiteColors
 import app.suite.design.SuiteTheme
+import app.suite.design.SuiteTextAction
 import app.suite.design.SuiteIcon
 import app.suite.design.SuiteIconButton
 import app.suite.design.SuiteIcons
@@ -34,7 +36,10 @@ import me.proton.core.compose.theme.ProtonTheme
 import me.proton.core.compose.theme.headlineNorm
 import me.proton.core.compose.theme.defaultNorm
 import me.proton.core.compose.theme.defaultSmallNorm
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import me.proton.core.presentation.R as CoreIcons
 
 internal fun labelTypography(size: Int, headline: TextStyle, small: TextStyle, body: TextStyle): TextStyle = when (size) {
     24 -> headline
@@ -104,14 +109,36 @@ internal fun Cover(uri: String?, size: androidx.compose.ui.unit.Dp = 64.dp) {
 }
 
 @Composable
-private fun AudiobookHeader(book: AudioBook?, onBack: () -> Unit) {
+private fun AudiobookHeader(book: AudioBook?, settings: Boolean, onBack: () -> Unit, onSettings: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        val title = if (book == null) "Bibliothèque" else {
+        if (settings || book != null) {
             SuiteIconButton(SuiteIcons.Back, "Retour à la bibliothèque",
                 onBack, Modifier.testTag("back-to-library"))
-            book.title
         }
+        val title = if (settings) "Paramètres" else book?.title ?: "Bibliothèque"
         Label(title, Modifier.weight(1f), 24, lines = 2)
+        if (!settings && book == null) {
+            SuiteIconButton(CoreIcons.drawable.ic_proton_cog_wheel, "Paramètres", onSettings,
+                Modifier.testTag("library-settings"), iconSize = 20.dp)
+        }
+    }
+}
+
+private class LibraryScanRequest(val uri: Uri, val grant: Boolean = false)
+
+@Composable
+private fun LibrarySettings(folderName: String?, scanning: Boolean, message: String?,
+    onChoose: () -> Unit, onRefresh: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Label("Dossier de bibliothèque")
+        Label(folderName ?: "Aucun dossier sélectionné", size = 14, secondary = true)
+        Label("Un livre par sous-dossier contenant des pistes MP3 ou M4A.", size = 14, secondary = true)
+        if (scanning) Label("Analyse du dossier…", size = 14)
+        else {
+            SuiteTextAction("Choisir un dossier", onChoose, Modifier.testTag("choose-library-folder"))
+            if (folderName != null) SuiteTextAction("Actualiser", onRefresh, Modifier.testTag("refresh-library-folder"))
+        }
+        message?.let { Label(it, size = 14) }
     }
 }
 
@@ -121,6 +148,31 @@ fun AudiobookApp() {
     val catalog = remember(context) { BookCatalog(context) }
     var library by remember { mutableStateOf(LibraryState(catalog.refresh())) }
     var speed by remember { mutableFloatStateOf(catalog.speed) }
+    var settings by remember { mutableStateOf(false) }
+    var folderName by remember { mutableStateOf(catalog.libraryFolderName) }
+    var scanMessage by remember { mutableStateOf<String?>(null) }
+    var scanRequest by remember { mutableStateOf(catalog.libraryFolder?.let { LibraryScanRequest(it) }) }
+    BackHandler(enabled = settings) { settings = false }
+    LaunchedEffect(scanRequest) {
+        val request = scanRequest ?: return@LaunchedEffect
+        scanMessage = null
+        try {
+            val knownIds = catalog.all().mapTo(mutableSetOf(), AudioBook::id)
+            val scan = withContext(Dispatchers.IO) {
+                if (request.grant) context.contentResolver.takePersistableUriPermission(request.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                catalog.scanLibrary(request.uri, knownIds)
+            }
+            catalog.saveLibraryScan(request.uri, scan)
+            folderName = scan.name
+            library = library.refreshed(catalog.refresh())
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            scanMessage = "Dossier inaccessible. Vérifiez le dossier ou choisissez-en un autre."
+        } finally {
+            if (scanRequest === request) scanRequest = null
+        }
+    }
     fun importBook(uri: Uri?, read: (Uri) -> AudioBook) {
         val outcome = importSelection(uri) { selectedUri ->
             context.contentResolver.takePersistableUriPermission(selectedUri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -131,13 +183,22 @@ fun AudiobookApp() {
     }
     val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { importBook(it, catalog::importFile) }
     val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { importBook(it, catalog::importFolder) }
+    val libraryPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) scanRequest = LibraryScanRequest(uri, grant = true)
+    }
     LaunchedEffect(Unit) { while (true) { delay(500); library = library.refreshed(catalog.refresh()) } }
     val book = library.selectedBook
     val colors = SuiteColors.current()
     Column(Modifier.fillMaxSize().background(colors.Background)
         .windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp).testTag("audiobook-app")) {
-        AudiobookHeader(book) { library = library.select(null) }
-        if (book == null) {
+        AudiobookHeader(book, settings, onBack = {
+            if (settings) settings = false else library = library.select(null)
+        }, onSettings = { settings = true })
+        if (settings) {
+            LibrarySettings(folderName, scanRequest != null, scanMessage,
+                onChoose = { libraryPicker.launch(catalog.libraryFolder) },
+                onRefresh = { catalog.libraryFolder?.let { scanRequest = LibraryScanRequest(it) } })
+        } else if (book == null) {
             LibraryContents(library.books, library.importMessage, { library = library.select(it) },
                 { filePicker.launch(arrayOf("audio/mpeg", "audio/mp4", "audio/x-m4a", "*/*")) },
                 { folderPicker.launch(null) })

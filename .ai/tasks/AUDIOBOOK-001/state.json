@@ -29,7 +29,12 @@
     "AUDIOBOOK-001-F03": { "status": "completed", "path": "features/progress.feature", "expanded_cases": 11, "qa": "qa/procedure.md" },
     "AUDIOBOOK-001-F04": { "status": "completed", "path": "features/background-playback.feature", "expanded_cases": 2, "qa": "qa/procedure.md" }
   },
-  "updated_at": "2026-12-21T19:18:13Z",
+  "updated_at": "2026-12-21T22:33:23Z",
+  "library_folder_followup": {
+    "status": "implemented_debug_delivered_android_test_unverified",
+    "report": "checks/coder-library-folder.md",
+    "published_release": "audiobooks-v0.1.0 does not contain this follow-up"
+  },
   "qa_report": "qa/report.md",
   "qa_result": "qa/result.json",
   "hardener_report": "checks/hardener.md",
