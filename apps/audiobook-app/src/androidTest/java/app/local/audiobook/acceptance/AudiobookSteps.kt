@@ -277,6 +277,7 @@ open class AudiobookSteps {
         step("Then that book displays Alice Martin, its cover art and a duration of 02:00:00") {
             ui.onNodeWithText("Alice Martin").assertIsDisplayed()
             ui.onNodeWithText("02:00:00").assertIsDisplayed()
+            ui.waitUntil(10_000) { ui.onAllNodesWithTag("book-cover", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
             tag("book-cover").assertIsDisplayed()
         }
         step("Then that book displays Auteur inconnu and a generic cover") {
@@ -301,6 +302,7 @@ open class AudiobookSteps {
             tag("chapter-3").assertDoesNotExist()
         }
         step("Then Voyage.m4a remains in the library with the message Fichier introuvable") {
+            ui.waitUntil(10_000) { ui.onAllNodesWithText("Fichier introuvable").fetchSemanticsNodes().isNotEmpty() }
             tag("book-Voyage.m4a").assertIsDisplayed()
             ui.onNodeWithText("Fichier introuvable").assertIsDisplayed()
         }

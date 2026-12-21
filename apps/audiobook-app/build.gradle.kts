@@ -12,8 +12,8 @@ android {
         applicationId = "app.local.audiobook"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         providers.gradleProperty("audiobookAcceptanceFeature").orNull?.let { feature ->
             require(feature.matches(Regex("AUDIOBOOK-001-F0[1-4]"))) { "Unknown audiobookAcceptanceFeature: $feature" }

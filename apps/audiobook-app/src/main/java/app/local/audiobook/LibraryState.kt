@@ -6,6 +6,16 @@ internal data class LibraryScan(val name: String, val books: List<AudioBook>)
 internal fun mergeDiscoveredBooks(saved: List<AudioBook>, found: List<AudioBook>): List<AudioBook> =
     (saved + found).distinctBy(AudioBook::id)
 
+internal fun mergeBookAvailability(saved: List<AudioBook>, checked: List<AudioBook>): List<AudioBook> {
+    val byId = checked.associateBy(AudioBook::id)
+    return saved.map { book ->
+        val result = byId[book.id]
+        if (result != null && result.tracks == book.tracks && result.missing != book.missing) {
+            book.copy(missing = result.missing)
+        } else book
+    }
+}
+
 internal data class LibraryState(
     val books: List<AudioBook>,
     val selectedId: String? = null,
@@ -16,6 +26,10 @@ internal data class LibraryState(
     fun select(id: String?) = copy(selectedId = id)
 
     fun refreshed(books: List<AudioBook>) = copy(books = books)
+
+    fun withPosition(id: String, position: Long) = copy(books = books.map { book ->
+        if (book.id == id) book.copy(position = position) else book
+    })
 
     fun afterImport(outcome: LibraryImportOutcome): LibraryState = when (outcome) {
         LibraryImportOutcome.Cancelled -> this

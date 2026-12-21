@@ -108,7 +108,8 @@ class PlaybackService : Service() {
     }
 
     private fun openBook(id: String) {
-        val opening = PlaybackTransitions.opening(catalog.refresh(), id) ?: return
+        val available = catalog.availableBook(id) ?: return
+        val opening = PlaybackTransitions.opening(listOf(available), id) ?: return
         if (book != null) save()
         // Clear without attributing ExoPlayer's zero-position end event to the old book.
         book = null
@@ -151,8 +152,9 @@ class PlaybackService : Service() {
     private fun position(): Long = if (atEnd) book?.duration ?: 0L
         else prefix(trackIndex) + player.currentPosition.coerceAtLeast(0)
     private fun save() {
-        book?.let { catalog.save(it.copy(position = position())) }
-        elapsed.value = position()
+        val current = position()
+        book?.let { catalog.savePosition(it.id, current) }
+        elapsed.value = current
         if (book?.folder == false && embeddedChapters.value.isNotEmpty()) {
             chapter.value = embeddedChapterAt(embeddedChapters.value, elapsed.value)
         }

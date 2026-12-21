@@ -1,10 +1,12 @@
 package app.local.audiobook
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Bundle
+import android.util.LruCache
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -37,7 +39,8 @@ import me.proton.core.compose.theme.headlineNorm
 import me.proton.core.compose.theme.defaultNorm
 import me.proton.core.compose.theme.defaultSmallNorm
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.withContext
 import me.proton.core.presentation.R as CoreIcons
 
@@ -48,32 +51,41 @@ internal fun labelTypography(size: Int, headline: TextStyle, small: TextStyle, b
     else -> body.copy(fontSize = size.sp)
 }
 
-private fun loadCover(context: android.content.Context, uri: String) = try {
-    val retriever = MediaMetadataRetriever()
-    try {
-        retriever.setDataSource(context, Uri.parse(uri))
-        retriever.embeddedPicture?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }
-    } finally { retriever.release() }
+private val coverCache = object : LruCache<String, Bitmap>(8 * 1024 * 1024) {
+    override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount
+}
+
+private fun loadCover(context: android.content.Context, uri: String): Bitmap? = try {
+    coverCache.get(uri) ?: readCover(context, uri)?.also { coverCache.put(uri, it) }
 } catch (_: Exception) { null }
 
+private fun readCover(context: android.content.Context, uri: String): Bitmap? {
+    val retriever = MediaMetadataRetriever()
+    return try {
+        retriever.setDataSource(context, Uri.parse(uri))
+        val picture = retriever.embeddedPicture ?: return null
+        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(picture, 0, picture.size, options)
+        options.inJustDecodeBounds = false
+        options.inSampleSize = 1
+        while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize > 512) options.inSampleSize *= 2
+        BitmapFactory.decodeByteArray(picture, 0, picture.size, options)
+    } finally { retriever.release() }
+}
 private fun seekBook(context: android.content.Context, catalog: BookCatalog, book: AudioBook,
-    requested: Long, onLocalSave: () -> Unit) {
+    requested: Long) {
     val bounded = requested.coerceIn(0L, book.duration.coerceAtLeast(0))
     if (PlaybackService.activeBook.value == book.id) PlaybackService.send(context, "seek", book.id, bounded)
-    else {
-        catalog.save(book.copy(position = bounded))
-        onLocalSave()
-    }
+    else catalog.savePosition(book.id, bounded)
 }
 
 private fun skipBook(context: android.content.Context, catalog: BookCatalog, book: AudioBook,
-    delta: Long, onLocalSave: () -> Unit) {
+    delta: Long) {
     if (PlaybackService.activeBook.value == book.id) {
         PlaybackService.send(context, skipAction(delta))
     } else {
         // Read the latest saved position so rapid taps accumulate even before playback starts.
-        catalog.save(skippedSavedBook(catalog.all(), book, delta))
-        onLocalSave()
+        catalog.savePosition(book.id, seekBy(catalog.savedPosition(book), delta, book.duration))
     }
 }
 
@@ -96,15 +108,21 @@ internal fun Label(text: String, modifier: Modifier = Modifier, size: Int = 18,
 @Composable
 internal fun Cover(uri: String?, size: androidx.compose.ui.unit.Dp = 64.dp) {
     val context = LocalContext.current
-    val image = remember(uri) { uri?.let { loadCover(context, it) } }
-    if (image == null) {
+    var image by remember(uri) { mutableStateOf(uri?.let { coverCache.get(it)?.asImageBitmap() }) }
+    LaunchedEffect(uri) {
+        if (uri != null && image == null) {
+            image = withContext(Dispatchers.IO) { loadCover(context, uri)?.asImageBitmap() }
+        }
+    }
+    val bitmap = image
+    if (bitmap == null) {
         val colors = SuiteColors.current()
         Box(Modifier.size(size).clip(ProtonTheme.shapes.medium)
             .background(Brush.verticalGradient(listOf(colors.Soft, colors.Accent.copy(alpha = 0.18f))))
             .testTag("generic-cover"), contentAlignment = Alignment.Center) {
             SuiteIcon(SuiteIcons.Play, size = minOf(size * 0.35f, 48.dp), accent = true)
         }
-    } else Image(image, "Couverture", Modifier.size(size).clip(ProtonTheme.shapes.medium).testTag("book-cover"),
+    } else Image(bitmap, "Couverture", Modifier.size(size).clip(ProtonTheme.shapes.medium).testTag("book-cover"),
         contentScale = ContentScale.Crop)
 }
 
@@ -146,7 +164,33 @@ private fun LibrarySettings(folderName: String?, scanning: Boolean, message: Str
 fun AudiobookApp() {
     val context = LocalContext.current
     val catalog = remember(context) { BookCatalog(context) }
-    var library by remember { mutableStateOf(LibraryState(catalog.refresh())) }
+    var library by remember(catalog) { mutableStateOf(LibraryState(catalog.all())) }
+    var availabilityRequest by remember { mutableIntStateOf(0) }
+    DisposableEffect(catalog) {
+        val unsubscribe = catalog.observe(
+            onBooks = { library = library.refreshed(catalog.all()) },
+            onPosition = { id, position -> library = library.withPosition(id, position) },
+        )
+        val lifecycle = (context as? ComponentActivity)?.lifecycle
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) availabilityRequest++
+        }
+        lifecycle?.addObserver(observer)
+        onDispose {
+            lifecycle?.removeObserver(observer)
+            unsubscribe()
+        }
+    }
+    LaunchedEffect(availabilityRequest) {
+        val snapshot = library.books
+        val checked = withContext(Dispatchers.IO) { snapshot.map(catalog::checkAvailability) }
+        catalog.saveAvailability(checked)
+    }
+    LaunchedEffect(library.selectedId) {
+        val snapshot = library.selectedBook ?: return@LaunchedEffect
+        val checked = withContext(Dispatchers.IO) { catalog.checkAvailability(snapshot) }
+        catalog.saveAvailability(listOf(checked))
+    }
     var speed by remember { mutableFloatStateOf(catalog.speed) }
     var settings by remember { mutableStateOf(false) }
     var folderName by remember { mutableStateOf(catalog.libraryFolderName) }
@@ -164,7 +208,7 @@ fun AudiobookApp() {
             }
             catalog.saveLibraryScan(request.uri, scan)
             folderName = scan.name
-            library = library.refreshed(catalog.refresh())
+            availabilityRequest++
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -177,7 +221,7 @@ fun AudiobookApp() {
         val outcome = importSelection(uri) { selectedUri ->
             context.contentResolver.takePersistableUriPermission(selectedUri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
             read(selectedUri)
-            catalog.refresh()
+            catalog.all()
         }
         library = library.afterImport(outcome)
     }
@@ -186,7 +230,6 @@ fun AudiobookApp() {
     val libraryPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) scanRequest = LibraryScanRequest(uri, grant = true)
     }
-    LaunchedEffect(Unit) { while (true) { delay(500); library = library.refreshed(catalog.refresh()) } }
     val book = library.selectedBook
     val colors = SuiteColors.current()
     Column(Modifier.fillMaxSize().background(colors.Background)
@@ -208,9 +251,9 @@ fun AudiobookApp() {
                 catalog.speed = value
                 PlaybackService.send(context, "speed")
             }, onSeek = { requested ->
-                seekBook(context, catalog, book, requested) { library = library.refreshed(catalog.refresh()) }
+                seekBook(context, catalog, book, requested)
             }, onSkip = { delta ->
-                skipBook(context, catalog, book, delta) { library = library.refreshed(catalog.refresh()) }
+                skipBook(context, catalog, book, delta)
             }, modifier = Modifier.weight(1f))
         }
     }

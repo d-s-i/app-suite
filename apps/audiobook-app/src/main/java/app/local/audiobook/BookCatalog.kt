@@ -1,6 +1,7 @@
 package app.local.audiobook
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.DocumentsContract
@@ -20,6 +21,26 @@ class BookCatalog(private val context: Context) {
         get() = prefs.getFloat("speed", 1f)
         set(value) { require(value in SPEEDS); prefs.edit().putFloat("speed", value).apply() }
 
+    private val progressPrefix = "position:"
+
+    internal fun savedPosition(book: AudioBook): Long = prefs.getLong(progressPrefix + book.id, book.position)
+
+    internal fun savePosition(id: String, position: Long) {
+        prefs.edit().putLong(progressPrefix + id, position).apply()
+    }
+
+    internal fun observe(onBooks: () -> Unit, onPosition: (String, Long) -> Unit): () -> Unit {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            when {
+                key == null || key == "books" -> onBooks()
+                key.startsWith(progressPrefix) && prefs.contains(key) ->
+                    onPosition(key.removePrefix(progressPrefix), prefs.getLong(key, 0))
+            }
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        return { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+
     fun all(): List<AudioBook> {
         val data = JSONArray(prefs.getString("books", "[]"))
         return (0 until data.length()).map { i ->
@@ -29,11 +50,15 @@ class BookCatalog(private val context: Context) {
                 b.optString("coverUri").ifBlank { null }, b.getLong("duration"),
                 (0 until tracks.length()).map { j -> tracks.getJSONObject(j).let {
                     AudioTrack(it.getString("name"), it.getString("uri"), it.getLong("duration"))
-                } }, b.getBoolean("folder"), b.optLong("position"), b.optBoolean("missing"))
+                } }, b.getBoolean("folder"), prefs.getLong(progressPrefix + b.getString("id"), b.optLong("position")),
+                b.optBoolean("missing"))
         }
     }
 
-    fun save(book: AudioBook) = saveBooks(all().filterNot { it.id == book.id } + book)
+    fun save(book: AudioBook) {
+        savePosition(book.id, book.position)
+        saveBooks(all().filterNot { it.id == book.id } + book)
+    }
 
     private fun saveBooks(books: List<AudioBook>) {
         val data = JSONArray()
@@ -47,14 +72,29 @@ class BookCatalog(private val context: Context) {
         prefs.edit().putString("books", data.toString()).apply()
     }
 
-    fun refresh(): List<AudioBook> = all().map { b ->
-        val missing = b.tracks.any { t ->
+    internal fun checkAvailability(book: AudioBook): AudioBook {
+        val missing = book.tracks.any { t ->
             val available = try {
                 context.contentResolver.openFileDescriptor(Uri.parse(t.uri), "r")?.use { true } ?: false
             } catch (_: Exception) { false }
             !available
         }
-        b.copy(missing = missing).also { if (b.missing != missing) save(it) }
+        return book.copy(missing = missing)
+    }
+
+    // Merge on the main thread after probing a snapshot on IO. Never overwrite newer progress.
+    internal fun saveAvailability(checked: List<AudioBook>) {
+        val saved = all()
+        val updated = mergeBookAvailability(saved, checked)
+        if (updated != saved) saveBooks(updated)
+    }
+
+    internal fun availableBook(id: String): AudioBook? {
+        val saved = all()
+        val book = saved.firstOrNull { it.id == id } ?: return null
+        val checked = checkAvailability(book)
+        if (checked.missing != book.missing) saveBooks(mergeBookAvailability(saved, listOf(checked)))
+        return checked.takeUnless(AudioBook::missing)
     }
 
     private fun metadata(uri: Uri, name: String): Pair<AudioTrack, Triple<String?, String?, Boolean>> {

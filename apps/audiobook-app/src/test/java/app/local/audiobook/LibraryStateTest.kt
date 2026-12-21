@@ -26,6 +26,25 @@ class LibraryStateTest {
         assertEquals(merged, mergeDiscoveredBooks(merged, listOf(book, discovered)))
     }
 
+    @Test fun availabilitySnapshotDoesNotOverwriteProgressOrUseOldTracks() {
+        val track = AudioTrack("01.mp3", "file:original", 60_000)
+        val initial = book.copy(tracks = listOf(track))
+        val unavailable = initial.copy(missing = true)
+        val current = initial.copy(position = 45_000)
+        assertEquals(listOf(current.copy(missing = true)), mergeBookAvailability(listOf(current), listOf(unavailable)))
+        val replaced = current.copy(tracks = listOf(track.copy(uri = "file:replacement")))
+        assertEquals(listOf(replaced), mergeBookAvailability(listOf(replaced), listOf(unavailable)))
+    }
+
+    @Test fun progressUpdateKeepsOtherBooksAndTheSelectedId() {
+        val other = book.copy(id = "other", position = 1_000)
+        val library = previous.refreshed(listOf(book, other))
+        val updated = library.withPosition(book.id, 12_000)
+        assertEquals(book.copy(position = 12_000), updated.selectedBook)
+        assertSame(other, updated.books[1])
+        assertEquals(library, library.withPosition("unknown", 100))
+    }
+
     @Test fun cancellationLeavesStateUntouchedAndNeverRunsTheImport() {
         val outcome = importSelection<String>(null) { error("Import must not run") }
         assertSame(previous, previous.afterImport(outcome))

@@ -2,7 +2,7 @@
   "id": "AUDIOBOOK-001",
   "title": "Écouter et reprendre des livres audio locaux dans une application dédiée",
   "status": "in_progress",
-  "current_role": "qa",
+  "current_role": "coder",
   "current_feature": null,
   "roles": {
     "init-task": "completed",
@@ -29,7 +29,12 @@
     "AUDIOBOOK-001-F03": { "status": "completed", "path": "features/progress.feature", "expanded_cases": 11, "qa": "qa/procedure.md" },
     "AUDIOBOOK-001-F04": { "status": "completed", "path": "features/background-playback.feature", "expanded_cases": 2, "qa": "qa/procedure.md" }
   },
-  "updated_at": "2026-12-21T22:33:23Z",
+  "updated_at": "2026-12-21T23:54:00Z",
+  "scroll_performance_followup": {
+    "status": "implemented_jvm_and_build_verified_android_pending",
+    "report": "checks/coder-scroll-performance.md",
+    "previous_release": "audiobooks-v0.1.1 does not contain this fix"
+  },
   "library_folder_followup": {
     "status": "implemented_debug_delivered_android_test_unverified",
     "report": "checks/coder-library-folder.md",
