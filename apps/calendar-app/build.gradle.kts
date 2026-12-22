@@ -27,8 +27,8 @@ android {
         applicationId = "app.local.calendar"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.1.4"
+        versionCode = 5
+        versionName = "0.1.5"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         acceptanceFeature.orNull?.let {
             require(it.matches(Regex("CAL-001-F0[123]|EVENTS-001-F0[1234567]|PERSISTENCE-001-F0[123]|REMINDERS-001-F0[123]"))) { "Unknown acceptanceFeature: $it" }

@@ -23,7 +23,7 @@ Confirmed scope:
 - `apps/calendar-app/src/androidTest/`: regex-driven Compose acceptance step handlers.
 - `apps/calendar-app/tools/`: existing Node-built-in acceptance entrypoint generator and its tests; reuse `parse-gherkin`, never reimplement it.
 - `.ai/tasks/CAL-001/`: approved specification, features, public-interface QA procedure, generated acceptance output, and task evidence. Do not hand-edit `acceptance/generated/`.
-- `apps/calendar-app/build.gradle.kts` and the root Gradle wrapper: pinned build/dependencies. No CI is configured. The owner handles commits and pushes.
+- `apps/calendar-app/build.gradle.kts` and the root Gradle wrapper: pinned build/dependencies. No CI is configured. Follow the root `AGENTS.md` for commit and push authorization.
 
 Current implementation includes CAL-001 views/navigation, a read-only Proton-inspired event sheet with top 48dp Back/Edit/Delete icon actions, written date, time and optional recurrence on separate aligned lines beside one continuous title-to-recurrence brand bar, conditional nonblank description and no invented reminders, revised EVENTS-001-F01 creation with editable timed ends/inclusive all-day ranges and transactional v1–v5→v6 private storage upgrades, F02 fixed-color Proton-derived Month multiday bands, date-aligned Week all-day bars and timed Week/Day chips (with full Day/all-day access), F03 unbounded day/week recurrence with legacy finite rules preserved, F04 free unbounded monthly day/ordinal-weekday recurrence with clamping/first-match anchoring, F05 one-time/individual/whole/future scoped edits with consent before resetting affected exceptions, revised F06 one-occurrence/whole-series deletion, and F07 origin-zone timed events converted to the current phone zone with DST gap/fold and elapsed-duration handling. System Back from Day opens its containing Month (closing an open navigation drawer first). F05 start/mode edits preserve IDs and default ends; all 19 approved F05 development cases are implemented. Full PERSISTENCE-001 and reminders remain incomplete; F07 is verified in development but not on the owner's GrapheneOS phone or as a published APK. External QA is separate.
 
@@ -63,7 +63,7 @@ Requires JDK 17, SDK platform/build-tools 35, and Node + the existing `parse-ghe
 
 - Ask for confirmation before implementation changes; the precise boundary of approval is not yet defined. Creation of this instruction file was requested explicitly.
 - Present the proposed change, dependencies, permissions, and verification approach before seeking approval.
-- Do not commit or push; the owner handles both. Only on the owner's explicit request for a specific release may the assistant publish the verified signed Calendar APK in `d-s-i/app-suite`, from a reviewed commit the owner has already pushed and after completing the root publication checklist.
+- The owner handles commits and pushes by default. Any delegation for a specific Calendar release is limited by the root `AGENTS.md` and the assistant’s active instructions. Only on the owner’s explicit request for that release may the assistant publish the verified signed Calendar APK in `d-s-i/app-suite`, from the exact reviewed commit already pushed and after completing the publication checklist.
 - Distinguish verified repository facts, owner-approved decisions, and proposals. Never silently turn a proposal into a requirement.
 - After approved changes, report changed files, checks actually performed, and anything not verified. Do not claim device testing without performing it.
 

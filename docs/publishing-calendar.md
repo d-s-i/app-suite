@@ -6,11 +6,12 @@ part of this migration. Current release: [Calendar 0.1.1](https://github.com/d-s
 
 ## Before publishing
 
-Only the owner commits and pushes source. At the owner's explicit request for a
-specific Calendar release, the assistant may create that GitHub release and
-attach the verified signed APK (and optionally its public checksum) in
-`d-s-i/app-suite`. This does not authorize committing or pushing source, or
-publishing from uncommitted changes. Without that request, the owner publishes.
+The owner commits and pushes source by default. Delegation for a specific
+Calendar release requires explicit approval of the staged changes and must be
+permitted by both the root `AGENTS.md` and the assistant’s active instructions.
+At the owner's explicit request, the assistant may create that GitHub release
+and attach the verified signed APK (and optionally its public checksum) in
+`d-s-i/app-suite`. Never publish from uncommitted changes.
 
 - Confirm repository visibility and the specific Calendar release tag with the owner.
 - Review and satisfy the GPL and other distribution obligations for included
@@ -43,8 +44,10 @@ app-suite  git@github.com:d-s-i/app-suite.git
 ```
 
 Remotes are local Git configuration, not versioned files. In another clone, add
-`app-suite` explicitly if absent. The owner reviews/stages/commits the intended
-work, then pushes the reviewed branch to the **explicit `app-suite` remote**:
+`app-suite` explicitly if absent. After the owner reviews exactly what will be
+committed, the owner (or an explicitly authorized assistant where permitted)
+commits and pushes to the **explicit `app-suite` remote**. Delegated pushes
+must target `main` and must not be forced:
 
 ```sh
 git remote -v
@@ -62,7 +65,7 @@ The agent has made no commits/pushes and has not created either remote repositor
 
 ## Build and attach the signed APK
 
-After the owner commits and pushes the reviewed source and approved version,
+After the reviewed source and approved version have been committed and pushed,
 build from that exact commit with no local source changes included. Follow
 [the Calendar build/signing instructions](../apps/calendar-app/README.md#signed-release-for-github--obtainium).
 Run the full documented verification set including the existing CAL-001 UI

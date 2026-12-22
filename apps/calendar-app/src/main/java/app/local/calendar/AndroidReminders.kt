@@ -143,7 +143,7 @@ internal object AndroidReminders {
         val relative = relativeEventDateLabel(shown.date, LocalDate.now(ZoneId.systemDefault()), locale)
         val time = reminderTimeText(shown, context)
         val notification = Notification.Builder(context,CHANNEL)
-            .setSmallIcon(R.drawable.ic_calendar_monochrome)
+            .setSmallIcon(R.drawable.ic_calendar_notification)
             .setContentTitle(event.title).setContentText("$relative · $time")
             .setCategory(Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PRIVATE)
             .setWhen(target.toEpochMilli()).setAutoCancel(true).build()
