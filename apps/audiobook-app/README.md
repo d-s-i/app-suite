@@ -32,4 +32,4 @@ Historical pre-seek results: the full **21/21 generated acceptance cases** plus 
 
 Owner emulator `android-dev` is for non-destructive in-place delivery only, not for test fixtures. Start it with the canonical `android start` helper when stopped, confirm its AVD name and live serial, install with `adb -s <owner-serial> install -r apps/audiobook-app/build/outputs/apk/debug/audiobook-debug.apk`, and leave Calendar open as required by repository instructions. Never clear or uninstall owner data to work around an update failure.
 
-Media3 ExoPlayer/metadata is part of Audiobook only. Existing shared Proton presentation dependencies in `:design` remain approved for **private local use only**; review their GPL obligations before committing, pushing, distributing or publishing affected APKs or assets.
+Media3 ExoPlayer/metadata is part of Audiobook only. See the [app-suite application license](../../LICENSE.md) and [Proton Core provenance](../../shared/design/THIRD_PARTY_ICONS.md). Preserve upstream notices and verify the corresponding source before distributing affected APKs.

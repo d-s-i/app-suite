@@ -33,9 +33,7 @@ consumes this module in
 read `SuiteColors.current()` into app-local presentation state; `TimedGrid.kt` now delegates drawing to those pieces. This is not a second palette. Change the versioned shared definition, not a per-app copy.
 The module uses the same pinned Compose UI dependency as Calendar and exposes Proton Core's MaterialComponents DayNight platform theme and actual Compose components through the approved dependencies. Each app removes the dependency's unrelated force-update activity, HTTPS queries and AndroidX startup/profile components from its merged manifest. No INTERNET permission or app-specific business behavior is added. Its five unmodified
 Proton Core 36.2.0 icon vectors carry **GPLv3-or-later** copyright notices:
-see [`THIRD_PARTY_ICONS.md`](../shared/design/THIRD_PARTY_ICONS.md). They are
-approved for private local use only; do not commit/push/release binaries
-containing them before reviewing licensing for all actual consumers.
+see [`THIRD_PARTY_ICONS.md`](../shared/design/THIRD_PARTY_ICONS.md). The [app-suite application license](../LICENSE.md) covers project-owned code; preserve upstream notices and verify the corresponding source before distributing binaries.
 
 ## Visual rules for both consuming apps and future apps
 
