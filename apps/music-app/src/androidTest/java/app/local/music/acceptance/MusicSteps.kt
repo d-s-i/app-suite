@@ -255,7 +255,10 @@ open class MusicSteps {
                 libraryList().performScrollToIndex(0)
             }
             "l’auditeur consulte la bibliothèque" -> ui.onNodeWithText("Musiques").assertIsDisplayed()
-            "les commandes de bibliothèque et le mini-lecteur restent accessibles sans chevauchement ni découpe" -> assertLibraryGeometry()
+            "les commandes de bibliothèque et le mini-lecteur restent accessibles sans chevauchement ni découpe" -> {
+                assertLibraryGeometry()
+                captureLayout("library")
+            }
             "les commandes de bibliothèque restent près du titre et la pochette, le titre et Lecture/Pause sont regroupés dans le mini-lecteur" -> {
                 assertTrue(bounds("library-heading").bottom <= bounds("library-controls").top)
                 assertTrue(bounds("library-controls").bottom <= bounds("music-library-list").top)
@@ -294,7 +297,10 @@ open class MusicSteps {
                 val open = assertVisible(ui.onNodeWithText("Ouvrir"), notice)
                 assertTrue(message.right <= open.left && notice.bottom <= bounds("mini-player").top)
             }
-            "le visuel, le titre, la progression, les commandes et l’accès à la file restent accessibles sans chevauchement ni découpe" -> assertPlayerGeometry()
+            "le visuel, le titre, la progression, les commandes et l’accès à la file restent accessibles sans chevauchement ni découpe" -> {
+                captureLayout("player")
+                assertPlayerGeometry()
+            }
             "le titre suit le visuel avant la progression et les commandes, sans autre contrôle intercalé" -> {
                 val areas = listOf("track-art", "playing-title", "track-progress", "transport").map {
                     ui.onNodeWithTag(it).getUnclippedBoundsInRoot()
@@ -333,7 +339,7 @@ open class MusicSteps {
             "l’auditeur ouvre la file depuis cet accès" -> ui.onNodeWithContentDescription("Ouvrir la file d’attente").performClick()
             "A figure au-dessus des titres à venir et B puis C ont chacun une poignée de déplacement à droite" -> {
                 val list = bounds("up-next")
-                ui.onNodeWithText("Morceau en cours : $anchorName").assertIsDisplayed()
+                ui.onNodeWithContentDescription("Morceau en cours : $anchorName").assertIsDisplayed()
                 assertTrue(bounds("queue-current").bottom <= list.top)
                 val titles = listOf("B.mp3", "C.mp3").map { title ->
                     val name = ui.onNodeWithText(title).assertIsDisplayed().getUnclippedBoundsInRoot()
@@ -411,6 +417,17 @@ open class MusicSteps {
         }
     }
 
+    private fun captureLayout(screen: String) {
+        if (InstrumentationRegistry.getArguments().getString("musicLayoutScreenshots") != "true") return
+        ui.waitForIdle()
+        val image = checkNotNull(automation.takeScreenshot())
+        val filename = "music-${phone.width}x${phone.height}-${(phone.font * 100).toInt()}-$screen.png"
+        instrumentation.targetContext.cacheDir.resolve(filename).outputStream().use {
+            check(image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
+        }
+        image.recycle()
+    }
+
     private fun libraryList() = ui.onNodeWithTag("music-library-list")
 
     private fun assertVisible(node: SemanticsNodeInteraction, area: DpRect): DpRect {
@@ -449,7 +466,7 @@ open class MusicSteps {
 
     private fun assertResponsiveQueue() {
         val panel = bounds("queue-panel")
-        assertVisible(ui.onNodeWithText("Morceau en cours : $anchorName"), panel)
+        assertVisible(ui.onNodeWithContentDescription("Morceau en cours : $anchorName"), panel)
         val list = ui.onNodeWithTag("up-next")
         listOf("B.mp3", "C.mp3", longTrack).forEachIndexed { index, title ->
             list.performScrollToIndex(index)

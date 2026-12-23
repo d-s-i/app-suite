@@ -96,7 +96,18 @@ internal fun MiniPlayer(track: Track, playing: Boolean, progress: PlaybackProgre
     }
 }
 
-internal fun playerArtworkSize(width: Dp, height: Dp): Dp = minOf(width * .78f, height * .40f, 300.dp)
+// Reference portrait: the artwork spans roughly five eighths of the screen.
+internal fun playerArtworkSize(width: Dp, height: Dp): Dp = minOf(width * .625f, height * .40f)
+
+// Use less spacing when the artwork already takes up more of the vertical budget.
+internal fun playerSectionGap(artwork: Dp, height: Dp): Dp =
+    (height * .043f + 2.dp - (artwork - height * .35f).coerceAtLeast(0.dp) * .22f).coerceIn(12.dp, 28.dp)
+
+internal fun playerArtworkTopGap(artwork: Dp, height: Dp): Dp =
+    (8.dp - (artwork - height * .35f).coerceAtLeast(0.dp) * .35f).coerceAtLeast(0.dp)
+
+internal fun primaryPlaybackSize(width: Dp, fullPlayer: Boolean): Dp =
+    (width / 360 * (if (fullPlayer) 52 else 48)).coerceIn(48.dp, 64.dp)
 
 @Composable
 internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, progress: PlaybackProgress,
@@ -107,9 +118,14 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
     val colors = SuiteColors.current()
     BoxWithConstraints(Modifier.fillMaxSize().testTag("now-playing")
         .background(Brush.verticalGradient(listOf(lerp(colors.Background, colors.Ink, .30f), colors.Background)))) {
-        val artwork = playerArtworkSize(maxWidth - 48.dp, maxHeight)
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.Center) {
+        val artwork = playerArtworkSize(maxWidth, maxHeight)
+        val primary = primaryPlaybackSize(maxWidth, fullPlayer = true)
+        val sectionGap = playerSectionGap(artwork, maxHeight)
+        val artworkTopGap = playerArtworkTopGap(artwork, maxHeight)
+        val sideInset = (maxWidth / 15).coerceIn(16.dp, 28.dp)
+        val progressGap = if (maxHeight >= 400.dp && track.artist == null) sectionGap * 2 else sectionGap
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            .padding(start = sideInset, end = sideInset, top = 8.dp, bottom = sectionGap)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 MusicIconButton(SuiteIcons.Back, "Bibliothèque", close, iconModifier = Modifier.rotate(-90f))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
@@ -117,7 +133,7 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
                 }
                 Spacer(Modifier.width(48.dp))
             }
-            Box(Modifier.fillMaxWidth().padding(bottom = 12.dp)
+            Box(Modifier.fillMaxWidth().padding(top = artworkTopGap, bottom = sectionGap)
                 .pointerInput(Unit) {
                     var drag = 0f
                     detectVerticalDragGestures(onDragStart = { drag = 0f }, onDragEnd = {
@@ -130,10 +146,14 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
                     RecordArt(Modifier.fillMaxSize(.75f))
                 }
             }
-            BasicText(track.name, Modifier.testTag("playing-title"), maxLines = 1,
+            BasicText(track.title, Modifier.testTag("playing-title"), maxLines = 1,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 style = TextStyle(color = colors.Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold))
-            Column(Modifier.fillMaxWidth().padding(top = 12.dp).testTag("track-progress")) {
+            track.artist?.let { artist ->
+                BasicText(artist, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    style = TextStyle(color = colors.Muted, fontSize = 14.sp))
+            }
+            Column(Modifier.fillMaxWidth().padding(top = progressGap).testTag("track-progress")) {
                 Canvas(Modifier.fillMaxWidth().height(10.dp).semantics {
                     progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction, 0f..1f)
                 }) {
@@ -150,17 +170,19 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
                     BasicText(progress.total, style = TextStyle(color = colors.Muted))
                 }
             }
-            Box(Modifier.fillMaxWidth().height(64.dp).testTag("transport"), contentAlignment = Alignment.Center) {
+            Spacer(Modifier.height(sectionGap))
+            Box(Modifier.fillMaxWidth().height(primary + 8.dp).testTag("transport"), contentAlignment = Alignment.Center) {
                 PlaybackModeIcons(mode, setMode, shuffle, toggleShuffle, previous, next) {
                     if (ready) MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
-                        if (playing) "Pause" else "Lecture", toggle, size = 56.dp, emphasized = true)
-                    else Spacer(Modifier.size(56.dp))
+                        if (playing) "Pause" else "Lecture", toggle, size = primary, emphasized = true,
+                        iconSize = primary * .46f)
+                    else Spacer(Modifier.size(primary))
                 }
             }
+            Spacer(Modifier.height(sectionGap / 2))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
                 MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
             }
-            Spacer(Modifier.height(8.dp))
         }
     }
 }

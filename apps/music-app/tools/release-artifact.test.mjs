@@ -30,8 +30,8 @@ test('release APK verifies against Music\'s exported public certificate', () => 
 test('release is not debuggable and retains Music identity and version', () => {
   assert.equal(manifest(release, 'debuggable'), 'false');
   assert.equal(manifest(release, 'application-id'), 'app.local.music');
-  assert.equal(manifest(release, 'version-code'), '2');
-  assert.equal(manifest(release, 'version-name'), '0.1.1');
+  assert.equal(manifest(release, 'version-code'), '3');
+  assert.equal(manifest(release, 'version-name'), '0.1.2');
 });
 test('debug retains a distinct development signature', () => {
   assert.equal(manifest(debug, 'debuggable'), 'true');

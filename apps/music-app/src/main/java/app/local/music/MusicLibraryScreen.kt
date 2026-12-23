@@ -27,17 +27,18 @@ internal fun MusicLibraryScreen(tracks: List<Track>, loaded: Boolean, selected: 
             .34f to colors.Background, 1f to colors.Background))
         .padding(vertical = 8.dp)) {
         val compact = maxHeight < 400.dp
+        val primary = primaryPlaybackSize(if (compact) minOf(maxWidth, 360.dp) else maxWidth, fullPlayer = false)
         Column(Modifier.fillMaxSize()) {
             val libraryInset = Modifier.padding(horizontal = 16.dp)
             Column(libraryInset) {
-                LibraryHeader(tracks, playing, shuffle, toggleShuffle, openQueue, compact) {
+                LibraryHeader(tracks, playing, shuffle, toggleShuffle, openQueue, compact, primary) {
                     playFromLibrary(tracks, selected, ready, shuffle, select, toggle)
                 }
                 LibraryStatus(chooseFolder, message, loaded && tracks.isEmpty())
             }
             LazyColumn(Modifier.weight(1f).then(libraryInset).testTag("music-library-list")) {
                 items(tracks, key = { it.uri.toString() }) { track ->
-                    LibraryTrackRow(track, track == selected, playing, { select(track) }, { openTrackActions(track) })
+                    LibraryTrackRow(track, track == selected, playing, compact, { select(track) }, { openTrackActions(track) })
                 }
             }
             LibraryPlaybackFooter(showAddedNotice, openQueue, selected?.takeIf { ready }, playing, progress, openPlayer, toggle)
@@ -65,7 +66,7 @@ private fun LibraryPlaybackFooter(showAddedNotice: Boolean, openQueue: () -> Uni
     if (showAddedNotice) AddedToQueueNotice(openQueue)
     if (track != null) {
         if (showAddedNotice) Spacer(Modifier.height(4.dp))
-        Box(Modifier.padding(horizontal = 16.dp)) {
+        Box(Modifier.padding(horizontal = 8.dp)) {
             MiniPlayer(track, playing, progress, openPlayer, toggle)
         }
     }

@@ -34,7 +34,7 @@ internal fun musicPanelSurface(): Color {
 }
 
 internal fun queuePanelFraction(height: Dp, expanded: Boolean): Float =
-    if (expanded || height < 400.dp) 1f else .68f
+    if (expanded || height < 400.dp) 1f else .61f
 
 @Composable
 internal fun BoxScope.MusicPanel(visible: Boolean, expandable: Boolean, dismiss: () -> Unit,

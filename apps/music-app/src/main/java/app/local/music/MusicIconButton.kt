@@ -28,10 +28,11 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun MusicIconButton(resource: Int, label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     size: Dp = 48.dp, emphasized: Boolean = false, mirrored: Boolean = false, accentIcon: Boolean = false,
-    iconModifier: Modifier = Modifier) {
+    iconModifier: Modifier = Modifier, iconSize: Dp = 24.dp) {
     CompositionLocalProvider(LocalIndication provides TransportFeedback(SuiteColors.current().Ink)) {
         SuiteIconButton(resource, label, onClick, modifier.pointerHoverIcon(PointerIcon.Hand), size = size,
-            emphasized = emphasized, mirrored = mirrored, accentIcon = accentIcon, iconModifier = iconModifier)
+            emphasized = emphasized, mirrored = mirrored, accentIcon = accentIcon, iconModifier = iconModifier,
+            iconSize = iconSize)
     }
 }
 
