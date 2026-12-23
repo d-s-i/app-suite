@@ -88,6 +88,7 @@ private fun QueueCurrentTrack(track: Track, playing: Boolean, toggle: () -> Unit
         verticalAlignment = Alignment.CenterVertically) {
         TrackTile()
         BasicText("Morceau en cours : ${track.name}", Modifier.weight(1f).padding(start = 12.dp),
+            maxLines = 1, overflow = TextOverflow.Ellipsis,
             style = TextStyle(color = SuiteColors.current().Accent, fontSize = 16.sp))
         MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play, if (playing) "Pause" else "Lecture", toggle)
     }
@@ -130,7 +131,8 @@ internal fun TrackActions(track: Track, enqueue: () -> Unit, openQueue: () -> Un
     val colors = SuiteColors.current()
     Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         TrackTile()
-        BasicText(track.name, Modifier.padding(start = 12.dp), style = TextStyle(color = colors.Ink, fontSize = 18.sp))
+        BasicText(track.name, Modifier.padding(start = 12.dp), maxLines = 2, overflow = TextOverflow.Ellipsis,
+            style = TextStyle(color = colors.Ink, fontSize = 18.sp))
     }
     TrackAction(SuiteIcons.Add, "Ajouter à la file d’attente", enqueue)
     TrackAction(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)

@@ -38,6 +38,133 @@
         }
       ],
       "examples": []
+    },
+    {
+      "name": "MUSIC-001-S12 Garder les écrans Music utilisables sur chaque profil téléphone",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "A est en cours de lecture et la file manuelle contient B puis C"
+        },
+        {
+          "keyword": "And",
+          "text": "la bibliothèque contient assez de morceaux pour défiler jusqu’à une dernière piste identifiable et D porte un nom long"
+        },
+        {
+          "keyword": "And",
+          "text": "le téléphone affiche \u003clargeur\u003e par \u003chauteur\u003e dp en \u003corientation\u003e avec un texte à \u003ctaille_texte\u003e",
+          "parameters": [
+            "largeur",
+            "hauteur",
+            "orientation",
+            "taille_texte"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur consulte la bibliothèque"
+        },
+        {
+          "keyword": "Then",
+          "text": "les commandes de bibliothèque et le mini-lecteur restent accessibles sans chevauchement ni découpe"
+        },
+        {
+          "keyword": "And",
+          "text": "les commandes de bibliothèque restent près du titre et la pochette, le titre et Lecture/Pause sont regroupés dans le mini-lecteur"
+        },
+        {
+          "keyword": "And",
+          "text": "la progression apparaît juste sous la rangée du mini-lecteur"
+        },
+        {
+          "keyword": "And",
+          "text": "la dernière piste est atteignable par défilement, même si les noms longs sont ellipsés"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre les options de D dans la bibliothèque"
+        },
+        {
+          "keyword": "Then",
+          "text": "les actions du panneau restent accessibles sans chevauchement ni découpe"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ajoute ce morceau à la file d’attente"
+        },
+        {
+          "keyword": "Then",
+          "text": "la confirmation d’ajout et son accès à la file restent visibles au-dessus du mini-lecteur"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre En cours de lecture"
+        },
+        {
+          "keyword": "Then",
+          "text": "le visuel, le titre, la progression, les commandes et l’accès à la file restent accessibles sans chevauchement ni découpe"
+        },
+        {
+          "keyword": "And",
+          "text": "le titre suit le visuel avant la progression et les commandes, sans autre contrôle intercalé"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre la file depuis cet accès"
+        },
+        {
+          "keyword": "Then",
+          "text": "A figure comme morceau en cours et B, C puis D restent atteignables avec leurs poignées de déplacement, sans chevauchement ni découpe"
+        },
+        {
+          "keyword": "And",
+          "text": "le morceau en cours reste visuellement distinct des titres à venir"
+        }
+      ],
+      "examples": [
+        {
+          "hauteur": "640",
+          "largeur": "320",
+          "orientation": "portrait",
+          "taille_texte": "100 %"
+        },
+        {
+          "hauteur": "640",
+          "largeur": "320",
+          "orientation": "portrait",
+          "taille_texte": "150 %"
+        },
+        {
+          "hauteur": "800",
+          "largeur": "360",
+          "orientation": "portrait",
+          "taille_texte": "100 %"
+        },
+        {
+          "hauteur": "915",
+          "largeur": "412",
+          "orientation": "portrait",
+          "taille_texte": "130 %"
+        },
+        {
+          "hauteur": "960",
+          "largeur": "480",
+          "orientation": "portrait",
+          "taille_texte": "150 %"
+        },
+        {
+          "hauteur": "320",
+          "largeur": "640",
+          "orientation": "paysage",
+          "taille_texte": "100 %"
+        },
+        {
+          "hauteur": "360",
+          "largeur": "800",
+          "orientation": "paysage",
+          "taille_texte": "150 %"
+        }
+      ]
     }
   ]
 }

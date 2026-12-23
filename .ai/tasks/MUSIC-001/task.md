@@ -18,6 +18,17 @@
 - **Spécification :** [périmètre complet](specification.md) approuvé par l’utilisateur le 22 décembre 2026.
 - **Plan QA :** en attente ; comparaison directe avec Spotify demandée pour l’organisation des écrans (S11). Les dix autres essais de la [procédure](qa/procedure.md) restent proposés. Aucun report approuvé.
 
+## Reprise demandée — F04 responsive (2026-12-23)
+
+- **Demande :** « fait une tache qui va rendre lapp responsive sur tous les appareils stp pour avoir un affichage propre partout » ; l’utilisateur a ensuite demandé de rouvrir MUSIC-001 et d’adapter F04 plutôt que créer une nouvelle tâche.
+- **Objectif confirmé :** obtenir une interface Music inspirée de Spotify Android qui s’adapte à l’espace disponible sur les différents téléphones du propriétaire, sans refaire ni régler la mise en page pour chaque modèle. La qualité visuelle compte autant que l’absence de débordement : conserver des groupes visuels cohérents et éviter les grands vides entre des éléments liés. La référence concerne l’organisation et les proportions, sans reprendre la marque ni ajouter de fonctions Spotify.
+- **Périmètre confirmé :** bibliothèque, en-tête et contrôles, rangées, mini-lecteur, lecteur plein écran, file et panneaux/confirmation ; téléphones uniquement, en portrait et paysage, avec texte à 100 %, 130 % et 150 %. Tablettes et pliables exclus de cette reprise. Les sept profils représentatifs sont listés dans S12 ; ils ne constituent pas une vérification de chaque modèle.
+- **Hors périmètre pour cette reprise :** changement des règles de lecture, file ou modes. La lecture en arrière-plan évoquée auparavant n’est pas incluse sans décision et spécification séparées.
+- **Contrainte :** préserver les scénarios et résultats F01–F03 et leur historique ; réviser F04 dans la même tâche. Le mini-lecteur possède déjà un calcul de taille borné selon la largeur disponible, qui doit être inclus à la revue plutôt que traité comme preuve de responsivité globale.
+- **Limites de la révision :** le défilement et l’ellipse des noms de pistes sont permis ; aucun contrôle ne doit être coupé, superposé ou inaccessible. La taille tactile des composants reste régie par les conventions de design du dépôt, sans nouveau seuil dans S12.
+- **Hardener prévu : non**, confirmé par l’utilisateur pour cette reprise.
+- **Approbation :** le propriétaire a validé le plan F04 et ses huit essais QA (S11 en portrait et les sept profils S12) le 23 décembre 2026. Aucun essai n’est encore exécuté pour cette révision. Prochaine étape : Coder.
+
 ## Questions ouvertes
 
-Aucune question bloquante pour la spécification. Le périmètre d’exécution QA reste à confirmer séparément.
+Aucune question bloquante pour la spécification responsive. Le plan QA de la reprise F04 est approuvé ; son exécution reste à faire.

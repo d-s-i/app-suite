@@ -227,3 +227,30 @@ Dans le lecteur : visuel carré au-dessus du titre et de la progression ; Lectur
 Élément requis absent ou mal placé dans Music au regard des positions de S11, ordre incorrect ou commande exclue présente : FAIL. Si l’essai est tenté mais que Spotify ou sa file est inaccessible, une vérification sur captures reste possible mais le comparatif complet est ENVIRONMENT_ERROR. Si la disposition de Spotify a changé, documenter l’écart avec la référence figée ; ne pas changer les attentes de Music pendant l’essai ni considérer la nouvelle disposition comme un défaut de Music.
 ## Cleanup
 Nettoyage commun S06–S11. Retirer les ajouts de test de la file Spotify sur l’environnement de référence.
+
+# QA-MUSIC-001-S12 — Présentation responsive sur téléphone
+
+## Purpose
+AC-MUSIC-12 ; `MUSIC-001-F04` / `MUSIC-001-S12`. Exécuter chaque ligne d’Examples séparément. La comparaison Spotify reste un contrôle S11 distinct.
+
+## Preconditions
+Utiliser l’AVD AOSP dédié hors ligne. Pour chaque ligne, configurer le profil de téléphone aux dimensions logiques largeur × hauteur indiquées, avant déduction des barres système, puis régler l’orientation et l’échelle de texte correspondantes. Relever les valeurs effectives avant de lancer Music. Ne pas modifier le téléphone ou l’émulateur du propriétaire. La reproduction des sept profils doit être prévalidée avant la campagne ; une valeur proche ne remplace pas un profil prévu.
+
+## Initial state
+La bibliothèque contient A, B, C et un morceau D au nom assez long pour dépasser la largeur disponible, ainsi qu’assez de pistes pour faire défiler la liste jusqu’à une dernière piste identifiable. A joue, B puis C sont en attente ; D n’est pas dans la file et est accessible depuis la liste. Les morceaux permettent de terminer les manipulations sans transition involontaire ; sinon recommencer l’essai depuis l’état initial.
+
+## Actions
+1. Dans « Musiques », relever le titre et les accès File, Aléatoire et Lecture/Pause. Faire défiler jusqu’à la dernière piste puis revenir à D. Observer le mini-lecteur, son titre, son accès au lecteur et son bouton Lecture/Pause.
+2. Ouvrir les options de D. Relever les actions « Ajouter à la file d’attente » et « Ouvrir la file d’attente ». Ajouter D ; relever le bandeau et son bouton « Ouvrir » dès l’apparition.
+3. Ouvrir « En cours de lecture » depuis le mini-lecteur. Relever le visuel, le titre, la progression, les commandes de transport (y compris les modes) et l’accès à la file. Faire défiler si nécessaire.
+4. Ouvrir la file depuis le lecteur. Relever le morceau courant, les rangées B, C, D dans cet ordre et leurs poignées. Faire défiler si nécessaire pour atteindre la dernière rangée, puis revenir au lecteur.
+5. Consigner les observations et captures par profil. Pour la revue visuelle, examiner les marges, la hauteur du mini-lecteur et les espaces entre le visuel, le titre et les commandes. En portrait, utiliser comme repère les captures Spotify de S11 à dimensions comparables lorsqu’elles sont disponibles ; sinon noter la limite de comparaison. En paysage, vérifier le regroupement des éléments liés sans imposer leur position en portrait. Distinguer l’espace utile (lisibilité, toucher, barres système ou fin de liste) d’un vide qui sépare inutilement des éléments liés. Soumettre les écarts visuels à revue, séparément des assertions de géométrie de S12.
+
+## Expected observations
+Les commandes mentionnées sont atteignables et leurs zones tactiles ne se superposent pas. Une fois amenés dans la zone visible, les contrôles ne sont pas coupés par les bords ni masqués par les barres système. La dernière piste de la bibliothèque et la dernière rangée de la file sont atteignables sans que le mini-lecteur ou un autre panneau bloque l’accès. Le bandeau et « Ouvrir » sont visibles au-dessus du mini-lecteur pendant la confirmation. Un nom de piste peut être ellipsé ; cela ne justifie pas la découpe d’une commande. Les positions exactes de S11 ne sont pas requises en paysage.
+
+## Failure conditions
+FAIL si, sur un profil vérifié, une commande manque, se superpose à une autre, reste coupée ou inaccessible après défilement, si la dernière piste ne peut pas être atteinte, ou si le bandeau masque son action. Ne pas noter FAIL si le profil n’a pas pu être préparé ou si l’état de lecture a changé pendant les manipulations ; documenter le prérequis manquant ou reprendre l’essai. S12 ne vérifie pas l’audibilité sur l’hôte : il exige l’état de lecture observable dans l’interface.
+
+## Cleanup
+Arrêter la lecture, retirer les seules fixtures de cet essai, restaurer dimensions, orientation et échelle du texte du test dédié. Repartir de l’état initial pour le profil suivant.

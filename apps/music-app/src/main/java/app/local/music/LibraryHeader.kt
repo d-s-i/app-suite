@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerIcon
@@ -23,9 +24,9 @@ import app.suite.design.SuiteIcons
 
 @Composable
 internal fun LibraryHeader(tracks: List<Track>, playing: Boolean, shuffle: Boolean, toggleShuffle: () -> Unit,
-    openQueue: () -> Unit, togglePlayback: () -> Unit) {
+    openQueue: () -> Unit, compact: Boolean, togglePlayback: () -> Unit) {
     val colors = SuiteColors.current()
-    Row(Modifier.fillMaxWidth().padding(vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(vertical = if (compact) 0.dp else 16.dp).testTag("library-heading"), verticalAlignment = Alignment.CenterVertically) {
         BasicText("Musiques", Modifier.weight(1f), style = TextStyle(color = colors.Ink, fontSize = 28.sp,
             fontWeight = FontWeight.Bold))
         MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
@@ -33,7 +34,8 @@ internal fun LibraryHeader(tracks: List<Track>, playing: Boolean, shuffle: Boole
     if (tracks.isEmpty()) return
     val duration = remember(tracks) { tracks.sumOf { it.durationMs } }
     BasicText("${duration / 60_000} min", style = TextStyle(color = colors.Muted, fontSize = 13.sp))
-    Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 12.dp),
+    Row(Modifier.fillMaxWidth().padding(top = if (compact) 0.dp else 8.dp, bottom = if (compact) 4.dp else 12.dp)
+        .testTag("library-controls"),
         horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
         ShuffleButton(shuffle, toggleShuffle)
         MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
@@ -46,7 +48,7 @@ internal fun LibraryHeader(tracks: List<Track>, playing: Boolean, shuffle: Boole
 internal fun AddedToQueueNotice(openQueue: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 8.dp).clip(RoundedCornerShape(6.dp))
-            .background(Color.White).padding(start = 16.dp),
+            .background(Color.White).padding(start = 16.dp).testTag("queue-notice"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BasicText("Ajouté à la file d’attente", Modifier.weight(1f),

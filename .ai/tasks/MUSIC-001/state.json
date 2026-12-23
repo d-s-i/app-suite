@@ -2,7 +2,7 @@
   "id": "MUSIC-001",
   "title": "Écouter de la musique dans une application",
   "status": "approved",
-  "current_role": "qa",
+  "current_role": "coder",
   "current_feature": null,
   "roles": {
     "init-task": "completed",
@@ -15,8 +15,8 @@
   },
   "checks": {
     "gherkin": "passed",
-    "crap": "passed",
-    "dry": "passed",
+    "crap": "stale",
+    "dry": "stale",
     "mutation": "not_run",
     "qa": "blocked"
   },
@@ -28,8 +28,11 @@
     "MUSIC-001-F04": { "status": "completed" }
   },
   "qa_plan": {
-    "status": "pending",
-    "confirmed_methods": { "QA-MUSIC-001-S11": "side_by_side_with_spotify_android" }
+    "status": "approved",
+    "confirmed_methods": {
+      "QA-MUSIC-001-S11": "side_by_side_with_spotify_android",
+      "QA-MUSIC-001-S12": "phone_viewport_matrix_on_dedicated_AOSP_AVD"
+    }
   },
-  "updated_at": "2026-12-23T15:56:05Z"
+  "updated_at": "2026-12-23T18:03:57Z"
 }

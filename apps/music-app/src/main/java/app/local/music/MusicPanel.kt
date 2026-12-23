@@ -23,6 +23,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.suite.design.SuiteColors
 
@@ -31,6 +32,9 @@ internal fun musicPanelSurface(): Color {
     val colors = SuiteColors.current()
     return lerp(colors.Background, colors.Soft, .45f)
 }
+
+internal fun queuePanelFraction(height: Dp, expanded: Boolean): Float =
+    if (expanded || height < 400.dp) 1f else .68f
 
 @Composable
 internal fun BoxScope.MusicPanel(visible: Boolean, expandable: Boolean, dismiss: () -> Unit,
@@ -41,16 +45,21 @@ internal fun BoxScope.MusicPanel(visible: Boolean, expandable: Boolean, dismiss:
     AnimatedVisibility(visible, Modifier.align(Alignment.BottomCenter),
         enter = slideInVertically(tween(300, easing = FastOutSlowInEasing)) { it },
         exit = slideOutVertically(tween(240, easing = FastOutSlowInEasing)) { it }) {
-        var expanded by remember { mutableStateOf(false) }
-        val fraction by animateFloatAsState(if (expanded) 1f else .68f, tween(260, easing = FastOutSlowInEasing),
-            label = "queue expansion")
-        Column(Modifier.fillMaxWidth()
-            .then(if (expandable) Modifier.fillMaxHeight(fraction) else Modifier.wrapContentHeight())
-            .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
-            .background(musicPanelSurface()).padding(horizontal = 16.dp, vertical = 8.dp)
-            .testTag(if (expandable) "queue-panel" else "track-actions-panel")) {
-            PanelGrip(expandable, expand = { expanded = true }, lower = { if (expanded) expanded = false else dismiss() })
-            content()
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            var expanded by remember { mutableStateOf(false) }
+            val canExpand = expandable && queuePanelFraction(maxHeight, false) < 1f
+            val fraction by animateFloatAsState(queuePanelFraction(maxHeight, expanded), tween(260, easing = FastOutSlowInEasing),
+                label = "queue expansion")
+            Column(Modifier.fillMaxWidth()
+                .then(if (expandable) Modifier.fillMaxHeight(fraction) else Modifier.wrapContentHeight())
+                .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+                .background(musicPanelSurface()).padding(horizontal = 16.dp, vertical = 8.dp)
+                .testTag(if (expandable) "queue-panel" else "track-actions-panel")) {
+                PanelGrip(canExpand, expand = { expanded = true }, lower = {
+                    if (expanded && canExpand) expanded = false else dismiss()
+                })
+                content()
+            }
         }
     }
 }

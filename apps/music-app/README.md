@@ -29,6 +29,6 @@ Le répertoire a les droits `0700`, les deux fichiers `0600`. `MUSIC_SIGNING_DIR
 sha256sum apps/music-app/build/outputs/apk/release/music-release.apk
 ```
 
-Avant une release, examiner les métadonnées et valider l’APK signé (application ID `app.local.music`, version, `debuggable=false`, certificat égal au pin et différent du debug, SHA-256). L’application utilise actuellement version `0.1.0`, code 1. Tout futur remplacement doit conserver application ID et clé puis incrémenter `versionCode`.
+Avant une release, examiner les métadonnées et valider l’APK signé (application ID `app.local.music`, version, `debuggable=false`, certificat égal au pin et différent du debug, SHA-256). L’application utilise actuellement la version `0.1.1`, code 2. Tout futur remplacement doit conserver application ID et clé puis incrémenter `versionCode`.
 
 Une release GitHub ne peut être jointe qu’au `d-s-i/app-suite`, après que l’utilisateur a poussé la révision source revue et confirmé le dépôt, sa visibilité, le tag Music et cette révision. Une publication publique exige son approbation explicite. Avant toute distribution, satisfaire les obligations GPL et Proton pour le build exact, préserver les notices et fournir le code source correspondant. Ne jamais publier les identifiants de signature. La QA indépendante, notamment la prévalidation audio/S03–S11, reste à terminer.

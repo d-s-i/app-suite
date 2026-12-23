@@ -10,6 +10,9 @@
 - Quand la file se termine, reprendre l’ordre de la bibliothèque là où il a été quitté, ou choisir dans la bibliothèque en aléatoire. L’aléatoire ne mélange pas la file manuelle.
 - Trois modes : jouer le titre suivant, répéter la file manuelle, répéter la chanson en cours. Dans ce dernier mode, un titre ajouté reste en attente et ne déloge pas la chanson répétée.
 - Lecteur et file : disposition issue des références Spotify mobile décrites dans `task.md`, uniquement pour les fonctions demandées. Comparer côte à côte l’organisation des écrans avec Spotify Android, sans exiger une copie de la marque, du style ou des pixels. Pour les rôles équivalents, Music réutilise les composants de présentation déjà employés par Calendar et Audiobook. Cette contrainte de réalisation n’est pas vérifiable par la seule interface publique : S11 vérifie le rendu observable, pas la provenance des composants.
+- Responsivité sur téléphone (révision F04) : préserver la lisibilité et l’accès aux actions de la bibliothèque, du mini-lecteur, du lecteur plein écran, de la file et des panneaux d’action dans la matrice représentative de S12 : 320, 360, 412 et 480 dp en portrait, 640×320 et 800×360 dp en paysage, avec tailles de texte 100 %, 130 % et 150 %. Aucun contrôle visible ne doit chevaucher un autre ou être coupé par le bord ; le contenu peut défiler et les noms de pistes longs peuvent être ellipsés. Conserver les regroupements visuels : commandes de bibliothèque près de l’en-tête, pochette/titre/lecture dans le mini-lecteur avec la progression juste dessous, ordre visuel pochette puis titre/progression/transports dans le lecteur, morceau courant distinct des titres à venir dans la file.
+
+- Qualité visuelle responsive : une même interface s’adapte à l’espace disponible sans réglage propre à chaque modèle. Spotify Android sert de référence pour la hiérarchie, les proportions et les espacements. En portrait, la revue visuelle examine notamment les marges, la hauteur du mini-lecteur et l’espace entre le visuel, le titre et les commandes. En paysage, les éléments liés restent visuellement regroupés sans imposer la disposition portrait. Cette revue complète les assertions de S12, sans exiger une copie pixel à pixel ni fixer de seuil d’espacement arbitraire.
 
 ## Hypothèses et limites soumises à approbation
 
@@ -17,6 +20,7 @@
 - Lecture, pause et reprise. Pas de lecture en arrière-plan ni de playlists nommées spécifiées. Aucun tri de bibliothèque ni politique de tirage (distribution, historique ou exclusion du titre courant) imposé.
 - La répétition de la file ne s’applique qu’aux titres ajoutés, lorsque la file en contient. La persistance après fermeture de l’app n’est pas spécifiée.
 - Les exemples QA couvrent des fichiers valides représentatifs. Ils ne promettent pas tous les codecs, profils ou variantes possibles d’un même conteneur. Le comportement pour les fichiers endommagés ou les codecs hors périmètre n’est pas spécifié ici.
+- La matrice finie de S12 représente des dimensions de téléphones usuelles ; elle ne permet pas de revendiquer une vérification sur chaque modèle/OEM. Les résultats d’écran attendus s’appliquent aux profils exacts listés.
 
 ## Critères d’acceptation et traçabilité
 
@@ -35,7 +39,8 @@ Quatre tranches : F01 lecture locale, F02 file manuelle, F03 enchaînement et r�
 | Répéter la file | AC-MUSIC-09 : boucler B, C sans jouer un titre extérieur. | MUSIC-001-S09 | QA-MUSIC-001-S09 |
 | Répéter la chanson et garder B | AC-MUSIC-10 : A recommence malgré B en attente ; B reste prioritaire à la fin de A après retour à Jouer le titre suivant. | MUSIC-001-S10 | QA-MUSIC-001-S10 |
 | Référence Spotify, fonctions demandées seulement | AC-MUSIC-11 : structure lecteur et file conforme aux positions décrites, sans commandes hors périmètre. Aléatoire et Répéter restent hors de la file d’attente, par décision de l’utilisateur. | MUSIC-001-S11 | QA-MUSIC-001-S11 |
+| Présentation responsive sur téléphones Android | AC-MUSIC-12 : pour chaque profil téléphone de S12, les commandes de bibliothèque, mini-lecteur, panneau d’actions, lecteur et file restent accessibles sans chevauchement ni découpe. Les commandes de bibliothèque restent près de l’en-tête ; pochette, titre et Lecture/Pause sont regroupés dans le mini-lecteur avec la progression juste dessous ; lecteur et file gardent leurs regroupements visuels distincts. Les listes défilent si nécessaire et les noms longs peuvent être ellipsés. | MUSIC-001-S12 | QA-MUSIC-001-S12 |
 
 ## Questions et approbations
 
-Spécification approuvée par l’utilisateur le 22 décembre 2026. Aucune question bloquante connue. Le choix du périmètre d’exécution QA reste une décision distincte. La méthode comparative de S11 est demandée ; la sélection du reste du plan demeure en attente. Aucun essai QA n’est actuellement reporté par décision. Le Hardener est exclu par décision séparée.
+Spécification initiale approuvée le 22 décembre 2026 ; révision responsive F04 et plan QA approuvés par le propriétaire le 23 décembre 2026. Aucune question bloquante connue. S11 conserve la comparaison directe Spotify en portrait ; S12 couvre sept profils téléphone représentatifs. Aucun essai de cette révision n’est encore exécuté. Le Hardener est exclu par décision séparée. S11 reste le contrôle de référence en portrait ; sa géométrie n’est pas imposée en paysage par S12.

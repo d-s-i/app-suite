@@ -2,9 +2,43 @@
   "schema_version": 1,
   "feature_name": "MUSIC-001-F04 Présenter le lecteur et la file selon la disposition de référence",
   "summary": {
-    "step_occurrences": 8,
-    "unique_steps": 8,
-    "findings": 0
+    "step_occurrences": 26,
+    "unique_steps": 23,
+    "findings": 1
   },
-  "findings": []
+  "findings": [
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "le visuel, le titre, la progression, les commandes et l’accès à la file restent accessibles sans chevauchement ni découpe",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "MUSIC-001-S12 Garder les écrans Music utilisables sur chaque profil téléphone",
+              "step_index": 13,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "les commandes de bibliothèque et le mini-lecteur restent accessibles sans chevauchement ni découpe",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "MUSIC-001-S12 Garder les écrans Music utilisables sur chaque profil téléphone",
+              "step_index": 4,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.476
+    }
+  ]
 }

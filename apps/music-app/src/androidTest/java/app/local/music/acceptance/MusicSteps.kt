@@ -1,5 +1,7 @@
 package app.local.music.acceptance
 
+import android.content.res.Configuration
+import android.graphics.Point
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -11,6 +13,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.lifecycle.Lifecycle
+import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import app.local.music.MainActivity
 import org.junit.Assert.*
@@ -55,18 +58,28 @@ open class MusicSteps {
         }
     }
 
+    private lateinit var phone: PhoneProfile
+    private val longTrack = "D-${"Long-Track-Title-".repeat(7)}.mp3"
+    private val lastTrack = "ZZ-Final.mp3"
+
     fun runScenario(id: String, steps: List<Pair<String, String>>) {
         verifyFixtureDevice()
+        val restore = if (id == "MUSIC-001-S12") {
+            phone = steps.mapNotNull { PhoneProfile.parse(it.second) }.single()
+            configurePhone(phone)
+        } else null
         try {
             steps.forEach { (keyword, text) ->
                 try { step(text) } catch (e: AssertionError) { throw AssertionError("$id $keyword $text", e) }
             }
         } finally {
-            installed.forEach { shell("rm -f -- $it") }
+            try { installed.forEach { shell("rm -f -- $it") } }
+            finally { restore?.invoke() }
         }
     }
 
     private fun step(text: String) {
+        PhoneProfile.parse(text)?.let { assertPhone(it); return }
         val direct = Regex("([\\w.-]+) est directement dans Music/ et l’appareil est hors ligne").matchEntire(text)
         val audio = Regex("([\\w.-]+) est un fichier audio lisible").matchEntire(text)
         val video = Regex("([\\w.-]+) est une vidéo lisible avec une piste audio").matchEntire(text)
@@ -231,10 +244,66 @@ open class MusicSteps {
                 verifyQueue(null)
             }
             "A est en cours de lecture et la file manuelle contient B puis C" -> {
-                prepareOrder()
+                if (::phone.isInitialized) prepareResponsiveLibrary() else prepareOrder()
                 selectAndPlay(anchorName)
                 waitForAudio()
                 addToQueue("B.mp3", "C.mp3")
+            }
+            "la bibliothèque contient assez de morceaux pour défiler jusqu’à une dernière piste identifiable et D porte un nom long" -> {
+                libraryList().performScrollToNode(hasText(longTrack)).assertIsDisplayed()
+                ui.onNodeWithContentDescription("Options pour $longTrack").assertIsDisplayed()
+                libraryList().performScrollToIndex(0)
+            }
+            "l’auditeur consulte la bibliothèque" -> ui.onNodeWithText("Musiques").assertIsDisplayed()
+            "les commandes de bibliothèque et le mini-lecteur restent accessibles sans chevauchement ni découpe" -> assertLibraryGeometry()
+            "les commandes de bibliothèque restent près du titre et la pochette, le titre et Lecture/Pause sont regroupés dans le mini-lecteur" -> {
+                assertTrue(bounds("library-heading").bottom <= bounds("library-controls").top)
+                assertTrue(bounds("library-controls").bottom <= bounds("music-library-list").top)
+                val mini = bounds("mini-player")
+                val art = assertVisible(ui.onNodeWithTag("mini-art", useUnmergedTree = true), mini)
+                val title = assertVisible(ui.onNodeWithTag("mini-title", useUnmergedTree = true), mini)
+                assertTrue(art.right <= title.left)
+                assertTrue(title.right <= assertVisible(ui.onNodeWithContentDescription("Pause"), mini).left)
+            }
+            "la progression apparaît juste sous la rangée du mini-lecteur" -> {
+                val progress = bounds("mini-progress")
+                val button = ui.onNodeWithContentDescription("Pause").getUnclippedBoundsInRoot()
+                assertTrue(progress.top >= button.bottom && progress.bottom == bounds("mini-player").bottom)
+            }
+            "la dernière piste est atteignable par défilement, même si les noms longs sont ellipsés" -> {
+                libraryList().performScrollToNode(hasText(lastTrack))
+                val list = bounds("music-library-list")
+                assertVisible(ui.onNodeWithText(lastTrack), list)
+                assertVisible(ui.onNodeWithContentDescription("Options pour $lastTrack"), list)
+                assertTrue(list.bottom <= bounds("mini-player").top)
+            }
+            "l’auditeur ouvre les options de D dans la bibliothèque" -> {
+                libraryList().performScrollToNode(hasContentDescription("Options pour $longTrack"))
+                ui.onNodeWithContentDescription("Options pour $longTrack").performClick()
+            }
+            "les actions du panneau restent accessibles sans chevauchement ni découpe" -> {
+                val panel = bounds("track-actions-panel")
+                val add = assertVisible(ui.onNodeWithText("Ajouter à la file d’attente"), panel)
+                val open = assertVisible(ui.onNodeWithText("Ouvrir la file d’attente"), panel)
+                assertTrue(add.bottom <= open.top)
+            }
+            "l’auditeur ajoute ce morceau à la file d’attente" -> ui.onNodeWithText("Ajouter à la file d’attente").performClick()
+            "la confirmation d’ajout et son accès à la file restent visibles au-dessus du mini-lecteur" -> {
+                val notice = bounds("queue-notice")
+                val message = assertVisible(ui.onNodeWithText("Ajouté à la file d’attente"), notice)
+                val open = assertVisible(ui.onNodeWithText("Ouvrir"), notice)
+                assertTrue(message.right <= open.left && notice.bottom <= bounds("mini-player").top)
+            }
+            "le visuel, le titre, la progression, les commandes et l’accès à la file restent accessibles sans chevauchement ni découpe" -> assertPlayerGeometry()
+            "le titre suit le visuel avant la progression et les commandes, sans autre contrôle intercalé" -> {
+                val areas = listOf("track-art", "playing-title", "track-progress", "transport").map {
+                    ui.onNodeWithTag(it).getUnclippedBoundsInRoot()
+                }
+                assertTrue(areas.zipWithNext().all { (first, next) -> first.bottom <= next.top })
+            }
+            "A figure comme morceau en cours et B, C puis D restent atteignables avec leurs poignées de déplacement, sans chevauchement ni découpe" -> assertResponsiveQueue()
+            "le morceau en cours reste visuellement distinct des titres à venir" -> {
+                assertTrue(bounds("queue-current").bottom <= bounds("up-next").top)
             }
             "l’auditeur ouvre En cours de lecture" -> ui.onNodeWithContentDescription("En cours de lecture").performClick()
             "un visuel carré domine la partie haute, au-dessus du titre et de la progression" -> {
@@ -288,6 +357,109 @@ open class MusicSteps {
         }
     }
 
+    private data class PhoneProfile(val width: Int, val height: Int, val landscape: Boolean, val font: Float) {
+        companion object {
+            private val sentence = Regex("le téléphone affiche (\\d+) par (\\d+) dp en (portrait|paysage) avec un texte à (\\d+) %")
+            fun parse(text: String): PhoneProfile? = sentence.matchEntire(text)?.destructured?.let { (w, h, orientation, font) ->
+                PhoneProfile(w.toInt(), h.toInt(), orientation == "paysage", font.toInt() / 100f)
+            }
+        }
+    }
+
+    private fun configurePhone(profile: PhoneProfile): () -> Unit {
+        val size = shell("wm size").lineSequence().last { it.isNotBlank() }
+        val density = shell("wm density").lineSequence().last { it.isNotBlank() }
+        val rotation = shell("wm user-rotation").trim()
+        val font = shell("settings get system font_scale").trim()
+        val restore: () -> Unit = {
+            shell("wm size ${size.substringAfter(": ").trim().takeIf { size.startsWith("Override") } ?: "reset"}")
+            shell("wm density ${density.substringAfter(": ").trim().takeIf { density.startsWith("Override") } ?: "reset"}")
+            shell("wm user-rotation $rotation")
+            shell(if (font == "null") "settings delete system font_scale" else "settings put system font_scale $font")
+        }
+        try {
+            val short = minOf(profile.width, profile.height)
+            val long = maxOf(profile.width, profile.height)
+            shell("wm density 160")
+            shell("wm size ${short}x$long")
+            shell("wm user-rotation lock ${if (profile.landscape) 1 else 0}")
+            shell("settings put system font_scale ${profile.font}")
+            ui.waitUntil(10_000) { matchesPhone(profile) }
+            return restore
+        } catch (failure: Throwable) {
+            restore()
+            throw failure
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun matchesPhone(profile: PhoneProfile) = ui.runOnIdle {
+        val config = ui.activity.resources.configuration
+        val size = Point()
+        ui.activity.display?.getRealSize(size)
+        size.x == profile.width && size.y == profile.height && config.densityDpi == 160 &&
+            config.fontScale == profile.font && config.orientation ==
+            (if (profile.landscape) Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT)
+    }
+
+    private fun assertPhone(profile: PhoneProfile) = assertTrue("Effective phone configuration: $profile", matchesPhone(profile))
+
+    private fun prepareResponsiveLibrary() {
+        fixture("Layout-Playback.mp3", "Music", anchorName)
+        (listOf("B.mp3", "C.mp3", longTrack, lastTrack) + (1..18).map { "Extra-$it.mp3" }).forEach {
+            fixture("Piste-MP3.mp3", "Music", it)
+        }
+    }
+
+    private fun libraryList() = ui.onNodeWithTag("music-library-list")
+
+    private fun assertVisible(node: SemanticsNodeInteraction, area: DpRect): DpRect {
+        val rect = node.assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue("$rect must be inside $area", rect.top >= area.top - 1.dp && rect.bottom <= area.bottom + 1.dp &&
+            rect.left >= area.left - 1.dp && rect.right <= area.right + 1.dp && rect.left < rect.right && rect.top < rect.bottom)
+        val clipped = node.getBoundsInRoot()
+        assertTrue("$rect is clipped to $clipped", clipped.right - clipped.left >= rect.right - rect.left - 1.dp &&
+            clipped.bottom - clipped.top >= rect.bottom - rect.top - 1.dp)
+        return rect
+    }
+
+    private fun assertLibraryGeometry() {
+        val page = ui.onRoot().getUnclippedBoundsInRoot()
+        val heading = bounds("library-heading")
+        assertVisible(ui.onNodeWithText("Musiques"), heading)
+        assertVisible(ui.onNodeWithContentDescription("Ouvrir la file d’attente"), heading)
+        val row = bounds("library-controls")
+        val shuffle = assertVisible(ui.onNodeWithContentDescription("Aléatoire : non"), row)
+        val pause = assertVisible(ui.onNodeWithContentDescription("Mettre les fichiers locaux en pause"), row)
+        assertTrue(shuffle.right <= pause.left)
+        assertVisible(ui.onNodeWithTag("mini-player"), page)
+        assertVisible(ui.onNodeWithContentDescription("En cours de lecture"), bounds("mini-player"))
+    }
+
+    private fun assertPlayerGeometry() {
+        val page = bounds("now-playing")
+        listOf("track-art", "playing-title", "track-progress", "transport").forEach { tag ->
+            assertVisible(ui.onNodeWithTag(tag).performScrollTo(), page)
+        }
+        val buttons = listOf("Aléatoire : non", "Titre précédent", "Pause", "Titre suivant", "Répéter : Jouer le titre suivant")
+        val controls = buttons.map { assertVisible(ui.onNodeWithContentDescription(it), bounds("transport")) }
+        assertTrue(controls.zipWithNext().all { (first, next) -> first.right <= next.left })
+        assertVisible(ui.onNodeWithContentDescription("Ouvrir la file d’attente").performScrollTo(), page)
+    }
+
+    private fun assertResponsiveQueue() {
+        val panel = bounds("queue-panel")
+        assertVisible(ui.onNodeWithText("Morceau en cours : $anchorName"), panel)
+        val list = ui.onNodeWithTag("up-next")
+        listOf("B.mp3", "C.mp3", longTrack).forEachIndexed { index, title ->
+            list.performScrollToIndex(index)
+            val area = bounds("up-next")
+            val name = assertVisible(ui.onNodeWithText(title), area)
+            val handle = assertVisible(ui.onNodeWithContentDescription("Déplacer $title"), area)
+            assertTrue(name.right <= handle.left)
+        }
+    }
+
     private fun verifyQueuePanelGestures() {
         val start = bounds("queue-panel").top
         val grip = ui.onNodeWithContentDescription("Poignée du panneau")
@@ -325,6 +497,7 @@ open class MusicSteps {
     }
 
     private fun addToQueue(vararg titles: String) = titles.forEach { title ->
+        if (::phone.isInitialized) libraryList().performScrollToNode(hasContentDescription("Options pour $title"))
         ui.onNodeWithContentDescription("Options pour $title").performClick()
         ui.onNodeWithTag("track-actions-panel").assertIsDisplayed()
         ui.onNodeWithText("Ajouter à la file d’attente").performClick()
