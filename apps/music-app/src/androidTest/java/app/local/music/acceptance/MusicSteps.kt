@@ -1,0 +1,443 @@
+package app.local.music.acceptance
+
+import android.os.ParcelFileDescriptor
+import android.os.SystemClock
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.annotation.OptIn
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.media3.common.C
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.lifecycle.Lifecycle
+import androidx.compose.ui.unit.dp
+import app.local.music.MainActivity
+import org.junit.Assert.*
+import org.junit.Rule
+
+@OptIn(UnstableApi::class)
+open class MusicSteps {
+    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val automation get() = instrumentation.uiAutomation
+    private val installed = mutableListOf<String>()
+    private var selected = ""
+    private var pausedAt = 0L
+    private var queueStartPosition = 0L
+    private var interrupted = false
+    private var anchorName = "A.mp3"
+    private var expectedTransitions = 0
+    private var transitions = emptyList<String>()
+
+    private fun verifyFixtureDevice() {
+        assertEquals("monorepo-001-test", InstrumentationRegistry.getArguments().getString("musicVerifiedAvd"))
+        assertTrue(shell("getprop ro.kernel.qemu").trim() == "1" || shell("getprop ro.boot.qemu").trim() == "1")
+        assertEquals("1", shell("settings get global airplane_mode_on").trim())
+    }
+
+    protected fun verifyLibraryRefreshOnResume() {
+        verifyFixtureDevice()
+        val file = "Refresh.mp3"
+        val scenario = ui.activityRule.scenario
+        try {
+            fixture("Piste-MP3.mp3", "Music", file)
+            openList()
+            ui.waitUntil(7_000) { ui.onAllNodesWithText(file).fetchSemanticsNodes().isNotEmpty() }
+            val activity = ui.activity
+            scenario.moveToState(Lifecycle.State.CREATED)
+            shell("rm -f -- /sdcard/Music/$file")
+            scenario.moveToState(Lifecycle.State.RESUMED)
+            assertSame(activity, ui.activity)
+            ui.waitUntil(7_000) { ui.onAllNodesWithText(file).fetchSemanticsNodes().isEmpty() }
+        } finally {
+            installed.forEach { shell("rm -f -- $it") }
+        }
+    }
+
+    fun runScenario(id: String, steps: List<Pair<String, String>>) {
+        verifyFixtureDevice()
+        try {
+            steps.forEach { (keyword, text) ->
+                try { step(text) } catch (e: AssertionError) { throw AssertionError("$id $keyword $text", e) }
+            }
+        } finally {
+            installed.forEach { shell("rm -f -- $it") }
+        }
+    }
+
+    private fun step(text: String) {
+        val direct = Regex("([\\w.-]+) est directement dans Music/ et l’appareil est hors ligne").matchEntire(text)
+        val audio = Regex("([\\w.-]+) est un fichier audio lisible").matchEntire(text)
+        val video = Regex("([\\w.-]+) est une vidéo lisible avec une piste audio").matchEntire(text)
+        val choose = Regex("l’auditeur sélectionne ([\\w.-]+) dans la liste des morceaux et lance sa lecture").matchEntire(text)
+        val audible = Regex("le son de ([\\w.-]+) est audible").matchEntire(text)
+        val noVideo = Regex("aucune image de la piste vidéo de ([\\w.-]+) n’est affichée").matchEntire(text)
+        when {
+            direct != null -> fixture(direct.groupValues[1], "Music")
+            audio != null -> assertTrue(audio.groupValues[1] in audioFiles)
+            video != null -> assertTrue(video.groupValues[1] in videoFiles)
+            choose != null -> selectAndPlay(choose.groupValues[1])
+            audible != null -> {
+                assertEquals(audible.groupValues[1], selected)
+                waitForAudio()
+                if (!selected.endsWith(".ogv")) assertTrue(read { currentMediaItem?.localConfiguration?.uri.toString() }.contains(selected))
+            }
+            noVideo != null -> {
+                assertEquals(noVideo.groupValues[1], selected)
+                assertFalse(read { currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO) })
+            }
+            else -> literal(text)
+        }
+    }
+
+    private fun literal(text: String) {
+        when (text) {
+            "l’application de musique et Audiobook sont installées et l’appareil est hors ligne" -> {
+                assertTrue(launcher("app.local.music").contains("app.local.music/"))
+                assertTrue(launcher("app.local.audiobook").contains("app.local.audiobook/"))
+            }
+            "Racine.mp3 est directement dans Music/, Album.mp3 dans Music/Album/ et Externe.mp3 dans Download/" -> {
+                fixture("Piste-MP3.mp3", "Music", "Racine.mp3")
+                fixture("Piste-MP3.mp3", "Music/Album", "Album.mp3")
+                fixture("Piste-MP3.mp3", "Download", "Externe.mp3")
+            }
+            "l’auditeur ouvre la liste des morceaux" -> openList()
+            "l’entrée de lancement d’Audiobook reste distincte" -> assertNotEquals(launcher("app.local.music"), launcher("app.local.audiobook"))
+            "la liste propose Racine.mp3 mais ni Album.mp3 ni Externe.mp3" -> {
+                ui.waitUntil(7_000) { ui.onAllNodesWithText("Racine.mp3").fetchSemanticsNodes().isNotEmpty() }
+                ui.onNodeWithText("Racine.mp3").assertIsDisplayed()
+                listOf("Album.mp3", "Externe.mp3").forEach { ui.onNodeWithText(it).assertDoesNotExist() }
+            }
+            "aucun fichier n’est placé directement dans Music/ et Album.mp3 est dans Music/Album/" -> {
+                assertEquals("", shell("find /sdcard/Music -maxdepth 1 -type f").trim())
+                fixture("Piste-MP3.mp3", "Music/Album", "Album.mp3")
+            }
+            "aucun morceau n’est proposé et aucun son n’est joué par l’application" -> {
+                ui.waitUntil(7_000) { ui.onAllNodesWithText("Aucun morceau").fetchSemanticsNodes().isNotEmpty() }
+                ui.onNodeWithText("Album.mp3").assertDoesNotExist()
+                assertFalse(read { isPlaying })
+                assertEquals(0, read { mediaItemCount })
+            }
+            "un morceau local est en cours de lecture et n’est ni au début ni à la fin" -> {
+                fixture("Piste-MP3.mp3", "Music")
+                selectAndPlay("Piste-MP3.mp3")
+                waitForAudio()
+            }
+            "l’auditeur met la lecture en pause" -> ui.onNodeWithContentDescription("Pause").performClick()
+            "le son du morceau s’arrête" -> {
+                ui.waitUntil(3_000) { !read { isPlaying } }
+                pausedAt = read { currentPosition }
+                assertTrue(pausedAt >= 500)
+                SystemClock.sleep(300)
+                assertEquals(pausedAt, read { currentPosition })
+            }
+            "l’auditeur reprend la lecture" -> ui.onNodeWithContentDescription("Lecture").performClick()
+            "le même morceau continue au point de pause, sans repartir du début ni sauter la portion mise en pause" -> {
+                assertTrue(read { currentPosition } in pausedAt..pausedAt + 650)
+                ui.waitUntil(3_000) { read { currentPosition } > pausedAt }
+                assertTrue(read { currentMediaItem?.localConfiguration?.uri.toString() }.contains("Piste-MP3.mp3"))
+            }
+            "A est en cours de lecture et la file manuelle est vide" -> {
+                listOf("A", "B", "C", "D").forEach { fixture("Piste-MP3.mp3", "Music", "$it.mp3") }
+                selectAndPlay("A.mp3")
+                waitForAudio()
+                queueStartPosition = read {
+                    addListener(object : Player.Listener {
+                        override fun onIsPlayingChanged(isPlaying: Boolean) { if (!isPlaying) interrupted = true }
+                        override fun onPositionDiscontinuity(old: Player.PositionInfo, new: Player.PositionInfo, reason: Int) {
+                            interrupted = true
+                        }
+                    })
+                    currentPosition
+                }
+                verifyQueue(null)
+            }
+            "B, C et D sont disponibles dans la bibliothèque" -> listOf("B", "C", "D").forEach {
+                ui.onNodeWithText("$it.mp3").assertIsDisplayed()
+            }
+            "l’auditeur utilise « Ajouter à la file d’attente » dans le menu … de B puis de C" -> {
+                for (title in listOf("B", "C")) {
+                    ui.onNodeWithContentDescription("Options pour $title.mp3").performClick()
+                    ui.onNodeWithText("Ajouter à la file d’attente").performClick()
+                    ui.onNodeWithText("Ajouté à la file d’attente").assertIsDisplayed()
+                }
+                ui.onNodeWithText("Ouvrir").performClick()
+            }
+            "la file affiche seulement B puis C à venir et A reste en cours" -> assertQueueOrder("B", "C")
+            "l’auditeur fait glisser C devant B" -> {
+                val before = ui.onNodeWithContentDescription("Déplacer B.mp3")
+                val after = ui.onNodeWithContentDescription("Déplacer C.mp3")
+                val distance = after.getUnclippedBoundsInRoot().top - before.getUnclippedBoundsInRoot().top
+                after.performTouchInput { swipe(center, center.copy(y = center.y - distance.toPx()), 350) }
+            }
+            "la file affiche seulement C puis B à venir et A reste en cours" -> assertQueueOrder("C", "B")
+            "la bibliothèque affiche A puis B puis C puis D" -> prepareOrder()
+            "A vient d’être lancé depuis la bibliothèque en mode Jouer le titre suivant, sans aléatoire" -> {
+                selectAndPlay(anchorName)
+                waitForAudio()
+                selectMode("Jouer le titre suivant", "Jouer le titre suivant")
+                ui.onNodeWithContentDescription("Aléatoire : non").assertIsDisplayed()
+                expectedTransitions = 3
+            }
+            "A est le dernier titre affiché dans la bibliothèque et est en cours de lecture en mode Jouer le titre suivant, avec l’aléatoire activé" -> {
+                prepareOrder(last = true)
+                selectAndPlay(anchorName)
+                waitForAudio()
+                ui.onNodeWithContentDescription("Aléatoire : non").performClick()
+                ui.onNodeWithContentDescription("Aléatoire : oui").assertIsDisplayed()
+                selectMode("Jouer le titre suivant", "Jouer le titre suivant")
+                expectedTransitions = 3
+            }
+            "la file manuelle contient D puis C" -> addToQueue("D.mp3", "C.mp3")
+            "les morceaux arrivent successivement à leur fin" -> transitions = List(expectedTransitions) { advance() }
+            "D puis C sont joués avant B" -> assertEquals(listOf("D.mp3", "C.mp3", "B.mp3"), transitions)
+            "la file manuelle est vide lorsque B commence" -> verifyQueue(null)
+            "D puis C sont joués dans cet ordre" -> assertEquals(listOf("D.mp3", "C.mp3"), transitions.take(2))
+            "le titre suivant est choisi dans la bibliothèque en mode aléatoire" -> {
+                assertTrue(transitions.last() in listOf(anchorName, "B.mp3", "C.mp3", "D.mp3"))
+                ui.onNodeWithContentDescription("Aléatoire : oui").assertIsDisplayed()
+            }
+            "la file manuelle reste vide pendant ce titre" -> verifyQueue(null)
+            "A est en cours de lecture avec une file manuelle contenant B puis C" -> {
+                prepareOrder()
+                selectAndPlay(anchorName)
+                waitForAudio()
+                addToQueue("B.mp3", "C.mp3")
+                expectedTransitions = 4
+            }
+            "l’auditeur active Répéter la file d’attente" -> selectMode("Jouer le titre suivant", "Répéter la file d’attente")
+            "les quatre morceaux suivants sont B puis C puis B puis C" ->
+                assertEquals(listOf("B.mp3", "C.mp3", "B.mp3", "C.mp3"), transitions)
+            "A est en cours de lecture en mode Répéter la même chanson et la file manuelle est vide" -> {
+                prepareOrder()
+                selectAndPlay(anchorName)
+                waitForAudio()
+                selectMode("Jouer le titre suivant", "Répéter la même chanson")
+                verifyQueue(null)
+            }
+            "l’auditeur utilise « Ajouter à la file d’attente » dans le menu … de B" -> addToQueue("B.mp3")
+            "A atteint sa fin" -> transitions = listOf(advance())
+            "A redémarre depuis le début et B reste dans la file manuelle" -> {
+                assertEquals(listOf(anchorName), transitions)
+                verifyQueue("B.mp3")
+            }
+            "l’auditeur sélectionne Jouer le titre suivant et A atteint sa fin" -> {
+                selectMode("Répéter la même chanson", "Jouer le titre suivant")
+                transitions = listOf(advance())
+            }
+            "B commence et n’est plus dans la file manuelle" -> {
+                assertEquals(listOf("B.mp3"), transitions)
+                verifyQueue(null)
+            }
+            "A est en cours de lecture et la file manuelle contient B puis C" -> {
+                prepareOrder()
+                selectAndPlay(anchorName)
+                waitForAudio()
+                addToQueue("B.mp3", "C.mp3")
+            }
+            "l’auditeur ouvre En cours de lecture" -> ui.onNodeWithContentDescription("En cours de lecture").performClick()
+            "un visuel carré domine la partie haute, au-dessus du titre et de la progression" -> {
+                val art = bounds("track-art")
+                val title = bounds("playing-title")
+                val progress = bounds("track-progress")
+                assertEquals((art.right - art.left).value, (art.bottom - art.top).value, 1f)
+                val page = bounds("now-playing")
+                val artWidth = (art.right - art.left).value
+                val pageWidth = (page.right - page.left).value
+                assertTrue(artWidth / pageWidth in .60f.. .80f)
+                assertEquals(centerX(page), centerX(art), 1f)
+                val transport = bounds("transport")
+                assertTrue(art.bottom - art.top > transport.bottom - transport.top)
+                assertTrue(art.bottom < title.top && title.bottom < progress.top)
+                ui.onNodeWithText(anchorName).assertIsDisplayed()
+            }
+            "Lecture ou Pause est au centre des commandes et l’accès à la file est en bas à droite" -> {
+                val transport = bounds("transport")
+                val playingControl = ui.onNode(hasContentDescription("Pause") or hasContentDescription("Lecture"))
+                    .assertIsDisplayed().getUnclippedBoundsInRoot()
+                assertEquals(centerX(transport), centerX(playingControl), 1f)
+                val queue = ui.onNodeWithContentDescription("Ouvrir la file d’attente").assertIsDisplayed().getUnclippedBoundsInRoot()
+                assertTrue(queue.top >= transport.bottom && centerX(queue) > centerX(transport))
+                assertNoExtraControls()
+            }
+            "l’auditeur ouvre la file depuis cet accès" -> ui.onNodeWithContentDescription("Ouvrir la file d’attente").performClick()
+            "A figure au-dessus des titres à venir et B puis C ont chacun une poignée de déplacement à droite" -> {
+                val list = bounds("up-next")
+                ui.onNodeWithText("Morceau en cours : $anchorName").assertIsDisplayed()
+                assertTrue(bounds("queue-current").bottom <= list.top)
+                val titles = listOf("B.mp3", "C.mp3").map { title ->
+                    val name = ui.onNodeWithText(title).assertIsDisplayed().getUnclippedBoundsInRoot()
+                    val handle = ui.onNodeWithContentDescription("Déplacer $title").assertIsDisplayed().getUnclippedBoundsInRoot()
+                    assertTrue(handle.left >= name.right && centerX(handle) > centerX(list))
+                    name.top
+                }
+                assertTrue(titles[0] < titles[1])
+            }
+            "la file ne propose pas les commandes Aléatoire et Répéter" -> {
+                for (label in listOf("Aléatoire", "Répéter")) {
+                    ui.onAllNodes(hasText(label, substring = true) or hasContentDescription(label, substring = true))
+                        .assertCountEquals(0)
+                }
+            }
+            "ni le lecteur ni la file ne proposent minuteur, paroles, recommandations, partage, diffusion ou enregistrement de playlist" -> {
+                assertNoExtraControls()
+                verifyQueuePanelGestures()
+            }
+            else -> error("Unknown step: $text")
+        }
+    }
+
+    private fun verifyQueuePanelGestures() {
+        val start = bounds("queue-panel").top
+        val grip = ui.onNodeWithContentDescription("Poignée du panneau")
+        grip.performTouchInput { swipe(center, center.copy(y = center.y - 100.dp.toPx()), 350) }
+        assertTrue(bounds("queue-panel").top < start)
+        grip.performTouchInput { swipe(center, center.copy(y = center.y + 100.dp.toPx()), 350) }
+        assertEquals(start, bounds("queue-panel").top)
+        grip.performTouchInput { swipe(center, center.copy(y = center.y + 100.dp.toPx()), 350) }
+        ui.onNodeWithTag("queue-panel").assertDoesNotExist()
+        ui.onNodeWithTag("now-playing").assertIsDisplayed()
+        ui.onNodeWithTag("track-art").performTouchInput { swipe(center, center.copy(y = center.y + 120.dp.toPx()), 350) }
+        ui.onNodeWithTag("now-playing").assertDoesNotExist()
+        ui.onNodeWithContentDescription("En cours de lecture").assertIsDisplayed()
+    }
+
+    private fun centerX(rect: androidx.compose.ui.unit.DpRect) = (rect.left.value + rect.right.value) / 2f
+
+    private fun bounds(tag: String) = ui.onNodeWithTag(tag).assertIsDisplayed().getUnclippedBoundsInRoot()
+
+    private fun assertNoExtraControls() {
+        for (label in listOf("minuteur", "paroles", "recommandations", "partage", "diffusion", "enregistrer la playlist")) {
+            ui.onAllNodes(hasText(label, substring = true, ignoreCase = true) or
+                hasContentDescription(label, substring = true, ignoreCase = true)).assertCountEquals(0)
+        }
+    }
+
+    private fun prepareOrder(last: Boolean = false) {
+        anchorName = if (last) "Z.mp3" else "A.mp3"
+        listOf(anchorName, "B.mp3", "C.mp3", "D.mp3").forEach { fixture("Piste-MP3.mp3", "Music", it) }
+        openList()
+        ui.waitUntil(7_000) { ui.onAllNodesWithText(anchorName).fetchSemanticsNodes().isNotEmpty() }
+        val expected = if (last) listOf("B.mp3", "C.mp3", "D.mp3", anchorName) else listOf(anchorName, "B.mp3", "C.mp3", "D.mp3")
+        val positions = expected.map { ui.onNodeWithText(it).getUnclippedBoundsInRoot().top }
+        assertTrue(positions.zipWithNext().all { (first, next) -> first < next })
+    }
+
+    private fun addToQueue(vararg titles: String) = titles.forEach { title ->
+        ui.onNodeWithContentDescription("Options pour $title").performClick()
+        ui.onNodeWithTag("track-actions-panel").assertIsDisplayed()
+        ui.onNodeWithText("Ajouter à la file d’attente").performClick()
+        ui.onNodeWithTag("track-actions-panel").assertDoesNotExist()
+    }
+
+    private fun repeatControl(label: String) = ui.onNodeWithContentDescription("Répéter : $label")
+
+    private fun selectMode(from: String, to: String) {
+        ui.onNodeWithContentDescription("En cours de lecture").performClick()
+        val modes = listOf("Jouer le titre suivant", "Répéter la file d’attente", "Répéter la même chanson")
+        var index = modes.indexOf(from)
+        repeat((modes.indexOf(to) - index + modes.size) % modes.size) {
+            repeatControl(modes[index]).performClick()
+            index = (index + 1) % modes.size
+            repeatControl(modes[index]).assertIsDisplayed()
+        }
+        repeatControl(to).assertIsDisplayed()
+        ui.onNodeWithContentDescription("Bibliothèque").performClick()
+    }
+
+    private fun verifyQueue(title: String?) {
+        ui.onNodeWithContentDescription("En cours de lecture").performClick()
+        ui.onNodeWithContentDescription("Ouvrir la file d’attente").performClick()
+        if (title == null) ui.onNodeWithText("File vide").assertIsDisplayed()
+        else ui.onNodeWithText(title).assertIsDisplayed()
+        ui.onNodeWithContentDescription("Retour au lecteur").performClick()
+        ui.onNodeWithContentDescription("Bibliothèque").performClick()
+    }
+
+    private fun advance(): String {
+        // Accelerate the fixture, but still let Media3 emit its actual end-of-media event.
+        ui.waitUntil(5_000) { read { isPlaying && duration > 2_000 } }
+        read { seekTo(duration - 350) }
+        ui.waitUntil(6_000) { read { isPlaying && currentPosition in 0..1_000 } }
+        return read { currentMediaItem?.localConfiguration?.uri?.lastPathSegment.orEmpty().substringAfterLast('/') }
+    }
+
+    private fun assertQueueOrder(first: String, second: String) {
+        val firstNode = ui.onNodeWithText("$first.mp3").assertIsDisplayed()
+        val secondNode = ui.onNodeWithText("$second.mp3").assertIsDisplayed()
+        assertTrue(firstNode.getUnclippedBoundsInRoot().top < secondNode.getUnclippedBoundsInRoot().top)
+        ui.onNodeWithText("A.mp3").assertDoesNotExist()
+        ui.onNodeWithText("D.mp3").assertDoesNotExist()
+        assertEquals(2, ui.onAllNodes(hasContentDescription("Déplacer", substring = true)).fetchSemanticsNodes().size)
+        assertTrue(read { !interrupted && isPlaying && currentPosition >= queueStartPosition &&
+            currentMediaItem?.localConfiguration?.uri.toString().endsWith("A.mp3") })
+    }
+
+    private fun waitForAudio() {
+        ui.waitUntil(9_000) { read { isPlaying && currentPosition >= 500 && (audioDecoderCounters?.renderedOutputBufferCount ?: 0) > 0 } }
+    }
+
+    private fun <T> read(action: androidx.media3.exoplayer.ExoPlayer.() -> T): T = ui.runOnIdle { ui.activity.player.action() }
+
+    private fun openList() {
+        ui.activityRule.scenario.recreate()
+        val choose = ui.onAllNodesWithText("Choisir Music/").fetchSemanticsNodes().isNotEmpty()
+        if (choose) {
+            ui.onNodeWithText("Choisir Music/").performClick()
+            clickSystem("Use this folder")
+            clickSystem("Allow")
+        }
+    }
+
+    private fun selectAndPlay(file: String) {
+        openList()
+        ui.waitUntil(7_000) { ui.onAllNodesWithText(file).fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithText(file).performClick()
+        ui.waitUntil(9_000) { ui.onAllNodesWithContentDescription("Pause").fetchSemanticsNodes().isNotEmpty() }
+        assertTrue(read { isPlaying })
+        selected = file
+    }
+
+    private fun clickSystem(label: String) {
+        val deadline = SystemClock.uptimeMillis() + 8_000
+        do {
+            val nodes = automation.rootInActiveWindow?.findAccessibilityNodeInfosByText(label).orEmpty()
+            for (node in nodes) if (node.text?.toString()?.equals(label, ignoreCase = true) == true && click(node)) return
+            SystemClock.sleep(100)
+        } while (SystemClock.uptimeMillis() < deadline)
+        error("Android document picker control not found: $label")
+    }
+
+    private fun click(node: AccessibilityNodeInfo): Boolean =
+        node.performAction(AccessibilityNodeInfo.ACTION_CLICK) || (node.parent?.let(::click) == true)
+
+    private fun fixture(asset: String, dir: String, name: String = asset) {
+        val root = "/sdcard/$dir"
+        val target = "$root/$name"
+        require(Regex("/sdcard/(Music|Download)(/[\\w.-]+){1,2}").matches(target))
+        shell("mkdir -p $root")
+        assertFalse("Fixture already present: $target", shell("ls -1 $root").lineSequence().any { it == name })
+        installed += target
+        val (stdout, stdin) = automation.executeShellCommandRw("tee $target")
+        val expectedBytes = instrumentation.context.assets.open(asset).use { it.readBytes() }
+        val actualBytes = ParcelFileDescriptor.AutoCloseInputStream(stdout).use { output ->
+            val writer = java.util.concurrent.FutureTask {
+                ParcelFileDescriptor.AutoCloseOutputStream(stdin).use { it.write(expectedBytes) }
+            }
+            Thread(writer, "music-fixture-writer").start()
+            output.readBytes().also { writer.get() }
+        }
+        assertArrayEquals(expectedBytes, actualBytes)
+        assertEquals(expectedBytes.size.toString(), shell("stat -c %s $target").trim())
+    }
+
+    private fun launcher(packageName: String) = shell("cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p $packageName")
+    private fun shell(command: String): String = ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command))
+        .bufferedReader().use { it.readText() }
+
+    private companion object {
+        val audioFiles = setOf("Piste-MP3.mp3", "Piste-M4A.m4a", "Piste-FLAC.flac", "Piste-Vorbis.ogg", "Piste-Opus.opus", "Piste-WAV.wav", "Piste-AAC.mp4")
+        val videoFiles = setOf("Clip-MP4.mp4", "Clip-Ogg.ogv")
+    }
+}

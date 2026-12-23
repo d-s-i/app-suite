@@ -1,0 +1,15 @@
+
+app.local.music.FolderChoiceTest:...
+app.local.music.LibraryPlaybackTest:..
+app.local.music.TransportFeedbackTest:.
+app.local.music.acceptance.MUSIC001F01AcceptanceTest:............
+app.local.music.acceptance.MUSIC001F02AcceptanceTest:.
+app.local.music.acceptance.MUSIC001F03AcceptanceTest:....
+app.local.music.acceptance.MUSIC001F04AcceptanceTest:.
+
+Time: 29.588
+
+OK (24 tests)
+
+
+Generated code coverage data to /data/user/0/app.local.music/files/coverage.ec

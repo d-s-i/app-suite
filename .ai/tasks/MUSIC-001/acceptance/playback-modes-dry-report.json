@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "feature_name": "MUSIC-001-F03 Enchaîner les morceaux et choisir le mode de répétition",
+  "summary": {
+    "step_occurrences": 22,
+    "unique_steps": 19,
+    "findings": 3
+  },
+  "findings": [
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "A est le dernier titre affiché dans la bibliothèque et est en cours de lecture en mode Jouer le titre suivant, avec l’aléatoire activé",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "MUSIC-001-S08 Donner la priorité à la file même en aléatoire",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "le titre suivant est choisi dans la bibliothèque en mode aléatoire",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "MUSIC-001-S08 Donner la priorité à la file même en aléatoire",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.545
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "A vient d’être lancé depuis la bibliothèque en mode Jouer le titre suivant, sans aléatoire",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "MUSIC-001-S07 Jouer la file puis reprendre l’ordre de la bibliothèque",
+              "step_index": 1,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "le titre suivant est choisi dans la bibliothèque en mode aléatoire",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "MUSIC-001-S08 Donner la priorité à la file même en aléatoire",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.526
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "B commence et n’est plus dans la file manuelle",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "MUSIC-001-S10 Répéter la chanson en cours sans consommer la file",
+              "step_index": 5,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "la file manuelle est vide lorsque B commence",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "MUSIC-001-S07 Jouer la file puis reprendre l’ordre de la bibliothèque",
+              "step_index": 5,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    }
+  ]
+}

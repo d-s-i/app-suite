@@ -1,0 +1,16 @@
+{
+  "task": "MUSIC-001",
+  "status": "BLOCKED",
+  "final": false,
+  "apk_sha256": "1b9ae7178eaeee9d581080d694ae1ed7e4898c5fef07ca2694554b6eec0df5da",
+  "scenarios": [{"id":"QA-MUSIC-001-S01","result":"PASS","evidence":"evidence/s01-library.xml"}],
+  "unclassified": ["S02","S03","S04","S05","S06","S07","S08","S09","S10","S11"],
+  "s02_observation": "After removing Racine.mp3 in Files and returning via the launcher, Music still displayed Racine.mp3. After Force stop and Open via Android Settings, it displayed Aucun morceau. No final audio verdict.",
+  "s02_fix": {
+    "apk_sha256": "f3e580b68ec239fea0c7b902edea1f0e7fc8818de125e09298200ed4825babc5",
+    "observation": "Returning to Music after deleting Racine.mp3 in Files displayed Aucun morceau without a forced restart. Album.mp3 remained in the subfolder. Audio criterion not checked.",
+    "evidence": "evidence/s02-fixed-after.xml"
+  },
+  "s02_silence": {"observation":"Empty library displayed; 2.74 seconds of guest WAV output contained only zero samples, after an independent Android Files playback produced nonzero samples. Live host playback was not verified.","evidence":"evidence/s02-audio-preflight.log"},
+  "development_regression": {"android":"26/26 on clean rerun; 26/26 with JaCoCo","evidence":"evidence/resume-regression-clean.log","crap":"108 functions, maximum 6, exit 0","dry":"no candidates"}
+}

@@ -1,0 +1,10 @@
+=== avd.log ===
+pulseaudio: Failed to initialize PA contextCould not init `pa' audio driver
+=== avd-pulse.log ===
+pulseaudio: Failed to initialize PA contextCould not init `pa' audio driver
+=== avd-alsa.log ===
+Unknown audio driver `alsa'
+pulseaudio: Failed to initialize PA contextCould not init `pa' audio driver
+=== avd-wav.log ===
+Failed to open wave file `qemu_in.wav'
+Failed to open wave file `qemu_in.wav'

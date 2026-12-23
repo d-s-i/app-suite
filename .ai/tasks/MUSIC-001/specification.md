@@ -1,0 +1,41 @@
+# MUSIC-001 — Spécification approuvée
+
+## Exigences confirmées
+
+- Application Android de musique distincte d’Audiobook ; lecture de fichiers locaux uniquement.
+- Parcourir les morceaux placés directement dans `Music/`. Ne pas inclure les morceaux des sous-dossiers ni ceux situés ailleurs.
+- Option B : MP3, M4A (AAC), FLAC, Ogg Vorbis, Opus, WAV et MP4 audio seul ; pour les vidéos MP4 et OGV, lire le son sans afficher la vidéo.
+
+- File manuelle uniquement : ajout depuis `…`, priorité sur l’enchaînement automatique et réorganisation par glisser-déposer. Elle ne contient pas les choix automatiques de la bibliothèque.
+- Quand la file se termine, reprendre l’ordre de la bibliothèque là où il a été quitté, ou choisir dans la bibliothèque en aléatoire. L’aléatoire ne mélange pas la file manuelle.
+- Trois modes : jouer le titre suivant, répéter la file manuelle, répéter la chanson en cours. Dans ce dernier mode, un titre ajouté reste en attente et ne déloge pas la chanson répétée.
+- Lecteur et file : disposition issue des références Spotify mobile décrites dans `task.md`, uniquement pour les fonctions demandées. Comparer côte à côte l’organisation des écrans avec Spotify Android, sans exiger une copie de la marque, du style ou des pixels. Pour les rôles équivalents, Music réutilise les composants de présentation déjà employés par Calendar et Audiobook. Cette contrainte de réalisation n’est pas vérifiable par la seule interface publique : S11 vérifie le rendu observable, pas la provenance des composants.
+
+## Hypothèses et limites soumises à approbation
+
+- Une liste sans résultat lorsque la racine est vide, même si un sous-dossier contient des morceaux. Aucun texte ni tri imposé.
+- Lecture, pause et reprise. Pas de lecture en arrière-plan ni de playlists nommées spécifiées. Aucun tri de bibliothèque ni politique de tirage (distribution, historique ou exclusion du titre courant) imposé.
+- La répétition de la file ne s’applique qu’aux titres ajoutés, lorsque la file en contient. La persistance après fermeture de l’app n’est pas spécifiée.
+- Les exemples QA couvrent des fichiers valides représentatifs. Ils ne promettent pas tous les codecs, profils ou variantes possibles d’un même conteneur. Le comportement pour les fichiers endommagés ou les codecs hors périmètre n’est pas spécifié ici.
+
+## Critères d’acceptation et traçabilité
+
+Quatre tranches : F01 lecture locale, F02 file manuelle, F03 enchaînement et répétition, F04 disposition des deux écrans. Toutes sont vérifiées par l’interface publique Android. Les contrôles de pause et reprise mettent en œuvre le périmètre proposé dans `task.md`.
+
+| Source | Critère | Scénario | Procédure |
+| --- | --- | --- | --- |
+| App distincte ; parcours local à la racine, sans sous-dossiers | AC-MUSIC-01 : les deux entrées Android sont distinctes ; hors ligne, le morceau à la racine apparaît, ceux dans le sous-dossier et hors de `Music/` n’apparaissent pas. | MUSIC-001-S01 | QA-MUSIC-001-S01 |
+| Même règle de périmètre, racine vide | AC-MUSIC-02 : aucun morceau proposé ni joué quand le seul morceau est dans un sous-dossier. | MUSIC-001-S02 | QA-MUSIC-001-S02 |
+| Option B, formats audio ; fichiers locaux uniquement | AC-MUSIC-03 : chacun des sept types audio confirmés est sélectionnable et produit son propre son hors ligne. | MUSIC-001-S03 | QA-MUSIC-001-S03 |
+| Option B, pistes audio de vidéos locales | AC-MUSIC-04 : chaque vidéo MP4 ou OGV avec piste audio proposée en exemple est sélectionnable et son audio est audible hors ligne, sans image de la piste vidéo. | MUSIC-001-S04 | QA-MUSIC-001-S04 |
+| Écouter un morceau ; contrôles proposés dans `task.md` | AC-MUSIC-05 : la pause interrompt le son ; la reprise continue le même morceau au point de pause. | MUSIC-001-S05 | QA-MUSIC-001-S05 |
+| File manuelle et glisser-déposer | AC-MUSIC-06 : seuls les ajouts explicites apparaissent, dans l’ordre choisi, sans interrompre A. | MUSIC-001-S06 | QA-MUSIC-001-S06 |
+| File prioritaire en ordre normal | AC-MUSIC-07 : jouer D puis C, puis reprendre la bibliothèque avec B après A. | MUSIC-001-S07 | QA-MUSIC-001-S07 |
+| File prioritaire en aléatoire | AC-MUSIC-08 : jouer D puis C sans les mélanger, puis continuer en aléatoire sans peupler la file. | MUSIC-001-S08 | QA-MUSIC-001-S08 |
+| Répéter la file | AC-MUSIC-09 : boucler B, C sans jouer un titre extérieur. | MUSIC-001-S09 | QA-MUSIC-001-S09 |
+| Répéter la chanson et garder B | AC-MUSIC-10 : A recommence malgré B en attente ; B reste prioritaire à la fin de A après retour à Jouer le titre suivant. | MUSIC-001-S10 | QA-MUSIC-001-S10 |
+| Référence Spotify, fonctions demandées seulement | AC-MUSIC-11 : structure lecteur et file conforme aux positions décrites, sans commandes hors périmètre. Aléatoire et Répéter restent hors de la file d’attente, par décision de l’utilisateur. | MUSIC-001-S11 | QA-MUSIC-001-S11 |
+
+## Questions et approbations
+
+Spécification approuvée par l’utilisateur le 22 décembre 2026. Aucune question bloquante connue. Le choix du périmètre d’exécution QA reste une décision distincte. La méthode comparative de S11 est demandée ; la sélection du reste du plan demeure en attente. Aucun essai QA n’est actuellement reporté par décision. Le Hardener est exclu par décision séparée.

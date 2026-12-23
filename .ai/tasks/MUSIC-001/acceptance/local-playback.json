@@ -1,0 +1,179 @@
+{
+  "name": "MUSIC-001-F01 Parcourir Music et écouter ses fichiers locaux",
+  "scenarios": [
+    {
+      "name": "MUSIC-001-S01 Parcourir les morceaux à la racine de Music hors ligne",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "l’application de musique et Audiobook sont installées et l’appareil est hors ligne"
+        },
+        {
+          "keyword": "And",
+          "text": "Racine.mp3 est directement dans Music/, Album.mp3 dans Music/Album/ et Externe.mp3 dans Download/"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre la liste des morceaux"
+        },
+        {
+          "keyword": "Then",
+          "text": "l’entrée de lancement d’Audiobook reste distincte"
+        },
+        {
+          "keyword": "And",
+          "text": "la liste propose Racine.mp3 mais ni Album.mp3 ni Externe.mp3"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S02 Ne proposer aucun morceau si la racine de Music est vide",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "aucun fichier n’est placé directement dans Music/ et Album.mp3 est dans Music/Album/"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre la liste des morceaux"
+        },
+        {
+          "keyword": "Then",
+          "text": "aucun morceau n’est proposé et aucun son n’est joué par l’application"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S03 Écouter chaque format audio confirmé",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "\u003cfichier\u003e est directement dans Music/ et l’appareil est hors ligne",
+          "parameters": [
+            "fichier"
+          ]
+        },
+        {
+          "keyword": "And",
+          "text": "\u003cfichier\u003e est un fichier audio lisible",
+          "parameters": [
+            "fichier"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur sélectionne \u003cfichier\u003e dans la liste des morceaux et lance sa lecture",
+          "parameters": [
+            "fichier"
+          ]
+        },
+        {
+          "keyword": "Then",
+          "text": "le son de \u003cfichier\u003e est audible",
+          "parameters": [
+            "fichier"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "fichier": "Piste-MP3.mp3"
+        },
+        {
+          "fichier": "Piste-M4A.m4a"
+        },
+        {
+          "fichier": "Piste-FLAC.flac"
+        },
+        {
+          "fichier": "Piste-Vorbis.ogg"
+        },
+        {
+          "fichier": "Piste-Opus.opus"
+        },
+        {
+          "fichier": "Piste-WAV.wav"
+        },
+        {
+          "fichier": "Piste-AAC.mp4"
+        }
+      ]
+    },
+    {
+      "name": "MUSIC-001-S04 Écouter le son d’une vidéo sans voir son image",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "\u003cfichier\u003e est directement dans Music/ et l’appareil est hors ligne",
+          "parameters": [
+            "fichier"
+          ]
+        },
+        {
+          "keyword": "And",
+          "text": "\u003cfichier\u003e est une vidéo lisible avec une piste audio",
+          "parameters": [
+            "fichier"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur sélectionne \u003cfichier\u003e dans la liste des morceaux et lance sa lecture",
+          "parameters": [
+            "fichier"
+          ]
+        },
+        {
+          "keyword": "Then",
+          "text": "le son de \u003cfichier\u003e est audible",
+          "parameters": [
+            "fichier"
+          ]
+        },
+        {
+          "keyword": "And",
+          "text": "aucune image de la piste vidéo de \u003cfichier\u003e n’est affichée",
+          "parameters": [
+            "fichier"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "fichier": "Clip-MP4.mp4"
+        },
+        {
+          "fichier": "Clip-Ogg.ogv"
+        }
+      ]
+    },
+    {
+      "name": "MUSIC-001-S05 Mettre en pause et reprendre un morceau",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "un morceau local est en cours de lecture et n’est ni au début ni à la fin"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur met la lecture en pause"
+        },
+        {
+          "keyword": "Then",
+          "text": "le son du morceau s’arrête"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur reprend la lecture"
+        },
+        {
+          "keyword": "Then",
+          "text": "le même morceau continue au point de pause, sans repartir du début ni sauter la portion mise en pause"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+
+app.local.music.acceptance.MUSIC001F01AcceptanceTest:............
+app.local.music.acceptance.MUSIC001F02AcceptanceTest:.
+app.local.music.acceptance.MUSIC001F03AcceptanceTest:....
+app.local.music.acceptance.MUSIC001F04AcceptanceTest:.
+
+Time: 30.092
+
+OK (18 tests)
+
+
+Generated code coverage data to /data/user/0/app.local.music/files/coverage.ec

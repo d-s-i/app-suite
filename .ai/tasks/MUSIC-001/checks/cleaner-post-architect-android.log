@@ -1,0 +1,18 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+app.local.music.acceptance.MUSIC001F01AcceptanceTest:............
+app.local.music.acceptance.MUSIC001F02AcceptanceTest:.
+app.local.music.acceptance.MUSIC001F03AcceptanceTest:....
+app.local.music.acceptance.MUSIC001F04AcceptanceTest:.
+
+Time: 30.825
+
+OK (18 tests)
+
+

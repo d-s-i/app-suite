@@ -1,0 +1,117 @@
+{
+  "name": "MUSIC-001-F03 Enchaîner les morceaux et choisir le mode de répétition",
+  "scenarios": [
+    {
+      "name": "MUSIC-001-S07 Jouer la file puis reprendre l’ordre de la bibliothèque",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "la bibliothèque affiche A puis B puis C puis D"
+        },
+        {
+          "keyword": "And",
+          "text": "A vient d’être lancé depuis la bibliothèque en mode Jouer le titre suivant, sans aléatoire"
+        },
+        {
+          "keyword": "And",
+          "text": "la file manuelle contient D puis C"
+        },
+        {
+          "keyword": "When",
+          "text": "les morceaux arrivent successivement à leur fin"
+        },
+        {
+          "keyword": "Then",
+          "text": "D puis C sont joués avant B"
+        },
+        {
+          "keyword": "And",
+          "text": "la file manuelle est vide lorsque B commence"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S08 Donner la priorité à la file même en aléatoire",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "A est le dernier titre affiché dans la bibliothèque et est en cours de lecture en mode Jouer le titre suivant, avec l’aléatoire activé"
+        },
+        {
+          "keyword": "And",
+          "text": "la file manuelle contient D puis C"
+        },
+        {
+          "keyword": "When",
+          "text": "les morceaux arrivent successivement à leur fin"
+        },
+        {
+          "keyword": "Then",
+          "text": "D puis C sont joués dans cet ordre"
+        },
+        {
+          "keyword": "And",
+          "text": "le titre suivant est choisi dans la bibliothèque en mode aléatoire"
+        },
+        {
+          "keyword": "And",
+          "text": "la file manuelle reste vide pendant ce titre"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S09 Répéter uniquement les titres de la file manuelle",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "A est en cours de lecture avec une file manuelle contenant B puis C"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur active Répéter la file d’attente"
+        },
+        {
+          "keyword": "And",
+          "text": "les morceaux arrivent successivement à leur fin"
+        },
+        {
+          "keyword": "Then",
+          "text": "les quatre morceaux suivants sont B puis C puis B puis C"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S10 Répéter la chanson en cours sans consommer la file",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "A est en cours de lecture en mode Répéter la même chanson et la file manuelle est vide"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur utilise « Ajouter à la file d’attente » dans le menu … de B"
+        },
+        {
+          "keyword": "And",
+          "text": "A atteint sa fin"
+        },
+        {
+          "keyword": "Then",
+          "text": "A redémarre depuis le début et B reste dans la file manuelle"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur sélectionne Jouer le titre suivant et A atteint sa fin"
+        },
+        {
+          "keyword": "Then",
+          "text": "B commence et n’est plus dans la file manuelle"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}

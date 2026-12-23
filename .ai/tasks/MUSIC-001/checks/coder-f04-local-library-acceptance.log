@@ -1,0 +1,19 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+total 288
+-rw-rw---- 1 u0_a130 media_rw 64557 2026-12-23 13:11 A.mp3
+drwxrws--- 2 u0_a130 media_rw  4096 2026-12-23 13:11 Album
+-rw-rw---- 1 u0_a130 media_rw 64557 2026-12-23 13:11 B.mp3
+-rw-rw---- 1 u0_a130 media_rw 64557 2026-12-23 13:11 C.mp3
+-rw-rw---- 1 u0_a130 media_rw 64557 2026-12-23 13:11 D.mp3
+drwxrws--- 2 u0_a130 media_rw  4096 2026-11-25 21:45 Livre-audio-test-LibriVox
+
+app.local.music.acceptance.MUSIC001F01AcceptanceTest:............
+app.local.music.acceptance.MUSIC001F02AcceptanceTest:.
+app.local.music.acceptance.MUSIC001F03AcceptanceTest:....
+app.local.music.acceptance.MUSIC001F04AcceptanceTest:.
+
+Time: 26.524
+
+OK (18 tests)
+
+

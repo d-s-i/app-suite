@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "feature_name": "MUSIC-001-F02 Ajouter et réorganiser les titres de la file manuelle",
+  "summary": {
+    "step_occurrences": 6,
+    "unique_steps": 6,
+    "findings": 1
+  },
+  "findings": [
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "la file affiche seulement B puis C à venir et A reste en cours",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "MUSIC-001-S06 Modifier la file sans interrompre le morceau en cours",
+              "step_index": 3,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "la file affiche seulement C puis B à venir et A reste en cours",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "MUSIC-001-S06 Modifier la file sans interrompre le morceau en cours",
+              "step_index": 5,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 1
+    }
+  ]
+}

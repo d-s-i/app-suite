@@ -1,0 +1,7 @@
+# MUSIC-001 — Signature et APK release candidate (pas publié)
+
+- Clé de release Music distincte générée dans `~/.local/share/music-signing/` : PKCS12, alias `music-release`, RSA 4096, certificat 10 000 jours. Répertoire `0700`, key et mot de passe `0600`. Aucun secret consigné ici. Le pin public `release-certificate.sha256` est versionnable. **Aucune sauvegarde chiffrée hors machine n’a été vérifiée.**
+- `./gradlew --offline --max-workers=1 :music:testReleaseArtifact` : succès, 3/3 tests : certificat identique au pin, `app.local.music`, version `0.1.0`/code 1, non-déboggable, certificat différent du debug.
+- APK local : `apps/music-app/build/outputs/apk/release/music-release.apk`, SHA‑256 `dc5eccfce462feb8d5a25d9fdd9d06cb905bc23f845079b9e7b11e3cb6093f06`.
+- Candidat construit depuis l’arbre de travail actuel, qui contient des modifications non poussées et des fichiers Music non suivis. **Ne pas publier ce binaire** : après revue et push propriétaire de la source exacte, reconstruire et reverifier depuis cette révision. La commande de signature, le pin, le README et le test release sont ajoutés aux changements locaux.
+- L’API GitHub indique actuellement `d-s-i/app-suite` public (`private=false`). Avant upload, l’utilisateur doit explicitement confirmer la distribution publique de cette release, son tag dédié (proposé : `music-v0.1.0`) et la révision source revue déjà poussée. L’assistant ne commit/push pas. Les obligations GPL/Proton exigent notices et code source correspondant pour ce build exact. Pas de release GitHub créée et pas d’upload.

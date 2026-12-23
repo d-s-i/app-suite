@@ -1,0 +1,161 @@
+package app.local.music
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.suite.design.*
+
+internal class PlaybackProgress(position: Long, duration: Long) {
+    private val length = duration.coerceAtLeast(0)
+    private val elapsedMs = if (length == 0L) position.coerceAtLeast(0) else position.coerceIn(0, length)
+    val fraction = if (length == 0L) 0f else elapsedMs.toFloat() / length
+    val elapsed = clock(elapsedMs)
+    val total = if (length == 0L) "–:––" else clock(length)
+
+    private fun clock(millis: Long): String {
+        val seconds = millis / 1000
+        return "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
+    }
+}
+
+@Composable
+internal fun MiniPlayer(track: Track, playing: Boolean, progress: PlaybackProgress, open: () -> Unit, toggle: () -> Unit) {
+    val colors = SuiteColors.current()
+    val source = remember { MutableInteractionSource() }
+    val focused by source.collectIsFocusedAsState()
+    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(8.dp)).background(colors.Soft)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).heightIn(min = 48.dp)
+                .pointerHoverIcon(PointerIcon.Hand)
+                .then(if (focused) Modifier.border(1.dp, colors.Accent, RoundedCornerShape(6.dp)) else Modifier)
+                .clickable(interactionSource = source, indication = null, onClick = open)
+                .semantics { contentDescription = "En cours de lecture" },
+                verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(36.dp).background(colors.Background), contentAlignment = Alignment.Center) {
+                    RecordArt(Modifier.fillMaxSize(.74f))
+                }
+                Column(Modifier.weight(1f).padding(start = 8.dp)) {
+                    BasicText(track.title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        style = TextStyle(color = colors.Ink, fontWeight = FontWeight.Bold))
+                    track.artist?.let {
+                        BasicText(it, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            style = TextStyle(color = colors.Muted, fontSize = 12.sp))
+                    }
+                }
+            }
+            MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play, if (playing) "Pause" else "Lecture", toggle)
+        }
+        Box(Modifier.fillMaxWidth().height(2.dp).background(colors.Line)) {
+            Box(Modifier.fillMaxWidth(progress.fraction).fillMaxHeight().background(colors.Ink))
+        }
+    }
+}
+
+@Composable
+internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, progress: PlaybackProgress,
+    close: () -> Unit, openQueue: () -> Unit, toggle: () -> Unit,
+    mode: PlaybackMode, setMode: (PlaybackMode) -> Unit, shuffle: Boolean, toggleShuffle: () -> Unit,
+    previous: () -> Unit, next: () -> Unit) {
+    val dismiss = rememberUpdatedState(close)
+    val colors = SuiteColors.current()
+    Column(Modifier.fillMaxSize().testTag("now-playing")
+        .background(Brush.verticalGradient(listOf(lerp(colors.Background, colors.Ink, .30f), colors.Background)))
+        .padding(horizontal = 24.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            MusicIconButton(SuiteIcons.Back, "Bibliothèque", close, iconModifier = Modifier.rotate(-90f))
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                BasicText("Music/", style = TextStyle(color = colors.Ink, fontSize = 16.sp))
+            }
+            Spacer(Modifier.width(48.dp))
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).padding(bottom = 12.dp)
+            .pointerInput(Unit) {
+                var drag = 0f
+                detectVerticalDragGestures(onDragStart = { drag = 0f }, onDragEnd = {
+                    if (drag > 64.dp.toPx()) dismiss.value()
+                }) { change, amount -> change.consume(); drag += amount }
+            }, contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.size(minOf(maxWidth * .78f, maxHeight)).clip(RoundedCornerShape(6.dp))
+                .background(lerp(colors.Background, colors.Ink, .18f)).testTag("track-art"),
+                contentAlignment = Alignment.Center) {
+                RecordArt(Modifier.fillMaxSize(.75f))
+            }
+        }
+        BasicText(track.name, Modifier.testTag("playing-title"), maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            style = TextStyle(color = colors.Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold))
+        Column(Modifier.fillMaxWidth().padding(top = 12.dp).testTag("track-progress")) {
+            Canvas(Modifier.fillMaxWidth().height(10.dp).semantics {
+                progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction, 0f..1f)
+            }) {
+                val inset = 4.dp.toPx()
+                val left = Offset(inset, center.y)
+                val right = Offset((size.width - inset).coerceAtLeast(inset), center.y)
+                val head = Offset(left.x + (right.x - left.x) * progress.fraction, center.y)
+                drawLine(colors.Muted.copy(alpha = .55f), left, right, 3.dp.toPx(), StrokeCap.Round)
+                if (progress.fraction > 0) drawLine(colors.Ink, left, head, 3.dp.toPx(), StrokeCap.Round)
+                drawCircle(colors.Ink, radius = inset, center = head)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                BasicText(progress.elapsed, style = TextStyle(color = colors.Muted))
+                BasicText(progress.total, style = TextStyle(color = colors.Muted))
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(64.dp).testTag("transport"), contentAlignment = Alignment.Center) {
+            PlaybackModeIcons(mode, setMode, shuffle, toggleShuffle, previous, next) {
+                if (ready) MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
+                    if (playing) "Pause" else "Lecture", toggle, size = 56.dp, emphasized = true)
+                else Spacer(Modifier.size(56.dp))
+            }
+        }
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+            MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
+        }
+        Spacer(Modifier.height(36.dp))
+    }
+}
+
+@Composable
+private fun RecordArt(modifier: Modifier) {
+    val colors = SuiteColors.current()
+    Canvas(modifier) {
+        val width = size.minDimension
+        val disc = lerp(colors.Background, colors.Ink, .29f)
+        val rings = lerp(colors.Background, colors.Ink, .18f)
+        drawCircle(disc)
+        drawCircle(rings, radius = width * .167f)
+        drawCircle(disc, radius = width * .134f)
+        drawCircle(rings, radius = width * .042f)
+    }
+}

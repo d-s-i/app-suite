@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "feature_name": "MUSIC-001-F04 Présenter le lecteur et la file selon la disposition de référence",
+  "summary": {
+    "step_occurrences": 8,
+    "unique_steps": 8,
+    "findings": 0
+  },
+  "findings": []
+}

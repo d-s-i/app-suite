@@ -1,0 +1,199 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResources UP-TO-DATE
+> Task :design:packageDebugResources UP-TO-DATE
+> Task :design:processDebugNavigationResources UP-TO-DATE
+> Task :design:parseDebugLocalResources UP-TO-DATE
+> Task :design:generateDebugRFile UP-TO-DATE
+> Task :design:compileDebugKotlin UP-TO-DATE
+> Task :design:javaPreCompileDebug UP-TO-DATE
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:processDebugJavaRes UP-TO-DATE
+> Task :design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :music:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugLibraryResources UP-TO-DATE
+> Task :design:writeDebugAarMetadata UP-TO-DATE
+> Task :music:preBuild UP-TO-DATE
+> Task :music:preDebugBuild UP-TO-DATE
+> Task :music:checkDebugAarMetadata UP-TO-DATE
+> Task :music:processDebugNavigationResources UP-TO-DATE
+> Task :music:compileDebugNavigationResources UP-TO-DATE
+> Task :music:generateDebugResValues UP-TO-DATE
+> Task :music:mapDebugSourceSetPaths UP-TO-DATE
+> Task :music:generateDebugResources UP-TO-DATE
+> Task :music:mergeDebugResources UP-TO-DATE
+> Task :music:packageDebugResources UP-TO-DATE
+> Task :music:parseDebugLocalResources UP-TO-DATE
+> Task :music:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :design:extractDeepLinksDebug UP-TO-DATE
+> Task :design:processDebugManifest UP-TO-DATE
+> Task :music:extractDeepLinksDebug UP-TO-DATE
+> Task :music:processDebugMainManifest UP-TO-DATE
+> Task :music:processDebugManifest UP-TO-DATE
+> Task :music:processDebugManifestForPackage UP-TO-DATE
+> Task :music:processDebugResources UP-TO-DATE
+> Task :music:compileDebugKotlin UP-TO-DATE
+> Task :music:javaPreCompileDebug UP-TO-DATE
+> Task :music:compileDebugJavaWithJavac NO-SOURCE
+> Task :music:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :music:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :music:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :music:preDebugUnitTestBuild UP-TO-DATE
+> Task :music:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :music:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :music:processDebugJavaRes UP-TO-DATE
+> Task :music:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :music:testDebugUnitTest UP-TO-DATE
+> Task :design:checkDebugAarMetadata UP-TO-DATE
+> Task :design:mergeDebugJniLibFolders UP-TO-DATE
+> Task :design:mergeDebugNativeLibs NO-SOURCE
+> Task :design:stripDebugDebugSymbols NO-SOURCE
+> Task :design:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :design:extractDebugAnnotations UP-TO-DATE
+> Task :design:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :design:mergeDebugShaders UP-TO-DATE
+> Task :design:compileDebugShaders NO-SOURCE
+> Task :design:generateDebugAssets UP-TO-DATE
+> Task :design:mergeDebugAssets UP-TO-DATE
+> Task :design:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :design:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :design:prepareDebugArtProfile UP-TO-DATE
+> Task :design:prepareLintJarForPublish UP-TO-DATE
+> Task :design:mergeDebugJavaResource UP-TO-DATE
+> Task :design:syncDebugLibJars UP-TO-DATE
+> Task :design:bundleDebugLocalLintAar UP-TO-DATE
+> Task :design:createFullJarDebug UP-TO-DATE
+> Task :design:preDebugAndroidTestBuild UP-TO-DATE
+> Task :design:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :design:writeDebugLintModelMetadata UP-TO-DATE
+> Task :design:generateDebugAndroidTestLintModel UP-TO-DATE
+> Task :design:extractProguardFiles UP-TO-DATE
+> Task :design:generateDebugLintModel UP-TO-DATE
+> Task :design:preDebugUnitTestBuild UP-TO-DATE
+> Task :design:generateDebugUnitTestLintModel UP-TO-DATE
+> Task :design:lintAnalyzeDebug UP-TO-DATE
+> Task :design:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :design:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :music:generateAcceptance UP-TO-DATE
+> Task :music:preDebugAndroidTestBuild SKIPPED
+> Task :music:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :music:generateDebugAndroidTestLintModel UP-TO-DATE
+> Task :music:extractProguardFiles UP-TO-DATE
+> Task :music:generateDebugLintReportModel UP-TO-DATE
+> Task :music:generateDebugUnitTestLintModel UP-TO-DATE
+> Task :music:lintAnalyzeDebug UP-TO-DATE
+> Task :music:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :music:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :music:lintReportDebug UP-TO-DATE
+> Task :music:lintDebug
+> Task :music:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :music:mergeDebugShaders UP-TO-DATE
+> Task :music:compileDebugShaders NO-SOURCE
+> Task :music:generateDebugAssets UP-TO-DATE
+> Task :music:mergeDebugAssets UP-TO-DATE
+> Task :music:compressDebugAssets UP-TO-DATE
+> Task :music:desugarDebugFileDependencies UP-TO-DATE
+> Task :music:dexBuilderDebug UP-TO-DATE
+> Task :music:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :music:mergeDebugJavaResource UP-TO-DATE
+> Task :music:checkDebugDuplicateClasses UP-TO-DATE
+> Task :music:mergeExtDexDebug UP-TO-DATE
+> Task :design:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :music:mergeLibDexDebug UP-TO-DATE
+> Task :music:mergeProjectDexDebug UP-TO-DATE
+> Task :design:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :music:mergeDebugJniLibFolders UP-TO-DATE
+> Task :music:mergeDebugNativeLibs UP-TO-DATE
+> Task :music:stripDebugDebugSymbols UP-TO-DATE
+> Task :music:validateSigningDebug UP-TO-DATE
+> Task :music:writeDebugAppMetadata UP-TO-DATE
+> Task :music:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :music:packageDebug UP-TO-DATE
+> Task :music:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :music:assembleDebug UP-TO-DATE
+> Task :music:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :music:processDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :music:compileDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :music:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :music:generateDebugAndroidTestResources UP-TO-DATE
+> Task :music:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :music:processDebugAndroidTestManifest UP-TO-DATE
+> Task :music:processDebugAndroidTestResources UP-TO-DATE
+> Task :music:compileDebugAndroidTestKotlin UP-TO-DATE
+> Task :music:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :music:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :music:mergeDebugAndroidTestShaders UP-TO-DATE
+> Task :music:compileDebugAndroidTestShaders NO-SOURCE
+> Task :music:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :music:mergeDebugAndroidTestAssets UP-TO-DATE
+> Task :music:compressDebugAndroidTestAssets UP-TO-DATE
+> Task :music:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :music:dexBuilderDebugAndroidTest UP-TO-DATE
+> Task :music:mergeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :music:processDebugAndroidTestJavaRes UP-TO-DATE
+> Task :music:mergeDebugAndroidTestJavaResource UP-TO-DATE
+> Task :music:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :music:mergeExtDexDebugAndroidTest UP-TO-DATE
+> Task :music:mergeLibDexDebugAndroidTest UP-TO-DATE
+> Task :music:mergeProjectDexDebugAndroidTest UP-TO-DATE
+> Task :music:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :music:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :music:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :music:validateSigningDebugAndroidTest UP-TO-DATE
+> Task :music:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :music:packageDebugAndroidTest UP-TO-DATE
+> Task :music:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :music:verifyMusicAcceptanceDevice
+
+> Task :music:connectedDebugAndroidTest
+Starting 25 tests on monorepo-001-test(AVD) - 15
+
+monorepo-001-test(AVD) - 15 Tests 15/25 completed. (0 skipped) (0 failed)
+monorepo-001-test(AVD) - 15 Tests 21/25 completed. (0 skipped) (0 failed)
+monorepo-001-test(AVD) - 15 Tests 22/25 completed. (0 skipped) (0 failed)
+
+> Task :music:connectedDebugAndroidTest
+
+app.local.music.acceptance.MUSIC001F03AcceptanceTest > MUSIC001S09_row1[monorepo-001-test(AVD) - 15] [31mFAILED [0m
+	androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 6000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+
+monorepo-001-test(AVD) - 15 Tests 24/25 completed. (0 skipped) (1 failed)
+
+> Task :music:connectedDebugAndroidTest
+
+app.local.music.acceptance.MUSIC001F04AcceptanceTest > MUSIC001S11_row1[monorepo-001-test(AVD) - 15] [31mFAILED [0m
+	androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 9000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+Tests on monorepo-001-test(AVD) - 15 failed: There was 2 failure(s).
+
+Finished 25 tests on monorepo-001-test(AVD) - 15
+
+> Task :music:connectedDebugAndroidTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':music:connectedDebugAndroidTest'.
+> There were failing tests. See the report at: file:///home/anon/Documents/Workspace/app-suite/apps/music-app/build/reports/androidTests/connected/debug/index.html
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 3s
+124 actionable tasks: 3 executed, 121 up-to-date

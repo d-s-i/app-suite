@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "feature_name": "MUSIC-001-F01 Parcourir Music et écouter ses fichiers locaux",
+  "summary": {
+    "step_occurrences": 22,
+    "unique_steps": 18,
+    "findings": 1
+  },
+  "findings": [
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Racine.mp3 est directement dans Music/, Album.mp3 dans Music/Album/ et Externe.mp3 dans Download/",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "MUSIC-001-S01 Parcourir les morceaux à la racine de Music hors ligne",
+              "step_index": 1,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "aucun fichier n’est placé directement dans Music/ et Album.mp3 est dans Music/Album/",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 1,
+              "scenario_name": "MUSIC-001-S02 Ne proposer aucun morceau si la racine de Music est vide",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.538
+    }
+  ]
+}
