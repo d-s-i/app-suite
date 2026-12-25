@@ -335,7 +335,7 @@ open class MusicSteps {
                 assertTrue(art.bottom < title.top && title.bottom < progress.top)
                 ui.onNodeWithText(anchorName).assertIsDisplayed()
             }
-            "le lecteur affiche Liste de lecture en haut, le titre centré et deux rangées de commandes dans l’ordre prévu" -> {
+            "le lecteur affiche Liste de lecture en haut, le titre centré et cinq commandes alignées avec la file en dessous" -> {
                 val page = bounds("now-playing")
                 val header = assertVisible(ui.onNodeWithText("Liste de lecture"), page)
                 assertEquals(centerX(page), centerX(header), 1f)
@@ -478,24 +478,22 @@ open class MusicSteps {
         assertEquals(centerX(page), centerX(ui.onNodeWithTag("playing-title").getUnclippedBoundsInRoot()), 1f)
         val transport = bounds("transport")
         val playing = hasContentDescription("Pause") or hasContentDescription("Lecture")
-        val primary = listOf(hasContentDescription("Titre précédent"), playing, hasContentDescription("Titre suivant"))
+        val controls = listOf(hasContentDescription("Répéter : Jouer le titre suivant"), hasContentDescription("Titre précédent"),
+            playing, hasContentDescription("Titre suivant"), hasContentDescription("Aléatoire : non"))
             .map { assertVisible(ui.onNode(it), transport) }
-        assertEquals(centerX(transport), centerX(primary[1]), 1f)
-        assertTrue(primary.zipWithNext().all { (first, next) -> first.right <= next.left })
-        val secondary = assertVisible(revealPlayerNode(hasTestTag("player-secondary-controls")), page)
-        assertTrue(ui.onNodeWithTag("transport").getUnclippedBoundsInRoot().bottom <= secondary.top)
+        assertEquals(centerX(transport), centerX(controls[2]), 1f)
+        assertTrue(controls.zipWithNext().all { (first, next) -> first.right <= next.left })
+        controls.forEach { control ->
+            assertEquals((transport.top + transport.bottom).value / 2, (control.top + control.bottom).value / 2, 1f)
+            assertTrue(control.right - control.left >= 47.dp)
+        }
+        val queueRow = assertVisible(revealPlayerNode(hasTestTag("full-player-queue-row")), page)
         val queue = hasContentDescription("Ouvrir la file d’attente") and hasAnyAncestor(hasTestTag("full-player-queue"))
-        val queueButton = assertVisible(ui.onNode(queue), secondary)
-        assertEquals(secondary.right.value, queueButton.right.value, 1f)
-        val shuffleButton = assertVisible(ui.onNodeWithContentDescription("Aléatoire : non"), secondary)
-        val repeatButton = assertVisible(ui.onNodeWithContentDescription("Répéter : Jouer le titre suivant"), secondary)
-        assertTrue(shuffleButton.right <= repeatButton.left && repeatButton.right <= queueButton.left)
-        assertEquals(centerX(secondary), (centerX(shuffleButton) + centerX(repeatButton)) / 2f, 1f)
-        assertTrue(primary[1].right - primary[1].left > primary[0].right - primary[0].left - 1.dp)
-        assertTrue(primary[0].right - primary[0].left >= 61.dp && primary[2].right - primary[2].left >= 61.dp)
+        assertEquals(queueRow.right.value, assertVisible(ui.onNode(queue), queueRow).right.value, 1f)
         val progress = ui.onNodeWithTag("track-progress").getUnclippedBoundsInRoot()
         val transportBounds = ui.onNodeWithTag("transport").getUnclippedBoundsInRoot()
-        assertTrue(transportBounds.top - progress.bottom in 5.dp..7.dp)
+        assertTrue(transportBounds.top - progress.bottom in 11.dp..29.dp)
+        assertTrue(queueRow.top - transportBounds.bottom in 11.dp..29.dp)
     }
 
     private fun revealPlayerNode(matcher: SemanticsMatcher): SemanticsNodeInteraction {

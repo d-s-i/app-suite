@@ -1,6 +1,7 @@
 package app.local.music
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
@@ -102,6 +103,8 @@ internal fun playerArtworkSize(width: Dp, height: Dp): Dp = minOf(width * .75f, 
 
 internal fun primaryPlaybackSize(width: Dp): Dp = (width / 360 * 72).coerceIn(64.dp, 84.dp)
 
+internal fun playerGroupGap(height: Dp): Dp = (height * .035f).coerceIn(12.dp, 28.dp)
+
 @Composable
 internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, progress: PlaybackProgress,
     close: () -> Unit, openQueue: () -> Unit, toggle: () -> Unit,
@@ -118,17 +121,20 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
             PlayerHeader(close, Modifier.padding(top = 8.dp))
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                 val viewportHeight = maxHeight
-                // Extra height goes outside the group; short screens scroll instead.
+                val gap = playerGroupGap(viewportHeight)
+                val side = (maxWidth * .19f).coerceIn(48.dp, 62.dp)
+                // The sections breathe on taller screens without pushing apart title and artist.
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
                     .heightIn(min = viewportHeight).padding(vertical = 12.dp)) {
                     Spacer(Modifier.weight(1f))
                     PlayerArtwork(art, Modifier.align(Alignment.CenterHorizontally), dismiss.value)
-                    Spacer(Modifier.height(16.dp))
+                    Spacer(Modifier.height(gap + 4.dp))
                     PlayerDetails(track, progress, colors)
-                    Spacer(Modifier.height(6.dp))
-                    PlayerTransport(previous, next, ready, playing, toggle, primary)
-                    Spacer(Modifier.height(8.dp))
-                    PlayerSecondaryControls(mode, setMode, shuffle, toggleShuffle, openQueue)
+                    Spacer(Modifier.height(gap))
+                    PlayerTransport(previous, next, ready, playing, toggle, primary, side,
+                        mode, setMode, shuffle, toggleShuffle, Modifier.align(Alignment.CenterHorizontally))
+                    Spacer(Modifier.height(gap))
+                    PlayerQueueControl(openQueue)
                     Spacer(Modifier.weight(1f))
                 }
             }
@@ -166,8 +172,8 @@ private fun PlayerArtwork(size: Dp, modifier: Modifier = Modifier, dismiss: () -
 @Composable
 private fun PlayerDetails(track: Track, progress: PlaybackProgress, colors: SuitePalette) {
     Column(Modifier.fillMaxWidth()) {
-        BasicText(track.title, Modifier.align(Alignment.CenterHorizontally).testTag("playing-title"), maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        BasicText(track.title, Modifier.align(Alignment.CenterHorizontally).testTag("playing-title")
+            .basicMarquee(iterations = Int.MAX_VALUE), maxLines = 1, softWrap = false,
             style = TextStyle(color = colors.Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold))
         track.artist?.let { artist ->
             BasicText(artist, Modifier.align(Alignment.CenterHorizontally), maxLines = 1,
@@ -196,29 +202,26 @@ private fun PlayerDetails(track: Track, progress: PlaybackProgress, colors: Suit
 
 @Composable
 private fun PlayerTransport(previous: () -> Unit, next: () -> Unit, ready: Boolean, playing: Boolean,
-    toggle: () -> Unit, primary: Dp) {
-    Row(Modifier.fillMaxWidth().height(primary).testTag("transport"),
-        horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+    toggle: () -> Unit, primary: Dp, side: Dp, mode: PlaybackMode, setMode: (PlaybackMode) -> Unit,
+    shuffle: Boolean, toggleShuffle: () -> Unit, modifier: Modifier) {
+    Row(modifier.widthIn(max = 440.dp).fillMaxWidth().height(primary).testTag("transport"),
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically) {
+        RepeatButton(mode, setMode)
         MusicIconButton(R.drawable.ic_music_next_track, "Titre précédent", previous, mirrored = true,
-            size = 62.dp, iconSize = 34.dp)
+            size = side, iconSize = 34.dp)
         if (ready) MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
             if (playing) "Pause" else "Lecture", toggle, size = primary, emphasized = true,
             iconSize = primary * .50f)
         else Spacer(Modifier.size(primary))
-        MusicIconButton(R.drawable.ic_music_next_track, "Titre suivant", next, size = 62.dp, iconSize = 34.dp)
+        MusicIconButton(R.drawable.ic_music_next_track, "Titre suivant", next, size = side, iconSize = 34.dp)
+        ShuffleButton(shuffle, toggleShuffle)
     }
 }
 
 @Composable
-private fun PlayerSecondaryControls(mode: PlaybackMode, setMode: (PlaybackMode) -> Unit, shuffle: Boolean,
-    toggleShuffle: () -> Unit, openQueue: () -> Unit) {
-    Box(Modifier.fillMaxWidth().height(48.dp).testTag("player-secondary-controls")) {
-        Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            ShuffleButton(shuffle, toggleShuffle)
-            RepeatButton(mode, setMode)
-        }
+private fun PlayerQueueControl(openQueue: () -> Unit) {
+    Box(Modifier.fillMaxWidth().height(48.dp).testTag("full-player-queue-row")) {
         Box(Modifier.align(Alignment.CenterEnd).testTag("full-player-queue")) {
             MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
         }
