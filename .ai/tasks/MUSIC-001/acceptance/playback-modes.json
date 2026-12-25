@@ -62,7 +62,7 @@
       "examples": []
     },
     {
-      "name": "MUSIC-001-S09 Répéter uniquement les titres de la file manuelle",
+      "name": "MUSIC-001-S09 Désactiver la répétition du morceau et jouer la file une seule fois",
       "steps": [
         {
           "keyword": "Given",
@@ -70,7 +70,7 @@
         },
         {
           "keyword": "When",
-          "text": "l’auditeur active Répéter la file d’attente"
+          "text": "l’auditeur active puis désactive la répétition du morceau"
         },
         {
           "keyword": "And",
@@ -78,7 +78,7 @@
         },
         {
           "keyword": "Then",
-          "text": "les quatre morceaux suivants sont B puis C puis B puis C"
+          "text": "les deux morceaux suivants sont B puis C et la file manuelle est vide"
         }
       ],
       "examples": []

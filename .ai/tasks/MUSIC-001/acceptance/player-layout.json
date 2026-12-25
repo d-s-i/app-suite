@@ -18,7 +18,7 @@
         },
         {
           "keyword": "And",
-          "text": "Lecture ou Pause est au centre des commandes et l’accès à la file est en bas à droite"
+          "text": "le lecteur affiche Liste de lecture en haut, le titre centré et deux rangées de commandes dans l’ordre prévu"
         },
         {
           "keyword": "When",

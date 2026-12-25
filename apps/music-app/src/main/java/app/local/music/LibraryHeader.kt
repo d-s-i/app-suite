@@ -18,38 +18,34 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.suite.design.SuiteColors
-import app.suite.design.SuiteIcons
 
 @Composable
-internal fun LibraryHeader(tracks: List<Track>, playing: Boolean, shuffle: Boolean, toggleShuffle: () -> Unit,
-    openQueue: () -> Unit, compact: Boolean, primarySize: Dp, togglePlayback: () -> Unit) {
+internal fun LibraryHeader(tracks: List<Track>, openQueue: () -> Unit, compact: Boolean) {
     val colors = SuiteColors.current()
-    Row(Modifier.fillMaxWidth().padding(vertical = if (compact) 4.dp else 16.dp).testTag("library-heading"), verticalAlignment = Alignment.CenterVertically) {
-        BasicText("Musiques", Modifier.weight(1f), style = TextStyle(color = colors.Ink, fontSize = 28.sp,
-            fontWeight = FontWeight.Bold))
+    val summary = remember(tracks) { librarySummary(tracks.size, tracks.sumOf { it.durationMs }) }
+    BasicText("Musiques", Modifier.fillMaxWidth().padding(top = if (compact) 4.dp else 16.dp)
+        .testTag("library-heading"), style = TextStyle(color = colors.Ink, fontSize = 28.sp,
+        fontWeight = FontWeight.Bold))
+    Row(Modifier.fillMaxWidth().padding(bottom = if (compact) 4.dp else 8.dp).testTag("library-controls"),
+        verticalAlignment = Alignment.CenterVertically) {
+        BasicText(summary, Modifier.weight(1f).padding(end = 8.dp).testTag("library-summary"),
+            style = TextStyle(color = colors.Muted, fontSize = 13.sp))
         MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
     }
-    if (tracks.isEmpty()) return
-    val duration = remember(tracks) { tracks.sumOf { it.durationMs } }
-    BasicText("${duration / 60_000} min", style = TextStyle(color = colors.Muted, fontSize = 13.sp))
-    LibraryControls(playing, shuffle, toggleShuffle, compact, primarySize, togglePlayback)
 }
 
-@Composable
-private fun LibraryControls(playing: Boolean, shuffle: Boolean, toggleShuffle: () -> Unit,
-    compact: Boolean, primarySize: Dp, togglePlayback: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = if (compact) 4.dp else 8.dp, bottom = if (compact) 8.dp else 16.dp)
-        .testTag("library-controls"),
-        horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-        ShuffleButton(shuffle, toggleShuffle)
-        MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
-            if (playing) "Mettre les fichiers locaux en pause" else "Lire les fichiers locaux",
-            togglePlayback, size = primarySize, emphasized = true, iconSize = primarySize / 2)
+internal fun librarySummary(count: Int, durationMs: Long): String {
+    val unit = if (count == 1) "morceau" else "morceaux"
+    val seconds = durationMs / 1_000
+    val duration = when {
+        seconds >= 3_600 -> "${seconds / 3_600} h ${seconds / 60 % 60} min"
+        seconds >= 60 -> "${seconds / 60} min"
+        else -> "$seconds s"
     }
+    return "$count $unit · $duration"
 }
 
 @Composable

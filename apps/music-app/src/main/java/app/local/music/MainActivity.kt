@@ -132,7 +132,7 @@ internal fun MusicView(tracks: List<Track>, loaded: Boolean, selected: Track?, p
         Box(if (showQueue || trackActions != null) Modifier.matchParentSize().clearAndSetSemantics {}
             else Modifier.matchParentSize()) {
             MusicLibraryScreen(tracks, loaded, selected, playing, ready, message, chooseFolder, select, toggle,
-                shuffle, toggleShuffle, showPlayer, progress, setTrackActions,
+                showPlayer, progress, setTrackActions,
                 showAddedNotice && !showQueue && trackActions == null,
                 { dismissNotice(); setShowQueue(true) }, { setShowPlayer(true) })
             MusicPlayerOverlay(showPlayer, selected, playing, ready, progress, { setShowPlayer(false) },

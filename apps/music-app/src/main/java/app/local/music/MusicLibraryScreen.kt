@@ -19,7 +19,7 @@ import app.suite.design.SuiteTextAction
 @Composable
 internal fun MusicLibraryScreen(tracks: List<Track>, loaded: Boolean, selected: Track?, playing: Boolean, ready: Boolean,
     message: String?, chooseFolder: (() -> Unit)?, select: (Track) -> Unit, toggle: () -> Unit,
-    shuffle: Boolean, toggleShuffle: () -> Unit, hiddenFromAccessibility: Boolean, progress: PlaybackProgress,
+    hiddenFromAccessibility: Boolean, progress: PlaybackProgress,
     openTrackActions: (Track) -> Unit, showAddedNotice: Boolean, openQueue: () -> Unit, openPlayer: () -> Unit) {
     val colors = SuiteColors.current()
     BoxWithConstraints(Modifier.fillMaxSize().then(if (hiddenFromAccessibility) Modifier.clearAndSetSemantics {} else Modifier)
@@ -27,13 +27,10 @@ internal fun MusicLibraryScreen(tracks: List<Track>, loaded: Boolean, selected: 
             .34f to colors.Background, 1f to colors.Background))
         .padding(vertical = 8.dp)) {
         val compact = maxHeight < 400.dp
-        val primary = primaryPlaybackSize(if (compact) minOf(maxWidth, 360.dp) else maxWidth, fullPlayer = false)
         Column(Modifier.fillMaxSize()) {
             val libraryInset = Modifier.padding(horizontal = 16.dp)
             Column(libraryInset) {
-                LibraryHeader(tracks, playing, shuffle, toggleShuffle, openQueue, compact, primary) {
-                    playFromLibrary(tracks, selected, ready, shuffle, select, toggle)
-                }
+                LibraryHeader(tracks, openQueue, compact)
                 LibraryStatus(chooseFolder, message, loaded && tracks.isEmpty())
             }
             LazyColumn(Modifier.weight(1f).then(libraryInset).testTag("music-library-list")) {
@@ -44,12 +41,6 @@ internal fun MusicLibraryScreen(tracks: List<Track>, loaded: Boolean, selected: 
             LibraryPlaybackFooter(showAddedNotice, openQueue, selected?.takeIf { ready }, playing, progress, openPlayer, toggle)
         }
     }
-}
-
-internal fun playFromLibrary(tracks: List<Track>, selected: Track?, ready: Boolean, shuffle: Boolean,
-    select: (Track) -> Unit, toggle: () -> Unit) {
-    if (selected == null) select(if (shuffle) tracks.random() else tracks.first())
-    else if (ready) toggle()
 }
 
 @Composable

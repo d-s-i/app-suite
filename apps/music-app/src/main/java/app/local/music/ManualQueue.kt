@@ -11,10 +11,9 @@ internal class ManualQueue<T> {
         entries = entries + QueueEntry(nextId++, track)
     }
 
-    fun takeFirst(repeat: Boolean): QueueEntry<T>? {
+    fun takeFirst(): QueueEntry<T>? {
         val first = entries.firstOrNull() ?: return null
-        val rest = entries.drop(1)
-        entries = if (repeat) rest + first else rest
+        entries = entries.drop(1)
         return first
     }
 

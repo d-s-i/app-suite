@@ -27,13 +27,16 @@ class PlaybackOrderTest {
         assertTrue(queue.entries.isEmpty())
     }
 
-    @Test fun repeatsTheManualQueueAndRetainsReorderedEntries() {
+    @Test fun turningRepeatOffConsumesTheReorderedQueueWithoutLoopingIt() {
         order.select("A")
         queue.add("C")
         queue.add("B")
         queue.move(queue.entries.last().id, -1)
-        assertEquals(listOf("B", "C", "B", "C"), List(4) { next("A", PlaybackMode.REPEAT_QUEUE) })
-        assertEquals(listOf("B", "C"), queue.entries.map { it.track })
+        assertEquals("A", next("A", PlaybackMode.REPEAT_TRACK))
+        val normal = PlaybackMode.REPEAT_TRACK.toggleRepeat()
+        assertEquals("B", next("A", normal))
+        assertEquals("C", next("B", normal))
+        assertTrue(queue.entries.isEmpty())
     }
 
     @Test fun repeatingSongDoesNotConsumeQueue() {
@@ -69,10 +72,9 @@ class PlaybackOrderTest {
         assertEquals("A", order.previous("A", library, 0, false))
     }
 
-    @Test fun repeatButtonCyclesThroughAllModes() {
-        assertEquals(PlaybackMode.REPEAT_QUEUE, PlaybackMode.NEXT.cycle())
-        assertEquals(PlaybackMode.REPEAT_TRACK, PlaybackMode.REPEAT_QUEUE.cycle())
-        assertEquals(PlaybackMode.NEXT, PlaybackMode.REPEAT_TRACK.cycle())
+    @Test fun repeatButtonOnlyTogglesTrackRepeat() {
+        assertEquals(PlaybackMode.REPEAT_TRACK, PlaybackMode.NEXT.toggleRepeat())
+        assertEquals(PlaybackMode.NEXT, PlaybackMode.REPEAT_TRACK.toggleRepeat())
     }
 
     private fun next(current: String, mode: PlaybackMode = PlaybackMode.NEXT, shuffle: Boolean = false) =

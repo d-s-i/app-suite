@@ -2,14 +2,9 @@ package app.local.music
 
 internal enum class PlaybackMode(val label: String) {
     NEXT("Jouer le titre suivant"),
-    REPEAT_QUEUE("Répéter la file d’attente"),
     REPEAT_TRACK("Répéter la même chanson");
 
-    fun cycle(): PlaybackMode = when (this) {
-        NEXT -> REPEAT_QUEUE
-        REPEAT_QUEUE -> REPEAT_TRACK
-        REPEAT_TRACK -> NEXT
-    }
+    fun toggleRepeat(): PlaybackMode = if (this == REPEAT_TRACK) NEXT else REPEAT_TRACK
 }
 
 internal class PlaybackOrder<T>(private val key: (T) -> Any? = { it },
@@ -36,7 +31,7 @@ internal class PlaybackOrder<T>(private val key: (T) -> Any? = { it },
         manual: Boolean = false): T? {
         if (mode == PlaybackMode.REPEAT_TRACK && !manual) return current
         val prior = current to libraryAnchor
-        val next = nextTrack(current, library, queue, mode, shuffle)
+        val next = nextTrack(current, library, queue, shuffle)
         if (next != null && key(next) != key(current)) rememberPlayed(prior)
         return next
     }
@@ -46,12 +41,12 @@ internal class PlaybackOrder<T>(private val key: (T) -> Any? = { it },
         return library.getOrNull(anchorIndex(library) - 1)?.let { it to it }
     }
 
-    private fun nextTrack(current: T, library: List<T>, queue: ManualQueue<T>, mode: PlaybackMode, shuffle: Boolean): T? {
+    private fun nextTrack(current: T, library: List<T>, queue: ManualQueue<T>, shuffle: Boolean): T? {
         forward.pollLast()?.let { (track, anchor) ->
             libraryAnchor = anchor
             return track
         }
-        queue.takeFirst(repeat = mode == PlaybackMode.REPEAT_QUEUE)?.let { return it.track }
+        queue.takeFirst()?.let { return it.track }
         return nextInLibrary(current, library, shuffle)
     }
 

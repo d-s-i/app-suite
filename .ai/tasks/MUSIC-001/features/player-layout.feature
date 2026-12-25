@@ -4,7 +4,7 @@ Feature: MUSIC-001-F04 Présenter le lecteur et la file selon la disposition de 
     Given A est en cours de lecture et la file manuelle contient B puis C
     When l’auditeur ouvre En cours de lecture
     Then un visuel carré domine la partie haute, au-dessus du titre et de la progression
-    And Lecture ou Pause est au centre des commandes et l’accès à la file est en bas à droite
+    And le lecteur affiche Liste de lecture en haut, le titre centré et deux rangées de commandes dans l’ordre prévu
     When l’auditeur ouvre la file depuis cet accès
     Then A figure au-dessus des titres à venir et B puis C ont chacun une poignée de déplacement à droite
     And la file ne propose pas les commandes Aléatoire et Répéter

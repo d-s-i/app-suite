@@ -217,11 +217,16 @@ open class MusicSteps {
                 selectAndPlay(anchorName)
                 waitForAudio()
                 addToQueue("B.mp3", "C.mp3")
-                expectedTransitions = 4
+                expectedTransitions = 2
             }
-            "l’auditeur active Répéter la file d’attente" -> selectMode("Jouer le titre suivant", "Répéter la file d’attente")
-            "les quatre morceaux suivants sont B puis C puis B puis C" ->
-                assertEquals(listOf("B.mp3", "C.mp3", "B.mp3", "C.mp3"), transitions)
+            "l’auditeur active puis désactive la répétition du morceau" -> {
+                selectMode("Jouer le titre suivant", "Répéter la même chanson")
+                selectMode("Répéter la même chanson", "Jouer le titre suivant")
+            }
+            "les deux morceaux suivants sont B puis C et la file manuelle est vide" -> {
+                assertEquals(listOf("B.mp3", "C.mp3"), transitions)
+                verifyQueue(null)
+            }
             "A est en cours de lecture en mode Répéter la même chanson et la file manuelle est vide" -> {
                 prepareOrder()
                 selectAndPlay(anchorName)
@@ -327,13 +332,12 @@ open class MusicSteps {
                 assertTrue(art.bottom < title.top && title.bottom < progress.top)
                 ui.onNodeWithText(anchorName).assertIsDisplayed()
             }
-            "Lecture ou Pause est au centre des commandes et l’accès à la file est en bas à droite" -> {
-                val transport = bounds("transport")
-                val playingControl = ui.onNode(hasContentDescription("Pause") or hasContentDescription("Lecture"))
-                    .assertIsDisplayed().getUnclippedBoundsInRoot()
-                assertEquals(centerX(transport), centerX(playingControl), 1f)
-                val queue = ui.onNodeWithContentDescription("Ouvrir la file d’attente").assertIsDisplayed().getUnclippedBoundsInRoot()
-                assertTrue(queue.top >= transport.bottom && centerX(queue) > centerX(transport))
+            "le lecteur affiche Liste de lecture en haut, le titre centré et deux rangées de commandes dans l’ordre prévu" -> {
+                val page = bounds("now-playing")
+                val header = assertVisible(ui.onNodeWithText("Liste de lecture"), page)
+                assertEquals(centerX(page), centerX(header), 1f)
+                assertTrue(header.bottom <= bounds("track-art").top)
+                assertPlayerGeometry()
                 assertNoExtraControls()
             }
             "l’auditeur ouvre la file depuis cet accès" -> ui.onNodeWithContentDescription("Ouvrir la file d’attente").performClick()
@@ -452,11 +456,13 @@ open class MusicSteps {
         val page = ui.onRoot().getUnclippedBoundsInRoot()
         val heading = bounds("library-heading")
         assertVisible(ui.onNodeWithText("Musiques"), heading)
-        assertVisible(ui.onNodeWithContentDescription("Ouvrir la file d’attente"), heading)
         val row = bounds("library-controls")
-        val shuffle = assertVisible(ui.onNodeWithContentDescription("Aléatoire : non"), row)
-        val pause = assertVisible(ui.onNodeWithContentDescription("Mettre les fichiers locaux en pause"), row)
-        assertTrue(shuffle.right <= pause.left)
+        assertTrue(heading.bottom <= row.top)
+        val summary = assertVisible(ui.onNodeWithTag("library-summary"), row)
+        val queue = assertVisible(ui.onNodeWithContentDescription("Ouvrir la file d’attente"), row)
+        assertTrue(summary.right <= queue.left)
+        ui.onNodeWithContentDescription("Aléatoire : non").assertDoesNotExist()
+        ui.onNodeWithContentDescription("Mettre les fichiers locaux en pause").assertDoesNotExist()
         assertVisible(ui.onNodeWithTag("mini-player"), page)
         assertVisible(ui.onNodeWithContentDescription("En cours de lecture"), bounds("mini-player"))
     }
@@ -466,17 +472,30 @@ open class MusicSteps {
         listOf("track-art", "playing-title", "track-progress", "transport").forEach { tag ->
             assertVisible(revealPlayerNode(hasTestTag(tag)), page)
         }
-        val buttons = listOf("Aléatoire : non", "Titre précédent", "Pause", "Titre suivant", "Répéter : Jouer le titre suivant")
-        val controls = buttons.map { assertVisible(ui.onNodeWithContentDescription(it), bounds("transport")) }
-        assertTrue(controls.zipWithNext().all { (first, next) -> first.right <= next.left })
-        val queue = assertVisible(revealPlayerNode(hasContentDescription("Ouvrir la file d’attente") and
-            hasAnyAncestor(hasTestTag("full-player-queue"))), page)
+        assertEquals(centerX(page), centerX(ui.onNodeWithTag("playing-title").getUnclippedBoundsInRoot()), 1f)
+        val transport = bounds("transport")
+        val playing = hasContentDescription("Pause") or hasContentDescription("Lecture")
+        val primary = listOf(hasContentDescription("Titre précédent"), playing, hasContentDescription("Titre suivant"))
+            .map { assertVisible(ui.onNode(it), transport) }
+        assertEquals(centerX(transport), centerX(primary[1]), 1f)
+        assertTrue(primary.zipWithNext().all { (first, next) -> first.right <= next.left })
+        val secondary = assertVisible(revealPlayerNode(hasTestTag("player-secondary-controls")), page)
+        assertTrue(ui.onNodeWithTag("transport").getUnclippedBoundsInRoot().bottom <= secondary.top)
+        val queue = hasContentDescription("Ouvrir la file d’attente") and hasAnyAncestor(hasTestTag("full-player-queue"))
+        val queueButton = assertVisible(ui.onNode(queue), secondary)
+        assertEquals(secondary.right.value, queueButton.right.value, 1f)
+        val shuffleButton = assertVisible(ui.onNodeWithContentDescription("Aléatoire : non"), secondary)
+        val repeatButton = assertVisible(ui.onNodeWithContentDescription("Répéter : Jouer le titre suivant"), secondary)
+        assertTrue(shuffleButton.right <= repeatButton.left && repeatButton.right <= queueButton.left)
+        assertEquals(centerX(secondary), (centerX(shuffleButton) + centerX(repeatButton)) / 2f, 1f)
+        assertTrue(primary[1].right - primary[1].left > primary[0].right - primary[0].left - 1.dp)
+        assertTrue(primary[0].right - primary[0].left >= 55.dp && primary[2].right - primary[2].left >= 55.dp)
         if (::phone.isInitialized && !phone.landscape && phone.font <= 1f) {
             val height = page.bottom - page.top
             val transportCenter = (bounds("transport").top + bounds("transport").bottom) / 2 - page.top
-            val queueCenter = (queue.top + queue.bottom) / 2 - page.top
+            val modeControlsCenter = (secondary.top + secondary.bottom) / 2 - page.top
             assertTrue("Transport vertical ratio: ${transportCenter / height}", transportCenter / height in .72f.. .83f)
-            assertTrue("Queue vertical ratio: ${queueCenter / height}", queueCenter / height in .84f.. .94f)
+            assertTrue("Modes vertical ratio: ${modeControlsCenter / height}", modeControlsCenter / height in .84f.. .94f)
         }
     }
 
@@ -550,7 +569,7 @@ open class MusicSteps {
 
     private fun selectMode(from: String, to: String) {
         ui.onNodeWithContentDescription("En cours de lecture").performClick()
-        val modes = listOf("Jouer le titre suivant", "Répéter la file d’attente", "Répéter la même chanson")
+        val modes = listOf("Jouer le titre suivant", "Répéter la même chanson")
         var index = modes.indexOf(from)
         repeat((modes.indexOf(to) - index + modes.size) % modes.size) {
             repeatControl(modes[index]).performClick()

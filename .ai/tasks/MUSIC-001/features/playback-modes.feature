@@ -16,11 +16,11 @@ Feature: MUSIC-001-F03 Enchaîner les morceaux et choisir le mode de répétitio
     And le titre suivant est choisi dans la bibliothèque en mode aléatoire
     And la file manuelle reste vide pendant ce titre
 
-  Scenario: MUSIC-001-S09 Répéter uniquement les titres de la file manuelle
+  Scenario: MUSIC-001-S09 Désactiver la répétition du morceau et jouer la file une seule fois
     Given A est en cours de lecture avec une file manuelle contenant B puis C
-    When l’auditeur active Répéter la file d’attente
+    When l’auditeur active puis désactive la répétition du morceau
     And les morceaux arrivent successivement à leur fin
-    Then les quatre morceaux suivants sont B puis C puis B puis C
+    Then les deux morceaux suivants sont B puis C et la file manuelle est vide
 
   Scenario: MUSIC-001-S10 Répéter la chanson en cours sans consommer la file
     Given A est en cours de lecture en mode Répéter la même chanson et la file manuelle est vide

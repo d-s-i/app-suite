@@ -173,7 +173,7 @@ D et C sont sautés ou réordonnés ; l’aléatoire se désactive ; aucun morce
 ## Cleanup
 Nettoyage commun S06–S11.
 
-# QA-MUSIC-001-S09 — Répéter la file manuelle
+# QA-MUSIC-001-S09 — Désactiver la répétition du morceau
 
 ## Purpose
 AC-MUSIC-09 ; `MUSIC-001-F03` / `MUSIC-001-S09`.
@@ -182,14 +182,14 @@ Préparation commune S06–S11.
 ## Initial state
 A joue ; la file contient B puis C.
 ## Actions
-1. Activer Répéter la file d’attente avant la fin de A.
-2. Laisser jouer les quatre transitions suivantes et relever les identifiants entendus.
+1. Avant la fin de A, activer puis désactiver Répéter avec le même bouton.
+2. Laisser jouer les deux transitions suivantes et vérifier la file quand C joue.
 ## Expected observations
-Après A : B, C, B, C. Aucun morceau extérieur à la file n’est joué dans cet intervalle.
+Après A : B, puis C. La file est vide quand C joue.
 ## Failure conditions
-Arrêt, retour à A, intercalation de D ou ordre différent.
+Le deuxième appui ne désactive pas la répétition, l’ordre diffère ou la file ne se vide pas.
 ## Cleanup
-Désactiver la répétition puis appliquer le nettoyage commun S06–S11.
+Appliquer le nettoyage commun S06–S11.
 
 # QA-MUSIC-001-S10 — Répéter A malgré B en attente
 
@@ -219,10 +219,10 @@ Préparation commune S06–S11 ; Android en portrait. Sur un environnement de r�
 A joue ; B et C sont en attente.
 ## Actions
 1. Dans Spotify, lancer un morceau, ajouter deux titres à la file, puis afficher en portrait le lecteur et la file. Relever ou capturer leur organisation, sans données personnelles.
-2. Dans Music, ouvrir En cours de lecture ; relever les positions du visuel carré, du titre, de la progression, de Lecture/Pause et de l’accès à la file. Ouvrir la file et relever la position de A, de B puis C, des poignées et vérifier que les commandes Aléatoire et Répéter ne sont pas proposées dans la file.
+2. Dans Music, ouvrir En cours de lecture ; relever l’en-tête « Liste de lecture », le visuel carré, le titre centré sous la pochette, la progression, puis les deux rangées de commandes. Ouvrir la file et relever la position de A, de B puis C, des poignées et vérifier que les commandes Aléatoire et Répéter ne sont pas proposées dans la file.
 3. Comparer les deux interfaces côte à côte sur ces éléments, sans comparer les pixels, la palette, la typographie, les icônes ou les fonctions supplémentaires de Spotify. Consigner les différences de disposition et inspecter Music pour les commandes hors périmètre listées dans le scénario.
 ## Expected observations
-Dans le lecteur : visuel carré au-dessus du titre et de la progression ; Lecture/Pause centré dans les commandes ; file accessible en bas à droite. Dans la file : A séparé au-dessus de B puis C, poignée à droite de chaque morceau à venir, pas de commandes Aléatoire ni Répéter dans la file (écart voulu par rapport à Spotify). Aucun contrôle de minuteur, paroles, recommandations, partage, diffusion ou playlist sauvegardée.
+Dans le lecteur : en-tête « Liste de lecture » ; visuel carré au-dessus du titre centré et de la progression. Première rangée : Précédent / Lecture-Pause / Suivant, avec des boutons agrandis. Deuxième rangée : Aléatoire / Répéter restent centrés et le bouton File d’attente se trouve tout à droite sur la même rangée. La répartition en deux rangées et le titre centré sont des écarts voulus par rapport à Spotify. Dans la file : A séparé au-dessus de B puis C, poignée à droite de chaque morceau à venir, pas de commandes Aléatoire ni Répéter dans la file (écart voulu par rapport à Spotify). Aucun contrôle de minuteur, paroles, recommandations, partage, diffusion ou playlist sauvegardée.
 ## Failure conditions
 Élément requis absent ou mal placé dans Music au regard des positions de S11, ordre incorrect ou commande exclue présente : FAIL. Si l’essai est tenté mais que Spotify ou sa file est inaccessible, une vérification sur captures reste possible mais le comparatif complet est ENVIRONMENT_ERROR. Si la disposition de Spotify a changé, documenter l’écart avec la référence figée ; ne pas changer les attentes de Music pendant l’essai ni considérer la nouvelle disposition comme un défaut de Music.
 ## Cleanup
@@ -240,7 +240,7 @@ Utiliser l’AVD AOSP dédié hors ligne. Pour chaque ligne, configurer le profi
 La bibliothèque contient A, B, C et un morceau D au nom assez long pour dépasser la largeur disponible, ainsi qu’assez de pistes pour faire défiler la liste jusqu’à une dernière piste identifiable. A joue, B puis C sont en attente ; D n’est pas dans la file et est accessible depuis la liste. Les morceaux permettent de terminer les manipulations sans transition involontaire ; sinon recommencer l’essai depuis l’état initial.
 
 ## Actions
-1. Dans « Musiques », relever le titre et les accès File, Aléatoire et Lecture/Pause. Faire défiler jusqu’à la dernière piste puis revenir à D. Observer le mini-lecteur, son titre, son accès au lecteur et son bouton Lecture/Pause.
+1. Dans « Musiques », vérifier que la ligne sous le titre affiche le nombre de morceaux et leur durée totale à gauche et l’accès à la file à droite, sans commande Aléatoire ni Lecture/Pause dans l’en-tête. Faire défiler jusqu’à la dernière piste puis revenir à D. Observer le mini-lecteur, son titre, son accès au lecteur et son bouton Lecture/Pause.
 2. Ouvrir les options de D. Relever les actions « Ajouter à la file d’attente » et « Ouvrir la file d’attente ». Ajouter D ; relever le bandeau et son bouton « Ouvrir » dès l’apparition.
 3. Ouvrir « En cours de lecture » depuis le mini-lecteur. Relever le visuel, le titre, la progression, les commandes de transport (y compris les modes) et l’accès à la file. Faire défiler si nécessaire.
 4. Ouvrir la file depuis le lecteur. Relever le morceau courant, les rangées B, C, D dans cet ordre et leurs poignées. Faire défiler si nécessaire pour atteindre la dernière rangée, puis revenir au lecteur.

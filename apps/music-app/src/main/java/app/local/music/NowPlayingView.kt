@@ -104,8 +104,7 @@ internal fun playerArtworkSize(width: Dp, height: Dp): Dp = minOf(width * .75f, 
 internal fun playerSectionGap(artwork: Dp, height: Dp): Dp =
     (height * .043f + 2.dp - (artwork - height * .35f).coerceAtLeast(0.dp) * .22f).coerceIn(12.dp, 28.dp)
 
-internal fun primaryPlaybackSize(width: Dp, fullPlayer: Boolean): Dp =
-    (width / 360 * (if (fullPlayer) 52 else 48)).coerceIn(48.dp, 64.dp)
+internal fun primaryPlaybackSize(width: Dp): Dp = (width / 360 * 64).coerceIn(56.dp, 76.dp)
 
 internal fun playerArtworkTopOffset(height: Dp): Dp = maxOf(48.dp, height * .075f)
 
@@ -119,13 +118,13 @@ internal fun playerDetailsHeight(hasArtist: Boolean, spacing: Dp): Dp =
 internal fun playerTransportTopOffset(height: Dp, detailsBottom: Dp, transportHeight: Dp): Dp =
     maxOf(height * .784f - transportHeight / 2, detailsBottom + 12.dp)
 
-internal fun playerQueueTopOffset(height: Dp, transportTop: Dp, transportHeight: Dp): Dp =
+internal fun playerModeControlsTopOffset(height: Dp, transportTop: Dp, transportHeight: Dp): Dp =
     maxOf(height * .896f - 24.dp, transportTop + transportHeight + 12.dp)
 
 internal fun playerControlInset(width: Dp): Dp = (width * .094f - 24.dp).coerceAtLeast(0.dp)
 
-internal fun playerUsesAnchors(height: Dp, fontScale: Float, queueTop: Dp): Boolean =
-    height >= 520.dp && fontScale < 1.3f && queueTop + 48.dp <= height
+internal fun playerUsesAnchors(height: Dp, fontScale: Float, modeControlsTop: Dp): Boolean =
+    height >= 520.dp && fontScale < 1.3f && modeControlsTop + 48.dp <= height
 
 @Composable
 internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, progress: PlaybackProgress,
@@ -137,7 +136,7 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
     BoxWithConstraints(Modifier.fillMaxSize().testTag("now-playing")
         .background(Brush.verticalGradient(listOf(lerp(colors.Background, colors.Ink, .30f), colors.Background)))) {
         val art = playerArtworkSize(maxWidth, maxHeight)
-        val primary = primaryPlaybackSize(maxWidth, fullPlayer = true)
+        val primary = primaryPlaybackSize(maxWidth)
         val gap = playerSectionGap(art, maxHeight)
         val inset = (maxWidth / 15).coerceIn(16.dp, 28.dp)
         val artTop = playerArtworkTopOffset(maxHeight)
@@ -145,21 +144,22 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
         val detailsBottom = detailsTop + playerDetailsHeight(track.artist != null, gap)
         val transportHeight = primary + 8.dp
         val transportTop = playerTransportTopOffset(maxHeight, detailsBottom, transportHeight)
-        val queueTop = playerQueueTopOffset(maxHeight, transportTop, transportHeight)
+        val modeControlsTop = playerModeControlsTopOffset(maxHeight, transportTop, transportHeight)
         val controlsInset = playerControlInset(maxWidth)
-        if (!playerUsesAnchors(maxHeight, LocalDensity.current.fontScale, queueTop)) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                .padding(start = inset, end = inset, top = 8.dp, bottom = 8.dp)) {
-                PlayerHeader(close)
-                Spacer(Modifier.height(12.dp))
-                PlayerArtwork(art, Modifier.align(Alignment.CenterHorizontally), dismiss.value)
-                Spacer(Modifier.height(16.dp))
-                PlayerDetails(track, progress, colors, gap)
-                Spacer(Modifier.height(20.dp))
-                PlayerTransport(mode, setMode, shuffle, toggleShuffle, previous, next,
-                    ready, playing, toggle, primary)
-                Spacer(Modifier.height(12.dp))
-                PlayerQueueAccess(openQueue)
+        if (!playerUsesAnchors(maxHeight, LocalDensity.current.fontScale, modeControlsTop)) {
+            Column(Modifier.fillMaxSize().padding(horizontal = inset)) {
+                PlayerHeader(close, Modifier.padding(top = 8.dp))
+                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+                    .padding(bottom = 8.dp)) {
+                    Spacer(Modifier.height(12.dp))
+                    PlayerArtwork(art, Modifier.align(Alignment.CenterHorizontally), dismiss.value)
+                    Spacer(Modifier.height(16.dp))
+                    PlayerDetails(track, progress, colors, gap)
+                    Spacer(Modifier.height(20.dp))
+                    PlayerTransport(previous, next, ready, playing, toggle, primary)
+                    Spacer(Modifier.height(12.dp))
+                    PlayerSecondaryControls(mode, setMode, shuffle, toggleShuffle, openQueue)
+                }
             }
         } else {
             Box(Modifier.fillMaxSize()) {
@@ -167,13 +167,10 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
                 PlayerArtwork(art, Modifier.align(Alignment.TopCenter).offset(y = artTop), dismiss.value)
                 PlayerDetails(track, progress, colors, gap,
                     Modifier.align(Alignment.TopCenter).offset(y = detailsTop).padding(horizontal = inset))
-                PlayerTransport(mode, setMode, shuffle, toggleShuffle, previous, next,
-                    ready, playing, toggle, primary,
+                PlayerTransport(previous, next, ready, playing, toggle, primary,
                     Modifier.align(Alignment.TopCenter).offset(y = transportTop).padding(horizontal = controlsInset))
-                Box(Modifier.align(Alignment.TopCenter).offset(y = queueTop)
-                    .fillMaxWidth().padding(horizontal = controlsInset), contentAlignment = Alignment.CenterEnd) {
-                    PlayerQueueAccess(openQueue)
-                }
+                PlayerSecondaryControls(mode, setMode, shuffle, toggleShuffle, openQueue,
+                    Modifier.align(Alignment.TopCenter).offset(y = modeControlsTop).padding(horizontal = controlsInset))
             }
         }
     }
@@ -182,10 +179,11 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
 @Composable
 private fun PlayerHeader(close: () -> Unit, modifier: Modifier = Modifier) {
     val colors = SuiteColors.current()
-    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().testTag("player-heading"), verticalAlignment = Alignment.CenterVertically) {
         MusicIconButton(SuiteIcons.Back, "Bibliothèque", close, iconModifier = Modifier.rotate(-90f))
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-            BasicText("Music/", style = TextStyle(color = colors.Ink, fontSize = 16.sp))
+            BasicText("Liste de lecture", style = TextStyle(color = colors.Ink, fontSize = 16.sp,
+                fontWeight = FontWeight.Bold))
         }
         Spacer(Modifier.width(48.dp))
     }
@@ -209,11 +207,12 @@ private fun PlayerArtwork(size: Dp, modifier: Modifier = Modifier, dismiss: () -
 private fun PlayerDetails(track: Track, progress: PlaybackProgress, colors: SuitePalette, spacing: Dp,
     modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth()) {
-        BasicText(track.title, Modifier.testTag("playing-title"), maxLines = 1,
+        BasicText(track.title, Modifier.align(Alignment.CenterHorizontally).testTag("playing-title"), maxLines = 1,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             style = TextStyle(color = colors.Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold))
         track.artist?.let { artist ->
-            BasicText(artist, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            BasicText(artist, Modifier.align(Alignment.CenterHorizontally), maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 style = TextStyle(color = colors.Muted, fontSize = 14.sp))
         }
         val progressGap = if (track.artist == null) spacing * 2 else spacing
@@ -238,24 +237,33 @@ private fun PlayerDetails(track: Track, progress: PlaybackProgress, colors: Suit
 }
 
 @Composable
-private fun PlayerTransport(mode: PlaybackMode, setMode: (PlaybackMode) -> Unit, shuffle: Boolean,
-    toggleShuffle: () -> Unit, previous: () -> Unit, next: () -> Unit, ready: Boolean, playing: Boolean,
+private fun PlayerTransport(previous: () -> Unit, next: () -> Unit, ready: Boolean, playing: Boolean,
     toggle: () -> Unit, primary: Dp, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth().height(primary + 8.dp).testTag("transport"), contentAlignment = Alignment.Center) {
-        PlaybackModeIcons(mode, setMode, shuffle, toggleShuffle, previous, next) {
-            if (ready) MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
-                if (playing) "Pause" else "Lecture", toggle, size = primary, emphasized = true,
-                iconSize = primary * .46f)
-            else Spacer(Modifier.size(primary))
-        }
+    Row(modifier.fillMaxWidth().height(primary + 8.dp).testTag("transport"),
+        horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically) {
+        MusicIconButton(R.drawable.ic_music_next_track, "Titre précédent", previous, mirrored = true,
+            size = 56.dp, iconSize = 30.dp)
+        if (ready) MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
+            if (playing) "Pause" else "Lecture", toggle, size = primary, emphasized = true,
+            iconSize = primary * .50f)
+        else Spacer(Modifier.size(primary))
+        MusicIconButton(R.drawable.ic_music_next_track, "Titre suivant", next, size = 56.dp, iconSize = 30.dp)
     }
 }
 
 @Composable
-private fun PlayerQueueAccess(openQueue: () -> Unit) {
-    Box(Modifier.fillMaxWidth().height(48.dp).testTag("full-player-queue"),
-        contentAlignment = Alignment.CenterEnd) {
-        MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
+private fun PlayerSecondaryControls(mode: PlaybackMode, setMode: (PlaybackMode) -> Unit, shuffle: Boolean,
+    toggleShuffle: () -> Unit, openQueue: () -> Unit, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxWidth().height(48.dp).testTag("player-secondary-controls")) {
+        Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            ShuffleButton(shuffle, toggleShuffle)
+            RepeatButton(mode, setMode)
+        }
+        Box(Modifier.align(Alignment.CenterEnd).testTag("full-player-queue")) {
+            MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
+        }
     }
 }
 

@@ -23,20 +23,20 @@ class PhoneLayoutTest {
     @Test fun portraitControlsTrackReferenceCentersOnDifferentScreens() {
         for ((width, height) in listOf(320.dp to 560.dp, 360.dp to 592.dp, 360.dp to 752.dp, 480.dp to 850.dp)) {
             val art = playerArtworkSize(width, height)
-            val transportHeight = primaryPlaybackSize(width, fullPlayer = true) + 8.dp
+            val transportHeight = primaryPlaybackSize(width) + 8.dp
             val detailsBottom = playerDetailsTopOffset(height, art) +
                 playerDetailsHeight(hasArtist = true, playerSectionGap(art, height))
             val transport = playerTransportTopOffset(height, detailsBottom, transportHeight)
-            val queue = playerQueueTopOffset(height, transport, transportHeight)
+            val modes = playerModeControlsTopOffset(height, transport, transportHeight)
             assertEquals(.784f, (transport + transportHeight / 2) / height, .005f)
-            assertEquals(.896f, (queue + 24.dp) / height, .005f)
-            assertTrue(queue + 48.dp <= height)
+            assertTrue(modes >= transport + transportHeight + 12.dp)
+            assertTrue(modes + 48.dp <= height)
         }
     }
 
     @Test fun portraitControlsKeepClearOfDetailsWhenSpaceIsTight() {
         val transport = playerTransportTopOffset(520.dp, 420.dp, 60.dp)
-        val queue = playerQueueTopOffset(520.dp, transport, 60.dp)
+        val queue = playerModeControlsTopOffset(520.dp, transport, 60.dp)
         assertEquals(432.dp, transport)
         assertEquals(504.dp, queue)
         assertFalse(playerUsesAnchors(520.dp, 1f, queue))
@@ -50,11 +50,10 @@ class PhoneLayoutTest {
         assertEquals(0.dp, playerControlInset(240.dp))
     }
 
-    @Test fun playbackButtonKeepsReferenceProportionsWithBoundedTouchSize() {
-        assertEquals(48.dp, primaryPlaybackSize(320.dp, fullPlayer = true))
-        assertEquals(48.dp, primaryPlaybackSize(360.dp, fullPlayer = false))
-        assertEquals(52f, primaryPlaybackSize(360.dp, fullPlayer = true).value, .01f)
-        assertEquals(64.dp, primaryPlaybackSize(480.dp, fullPlayer = true))
+    @Test fun playbackButtonScalesWithinBounds() {
+        assertEquals(56.dp, primaryPlaybackSize(240.dp))
+        assertEquals(64.dp, primaryPlaybackSize(360.dp))
+        assertEquals(76.dp, primaryPlaybackSize(480.dp))
     }
 
     @Test fun shortQueueUsesAllAvailableHeightWithoutChangingPortraitExpansion() {
