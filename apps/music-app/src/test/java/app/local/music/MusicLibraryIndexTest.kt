@@ -13,12 +13,13 @@ class MusicLibraryIndexTest {
         val removed = MusicDocument("d", "D.mp3", 10, 100)
         val changed = b.copy(modified = 200)
         val reads = mutableListOf<MusicDocument>()
-        val result = reconcileMusicIndex(listOf(c, changed, a), listOf(a, b, removed).map { IndexedTrack(it, tags, 50L) }, 100L) {
+        val result = reconcileMusicIndex(listOf(c, changed, a), listOf(a, b, removed).map { IndexedTrack(it, tags, 50L) },
+            readAddedAt = { if (it.id == "a") null else 100L }) {
             reads += it
             tags.copy(title = it.name)
         }
         assertEquals(listOf(changed, c), reads)
-        assertEquals(listOf(IndexedTrack(a, tags, 50L), IndexedTrack(changed, tags.copy(title = b.name), 50L),
+        assertEquals(listOf(IndexedTrack(a, tags), IndexedTrack(changed, tags.copy(title = b.name), 100L),
             IndexedTrack(c, tags.copy(title = c.name), 100L)), result)
     }
 
@@ -27,7 +28,7 @@ class MusicLibraryIndexTest {
         val resized = c.copy(size = 99)
         val reads = mutableListOf<MusicDocument>()
         val result = reconcileMusicIndex(listOf(a, missingStamp, resized),
-            listOf(IndexedTrack(a, null), IndexedTrack(missingStamp, tags), IndexedTrack(c, tags)), 100L) {
+            listOf(IndexedTrack(a, null), IndexedTrack(missingStamp, tags), IndexedTrack(c, tags)), readAddedAt = { null }) {
             reads += it
             if (it == a) null else tags
         }

@@ -1,7 +1,11 @@
 package app.local.music
 
 import android.content.ContentResolver
+import android.content.Context
+import android.database.sqlite.SQLiteException
 import android.net.Uri
+import android.os.Build
+import android.provider.MediaStore
 import android.media.MediaMetadataRetriever
 import java.io.IOException
 import android.provider.DocumentsContract
@@ -38,6 +42,20 @@ internal fun IndexedTrack.toTrack(tree: Uri): Track = Track(document.name, docum
     displayTrackTitle(tags?.title ?: document.name), tags?.artist, tags?.durationMs ?: 0, addedAt)
 
 private fun MusicDocument.uriIn(tree: Uri): Uri = DocumentsContract.buildDocumentUriUsingTree(tree, id)
+
+internal fun MusicDocument.readAndroidAddedAt(context: Context, resolver: ContentResolver, tree: Uri): Long? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+    return try {
+        val media = MediaStore.getMediaUri(context, uriIn(tree)) ?: return null
+        resolver.query(media, arrayOf(MediaStore.MediaColumns.DATE_ADDED), null, null, null)?.use { cursor ->
+            // MediaStore timestamps are Unix seconds; there is no fallback to file modification time.
+            if (cursor.moveToFirst() && !cursor.isNull(0)) cursor.getLong(0).takeIf { it > 0 } else null
+        }
+    } catch (_: SecurityException) { null }
+      catch (_: IllegalArgumentException) { null }
+      catch (_: IllegalStateException) { null } // The document can disappear between listing and lookup.
+      catch (_: SQLiteException) { null }
+}
 
 internal fun MusicDocument.readTags(resolver: ContentResolver, tree: Uri): TrackTags? {
     val reader = MediaMetadataRetriever()

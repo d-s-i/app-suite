@@ -3,6 +3,8 @@ package app.local.music.acceptance
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Point
+import android.media.MediaScannerConnection
+import android.provider.DocumentsContract
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -20,9 +22,13 @@ import app.local.music.LibrarySort
 import app.local.music.LibrarySortPreference
 import app.local.music.MainActivity
 import app.local.music.MusicPlaybackService
+import app.local.music.listMusicDocuments
+import app.local.music.readAndroidAddedAt
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Rule
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 @OptIn(UnstableApi::class)
 open class MusicSteps {
@@ -130,6 +136,28 @@ open class MusicSteps {
             ui.onNodeWithText("Titre Z–A").assertIsSelected()
         } finally {
             preference.save(original)
+            installed.forEach { shell("rm -f -- $it") }
+        }
+    }
+
+    protected fun verifyAndroidAddedDate() {
+        verifyFixtureDevice()
+        val context = instrumentation.targetContext
+        val resolver = context.contentResolver
+        val file = "Android-Added.mp3"
+        try {
+            fixture("Piste-MP3.mp3", "Music", file)
+            val scan = CountDownLatch(1)
+            MediaScannerConnection.scanFile(context, arrayOf("/sdcard/Music/$file"), null) { _, _ -> scan.countDown() }
+            assertTrue("Android media scan should finish", scan.await(8, TimeUnit.SECONDS))
+            openList()
+            val granted = resolver.persistedUriPermissions.single { it.isReadPermission &&
+                DocumentsContract.getTreeDocumentId(it.uri) == "primary:Music" }.uri
+            val document = listMusicDocuments(resolver, granted).single { it.name == file }
+            val addedAt = document.readAndroidAddedAt(context, resolver, granted)
+            assertNotNull("The existing Music tree grant should allow access to DATE_ADDED", addedAt)
+            assertTrue(addedAt!! in 1..(System.currentTimeMillis() / 1000 + 1))
+        } finally {
             installed.forEach { shell("rm -f -- $it") }
         }
     }

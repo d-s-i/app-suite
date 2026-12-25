@@ -18,10 +18,13 @@ class MusicIndexStoreTest {
                 db.execSQL("INSERT INTO tracks VALUES ('a', 'A.mp3', 100, 200, 'Title', 'Artist', 5000, 'a.mp3')")
                 db.version = 1
             }
-            MusicIndexStore(context, name).use {
-                assertEquals(listOf(IndexedTrack(MusicDocument("a", "A.mp3", 100, 200),
-                    TrackTags("Title", "Artist", 5000))), it.read())
+            val expected = IndexedTrack(MusicDocument("a", "A.mp3", 100, 200), TrackTags("Title", "Artist", 5000))
+            MusicIndexStore(context, name).use { assertEquals(listOf(expected), it.read()) }
+            context.openOrCreateDatabase(name, Context.MODE_PRIVATE, null).use { db ->
+                db.execSQL("UPDATE tracks SET added_at = 1760000000000")
+                db.version = 2
             }
+            MusicIndexStore(context, name).use { assertEquals(listOf(expected), it.read()) }
         } finally {
             context.deleteDatabase(name)
         }

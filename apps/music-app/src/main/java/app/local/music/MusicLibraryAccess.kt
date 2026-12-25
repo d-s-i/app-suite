@@ -102,10 +102,13 @@ private fun readMusicIndex(context: Context): List<IndexedTrack> = try {
 private suspend fun refreshMusicIndex(context: Context, resolver: ContentResolver, tree: Uri,
     previous: List<IndexedTrack>): List<IndexedTrack> = withContext(Dispatchers.IO) {
     val documents = listMusicDocuments(resolver, tree)
-    val updated = reconcileMusicIndex(documents, previous, System.currentTimeMillis()) { document ->
+    val updated = reconcileMusicIndex(documents, previous, readAddedAt = { document ->
+        ensureActive()
+        document.readAndroidAddedAt(context, resolver, tree)
+    }, readTags = { document ->
         ensureActive()
         document.readTags(resolver, tree)
-    }
+    })
     ensureActive()
     if (updated != previous) {
         try { MusicIndexStore(context).use { it.replace(updated) } }

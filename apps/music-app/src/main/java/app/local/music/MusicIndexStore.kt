@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper
 import java.util.Locale
 
 internal class MusicIndexStore(context: Context, name: String = "music-index.db") :
-    SQLiteOpenHelper(context, name, null, 2) {
+    SQLiteOpenHelper(context, name, null, 3) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("""CREATE TABLE tracks (
             document_id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, size INTEGER, modified INTEGER,
@@ -16,6 +16,8 @@ internal class MusicIndexStore(context: Context, name: String = "music-index.db"
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) db.execSQL("ALTER TABLE tracks ADD COLUMN added_at INTEGER")
+        // Version 2 held Flow's discovery times, not Android's MediaStore dates.
+        if (oldVersion == 2) db.execSQL("UPDATE tracks SET added_at = NULL")
     }
 
     // MusicFolder accepts exactly one tree: primary:Music on the system document provider.
