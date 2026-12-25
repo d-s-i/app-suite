@@ -13,11 +13,11 @@ class PresentationProgressTest {
     }
 
     @Test fun miniPlayerScalesWithinReadableTouchTargetBounds() {
-        assertEquals(44.dp, miniPlayerArtworkSize(288.dp))
-        assertEquals(47.84f, miniPlayerArtworkSize(368.dp).value, .01f)
-        assertEquals(52.dp, miniPlayerArtworkSize(448.dp))
-        assertEquals(64.dp, miniPlayerHeight(288.dp))
-        assertEquals(72.dp, miniPlayerHeight(448.dp))
+        assertEquals(52.dp, miniPlayerArtworkSize(288.dp))
+        assertEquals(58.88f, miniPlayerArtworkSize(368.dp).value, .01f)
+        assertEquals(60.dp, miniPlayerArtworkSize(448.dp))
+        assertEquals(72.dp, miniPlayerHeight(288.dp))
+        assertEquals(80.dp, miniPlayerHeight(448.dp))
     }
 
     @Test fun elapsedAndFractionAreBoundedByDuration() {

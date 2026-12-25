@@ -272,6 +272,7 @@ open class MusicSteps {
                 val mini = bounds("mini-player")
                 val art = assertVisible(ui.onNodeWithTag("mini-art", useUnmergedTree = true), mini)
                 val title = assertVisible(ui.onNodeWithTag("mini-title", useUnmergedTree = true), mini)
+                assertTrue(art.right - art.left >= 51.dp)
                 assertTrue(art.right <= title.left)
                 assertTrue(title.right <= assertVisible(ui.onNodeWithContentDescription("Pause"), mini).left)
             }
@@ -491,14 +492,10 @@ open class MusicSteps {
         assertTrue(shuffleButton.right <= repeatButton.left && repeatButton.right <= queueButton.left)
         assertEquals(centerX(secondary), (centerX(shuffleButton) + centerX(repeatButton)) / 2f, 1f)
         assertTrue(primary[1].right - primary[1].left > primary[0].right - primary[0].left - 1.dp)
-        assertTrue(primary[0].right - primary[0].left >= 55.dp && primary[2].right - primary[2].left >= 55.dp)
-        if (::phone.isInitialized && !phone.landscape && phone.font <= 1f) {
-            val height = page.bottom - page.top
-            val transportCenter = (bounds("transport").top + bounds("transport").bottom) / 2 - page.top
-            val modeControlsCenter = (secondary.top + secondary.bottom) / 2 - page.top
-            assertTrue("Transport vertical ratio: ${transportCenter / height}", transportCenter / height in .72f.. .83f)
-            assertTrue("Modes vertical ratio: ${modeControlsCenter / height}", modeControlsCenter / height in .84f.. .94f)
-        }
+        assertTrue(primary[0].right - primary[0].left >= 61.dp && primary[2].right - primary[2].left >= 61.dp)
+        val progress = ui.onNodeWithTag("track-progress").getUnclippedBoundsInRoot()
+        val transportBounds = ui.onNodeWithTag("transport").getUnclippedBoundsInRoot()
+        assertTrue(transportBounds.top - progress.bottom in 5.dp..7.dp)
     }
 
     private fun revealPlayerNode(matcher: SemanticsMatcher): SemanticsNodeInteraction {
