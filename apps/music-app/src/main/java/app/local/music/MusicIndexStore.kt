@@ -7,21 +7,20 @@ import android.database.sqlite.SQLiteOpenHelper
 import java.util.Locale
 
 internal class MusicIndexStore(context: Context, name: String = "music-index.db") :
-    SQLiteOpenHelper(context, name, null, 1) {
+    SQLiteOpenHelper(context, name, null, 2) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("""CREATE TABLE tracks (
             document_id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, size INTEGER, modified INTEGER,
-            title TEXT, artist TEXT, duration INTEGER, sort_name TEXT NOT NULL)""")
+            title TEXT, artist TEXT, duration INTEGER, sort_name TEXT NOT NULL, added_at INTEGER)""")
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE tracks")
-        onCreate(db)
+        if (oldVersion < 2) db.execSQL("ALTER TABLE tracks ADD COLUMN added_at INTEGER")
     }
 
     // MusicFolder accepts exactly one tree: primary:Music on the system document provider.
     fun read(): List<IndexedTrack> = readableDatabase.rawQuery(
-        "SELECT document_id, name, size, modified, title, artist, duration FROM tracks ORDER BY sort_name, document_id",
+        "SELECT document_id, name, size, modified, title, artist, duration, added_at FROM tracks ORDER BY sort_name, document_id",
         null,
     ).use { cursor ->
         buildList {
@@ -30,7 +29,7 @@ internal class MusicIndexStore(context: Context, name: String = "music-index.db"
                     if (cursor.isNull(2)) null else cursor.getLong(2),
                     if (cursor.isNull(3)) null else cursor.getLong(3))
                 val tags = cursor.getString(4)?.let { TrackTags(it, cursor.getString(5), cursor.getLong(6)) }
-                add(IndexedTrack(document, tags))
+                add(IndexedTrack(document, tags, if (cursor.isNull(7)) null else cursor.getLong(7)))
             }
         }
     }
@@ -40,12 +39,13 @@ internal class MusicIndexStore(context: Context, name: String = "music-index.db"
         db.beginTransaction()
         try {
             db.delete("tracks", null, null)
-            for ((document, tags) in tracks) {
+            for ((document, tags, addedAt) in tracks) {
                 db.insertOrThrow("tracks", null, ContentValues().apply {
                     put("document_id", document.id)
                     put("name", document.name)
                     put("size", document.size)
                     put("modified", document.modified)
+                    put("added_at", addedAt)
                     put("title", tags?.title)
                     put("artist", tags?.artist)
                     put("duration", tags?.durationMs)

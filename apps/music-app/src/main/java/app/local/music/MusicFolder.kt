@@ -7,8 +7,8 @@ import java.io.IOException
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 
-internal data class Track(val name: String, val uri: Uri, val title: String = name,
-    val artist: String? = null, val durationMs: Long = 0)
+internal data class Track(val name: String, val uri: Uri, val title: String = displayTrackTitle(name),
+    val artist: String? = null, val durationMs: Long = 0, val addedAt: Long? = null)
 
 internal fun isMusicFolder(uri: Uri): Boolean =
     uri.authority == "com.android.externalstorage.documents" && DocumentsContract.isTreeUri(uri) &&
@@ -35,7 +35,7 @@ internal fun listMusicDocuments(resolver: ContentResolver, tree: Uri): List<Musi
 }
 
 internal fun IndexedTrack.toTrack(tree: Uri): Track = Track(document.name, document.uriIn(tree),
-    tags?.title ?: document.name, tags?.artist, tags?.durationMs ?: 0)
+    displayTrackTitle(tags?.title ?: document.name), tags?.artist, tags?.durationMs ?: 0, addedAt)
 
 private fun MusicDocument.uriIn(tree: Uri): Uri = DocumentsContract.buildDocumentUriUsingTree(tree, id)
 

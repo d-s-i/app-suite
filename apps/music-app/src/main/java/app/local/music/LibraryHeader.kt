@@ -3,11 +3,18 @@ package app.local.music
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -20,10 +27,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import app.suite.design.SuiteColors
 
 @Composable
-internal fun LibraryHeader(tracks: List<Track>, openQueue: () -> Unit, compact: Boolean) {
+internal fun LibraryHeader(tracks: List<Track>, openQueue: () -> Unit, compact: Boolean,
+    sort: LibrarySort, setSort: (LibrarySort) -> Unit) {
     val colors = SuiteColors.current()
     val summary = remember(tracks) { librarySummary(tracks.size, tracks.sumOf { it.durationMs }) }
     BasicText("Musiques", Modifier.fillMaxWidth().padding(top = if (compact) 4.dp else 16.dp)
@@ -33,7 +42,32 @@ internal fun LibraryHeader(tracks: List<Track>, openQueue: () -> Unit, compact: 
         verticalAlignment = Alignment.CenterVertically) {
         BasicText(summary, Modifier.weight(1f).padding(end = 8.dp).testTag("library-summary"),
             style = TextStyle(color = colors.Muted, fontSize = 13.sp))
+        LibrarySortButton(sort, setSort)
         MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
+    }
+}
+
+@Composable
+private fun LibrarySortButton(sort: LibrarySort, setSort: (LibrarySort) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val colors = SuiteColors.current()
+    MusicIconButton(R.drawable.ic_music_sort, "Trier les titres", { open = true }, modifier = Modifier.testTag("library-sort"))
+    if (open) Dialog(onDismissRequest = { open = false }) {
+        Column(Modifier.widthIn(max = 320.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp))
+            .background(colors.Background).verticalScroll(rememberScrollState()).padding(16.dp).selectableGroup()) {
+            BasicText("Trier les titres", Modifier.padding(bottom = 8.dp),
+                style = TextStyle(color = colors.Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold))
+            for (choice in LibrarySort.entries) {
+                val selected = choice == sort
+                Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp))
+                    .background(if (selected) colors.Soft else Color.Transparent)
+                    .selectable(selected, role = Role.RadioButton) { setSort(choice); open = false }
+                    .padding(horizontal = 12.dp, vertical = 8.dp), contentAlignment = Alignment.CenterStart) {
+                    BasicText(choice.label, style = TextStyle(color = if (selected) colors.Accent else colors.Ink,
+                        fontSize = 16.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal))
+                }
+            }
+        }
     }
 }
 

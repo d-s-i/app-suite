@@ -16,6 +16,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.lifecycle.Lifecycle
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
+import app.local.music.LibrarySort
+import app.local.music.LibrarySortPreference
 import app.local.music.MainActivity
 import app.local.music.MusicPlaybackService
 import org.junit.After
@@ -29,6 +31,7 @@ open class MusicSteps {
     private val automation get() = instrumentation.uiAutomation
     private val installed = mutableListOf<String>()
     private var selected = ""
+    private fun titleOf(file: String) = file.substringBeforeLast('.')
     private var pausedAt = 0L
     private var queueStartPosition = 0L
     private var interrupted = false
@@ -49,13 +52,13 @@ open class MusicSteps {
         try {
             fixture("Piste-MP3.mp3", "Music", file)
             openList()
-            ui.waitUntil(7_000) { ui.onAllNodesWithText(file).fetchSemanticsNodes().isNotEmpty() }
+            ui.waitUntil(7_000) { ui.onAllNodesWithText(titleOf(file)).fetchSemanticsNodes().isNotEmpty() }
             val activity = ui.activity
             scenario.moveToState(Lifecycle.State.CREATED)
             shell("rm -f -- /sdcard/Music/$file")
             scenario.moveToState(Lifecycle.State.RESUMED)
             assertSame(activity, ui.activity)
-            ui.waitUntil(7_000) { ui.onAllNodesWithText(file).fetchSemanticsNodes().isEmpty() }
+            ui.waitUntil(7_000) { ui.onAllNodesWithText(titleOf(file)).fetchSemanticsNodes().isEmpty() }
         } finally {
             installed.forEach { shell("rm -f -- $it") }
         }
@@ -98,9 +101,35 @@ open class MusicSteps {
             }
             assertTrue("The queued track should start while the activity is stopped", advanced)
             scenario.moveToState(Lifecycle.State.RESUMED)
-            ui.onNodeWithTag("mini-title", useUnmergedTree = true).assertTextEquals(next)
+            ui.onNodeWithTag("mini-title", useUnmergedTree = true).assertTextEquals(titleOf(next))
         } finally {
             stopPlaybackService()
+            installed.forEach { shell("rm -f -- $it") }
+        }
+    }
+
+    protected fun verifyLibrarySortPersistence() {
+        verifyFixtureDevice()
+        val preference = LibrarySortPreference(instrumentation.targetContext)
+        val original = preference.load()
+        try {
+            preference.save(LibrarySort.TITLE_ASC)
+            fixture("Piste-MP3.mp3", "Music", "Alpha.mp3")
+            fixture("Piste-MP3.mp3", "Music", "Zulu.mp3")
+            openList()
+            ui.waitUntil(7_000) { ui.onAllNodesWithText("Zulu").fetchSemanticsNodes().isNotEmpty() }
+            fun top(title: String) = ui.onNodeWithText(title).getUnclippedBoundsInRoot().top
+            assertTrue(top("Alpha") < top("Zulu"))
+            ui.onNodeWithContentDescription("Trier les titres").performClick()
+            ui.onNodeWithText("Titre Z–A").performClick()
+            assertTrue(top("Zulu") < top("Alpha"))
+            ui.activityRule.scenario.recreate()
+            ui.waitUntil(7_000) { ui.onAllNodesWithText("Alpha").fetchSemanticsNodes().isNotEmpty() }
+            assertTrue(top("Zulu") < top("Alpha"))
+            ui.onNodeWithContentDescription("Trier les titres").performClick()
+            ui.onNodeWithText("Titre Z–A").assertIsSelected()
+        } finally {
+            preference.save(original)
             installed.forEach { shell("rm -f -- $it") }
         }
     }
@@ -164,10 +193,10 @@ open class MusicSteps {
             }
             "l’auditeur ouvre la liste des morceaux" -> openList()
             "l’entrée de lancement d’Audiobook reste distincte" -> assertNotEquals(launcher("app.local.music"), launcher("app.local.audiobook"))
-            "la liste propose Racine.mp3 mais ni Album.mp3 ni Externe.mp3" -> {
-                ui.waitUntil(7_000) { ui.onAllNodesWithText("Racine.mp3").fetchSemanticsNodes().isNotEmpty() }
-                ui.onNodeWithText("Racine.mp3").assertIsDisplayed()
-                listOf("Album.mp3", "Externe.mp3").forEach { ui.onNodeWithText(it).assertDoesNotExist() }
+            "la liste affiche Racine sans extension, mais ni Album ni Externe" -> {
+                ui.waitUntil(7_000) { ui.onAllNodesWithText("Racine").fetchSemanticsNodes().isNotEmpty() }
+                ui.onNodeWithText("Racine").assertIsDisplayed()
+                listOf("Racine.mp3", "Album", "Externe").forEach { ui.onNodeWithText(it).assertDoesNotExist() }
             }
             "aucun fichier n’est placé directement dans Music/ et Album.mp3 est dans Music/Album/" -> {
                 assertEquals("", shell("find /sdcard/Music -maxdepth 1 -type f").trim())
@@ -175,7 +204,7 @@ open class MusicSteps {
             }
             "aucun morceau n’est proposé et aucun son n’est joué par l’application" -> {
                 ui.waitUntil(7_000) { ui.onAllNodesWithText("Aucun morceau").fetchSemanticsNodes().isNotEmpty() }
-                ui.onNodeWithText("Album.mp3").assertDoesNotExist()
+                ui.onNodeWithText("Album").assertDoesNotExist()
                 assertFalse(read { isPlaying })
                 assertEquals(0, read { mediaItemCount })
             }
@@ -214,11 +243,11 @@ open class MusicSteps {
                 verifyQueue(null)
             }
             "B, C et D sont disponibles dans la bibliothèque" -> listOf("B", "C", "D").forEach {
-                ui.onNodeWithText("$it.mp3").assertIsDisplayed()
+                ui.onNodeWithText(it).assertIsDisplayed()
             }
             "l’auditeur utilise « Ajouter à la file d’attente » dans le menu … de B puis de C" -> {
                 for (title in listOf("B", "C")) {
-                    ui.onNodeWithContentDescription("Options pour $title.mp3").performClick()
+                    ui.onNodeWithContentDescription("Options pour $title").performClick()
                     ui.onNodeWithText("Ajouter à la file d’attente").performClick()
                     ui.onNodeWithText("Ajouté à la file d’attente").assertIsDisplayed()
                 }
@@ -226,8 +255,8 @@ open class MusicSteps {
             }
             "la file affiche seulement B puis C à venir et A reste en cours" -> assertQueueOrder("B", "C")
             "l’auditeur fait glisser C devant B" -> {
-                val before = ui.onNodeWithContentDescription("Déplacer B.mp3")
-                val after = ui.onNodeWithContentDescription("Déplacer C.mp3")
+                val before = ui.onNodeWithContentDescription("Déplacer B")
+                val after = ui.onNodeWithContentDescription("Déplacer C")
                 val distance = after.getUnclippedBoundsInRoot().top - before.getUnclippedBoundsInRoot().top
                 after.performTouchInput { swipe(center, center.copy(y = center.y - distance.toPx()), 350) }
             }
@@ -304,8 +333,8 @@ open class MusicSteps {
                 addToQueue("B.mp3", "C.mp3")
             }
             "la bibliothèque contient assez de morceaux pour défiler jusqu’à une dernière piste identifiable et D porte un nom long" -> {
-                libraryList().performScrollToNode(hasText(longTrack)).assertIsDisplayed()
-                ui.onNodeWithContentDescription("Options pour $longTrack").assertIsDisplayed()
+                libraryList().performScrollToNode(hasText(titleOf(longTrack))).assertIsDisplayed()
+                ui.onNodeWithContentDescription("Options pour ${titleOf(longTrack)}").assertIsDisplayed()
                 libraryList().performScrollToIndex(0)
             }
             "l’auditeur consulte la bibliothèque" -> ui.onNodeWithText("Musiques").assertIsDisplayed()
@@ -329,15 +358,17 @@ open class MusicSteps {
                 assertTrue(progress.top >= button.bottom && progress.bottom == bounds("mini-player").bottom)
             }
             "la dernière piste est atteignable par défilement, même si les noms longs sont ellipsés" -> {
-                libraryList().performScrollToNode(hasText(lastTrack))
+                val title = titleOf(lastTrack)
+                libraryList().performScrollToNode(hasText(title))
                 val list = bounds("music-library-list")
-                assertVisible(ui.onNodeWithText(lastTrack), list)
-                assertVisible(ui.onNodeWithContentDescription("Options pour $lastTrack"), list)
+                assertVisible(ui.onNodeWithText(title), list)
+                assertVisible(ui.onNodeWithContentDescription("Options pour $title"), list)
                 assertTrue(list.bottom <= bounds("mini-player").top)
             }
             "l’auditeur ouvre les options de D dans la bibliothèque" -> {
-                libraryList().performScrollToNode(hasContentDescription("Options pour $longTrack"))
-                ui.onNodeWithContentDescription("Options pour $longTrack").performClick()
+                val action = "Options pour ${titleOf(longTrack)}"
+                libraryList().performScrollToNode(hasContentDescription(action))
+                ui.onNodeWithContentDescription(action).performClick()
             }
             "les actions du panneau restent accessibles sans chevauchement ni découpe" -> {
                 val panel = bounds("track-actions-panel")
@@ -380,7 +411,7 @@ open class MusicSteps {
                 val transport = bounds("transport")
                 assertTrue(art.bottom - art.top > transport.bottom - transport.top)
                 assertTrue(art.bottom < title.top && title.bottom < progress.top)
-                ui.onNodeWithText(anchorName).assertIsDisplayed()
+                ui.onNodeWithText(titleOf(anchorName)).assertIsDisplayed()
             }
             "le lecteur affiche Liste de lecture en haut, le titre centré et cinq commandes alignées avec la file en dessous" -> {
                 val page = bounds("now-playing")
@@ -393,9 +424,9 @@ open class MusicSteps {
             "l’auditeur ouvre la file depuis cet accès" -> ui.onNodeWithContentDescription("Ouvrir la file d’attente").performClick()
             "A figure au-dessus des titres à venir et B puis C ont chacun une poignée de déplacement à droite" -> {
                 val list = bounds("up-next")
-                ui.onNodeWithContentDescription("Morceau en cours : $anchorName").assertIsDisplayed()
+                ui.onNodeWithContentDescription("Morceau en cours : ${titleOf(anchorName)}").assertIsDisplayed()
                 assertTrue(bounds("queue-current").bottom <= list.top)
-                val titles = listOf("B.mp3", "C.mp3").map { title ->
+                val titles = listOf("B", "C").map { title ->
                     val name = ui.onNodeWithText(title).assertIsDisplayed().getUnclippedBoundsInRoot()
                     val handle = ui.onNodeWithContentDescription("Déplacer $title").assertIsDisplayed().getUnclippedBoundsInRoot()
                     assertTrue(handle.left >= name.right && centerX(handle) > centerX(list))
@@ -510,7 +541,8 @@ open class MusicSteps {
         assertTrue(heading.bottom <= row.top)
         val summary = assertVisible(ui.onNodeWithTag("library-summary"), row)
         val queue = assertVisible(ui.onNodeWithContentDescription("Ouvrir la file d’attente"), row)
-        assertTrue(summary.right <= queue.left)
+        val sort = assertVisible(ui.onNodeWithContentDescription("Trier les titres"), row)
+        assertTrue(summary.right <= sort.left && sort.right <= queue.left)
         ui.onNodeWithContentDescription("Aléatoire : non").assertDoesNotExist()
         ui.onNodeWithContentDescription("Mettre les fichiers locaux en pause").assertDoesNotExist()
         assertVisible(ui.onNodeWithTag("mini-player"), page)
@@ -559,9 +591,9 @@ open class MusicSteps {
 
     private fun assertResponsiveQueue() {
         val panel = bounds("queue-panel")
-        assertVisible(ui.onNodeWithContentDescription("Morceau en cours : $anchorName"), panel)
+        assertVisible(ui.onNodeWithContentDescription("Morceau en cours : ${titleOf(anchorName)}"), panel)
         val list = ui.onNodeWithTag("up-next")
-        listOf("B.mp3", "C.mp3", longTrack).forEachIndexed { index, title ->
+        listOf("B", "C", titleOf(longTrack)).forEachIndexed { index, title ->
             list.performScrollToIndex(index)
             val area = bounds("up-next")
             val name = assertVisible(ui.onNodeWithText(title), area)
@@ -601,15 +633,16 @@ open class MusicSteps {
         listOf(anchorName, "B.mp3", "C.mp3", "D.mp3").forEach { fixture("Piste-MP3.mp3", "Music", it) }
         openList()
         val expected = if (last) listOf("B.mp3", "C.mp3", "D.mp3", anchorName) else listOf(anchorName, "B.mp3", "C.mp3", "D.mp3")
-        val rows = expected.map { hasText(it) and hasAnyAncestor(hasTestTag("music-library-list")) }
+        val rows = expected.map { hasText(titleOf(it)) and hasAnyAncestor(hasTestTag("music-library-list")) }
         ui.waitUntil(7_000) { rows.all { ui.onAllNodes(it).fetchSemanticsNodes().size == 1 } }
         val positions = rows.map { ui.onNode(it).getUnclippedBoundsInRoot().top }
         assertTrue(positions.zipWithNext().all { (first, next) -> first < next })
     }
 
     private fun addToQueue(vararg titles: String) = titles.forEach { title ->
-        if (::phone.isInitialized) libraryList().performScrollToNode(hasContentDescription("Options pour $title"))
-        ui.onNodeWithContentDescription("Options pour $title").performClick()
+        val action = "Options pour ${titleOf(title)}"
+        if (::phone.isInitialized) libraryList().performScrollToNode(hasContentDescription(action))
+        ui.onNodeWithContentDescription(action).performClick()
         ui.onNodeWithTag("track-actions-panel").assertIsDisplayed()
         ui.onNodeWithText("Ajouter à la file d’attente").performClick()
         ui.onNodeWithTag("track-actions-panel").assertDoesNotExist()
@@ -640,7 +673,7 @@ open class MusicSteps {
         ui.onNodeWithContentDescription("En cours de lecture").performClick()
         ui.onNodeWithContentDescription("Ouvrir la file d’attente").performClick()
         if (title == null) ui.onNodeWithText("File vide").assertIsDisplayed()
-        else ui.onNodeWithText(title).assertIsDisplayed()
+        else ui.onNodeWithText(titleOf(title)).assertIsDisplayed()
         ui.onNodeWithContentDescription("Retour au lecteur").performClick()
         ui.onNodeWithContentDescription("Bibliothèque").performClick()
     }
@@ -655,12 +688,12 @@ open class MusicSteps {
 
     private fun assertQueueOrder(first: String, second: String) {
         val upcoming = hasAnyAncestor(hasTestTag("up-next"))
-        val firstNode = ui.onNode(upcoming and hasText("$first.mp3")).assertIsDisplayed()
-        val secondNode = ui.onNode(upcoming and hasText("$second.mp3")).assertIsDisplayed()
+        val firstNode = ui.onNode(upcoming and hasText(first)).assertIsDisplayed()
+        val secondNode = ui.onNode(upcoming and hasText(second)).assertIsDisplayed()
         assertTrue(firstNode.getUnclippedBoundsInRoot().top < secondNode.getUnclippedBoundsInRoot().top)
-        ui.onNode(upcoming and hasText("A.mp3")).assertDoesNotExist()
-        ui.onNode(upcoming and hasText("D.mp3")).assertDoesNotExist()
-        ui.onNode(hasContentDescription("Morceau en cours : A.mp3")).assertIsDisplayed()
+        ui.onNode(upcoming and hasText("A")).assertDoesNotExist()
+        ui.onNode(upcoming and hasText("D")).assertDoesNotExist()
+        ui.onNode(hasContentDescription("Morceau en cours : A")).assertIsDisplayed()
         ui.onAllNodes(upcoming and hasContentDescription("Déplacer", substring = true)).assertCountEquals(2)
         assertTrue(read { !interrupted && isPlaying && currentPosition >= queueStartPosition &&
             currentMediaItem?.localConfiguration?.uri.toString().endsWith("A.mp3") })
@@ -684,8 +717,8 @@ open class MusicSteps {
 
     private fun selectAndPlay(file: String) {
         openList()
-        ui.waitUntil(7_000) { ui.onAllNodesWithText(file).fetchSemanticsNodes().isNotEmpty() }
-        ui.onNodeWithText(file).performClick()
+        ui.waitUntil(7_000) { ui.onAllNodesWithText(titleOf(file)).fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithText(titleOf(file)).performClick()
         ui.waitUntil(9_000) { ui.onAllNodesWithContentDescription("Pause").fetchSemanticsNodes().isNotEmpty() }
         assertTrue(read { isPlaying })
         selected = file

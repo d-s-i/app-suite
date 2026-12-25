@@ -36,7 +36,7 @@ Appareil hors ligne, aucune lecture en cours ; `Music/Racine.mp3`, `Music/Album/
 2. Ouvrir Music depuis son entrée et afficher la liste de morceaux. Parcourir la liste jusqu’à la fin.
 ## Expected observations
 - Deux entrées distinctes ; celle de Music permet d’ouvrir sa liste sans passer par Audiobook.
-- `Racine.mp3` est proposé ; ni `Album.mp3` ni `Externe.mp3` ne le sont.
+- Le titre `Racine` est proposé sans extension ; ni `Album` ni `Externe` ne le sont.
 ## Failure conditions
 Une seule entrée remplace les deux apps, la liste Music ne s’ouvre pas hors ligne, la piste racine manque ou l’une des deux pistes hors périmètre est proposée.
 ## Cleanup

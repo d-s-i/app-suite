@@ -12,6 +12,13 @@ class LocalAudioTest {
         assertEquals(listOf("a.mp3", "b.OGV", "d.opus"), entries.filter { isTrack(it, it in listOf("Album", "folder.wav")) })
     }
 
+    @Test fun displayTitlesOmitOnlyTheFinalSupportedFileExtension() {
+        assertEquals("Nom. Live", displayTrackTitle("Nom. Live.FLAC"))
+        assertEquals("Nom", displayTrackTitle("Nom.mp3"))
+        assertEquals("Nom. Live", displayTrackTitle("Nom. Live"))
+        assertEquals(".ogg", displayTrackTitle(".ogg"))
+    }
+
     @Test fun extractsOnlyVorbisPagesWithoutChangingThem() {
         val video = page(1, 2, "theora")
         val audio = page(2, 2, "\u0001vorbis")

@@ -6,7 +6,7 @@ Feature: MUSIC-001-F01 Parcourir Music et écouter ses fichiers locaux
     And Racine.mp3 est directement dans Music/, Album.mp3 dans Music/Album/ et Externe.mp3 dans Download/
     When l’auditeur ouvre la liste des morceaux
     Then l’entrée de lancement d’Audiobook reste distincte
-    And la liste propose Racine.mp3 mais ni Album.mp3 ni Externe.mp3
+    And la liste affiche Racine sans extension, mais ni Album ni Externe
 
   Scenario: MUSIC-001-S02 Ne proposer aucun morceau si la racine de Music est vide
     Given aucun fichier n’est placé directement dans Music/ et Album.mp3 est dans Music/Album/

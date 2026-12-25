@@ -13,13 +13,13 @@ class MusicLibraryIndexTest {
         val removed = MusicDocument("d", "D.mp3", 10, 100)
         val changed = b.copy(modified = 200)
         val reads = mutableListOf<MusicDocument>()
-        val result = reconcileMusicIndex(listOf(c, changed, a), listOf(a, b, removed).map { IndexedTrack(it, tags) }) {
+        val result = reconcileMusicIndex(listOf(c, changed, a), listOf(a, b, removed).map { IndexedTrack(it, tags, 50L) }, 100L) {
             reads += it
             tags.copy(title = it.name)
         }
         assertEquals(listOf(changed, c), reads)
-        assertEquals(listOf(IndexedTrack(a, tags), IndexedTrack(changed, tags.copy(title = b.name)),
-            IndexedTrack(c, tags.copy(title = c.name))), result)
+        assertEquals(listOf(IndexedTrack(a, tags, 50L), IndexedTrack(changed, tags.copy(title = b.name), 50L),
+            IndexedTrack(c, tags.copy(title = c.name), 100L)), result)
     }
 
     @Test fun retriesMissingTagsOrIncompleteFileVersionAndDetectsSizeChanges() {
@@ -27,12 +27,13 @@ class MusicLibraryIndexTest {
         val resized = c.copy(size = 99)
         val reads = mutableListOf<MusicDocument>()
         val result = reconcileMusicIndex(listOf(a, missingStamp, resized),
-            listOf(IndexedTrack(a, null), IndexedTrack(missingStamp, tags), IndexedTrack(c, tags))) {
+            listOf(IndexedTrack(a, null), IndexedTrack(missingStamp, tags), IndexedTrack(c, tags)), 100L) {
             reads += it
             if (it == a) null else tags
         }
         assertEquals(listOf(a, missingStamp, resized), reads)
         assertNull(result.first().tags)
+        assertTrue(result.all { it.addedAt == null })
     }
 
     @Test fun changingTagsDoesNotChangeThePlaybackAnchor() {

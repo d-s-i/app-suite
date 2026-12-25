@@ -10,6 +10,9 @@ private val extensions = setOf("mp3", "m4a", "flac", "ogg", "opus", "wav", "mp4"
 internal fun isTrack(name: String, directory: Boolean): Boolean =
     !directory && name.substringAfterLast('.', "").lowercase(Locale.ROOT) in extensions
 
+internal fun displayTrackTitle(title: String): String =
+    if (isTrack(title, directory = false)) title.substringBeforeLast('.').trimEnd().ifBlank { title } else title
+
 /** Keep one Vorbis logical stream from an Ogg container. Copied pages retain their checksums. */
 internal fun copyVorbisStream(input: InputStream, output: OutputStream) {
     val source = DataInputStream(input)

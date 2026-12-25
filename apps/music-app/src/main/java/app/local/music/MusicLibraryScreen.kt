@@ -20,7 +20,8 @@ import app.suite.design.SuiteTextAction
 internal fun MusicLibraryScreen(tracks: List<Track>, loaded: Boolean, selected: Track?, playing: Boolean, ready: Boolean,
     message: String?, chooseFolder: (() -> Unit)?, select: (Track) -> Unit, toggle: () -> Unit,
     hiddenFromAccessibility: Boolean, progress: PlaybackProgress,
-    openTrackActions: (Track) -> Unit, showAddedNotice: Boolean, openQueue: () -> Unit, openPlayer: () -> Unit) {
+    openTrackActions: (Track) -> Unit, showAddedNotice: Boolean, openQueue: () -> Unit, openPlayer: () -> Unit,
+    sort: LibrarySort, setSort: (LibrarySort) -> Unit) {
     val colors = SuiteColors.current()
     BoxWithConstraints(Modifier.fillMaxSize().then(if (hiddenFromAccessibility) Modifier.clearAndSetSemantics {} else Modifier)
         .background(Brush.verticalGradient(0f to lerp(colors.Background, colors.Accent, .26f),
@@ -30,7 +31,7 @@ internal fun MusicLibraryScreen(tracks: List<Track>, loaded: Boolean, selected: 
         Column(Modifier.fillMaxSize()) {
             val libraryInset = Modifier.padding(horizontal = 16.dp)
             Column(libraryInset) {
-                LibraryHeader(tracks, openQueue, compact)
+                LibraryHeader(tracks, openQueue, compact, sort, setSort)
                 LibraryStatus(chooseFolder, message, loaded && tracks.isEmpty())
             }
             LazyColumn(Modifier.weight(1f).then(libraryInset).testTag("music-library-list")) {

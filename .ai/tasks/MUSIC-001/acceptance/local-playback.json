@@ -22,7 +22,7 @@
         },
         {
           "keyword": "And",
-          "text": "la liste propose Racine.mp3 mais ni Album.mp3 ni Externe.mp3"
+          "text": "la liste affiche Racine sans extension, mais ni Album ni Externe"
         }
       ],
       "examples": []

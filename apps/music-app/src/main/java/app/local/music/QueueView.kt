@@ -66,7 +66,7 @@ internal fun LibraryTrackRow(track: Track, current: Boolean, playing: Boolean, c
                     style = TextStyle(color = colors.Muted, fontSize = 13.sp)) }
             }
         }
-        MusicIconButton(CoreIcons.drawable.ic_proton_three_dots_vertical, "Options pour ${track.name}", openActions,
+        MusicIconButton(CoreIcons.drawable.ic_proton_three_dots_vertical, "Options pour ${track.title}", openActions,
             iconModifier = Modifier.alpha(.65f))
     }
 }
@@ -94,7 +94,7 @@ private fun QueueCurrentTrack(track: Track, playing: Boolean, toggle: () -> Unit
         verticalAlignment = Alignment.CenterVertically) {
         TrackTile(size = 48.dp, cornerRadius = 4.dp)
         QueueTrackText(track, colors.Accent, Modifier.weight(1f)
-            .semantics { contentDescription = "Morceau en cours : ${track.name}" }, emphasized = true)
+            .semantics { contentDescription = "Morceau en cours : ${track.title}" }, emphasized = true)
         MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play, if (playing) "Pause" else "Lecture", toggle,
             modifier = Modifier.drawBehind { drawCircle(colors.Soft, radius = 16.dp.toPx()) }, iconSize = 18.dp)
     }
@@ -178,7 +178,8 @@ private fun TrackAction(icon: Int, label: String, action: () -> Unit) {
 private fun TrackTile(size: Dp = 44.dp, cornerRadius: Dp = 0.dp) {
     Box(Modifier.size(size).clip(RoundedCornerShape(cornerRadius)).background(SuiteColors.current().Soft),
         contentAlignment = Alignment.Center) {
-        Image(painterResource(SuiteIcons.AudioFile), contentDescription = null, modifier = Modifier.size(24.dp))
+        Image(painterResource(R.drawable.ic_music_eighth_note), contentDescription = null,
+            modifier = Modifier.size(24.dp), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(SuiteColors.current().Muted))
     }
 }
 
@@ -197,7 +198,7 @@ private fun QueueRow(entry: QueueEntry<Track>, dragging: Boolean, offset: Float,
         TrackTile(size = 48.dp, cornerRadius = 4.dp)
         QueueTrackText(entry.track, colors.Ink, Modifier.weight(1f))
         Box(Modifier.size(48.dp)
-            .semantics { contentDescription = "Déplacer ${entry.track.name}" }
+            .semantics { contentDescription = "Déplacer ${entry.track.title}" }
             .pointerInput(entry.id) {
                 detectVerticalDragGestures(
                     onDragStart = { start() },

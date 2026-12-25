@@ -67,7 +67,9 @@ class MainActivity : ComponentActivity() {
     private fun MusicScreen(playback: MusicPlaybackService) {
         val screen = playback.screen
         val library = rememberMusicLibrary(contentResolver, libraryRefresh, screen::report)
-        val tracks = library.tracks
+        val preference = remember { LibrarySortPreference(this) }
+        var sort by remember { mutableStateOf(preference.load()) }
+        val tracks = remember(library.tracks, sort) { sort.order(library.tracks) }
         SideEffect { if (library.loaded) playback.updateLibrary(tracks) }
         LaunchedEffect(screen.addedNotice) {
             if (screen.addedNotice != 0) {
@@ -82,7 +84,10 @@ class MainActivity : ComponentActivity() {
             screen::changeQueueVisibility, screen::enqueue, screen::move, screen.mode, screen::changeMode,
             screen.shuffle, screen::toggleShuffle, screen.showPlayer, screen::changePlayerVisibility, progress,
             screen.trackActions, screen::changeTrackActions, screen.addedNotice != 0, screen::dismissNotice,
-            playback::previous, { playback.advance() })
+            playback::previous, { playback.advance() }, sort, { choice ->
+                preference.save(choice)
+                sort = choice
+            })
     }
 
 }
@@ -95,7 +100,7 @@ internal fun MusicView(tracks: List<Track>, loaded: Boolean, selected: Track?, p
     mode: PlaybackMode, setMode: (PlaybackMode) -> Unit, shuffle: Boolean, toggleShuffle: () -> Unit,
     showPlayer: Boolean, setShowPlayer: (Boolean) -> Unit, progress: PlaybackProgress,
     trackActions: Track?, setTrackActions: (Track?) -> Unit, showAddedNotice: Boolean, dismissNotice: () -> Unit,
-    previous: () -> Unit, next: () -> Unit) {
+    previous: () -> Unit, next: () -> Unit, sort: LibrarySort, setSort: (LibrarySort) -> Unit) {
     val colors = SuiteColors.current()
     Box(Modifier.fillMaxSize().background(colors.Background).systemBarsPadding()) {
         Box(if (showQueue || trackActions != null) Modifier.matchParentSize().clearAndSetSemantics {}
@@ -103,7 +108,7 @@ internal fun MusicView(tracks: List<Track>, loaded: Boolean, selected: Track?, p
             MusicLibraryScreen(tracks, loaded, selected, playing, ready, message, chooseFolder, select, toggle,
                 showPlayer, progress, setTrackActions,
                 showAddedNotice && !showQueue && trackActions == null,
-                { dismissNotice(); setShowQueue(true) }, { setShowPlayer(true) })
+                { dismissNotice(); setShowQueue(true) }, { setShowPlayer(true) }, sort, setSort)
             MusicPlayerOverlay(showPlayer, selected, playing, ready, progress, { setShowPlayer(false) },
                 { setShowQueue(true) }, toggle, mode, setMode, shuffle, toggleShuffle, previous, next)
         }

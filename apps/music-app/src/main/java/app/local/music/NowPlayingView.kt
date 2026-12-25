@@ -18,7 +18,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.geometry.Offset
@@ -146,7 +145,7 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
 private fun PlayerHeader(close: () -> Unit, modifier: Modifier = Modifier) {
     val colors = SuiteColors.current()
     Row(modifier.fillMaxWidth().testTag("player-heading"), verticalAlignment = Alignment.CenterVertically) {
-        MusicIconButton(SuiteIcons.Back, "Bibliothèque", close, iconModifier = Modifier.rotate(-90f))
+        MusicIconButton(SuiteIcons.Back, "Bibliothèque", close)
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
             BasicText("Liste de lecture", style = TextStyle(color = colors.Ink, fontSize = 22.sp,
                 fontWeight = FontWeight.Bold, textAlign = TextAlign.Center))
