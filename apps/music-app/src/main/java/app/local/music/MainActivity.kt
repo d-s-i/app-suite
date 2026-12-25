@@ -104,7 +104,7 @@ class MainActivity : ComponentActivity() {
         }
         BackHandler(screen.handlesBack, onBack = screen::back)
         val progress = rememberPlaybackProgress(player, screen.selected)
-        MusicView(tracks, library.loaded, screen.selected, screen.playing, screen.ready, screen.message, library.chooseFolder, {
+        MusicView(tracks, library.loaded, screen.selected, screen.playing, screen.ready, library.message ?: screen.message, library.chooseFolder, {
             apply(screen.select(it, player.playbackState == Player.STATE_ENDED))
         }, {
             apply(screen.toggle(player.playbackState == Player.STATE_ENDED))

@@ -17,8 +17,8 @@ android {
         applicationId = "app.local.music"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.1.2"
+        versionCode = 4
+        versionName = "0.1.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["musicVerifiedAvd"] = "monorepo-001-test"
     }

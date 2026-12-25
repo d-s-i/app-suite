@@ -7,7 +7,7 @@ import androidx.compose.runtime.setValue
 
 /** Session-local state and requests; the activity owns player effects and coroutine lifetimes. */
 internal class MusicScreenState {
-    private val transport = MusicTransport<Track>()
+    private val transport = MusicTransport<Track> { it.uri }
     var selected by mutableStateOf<Track?>(null)
         private set
     var ready by mutableStateOf(false)

@@ -390,7 +390,7 @@ open class MusicSteps {
             shell("wm size ${short}x$long")
             shell("wm user-rotation lock ${if (profile.landscape) 1 else 0}")
             shell("settings put system font_scale ${profile.font}")
-            ui.waitUntil(10_000) { matchesPhone(profile) }
+            assertPhone(profile)
             return restore
         } catch (failure: Throwable) {
             restore()
@@ -399,16 +399,24 @@ open class MusicSteps {
     }
 
     @Suppress("DEPRECATION")
-    private fun matchesPhone(profile: PhoneProfile) = ui.runOnIdle {
+    private fun effectivePhone() = ui.runOnIdle {
         val config = ui.activity.resources.configuration
         val size = Point()
         ui.activity.display?.getRealSize(size)
-        size.x == profile.width && size.y == profile.height && config.densityDpi == 160 &&
-            config.fontScale == profile.font && config.orientation ==
-            (if (profile.landscape) Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT)
+        PhoneProfile(size.x, size.y, config.orientation == Configuration.ORIENTATION_LANDSCAPE,
+            config.fontScale) to config.densityDpi
     }
 
-    private fun assertPhone(profile: PhoneProfile) = assertTrue("Effective phone configuration: $profile", matchesPhone(profile))
+    private fun matchesPhone(profile: PhoneProfile) = effectivePhone() == (profile to 160)
+
+    private fun assertPhone(profile: PhoneProfile) {
+        try {
+            ui.waitUntil(10_000) { matchesPhone(profile) }
+        } catch (failure: ComposeTimeoutException) {
+            throw AssertionError("Expected $profile at 160 dpi; observed ${effectivePhone()}; " +
+                "wm size: ${shell("wm size").trim()}; rotation: ${shell("wm user-rotation").trim()}", failure)
+        }
+    }
 
     private fun prepareResponsiveLibrary() {
         fixture("Layout-Playback.mp3", "Music", anchorName)
@@ -456,12 +464,28 @@ open class MusicSteps {
     private fun assertPlayerGeometry() {
         val page = bounds("now-playing")
         listOf("track-art", "playing-title", "track-progress", "transport").forEach { tag ->
-            assertVisible(ui.onNodeWithTag(tag).performScrollTo(), page)
+            assertVisible(revealPlayerNode(hasTestTag(tag)), page)
         }
         val buttons = listOf("Aléatoire : non", "Titre précédent", "Pause", "Titre suivant", "Répéter : Jouer le titre suivant")
         val controls = buttons.map { assertVisible(ui.onNodeWithContentDescription(it), bounds("transport")) }
         assertTrue(controls.zipWithNext().all { (first, next) -> first.right <= next.left })
-        assertVisible(ui.onNodeWithContentDescription("Ouvrir la file d’attente").performScrollTo(), page)
+        val queue = assertVisible(revealPlayerNode(hasContentDescription("Ouvrir la file d’attente") and
+            hasAnyAncestor(hasTestTag("full-player-queue"))), page)
+        if (::phone.isInitialized && !phone.landscape && phone.font <= 1f) {
+            val height = page.bottom - page.top
+            val transportCenter = (bounds("transport").top + bounds("transport").bottom) / 2 - page.top
+            val queueCenter = (queue.top + queue.bottom) / 2 - page.top
+            assertTrue("Transport vertical ratio: ${transportCenter / height}", transportCenter / height in .72f.. .83f)
+            assertTrue("Queue vertical ratio: ${queueCenter / height}", queueCenter / height in .84f.. .94f)
+        }
+    }
+
+    private fun revealPlayerNode(matcher: SemanticsMatcher): SemanticsNodeInteraction {
+        val node = ui.onNode(matcher)
+        if (ui.onAllNodes(matcher and hasAnyAncestor(hasScrollAction())).fetchSemanticsNodes().isNotEmpty()) {
+            node.performScrollTo()
+        }
+        return node
     }
 
     private fun assertResponsiveQueue() {
@@ -507,9 +531,10 @@ open class MusicSteps {
         anchorName = if (last) "Z.mp3" else "A.mp3"
         listOf(anchorName, "B.mp3", "C.mp3", "D.mp3").forEach { fixture("Piste-MP3.mp3", "Music", it) }
         openList()
-        ui.waitUntil(7_000) { ui.onAllNodesWithText(anchorName).fetchSemanticsNodes().isNotEmpty() }
         val expected = if (last) listOf("B.mp3", "C.mp3", "D.mp3", anchorName) else listOf(anchorName, "B.mp3", "C.mp3", "D.mp3")
-        val positions = expected.map { ui.onNodeWithText(it).getUnclippedBoundsInRoot().top }
+        val rows = expected.map { hasText(it) and hasAnyAncestor(hasTestTag("music-library-list")) }
+        ui.waitUntil(7_000) { rows.all { ui.onAllNodes(it).fetchSemanticsNodes().size == 1 } }
+        val positions = rows.map { ui.onNode(it).getUnclippedBoundsInRoot().top }
         assertTrue(positions.zipWithNext().all { (first, next) -> first < next })
     }
 
@@ -554,12 +579,14 @@ open class MusicSteps {
     }
 
     private fun assertQueueOrder(first: String, second: String) {
-        val firstNode = ui.onNodeWithText("$first.mp3").assertIsDisplayed()
-        val secondNode = ui.onNodeWithText("$second.mp3").assertIsDisplayed()
+        val upcoming = hasAnyAncestor(hasTestTag("up-next"))
+        val firstNode = ui.onNode(upcoming and hasText("$first.mp3")).assertIsDisplayed()
+        val secondNode = ui.onNode(upcoming and hasText("$second.mp3")).assertIsDisplayed()
         assertTrue(firstNode.getUnclippedBoundsInRoot().top < secondNode.getUnclippedBoundsInRoot().top)
-        ui.onNodeWithText("A.mp3").assertDoesNotExist()
-        ui.onNodeWithText("D.mp3").assertDoesNotExist()
-        assertEquals(2, ui.onAllNodes(hasContentDescription("Déplacer", substring = true)).fetchSemanticsNodes().size)
+        ui.onNode(upcoming and hasText("A.mp3")).assertDoesNotExist()
+        ui.onNode(upcoming and hasText("D.mp3")).assertDoesNotExist()
+        ui.onNode(hasContentDescription("Morceau en cours : A.mp3")).assertIsDisplayed()
+        ui.onAllNodes(upcoming and hasContentDescription("Déplacer", substring = true)).assertCountEquals(2)
         assertTrue(read { !interrupted && isPlaying && currentPosition >= queueStartPosition &&
             currentMediaItem?.localConfiguration?.uri.toString().endsWith("A.mp3") })
     }

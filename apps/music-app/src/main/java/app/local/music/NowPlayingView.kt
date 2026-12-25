@@ -28,6 +28,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
@@ -96,18 +97,35 @@ internal fun MiniPlayer(track: Track, playing: Boolean, progress: PlaybackProgre
     }
 }
 
-// Reference portrait: the artwork spans roughly five eighths of the screen.
-internal fun playerArtworkSize(width: Dp, height: Dp): Dp = minOf(width * .625f, height * .40f)
+// The portrait reference uses about three quarters of the screen width for the artwork.
+internal fun playerArtworkSize(width: Dp, height: Dp): Dp = minOf(width * .75f, height * .48f, 340.dp)
 
 // Use less spacing when the artwork already takes up more of the vertical budget.
 internal fun playerSectionGap(artwork: Dp, height: Dp): Dp =
     (height * .043f + 2.dp - (artwork - height * .35f).coerceAtLeast(0.dp) * .22f).coerceIn(12.dp, 28.dp)
 
-internal fun playerArtworkTopGap(artwork: Dp, height: Dp): Dp =
-    (8.dp - (artwork - height * .35f).coerceAtLeast(0.dp) * .35f).coerceAtLeast(0.dp)
-
 internal fun primaryPlaybackSize(width: Dp, fullPlayer: Boolean): Dp =
     (width / 360 * (if (fullPlayer) 52 else 48)).coerceIn(48.dp, 64.dp)
+
+internal fun playerArtworkTopOffset(height: Dp): Dp = maxOf(48.dp, height * .075f)
+
+internal fun playerDetailsTopOffset(height: Dp, artwork: Dp): Dp =
+    maxOf(playerArtworkTopOffset(height) + artwork + 16.dp, height * .50f)
+
+internal fun playerDetailsHeight(hasArtist: Boolean, spacing: Dp): Dp =
+    if (hasArtist) 23.dp + 17.dp + spacing + 27.dp else 23.dp + spacing * 2 + 27.dp
+
+// Centers measured in the portrait reference, excluding the system navigation bar.
+internal fun playerTransportTopOffset(height: Dp, detailsBottom: Dp, transportHeight: Dp): Dp =
+    maxOf(height * .784f - transportHeight / 2, detailsBottom + 12.dp)
+
+internal fun playerQueueTopOffset(height: Dp, transportTop: Dp, transportHeight: Dp): Dp =
+    maxOf(height * .896f - 24.dp, transportTop + transportHeight + 12.dp)
+
+internal fun playerControlInset(width: Dp): Dp = (width * .094f - 24.dp).coerceAtLeast(0.dp)
+
+internal fun playerUsesAnchors(height: Dp, fontScale: Float, queueTop: Dp): Boolean =
+    height >= 520.dp && fontScale < 1.3f && queueTop + 48.dp <= height
 
 @Composable
 internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, progress: PlaybackProgress,
@@ -118,72 +136,126 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
     val colors = SuiteColors.current()
     BoxWithConstraints(Modifier.fillMaxSize().testTag("now-playing")
         .background(Brush.verticalGradient(listOf(lerp(colors.Background, colors.Ink, .30f), colors.Background)))) {
-        val artwork = playerArtworkSize(maxWidth, maxHeight)
+        val art = playerArtworkSize(maxWidth, maxHeight)
         val primary = primaryPlaybackSize(maxWidth, fullPlayer = true)
-        val sectionGap = playerSectionGap(artwork, maxHeight)
-        val artworkTopGap = playerArtworkTopGap(artwork, maxHeight)
-        val sideInset = (maxWidth / 15).coerceIn(16.dp, 28.dp)
-        val progressGap = if (maxHeight >= 400.dp && track.artist == null) sectionGap * 2 else sectionGap
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-            .padding(start = sideInset, end = sideInset, top = 8.dp, bottom = sectionGap)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                MusicIconButton(SuiteIcons.Back, "Bibliothèque", close, iconModifier = Modifier.rotate(-90f))
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    BasicText("Music/", style = TextStyle(color = colors.Ink, fontSize = 16.sp))
-                }
-                Spacer(Modifier.width(48.dp))
+        val gap = playerSectionGap(art, maxHeight)
+        val inset = (maxWidth / 15).coerceIn(16.dp, 28.dp)
+        val artTop = playerArtworkTopOffset(maxHeight)
+        val detailsTop = playerDetailsTopOffset(maxHeight, art)
+        val detailsBottom = detailsTop + playerDetailsHeight(track.artist != null, gap)
+        val transportHeight = primary + 8.dp
+        val transportTop = playerTransportTopOffset(maxHeight, detailsBottom, transportHeight)
+        val queueTop = playerQueueTopOffset(maxHeight, transportTop, transportHeight)
+        val controlsInset = playerControlInset(maxWidth)
+        if (!playerUsesAnchors(maxHeight, LocalDensity.current.fontScale, queueTop)) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                .padding(start = inset, end = inset, top = 8.dp, bottom = 8.dp)) {
+                PlayerHeader(close)
+                Spacer(Modifier.height(12.dp))
+                PlayerArtwork(art, Modifier.align(Alignment.CenterHorizontally), dismiss.value)
+                Spacer(Modifier.height(16.dp))
+                PlayerDetails(track, progress, colors, gap)
+                Spacer(Modifier.height(20.dp))
+                PlayerTransport(mode, setMode, shuffle, toggleShuffle, previous, next,
+                    ready, playing, toggle, primary)
+                Spacer(Modifier.height(12.dp))
+                PlayerQueueAccess(openQueue)
             }
-            Box(Modifier.fillMaxWidth().padding(top = artworkTopGap, bottom = sectionGap)
-                .pointerInput(Unit) {
-                    var drag = 0f
-                    detectVerticalDragGestures(onDragStart = { drag = 0f }, onDragEnd = {
-                        if (drag > 64.dp.toPx()) dismiss.value()
-                    }) { change, amount -> change.consume(); drag += amount }
-                }, contentAlignment = Alignment.TopCenter) {
-                Box(Modifier.size(artwork).clip(RoundedCornerShape(6.dp))
-                    .background(lerp(colors.Background, colors.Ink, .18f)).testTag("track-art"),
-                    contentAlignment = Alignment.Center) {
-                    RecordArt(Modifier.fillMaxSize(.75f))
+        } else {
+            Box(Modifier.fillMaxSize()) {
+                PlayerHeader(close, Modifier.align(Alignment.TopCenter).padding(horizontal = inset))
+                PlayerArtwork(art, Modifier.align(Alignment.TopCenter).offset(y = artTop), dismiss.value)
+                PlayerDetails(track, progress, colors, gap,
+                    Modifier.align(Alignment.TopCenter).offset(y = detailsTop).padding(horizontal = inset))
+                PlayerTransport(mode, setMode, shuffle, toggleShuffle, previous, next,
+                    ready, playing, toggle, primary,
+                    Modifier.align(Alignment.TopCenter).offset(y = transportTop).padding(horizontal = controlsInset))
+                Box(Modifier.align(Alignment.TopCenter).offset(y = queueTop)
+                    .fillMaxWidth().padding(horizontal = controlsInset), contentAlignment = Alignment.CenterEnd) {
+                    PlayerQueueAccess(openQueue)
                 }
-            }
-            BasicText(track.title, Modifier.testTag("playing-title"), maxLines = 1,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                style = TextStyle(color = colors.Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold))
-            track.artist?.let { artist ->
-                BasicText(artist, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    style = TextStyle(color = colors.Muted, fontSize = 14.sp))
-            }
-            Column(Modifier.fillMaxWidth().padding(top = progressGap).testTag("track-progress")) {
-                Canvas(Modifier.fillMaxWidth().height(10.dp).semantics {
-                    progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction, 0f..1f)
-                }) {
-                    val inset = 4.dp.toPx()
-                    val left = Offset(inset, center.y)
-                    val right = Offset((size.width - inset).coerceAtLeast(inset), center.y)
-                    val head = Offset(left.x + (right.x - left.x) * progress.fraction, center.y)
-                    drawLine(colors.Muted.copy(alpha = .55f), left, right, 3.dp.toPx(), StrokeCap.Round)
-                    if (progress.fraction > 0) drawLine(colors.Ink, left, head, 3.dp.toPx(), StrokeCap.Round)
-                    drawCircle(colors.Ink, radius = inset, center = head)
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    BasicText(progress.elapsed, style = TextStyle(color = colors.Muted))
-                    BasicText(progress.total, style = TextStyle(color = colors.Muted))
-                }
-            }
-            Spacer(Modifier.height(sectionGap))
-            Box(Modifier.fillMaxWidth().height(primary + 8.dp).testTag("transport"), contentAlignment = Alignment.Center) {
-                PlaybackModeIcons(mode, setMode, shuffle, toggleShuffle, previous, next) {
-                    if (ready) MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
-                        if (playing) "Pause" else "Lecture", toggle, size = primary, emphasized = true,
-                        iconSize = primary * .46f)
-                    else Spacer(Modifier.size(primary))
-                }
-            }
-            Spacer(Modifier.height(sectionGap / 2))
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
             }
         }
+    }
+}
+
+@Composable
+private fun PlayerHeader(close: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = SuiteColors.current()
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        MusicIconButton(SuiteIcons.Back, "Bibliothèque", close, iconModifier = Modifier.rotate(-90f))
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            BasicText("Music/", style = TextStyle(color = colors.Ink, fontSize = 16.sp))
+        }
+        Spacer(Modifier.width(48.dp))
+    }
+}
+
+@Composable
+private fun PlayerArtwork(size: Dp, modifier: Modifier = Modifier, dismiss: () -> Unit) {
+    Box(modifier.size(size).clip(RoundedCornerShape(6.dp))
+        .background(lerp(SuiteColors.current().Background, SuiteColors.current().Ink, .18f)).testTag("track-art")
+        .pointerInput(Unit) {
+            var drag = 0f
+            detectVerticalDragGestures(onDragStart = { drag = 0f }, onDragEnd = {
+                if (drag > 64.dp.toPx()) dismiss()
+            }) { change, amount -> change.consume(); drag += amount }
+        }, contentAlignment = Alignment.Center) {
+        RecordArt(Modifier.fillMaxSize(.75f))
+    }
+}
+
+@Composable
+private fun PlayerDetails(track: Track, progress: PlaybackProgress, colors: SuitePalette, spacing: Dp,
+    modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth()) {
+        BasicText(track.title, Modifier.testTag("playing-title"), maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            style = TextStyle(color = colors.Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold))
+        track.artist?.let { artist ->
+            BasicText(artist, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                style = TextStyle(color = colors.Muted, fontSize = 14.sp))
+        }
+        val progressGap = if (track.artist == null) spacing * 2 else spacing
+        Column(Modifier.fillMaxWidth().padding(top = progressGap).testTag("track-progress")) {
+            Canvas(Modifier.fillMaxWidth().height(10.dp).semantics {
+                progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction, 0f..1f)
+            }) {
+                val inset = 4.dp.toPx()
+                val left = Offset(inset, center.y)
+                val right = Offset((size.width - inset).coerceAtLeast(inset), center.y)
+                val head = Offset(left.x + (right.x - left.x) * progress.fraction, center.y)
+                drawLine(colors.Muted.copy(alpha = .55f), left, right, 3.dp.toPx(), StrokeCap.Round)
+                if (progress.fraction > 0) drawLine(colors.Ink, left, head, 3.dp.toPx(), StrokeCap.Round)
+                drawCircle(colors.Ink, radius = inset, center = head)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                BasicText(progress.elapsed, style = TextStyle(color = colors.Muted))
+                BasicText(progress.total, style = TextStyle(color = colors.Muted))
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlayerTransport(mode: PlaybackMode, setMode: (PlaybackMode) -> Unit, shuffle: Boolean,
+    toggleShuffle: () -> Unit, previous: () -> Unit, next: () -> Unit, ready: Boolean, playing: Boolean,
+    toggle: () -> Unit, primary: Dp, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxWidth().height(primary + 8.dp).testTag("transport"), contentAlignment = Alignment.Center) {
+        PlaybackModeIcons(mode, setMode, shuffle, toggleShuffle, previous, next) {
+            if (ready) MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
+                if (playing) "Pause" else "Lecture", toggle, size = primary, emphasized = true,
+                iconSize = primary * .46f)
+            else Spacer(Modifier.size(primary))
+        }
+    }
+}
+
+@Composable
+private fun PlayerQueueAccess(openQueue: () -> Unit) {
+    Box(Modifier.fillMaxWidth().height(48.dp).testTag("full-player-queue"),
+        contentAlignment = Alignment.CenterEnd) {
+        MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
     }
 }
 

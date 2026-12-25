@@ -14,35 +14,45 @@ internal fun isMusicFolder(uri: Uri): Boolean =
     uri.authority == "com.android.externalstorage.documents" && DocumentsContract.isTreeUri(uri) &&
         DocumentsContract.getTreeDocumentId(uri) == "primary:Music"
 
-internal fun readMusicFolder(resolver: ContentResolver, tree: Uri): List<Track> {
+internal fun listMusicDocuments(resolver: ContentResolver, tree: Uri): List<MusicDocument> {
     require(isMusicFolder(tree))
     val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
-    val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE)
+    val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE,
+        Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED)
     return resolver.query(children, projection, null, null, null)?.use { cursor ->
+        val size = cursor.getColumnIndex(Document.COLUMN_SIZE)
+        val modified = cursor.getColumnIndex(Document.COLUMN_LAST_MODIFIED)
+        fun optionalLong(index: Int) = if (index < 0 || cursor.isNull(index)) null else cursor.getLong(index)
         buildList {
             while (cursor.moveToNext()) {
                 val name = cursor.getString(1) ?: continue
                 if (isTrack(name, cursor.getString(2) == Document.MIME_TYPE_DIR)) {
-                    add(Track(name, DocumentsContract.buildDocumentUriUsingTree(tree, cursor.getString(0))))
+                    add(MusicDocument(cursor.getString(0), name, optionalLong(size), optionalLong(modified)))
                 }
             }
-        }.sortedBy { it.name.lowercase(java.util.Locale.ROOT) }
-    }?.map { it.withMetadata(resolver) } ?: emptyList()
+        }
+    } ?: throw IOException("No result from Music document provider")
 }
 
-private fun Track.withMetadata(resolver: ContentResolver): Track {
+internal fun IndexedTrack.toTrack(tree: Uri): Track = Track(document.name, document.uriIn(tree),
+    tags?.title ?: document.name, tags?.artist, tags?.durationMs ?: 0)
+
+private fun MusicDocument.uriIn(tree: Uri): Uri = DocumentsContract.buildDocumentUriUsingTree(tree, id)
+
+internal fun MusicDocument.readTags(resolver: ContentResolver, tree: Uri): TrackTags? {
     val reader = MediaMetadataRetriever()
     return try {
-        resolver.openFileDescriptor(uri, "r")?.use { file ->
+        resolver.openFileDescriptor(uriIn(tree), "r")?.use { file ->
             reader.setDataSource(file.fileDescriptor)
-            copy(
-                title = cleanTrackTag(reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)) ?: name,
-                artist = cleanTrackTag(reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)),
-                durationMs = trackDuration(reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)),
+            TrackTags(
+                cleanTrackTag(reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)) ?: name,
+                cleanTrackTag(reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)),
+                trackDuration(reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)),
             )
-        } ?: this
-    } catch (_: IOException) { this }
-      catch (_: RuntimeException) { this }
+        }
+    } catch (denied: SecurityException) { throw denied }
+      catch (_: IOException) { null }
+      catch (_: RuntimeException) { null }
     finally { runCatching { reader.release() } }
 }
 

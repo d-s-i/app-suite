@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 export function expandScenarios(ir) {
   const seen = new Set();
   return ir.scenarios.flatMap(scenario => {
-    const id = scenario.name.match(/^(?:CAL|EVENTS|AUDIOBOOK|PERSISTENCE|REMINDERS)-001-S\d+/)?.[0];
+    const id = scenario.name.match(/^(?:CAL|EVENTS|AUDIOBOOK|MUSIC|PERSISTENCE|REMINDERS)-001-S\d+/)?.[0];
     if (!id || seen.has(id)) throw new Error(`Duplicate or missing scenario ID: ${scenario.name}`);
     seen.add(id);
     return expandRows(ir.background ?? [], scenario, id);
@@ -34,7 +34,7 @@ function defaultRunner(featureId) {
   return /^(EVENTS|REMINDERS)/.test(featureId) ? 'EventSteps' : 'CalendarSteps';
 }
 export function generateKotlin(ir, packageName = 'app.local.calendar.acceptance', baseClass = null) {
-  const featureId = ir.name.match(/^(?:CAL|EVENTS|AUDIOBOOK|PERSISTENCE|REMINDERS)-001-F\d+/)?.[0];
+  const featureId = ir.name.match(/^(?:CAL|EVENTS|AUDIOBOOK|MUSIC|PERSISTENCE|REMINDERS)-001-F\d+/)?.[0];
   if (!featureId) throw new Error('Missing stable feature ID');
   const methods = expandScenarios(ir).map(c => `    @Test fun ${c.id.replaceAll('-', '')}_row${c.row}() = runScenario(${quote(c.id)}, listOf(\n${c.steps.map(s => `        ${quote(s.keyword)} to ${quote(s.text)}`).join(',\n')}\n    ))`).join('\n\n');
   const runner = baseClass ?? defaultRunner(featureId);

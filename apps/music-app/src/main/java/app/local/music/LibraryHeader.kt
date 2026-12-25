@@ -36,6 +36,12 @@ internal fun LibraryHeader(tracks: List<Track>, playing: Boolean, shuffle: Boole
     if (tracks.isEmpty()) return
     val duration = remember(tracks) { tracks.sumOf { it.durationMs } }
     BasicText("${duration / 60_000} min", style = TextStyle(color = colors.Muted, fontSize = 13.sp))
+    LibraryControls(playing, shuffle, toggleShuffle, compact, primarySize, togglePlayback)
+}
+
+@Composable
+private fun LibraryControls(playing: Boolean, shuffle: Boolean, toggleShuffle: () -> Unit,
+    compact: Boolean, primarySize: Dp, togglePlayback: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(top = if (compact) 4.dp else 8.dp, bottom = if (compact) 8.dp else 16.dp)
         .testTag("library-controls"),
         horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {

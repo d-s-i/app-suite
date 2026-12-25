@@ -9,8 +9,8 @@ internal sealed interface TransportCommand<out T> {
 }
 
 /** App-local playback decisions. The player supplies observations and applies commands. */
-internal class MusicTransport<T> {
-    private val order = PlaybackOrder<T>()
+internal class MusicTransport<T>(private val key: (T) -> Any? = { it }) {
+    private val order = PlaybackOrder(key)
     private val queue = ManualQueue<T>()
     val entries: List<QueueEntry<T>> get() = queue.entries
 
@@ -21,7 +21,7 @@ internal class MusicTransport<T> {
     fun select(track: T, current: T?, ready: Boolean, playing: Boolean, ended: Boolean): TransportCommand<T> {
         order.select(track)
         return when {
-            track != current -> TransportCommand.Load(track)
+            current == null || key(track) != key(current) -> TransportCommand.Load(track)
             ready && !playing -> toggle(playing = false, ended = ended)
             else -> TransportCommand.None
         }
@@ -44,9 +44,9 @@ internal class MusicTransport<T> {
         return switch(current, order.previous(current, library, position, shuffle))
     }
 
-    private fun switch(current: T, next: T?): TransportCommand<T> = when (next) {
-        null -> TransportCommand.None
-        current -> TransportCommand.Restart
+    private fun switch(current: T, next: T?): TransportCommand<T> = when {
+        next == null -> TransportCommand.None
+        key(next) == key(current) -> TransportCommand.Restart
         else -> TransportCommand.Load(next)
     }
 }

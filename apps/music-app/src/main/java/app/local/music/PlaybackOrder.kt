@@ -12,7 +12,8 @@ internal enum class PlaybackMode(val label: String) {
     }
 }
 
-internal class PlaybackOrder<T>(private val choose: (List<T>) -> T? = { it.randomOrNull() }) {
+internal class PlaybackOrder<T>(private val key: (T) -> Any? = { it },
+    private val choose: (List<T>) -> T? = { it.randomOrNull() }) {
     private var libraryAnchor: T? = null
     private val played = java.util.ArrayDeque<Pair<T, T?>>()
     private val forward = java.util.ArrayDeque<Pair<T, T?>>()
@@ -36,13 +37,13 @@ internal class PlaybackOrder<T>(private val choose: (List<T>) -> T? = { it.rando
         if (mode == PlaybackMode.REPEAT_TRACK && !manual) return current
         val prior = current to libraryAnchor
         val next = nextTrack(current, library, queue, mode, shuffle)
-        if (next != null && next != current) rememberPlayed(prior)
+        if (next != null && key(next) != key(current)) rememberPlayed(prior)
         return next
     }
 
     private fun previousInLibrary(library: List<T>, shuffle: Boolean): Pair<T, T>? {
         if (shuffle) return null
-        return library.getOrNull(library.indexOf(libraryAnchor) - 1)?.let { it to it }
+        return library.getOrNull(anchorIndex(library) - 1)?.let { it to it }
     }
 
     private fun nextTrack(current: T, library: List<T>, queue: ManualQueue<T>, mode: PlaybackMode, shuffle: Boolean): T? {
@@ -56,13 +57,18 @@ internal class PlaybackOrder<T>(private val choose: (List<T>) -> T? = { it.rando
 
     private fun nextInLibrary(current: T, library: List<T>, shuffle: Boolean): T? {
         val next = if (shuffle) choose(shuffleCandidates(current, library))
-            else library.getOrNull(library.indexOf(libraryAnchor) + 1)
+            else library.getOrNull(anchorIndex(library) + 1)
         if (next != null) libraryAnchor = next
         return next
     }
 
+    private fun anchorIndex(library: List<T>): Int {
+        val anchor = libraryAnchor ?: return -1
+        return library.indexOfFirst { key(it) == key(anchor) }
+    }
+
     private fun shuffleCandidates(current: T, library: List<T>): List<T> =
-        if (library.size > 1) library.filterNot { it == current } else library
+        if (library.size > 1) library.filterNot { key(it) == key(current) } else library
 
     private fun rememberPlayed(prior: Pair<T, T?>) {
         if (played.size == 100) played.removeFirst()

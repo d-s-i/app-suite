@@ -38,7 +38,7 @@ internal fun MusicLibraryScreen(tracks: List<Track>, loaded: Boolean, selected: 
             }
             LazyColumn(Modifier.weight(1f).then(libraryInset).testTag("music-library-list")) {
                 items(tracks, key = { it.uri.toString() }) { track ->
-                    LibraryTrackRow(track, track == selected, playing, compact, { select(track) }, { openTrackActions(track) })
+                    LibraryTrackRow(track, track.uri == selected?.uri, playing, compact, { select(track) }, { openTrackActions(track) })
                 }
             }
             LibraryPlaybackFooter(showAddedNotice, openQueue, selected?.takeIf { ready }, playing, progress, openPlayer, toggle)

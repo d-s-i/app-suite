@@ -94,17 +94,19 @@ private fun QueueCurrentTrack(track: Track, playing: Boolean, toggle: () -> Unit
         verticalAlignment = Alignment.CenterVertically) {
         TrackTile(size = 48.dp, cornerRadius = 4.dp)
         QueueTrackText(track, colors.Accent, Modifier.weight(1f)
-            .semantics { contentDescription = "Morceau en cours : ${track.name}" })
+            .semantics { contentDescription = "Morceau en cours : ${track.name}" }, emphasized = true)
         MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play, if (playing) "Pause" else "Lecture", toggle,
             modifier = Modifier.drawBehind { drawCircle(colors.Soft, radius = 16.dp.toPx()) }, iconSize = 18.dp)
     }
 }
 
 @Composable
-private fun QueueTrackText(track: Track, titleColor: androidx.compose.ui.graphics.Color, modifier: Modifier) {
+private fun QueueTrackText(track: Track, titleColor: androidx.compose.ui.graphics.Color, modifier: Modifier,
+    emphasized: Boolean = false) {
     Column(modifier.padding(start = 12.dp, end = 4.dp)) {
         BasicText(track.title, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            style = TextStyle(color = titleColor, fontSize = 16.sp))
+            style = TextStyle(color = titleColor, fontSize = 16.sp,
+                fontWeight = if (emphasized) FontWeight.Bold else FontWeight.Normal))
         track.artist?.let {
             BasicText(it, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 style = TextStyle(color = SuiteColors.current().Muted, fontSize = 13.sp))

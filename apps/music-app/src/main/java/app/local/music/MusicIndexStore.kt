@@ -1,0 +1,60 @@
+package app.local.music
+
+import android.content.ContentValues
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+import java.util.Locale
+
+internal class MusicIndexStore(context: Context, name: String = "music-index.db") :
+    SQLiteOpenHelper(context, name, null, 1) {
+    override fun onCreate(db: SQLiteDatabase) {
+        db.execSQL("""CREATE TABLE tracks (
+            document_id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, size INTEGER, modified INTEGER,
+            title TEXT, artist TEXT, duration INTEGER, sort_name TEXT NOT NULL)""")
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        db.execSQL("DROP TABLE tracks")
+        onCreate(db)
+    }
+
+    // MusicFolder accepts exactly one tree: primary:Music on the system document provider.
+    fun read(): List<IndexedTrack> = readableDatabase.rawQuery(
+        "SELECT document_id, name, size, modified, title, artist, duration FROM tracks ORDER BY sort_name, document_id",
+        null,
+    ).use { cursor ->
+        buildList {
+            while (cursor.moveToNext()) {
+                val document = MusicDocument(cursor.getString(0), cursor.getString(1),
+                    if (cursor.isNull(2)) null else cursor.getLong(2),
+                    if (cursor.isNull(3)) null else cursor.getLong(3))
+                val tags = cursor.getString(4)?.let { TrackTags(it, cursor.getString(5), cursor.getLong(6)) }
+                add(IndexedTrack(document, tags))
+            }
+        }
+    }
+
+    fun replace(tracks: List<IndexedTrack>) {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            db.delete("tracks", null, null)
+            for ((document, tags) in tracks) {
+                db.insertOrThrow("tracks", null, ContentValues().apply {
+                    put("document_id", document.id)
+                    put("name", document.name)
+                    put("size", document.size)
+                    put("modified", document.modified)
+                    put("title", tags?.title)
+                    put("artist", tags?.artist)
+                    put("duration", tags?.durationMs)
+                    put("sort_name", document.name.lowercase(Locale.ROOT))
+                })
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+}

@@ -4,6 +4,7 @@
 
 - Application Android de musique distincte d’Audiobook ; lecture de fichiers locaux uniquement.
 - Parcourir les morceaux placés directement dans `Music/`. Ne pas inclure les morceaux des sous-dossiers ni ceux situés ailleurs.
+- Performance de la bibliothèque (correctif approuvé) : avec une autorisation de lecture valide, afficher l’index privé existant sans attendre le scan. Vérifier la racine en arrière-plan et ne relire que les métadonnées des fichiers nouveaux, modifiés ou dont la version ne peut être vérifiée. Après un inventaire réussi, retirer les fichiers absents. Une erreur d’inventaire n’est pas assimilée à un dossier vide ; si l’autorisation est révoquée, ne pas afficher l’index. L’index ne contient aucune copie de l’audio et ne change ni les permissions demandées, ni les règles de lecture.
 - Option B : MP3, M4A (AAC), FLAC, Ogg Vorbis, Opus, WAV et MP4 audio seul ; pour les vidéos MP4 et OGV, lire le son sans afficher la vidéo.
 
 - File manuelle uniquement : ajout depuis `…`, priorité sur l’enchaînement automatique et réorganisation par glisser-déposer. Elle ne contient pas les choix automatiques de la bibliothèque.

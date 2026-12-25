@@ -2,23 +2,66 @@ package app.local.music
 
 import android.app.Activity
 import android.content.ContentResolver
+import android.content.Context
 import android.content.Intent
+import android.database.sqlite.SQLiteException
 import android.net.Uri
 import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import java.io.IOException
 
-internal data class MusicLibrary(val tracks: List<Track>, val loaded: Boolean, val chooseFolder: (() -> Unit)?)
+internal data class MusicLibrary(val tracks: List<Track>, val loaded: Boolean, val chooseFolder: (() -> Unit)?,
+    val message: String?)
 
 @Composable
 internal fun rememberMusicLibrary(resolver: ContentResolver, refresh: Int, report: (String?) -> Unit): MusicLibrary {
+    val context = LocalContext.current.applicationContext
     var folder by remember(resolver) { mutableStateOf(restoredMusicFolder(resolver)) }
-    var tracks by remember { mutableStateOf(emptyList<Track>()) }
-    var loaded by remember { mutableStateOf(false) }
-    val open = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    val authorized = remember(resolver, folder, refresh) { folder?.takeIf { it == restoredMusicFolder(resolver) } }
+    var tracks by remember(authorized) { mutableStateOf(emptyList<Track>()) }
+    var loaded by remember(authorized) { mutableStateOf(false) }
+    var scanMessage by remember { mutableStateOf<String?>(null) }
+    val open = rememberMusicFolderPicker(resolver, report) { uri ->
+        scanMessage = null
+        folder = uri
+    }
+    LaunchedEffect(resolver, authorized, refresh) {
+        val tree = authorized
+        if (tree == null) {
+            if (folder != null) scanMessage = "Accès au dossier refusé."
+            folder = null
+            return@LaunchedEffect
+        }
+        loadMusicLibrary(context, resolver, tree, onCache = { cached ->
+            if (!loaded && cached.isNotEmpty()) {
+                tracks = cached.map { it.toTrack(tree) }
+                loaded = true
+            }
+        }, onLoaded = { indexed ->
+            tracks = indexed.map { it.toTrack(tree) }
+            loaded = true
+            scanMessage = null
+        }, onDenied = {
+            tracks = emptyList()
+            loaded = false
+            scanMessage = "Accès au dossier refusé."
+            folder = null
+        }, onError = { scanMessage = it })
+    }
+    val chooseFolder = if (authorized == null) open else null
+    return MusicLibrary(tracks, loaded, chooseFolder, scanMessage)
+}
+
+@Composable
+private fun rememberMusicFolderPicker(resolver: ContentResolver, report: (String?) -> Unit,
+    onAccepted: (Uri) -> Unit): () -> Unit {
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val choice = acceptFolder(result.resultCode, result.data?.data) { uri ->
             resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
@@ -27,34 +70,48 @@ internal fun rememberMusicLibrary(resolver: ContentResolver, refresh: Int, repor
             is FolderChoice.Rejected -> report(choice.message)
             is FolderChoice.Accepted -> {
                 report(null)
-                folder = choice.uri
+                onAccepted(choice.uri)
             }
         }
     }
-    LoadMusicFolder(resolver, folder, refresh, onLoaded = {
-        tracks = it
-        loaded = true
-    }, onFailure = {
-        folder = null
-        report(it)
-    })
-    val chooseFolder: (() -> Unit)? = if (folder == null) ({ open.launch(musicFolderPicker()) }) else null
-    return MusicLibrary(tracks, loaded, chooseFolder)
+    return { launcher.launch(musicFolderPicker()) }
 }
 
-@Composable
-private fun LoadMusicFolder(resolver: ContentResolver, folder: Uri?, refresh: Int,
-    onLoaded: (List<Track>) -> Unit, onFailure: (String) -> Unit) {
-    LaunchedEffect(folder, refresh) {
-        if (folder == null) return@LaunchedEffect
-        try {
-            onLoaded(withContext(Dispatchers.IO) { readMusicFolder(resolver, folder) })
-        } catch (_: SecurityException) {
-            onFailure("Accès au dossier refusé.")
-        } catch (_: IllegalArgumentException) {
-            onFailure("Dossier Music inaccessible.")
-        }
+private suspend fun loadMusicLibrary(context: Context, resolver: ContentResolver, tree: Uri,
+    onCache: (List<IndexedTrack>) -> Unit, onLoaded: (List<IndexedTrack>) -> Unit,
+    onDenied: () -> Unit, onError: (String) -> Unit) {
+    try {
+        val previous = withContext(Dispatchers.IO) { readMusicIndex(context) }
+        onCache(previous)
+        onLoaded(refreshMusicIndex(context, resolver, tree, previous))
+    } catch (_: SecurityException) {
+        onDenied()
+    } catch (_: IOException) {
+        onError("Impossible d’actualiser le dossier Music.")
+    } catch (_: IllegalArgumentException) {
+        onError("Dossier Music inaccessible.")
     }
+}
+
+private fun readMusicIndex(context: Context): List<IndexedTrack> = try {
+    MusicIndexStore(context).use { it.read() }
+} catch (_: SQLiteException) {
+    emptyList()
+}
+
+private suspend fun refreshMusicIndex(context: Context, resolver: ContentResolver, tree: Uri,
+    previous: List<IndexedTrack>): List<IndexedTrack> = withContext(Dispatchers.IO) {
+    val documents = listMusicDocuments(resolver, tree)
+    val updated = reconcileMusicIndex(documents, previous) { document ->
+        ensureActive()
+        document.readTags(resolver, tree)
+    }
+    ensureActive()
+    if (updated != previous) {
+        try { MusicIndexStore(context).use { it.replace(updated) } }
+        catch (_: SQLiteException) { /* The folder is usable even if the cache cannot be saved. */ }
+    }
+    updated
 }
 
 private fun restoredMusicFolder(resolver: ContentResolver): Uri? =
