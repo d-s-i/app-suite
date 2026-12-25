@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.music.MusicIndexStoreTest" tests="1" failures="0" errors="0" skipped="0" time="0.619" timestamp="2026-12-24T20:51:13" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":music" />
+  </properties>
+  <testcase name="indexSurvivesReopeningAndReplacesRemovedDocuments" classname="app.local.music.MusicIndexStoreTest" time="0.009" />
+</testsuite>

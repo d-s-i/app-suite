@@ -20,4 +20,6 @@
 
 ## Approved for implementation
 
+- [ ] MUSIC-001 — Écouter de la musique dans une application
+
 - [ ] PERSISTENCE-001 — Preserve events and reminder settings in app-private local storage (paused; public QA partial, S09–S13 not finalized; [QA report](tasks/PERSISTENCE-001/qa/report.md))

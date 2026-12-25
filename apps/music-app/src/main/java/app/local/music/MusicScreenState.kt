@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-/** Session-local state and requests; the activity owns player effects and coroutine lifetimes. */
+/** Session-local state and requests; playback survives activity recreation. */
 internal class MusicScreenState {
     private val transport = MusicTransport<Track> { it.uri }
     var selected by mutableStateOf<Track?>(null)
@@ -51,7 +51,7 @@ internal class MusicScreenState {
         selected = track
     }
 
-    fun preparing() { ready = false }
+    fun cancelAutoPlay() { autoPlay = false }
     fun prepared() { ready = true }
     fun playbackChanged(playing: Boolean) { this.playing = playing }
     fun report(message: String?) { this.message = message }

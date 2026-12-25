@@ -1,0 +1,4 @@
+APK cible et APK effectivement présent après nouvelle tentative Waydroid :
+601b8cdb69ab085bd3c15b9869dce11c30d894a721cc37b6f6a22d6732bf9a97  apps/music-app/build/outputs/apk/debug/music-debug.apk
+c1b785873938024467967135b38744dfca3e78714e996e33792fa93b7503883a  Waydroid: app.local.music/base.apk
+Android Waydroid : 13

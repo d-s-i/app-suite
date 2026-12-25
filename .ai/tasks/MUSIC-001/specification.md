@@ -20,7 +20,7 @@
 ## Hypothèses et limites soumises à approbation
 
 - Une liste sans résultat lorsque la racine est vide, même si un sous-dossier contient des morceaux. Aucun texte ni tri imposé.
-- Lecture, pause et reprise. Pas de lecture en arrière-plan ni de playlists nommées spécifiées. Aucun tri de bibliothèque ni politique de tirage (distribution, historique ou exclusion du titre courant) imposé.
+- Lecture, pause et reprise. La lecture en arrière-plan est approuvée : un morceau en cours continue quand l’utilisateur change d’application ou verrouille l’écran. Les commandes de lecture sont accessibles dans la notification multimédia et sur l’écran verrouillé. Un arrêt forcé met fin à la lecture. Aucune playlist nommée, aucun tri de bibliothèque ni politique de tirage (distribution, historique ou exclusion du titre courant) imposé.
 - La persistance de la file manuelle après fermeture de l’app n’est pas spécifiée.
 - Les exemples QA couvrent des fichiers valides représentatifs. Ils ne promettent pas tous les codecs, profils ou variantes possibles d’un même conteneur. Le comportement pour les fichiers endommagés ou les codecs hors périmètre n’est pas spécifié ici.
 - La matrice finie de S12 représente des dimensions de téléphones usuelles ; elle ne permet pas de revendiquer une vérification sur chaque modèle/OEM. Les résultats d’écran attendus s’appliquent aux profils exacts listés.

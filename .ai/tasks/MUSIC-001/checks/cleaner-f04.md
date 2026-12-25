@@ -1,0 +1,10 @@
+# MUSIC-001 F04 — Cleaner PASS
+
+Refactorings sans changement de comportement : `MusicLibraryAccess.kt` sépare le sélecteur SAF, le chargement et l’actualisation de l’index de l’état Compose ; `LibraryHeader.kt` sépare l’en-tête des commandes de lecture. Aucun changement de Gherkin, d’assertion, de procédure QA, de module ou de dépendance.
+
+- **CRAP ≤ 6 : PASS** sur les 141 fonctions de `apps/music-app/src/main`, maximum 6, aucune violation, sortie 0. [Rapport](cleaner-f04-crap.log). Mesure JaCoCo JVM + Android avec les init scripts temporaires déjà approuvés et un fichier d’exécution Android frais, sans exclusion. `rememberMusicLibrary` : CC 15 avant extraction, 9 après séparation du scan, puis 6 après extraction du sélecteur ; couverture combinée finale 99,33 %. `LibraryHeader` : CC 7 → 3. Le générateur Node est couvert par le périmètre DRY/scan et ses entrées générées sont exécutées ; pas de score JVM pour le script lui-même.
+- **DRY : PASS**, aucun candidat ([rapport](cleaner-f04-dry.log)). **Scan : PASS**, maximum 70 sites dans `NowPlayingView.kt`, aucun mutant exécuté ([rapport](cleaner-f04-scan.log)). Diagramme et couche qualité UML actualisés.
+- **36 tests JVM et 34/34 tests Android** sur le build normal final ([XML](cleaner-f04-acceptance.xml)), dont persistance SQLite et les sept profils S12 ; lint et builds debug réussis. [34/34 aussi en instrumentation JaCoCo](cleaner-f04-coverage-android.log), sur le seul `monorepo-001-test` hors ligne. Première base de référence : [transitoire de rotation S12](cleaner-f04-baseline-rotation.xml), puis 34/34 sans modification. Une tentative JaCoCo n’a pas écrit le fichier faute de répertoire ; une autre a rencontré [un crash Compose pendant la mesure](cleaner-f04-coverage-retry.log). La relance puis le passage final ont réussi, sans modification ou assouplissement des assertions.
+- AVD de test arrêté. APK debug non instrumenté installé en place sur `android-dev` (`emulator-5554`), 21 fichiers préservés et Calendar confirmé au premier plan.
+
+Suite : QA indépendante, dont la comparaison visuelle Spotify sur le build final. Pas de Hardener, de publication ni de verdict QA global.

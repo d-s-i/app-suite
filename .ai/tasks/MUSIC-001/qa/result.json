@@ -12,5 +12,44 @@
     "evidence": "evidence/s02-fixed-after.xml"
   },
   "s02_silence": {"observation":"Empty library displayed; 2.74 seconds of guest WAV output contained only zero samples, after an independent Android Files playback produced nonzero samples. Live host playback was not verified.","evidence":"evidence/s02-audio-preflight.log"},
-  "development_regression": {"android":"26/26 on clean rerun; 26/26 with JaCoCo","evidence":"evidence/resume-regression-clean.log","crap":"108 functions, maximum 6, exit 0","dry":"no candidates"}
+  "development_regression": {"android":"26/26 on clean rerun; 26/26 with JaCoCo","evidence":"evidence/resume-regression-clean.log","crap":"108 functions, maximum 6, exit 0","dry":"no candidates"},
+  "final_debug_recheck": {
+    "apk_sha256": "601b8cdb69ab085bd3c15b9869dce11c30d894a721cc37b6f6a22d6732bf9a97",
+    "historical_s01_pass_applies_to_previous_apk_only": true,
+    "unclassified": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11"],
+    "development_android": {"tests": 34, "failures": 0, "skipped": 0, "evidence": "evidence/final-debug-regression.xml"},
+    "public_smoke": "evidence/final-library-smoke.xml",
+    "audio_preflight": "evidence/final-audio-preflight.log",
+    "profile_preflight_partial": "evidence/final-profile-preflight.log"
+  },
+  "s12_public_profiles": {
+    "avd": "monorepo-001-test",
+    "apk_sha256": "601b8cdb69ab085bd3c15b9869dce11c30d894a721cc37b6f6a22d6732bf9a97",
+    "examples": [
+      {"profile": "320x640 portrait 100%", "result": "PASS", "evidence": "evidence/s12-compact/compact-queue.png"},
+      {"profile": "320x640 portrait 150%", "result": "PASS", "evidence": "evidence/s12-compact/large-queue-scrolled.png"},
+      {"profile": "360x800 portrait 100%", "result": "PASS", "evidence": "evidence/s12-matrix/360x800-1.0/review.png"},
+      {"profile": "412x915 portrait 130%", "result": "PASS", "evidence": "evidence/s12-matrix/412x915-1.3/review.png"},
+      {"profile": "480x960 portrait 150%", "result": "PASS", "evidence": "evidence/s12-matrix/480x960-1.5/review.png"},
+      {"profile": "640x320 paysage 100%", "result": "PASS", "evidence": "evidence/s12-matrix/640x320-1.0/queue-scrolled.png"},
+      {"profile": "800x360 paysage 150%", "result": "PASS", "evidence": "evidence/s12-matrix/800x360-1.5/queue-scrolled.png"}
+    ],
+    "unclassified_profiles": []
+  },
+  "s11_live_recheck": {
+    "setup_complete": false,
+    "spotify_reader": "evidence/s11-spotify-live-reader.png",
+    "apk_identity_check": "evidence/s11-waydroid-final-apk-check.log",
+    "music_reader": "evidence/s11-music-final-reader.png",
+    "browser_permission_restored": "evidence/s11-waydroid-browser-permission-restored.png",
+    "music_queue": "evidence/s11-music-final-queue.png",
+    "spotify_queue": "evidence/s11-spotify-live-queue.png",
+    "spotify_queue_restored": "evidence/s11-spotify-queue-restored.png",
+    "spotify_version": "9.2.10.3040",
+    "dedicated_player": "evidence/s11-dedicated-player.png",
+    "dedicated_queue": "evidence/s11-dedicated-queue.png",
+    "spotify_official_channel": "evidence/s11-spotify-google-play.png",
+    "audio_preflight": "evidence/s11-dedicated-audio.log",
+    "observation": "Visual observations verified on the final APK with four spoken QA fixtures on monorepo-001-test. The official Spotify listing offered Open, not Update, in the reference environment. The common audible-output preflight remains incomplete: emulator PulseAudio initialization failed again. S11 is not yet a formal PASS."
+  }
 }

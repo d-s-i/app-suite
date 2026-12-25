@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.music.FolderChoiceTest" tests="34" failures="1" errors="0" skipped="0" time="87.62" timestamp="2026-12-24T22:49:21" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":music" />
+  </properties>
+  <testcase name="cancellationAndMissingDataDoNotRequestAccess" classname="app.local.music.FolderChoiceTest" time="0.007" />
+  <testcase name="validRootIsAcceptedOnlyAfterItsReadGrantIsPersisted" classname="app.local.music.FolderChoiceTest" time="0.001" />
+  <testcase name="aSubfolderIsRejectedWithoutRequestingAccess" classname="app.local.music.FolderChoiceTest" time="0.0" />
+  <testcase name="startsInLibraryOrderOrSelectsFromTheLibraryWhenShuffled" classname="app.local.music.LibraryPlaybackTest" time="0.0" />
+  <testcase name="existingSelectionTogglesOnlyOnceReady" classname="app.local.music.LibraryPlaybackTest" time="0.0" />
+  <testcase name="queueCanBeOpenedFromTheLibraryBeforePlayingATrack" classname="app.local.music.LibraryQueueAccessTest" time="2.053" />
+  <testcase name="indexSurvivesReopeningAndReplacesRemovedDocuments" classname="app.local.music.MusicIndexStoreTest" time="0.102" />
+  <testcase name="pressShrinksTheControlAndFocusDrawsAnIndependentRing" classname="app.local.music.TransportFeedbackTest" time="1.281" />
+  <testcase name="removesDeletedTracksWhenTheSameActivityResumes" classname="app.local.music.acceptance.LibraryRefreshTest" time="3.647" />
+  <testcase name="MUSIC001S01_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="0.978" />
+  <testcase name="MUSIC001S02_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="0.73" />
+  <testcase name="MUSIC001S03_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.607" />
+  <testcase name="MUSIC001S03_row2" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.583" />
+  <testcase name="MUSIC001S03_row3" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.357" />
+  <testcase name="MUSIC001S03_row4" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.532" />
+  <testcase name="MUSIC001S03_row5" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.562" />
+  <testcase name="MUSIC001S03_row6" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.332" />
+  <testcase name="MUSIC001S03_row7" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.505" />
+  <testcase name="MUSIC001S04_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.385" />
+  <testcase name="MUSIC001S04_row2" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.61" />
+  <testcase name="MUSIC001S05_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.759" />
+  <testcase name="MUSIC001S06_row1" classname="app.local.music.acceptance.MUSIC001F02AcceptanceTest" time="2.465" />
+  <testcase name="MUSIC001S07_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.645" />
+  <testcase name="MUSIC001S08_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.721" />
+  <testcase name="MUSIC001S09_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="4.348" />
+  <testcase name="MUSIC001S10_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.753" />
+  <testcase name="MUSIC001S11_row1" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="2.212" />
+  <testcase name="MUSIC001S12_row1" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="5.346" />
+  <testcase name="MUSIC001S12_row2" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="5.195" />
+  <testcase name="MUSIC001S12_row3" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="5.043" />
+  <testcase name="MUSIC001S12_row4" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="5.021" />
+  <testcase name="MUSIC001S12_row5" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.864" />
+  <testcase name="MUSIC001S12_row6" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="5.645" />
+  <testcase name="MUSIC001S12_row7" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="11.436">
+    <failure>java.lang.AssertionError: Expected PhoneProfile(width=800, height=360, landscape=true, font=1.5) at 160 dpi; observed (PhoneProfile(width=360, height=800, landscape=false, font=1.5), 160); wm size: Physical size: 320x640
+Override size: 360x800; rotation: free
+at app.local.music.acceptance.MusicSteps.assertPhone(MusicSteps.kt:416)
+at app.local.music.acceptance.MusicSteps.configurePhone(MusicSteps.kt:393)
+at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:69)
+at app.local.music.acceptance.MUSIC001F04AcceptanceTest.MUSIC001S12_row7(MUSIC001F04AcceptanceTest.kt:144)
+... 52 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+at app.local.music.acceptance.MusicSteps.assertPhone(MusicSteps.kt:414)
+... 56 more
+</failure>
+  </testcase>
+</testsuite>

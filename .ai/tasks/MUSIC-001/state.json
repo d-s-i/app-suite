@@ -2,8 +2,8 @@
   "id": "MUSIC-001",
   "title": "Écouter de la musique dans une application",
   "status": "approved",
-  "current_role": "coder",
-  "current_feature": null,
+  "current_role": "qa",
+  "current_feature": "MUSIC-001-F04",
   "roles": {
     "init-task": "completed",
     "specifier": "completed",
@@ -15,8 +15,8 @@
   },
   "checks": {
     "gherkin": "passed",
-    "crap": "stale",
-    "dry": "stale",
+    "crap": "passed",
+    "dry": "passed",
     "mutation": "not_run",
     "qa": "blocked"
   },
@@ -34,5 +34,5 @@
       "QA-MUSIC-001-S12": "phone_viewport_matrix_on_dedicated_AOSP_AVD"
     }
   },
-  "updated_at": "2026-12-23T18:03:57Z"
+  "updated_at": "2026-12-25T02:38:40Z"
 }

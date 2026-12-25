@@ -1,0 +1,48 @@
+Physical size: 320x640
+Physical density: 160
+lock 1
+1.0
+config: en-rUS-ldltr-sw320dp-w640dp-h320dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 1387
+WaitTime: 1397
+Complete
+Musiques
+Ouvrir la file d’attente
+18 min
+Aléatoire : non
+Lire les fichiers locaux
+QA12-A.mp3
+Options pour QA12-A.mp3
+QA12-B.mp3
+Options pour QA12-B.mp3
+QA12-C.mp3
+Options pour QA12-C.mp3
+tap: QA12-A.mp3
+Musiques
+Ouvrir la file d’attente
+18 min
+Aléatoire : non
+Mettre les fichiers locaux en pause
+Morceau en cours de lecture
+QA12-A.mp3
+Options pour QA12-A.mp3
+Options pour QA12-B.mp3
+En cours de lecture
+Pause
+tap: Options pour QA12-B.mp3
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: Ajouter à la file d’attente
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

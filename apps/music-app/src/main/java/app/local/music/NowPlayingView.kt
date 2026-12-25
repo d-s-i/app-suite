@@ -118,7 +118,7 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
         val primary = primaryPlaybackSize(maxWidth)
         val inset = (maxWidth / 15).coerceIn(16.dp, 28.dp)
         Column(Modifier.fillMaxSize().padding(horizontal = inset)) {
-            PlayerHeader(close, Modifier.padding(top = 8.dp))
+            PlayerHeader(close, Modifier.padding(top = 16.dp))
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                 val viewportHeight = maxHeight
                 val gap = playerGroupGap(viewportHeight)
@@ -128,7 +128,7 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
                     .heightIn(min = viewportHeight).padding(vertical = 12.dp)) {
                     Spacer(Modifier.weight(1f))
                     PlayerArtwork(art, Modifier.align(Alignment.CenterHorizontally), dismiss.value)
-                    Spacer(Modifier.height(gap + 4.dp))
+                    Spacer(Modifier.height(gap + 12.dp))
                     PlayerDetails(track, progress, colors)
                     Spacer(Modifier.height(gap))
                     PlayerTransport(previous, next, ready, playing, toggle, primary, side,
@@ -180,7 +180,7 @@ private fun PlayerDetails(track: Track, progress: PlaybackProgress, colors: Suit
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 style = TextStyle(color = colors.Muted, fontSize = 14.sp))
         }
-        Column(Modifier.fillMaxWidth().padding(top = 12.dp).testTag("track-progress")) {
+        Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("track-progress")) {
             Canvas(Modifier.fillMaxWidth().height(10.dp).semantics {
                 progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction, 0f..1f)
             }) {

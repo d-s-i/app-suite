@@ -1,0 +1,7 @@
+Physical size: 320x640
+Override size: 360x800
+Physical density: 160
+lock 0
+1.0
+config: en-rUS-ldltr-sw360dp-w360dp-h800dp-normal-long-notround-nowidecg-lowdr-port-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-800x360-v35
+abi: x86_64

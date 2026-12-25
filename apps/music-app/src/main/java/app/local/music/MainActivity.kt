@@ -4,7 +4,12 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.ServiceConnection
 import android.os.Bundle
+import android.os.IBinder
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
@@ -23,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import app.suite.design.*
@@ -32,70 +36,39 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
-    internal lateinit var player: ExoPlayer
-        private set
+    private var playback by mutableStateOf<MusicPlaybackService?>(null)
+    internal val player: ExoPlayer get() = checkNotNull(playback).player
+    private var libraryRefresh by mutableIntStateOf(0)
+    private var bound = false
+    private val connection = object : ServiceConnection {
+        override fun onServiceConnected(name: ComponentName, binder: IBinder) {
+            playback = (binder as MusicPlaybackService.Connection).playback
+        }
+        override fun onServiceDisconnected(name: ComponentName) { playback = null }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        player = ExoPlayer.Builder(this).build().apply { trackSelectionParameters =
-            trackSelectionParameters.buildUpon().setTrackTypeDisabled(androidx.media3.common.C.TRACK_TYPE_VIDEO, true).build()
-        }
-        setContent { SuiteTheme { MusicScreen() } }
+        bound = bindService(Intent(this, MusicPlaybackService::class.java), connection, Context.BIND_AUTO_CREATE)
+        setContent { SuiteTheme { playback?.let { MusicScreen(it) } } }
     }
-
-    private var libraryRefresh by mutableIntStateOf(0)
 
     override fun onResume() {
         super.onResume()
         libraryRefresh++
     }
 
-    override fun onStop() {
-        player.pause()
-        super.onStop()
-    }
-
     override fun onDestroy() {
-        player.release()
+        if (bound) unbindService(connection)
         super.onDestroy()
     }
 
     @Composable
-    private fun MusicScreen() {
-        val screen = remember { MusicScreenState() }
+    private fun MusicScreen(playback: MusicPlaybackService) {
+        val screen = playback.screen
         val library = rememberMusicLibrary(contentResolver, libraryRefresh, screen::report)
-        val tracks by rememberUpdatedState(library.tracks)
-        fun apply(command: TransportCommand<Track>) {
-            when (command) {
-                TransportCommand.None -> Unit
-                TransportCommand.Play -> player.play()
-                TransportCommand.Pause -> player.pause()
-                TransportCommand.Restart -> { player.seekTo(0); player.play() }
-                is TransportCommand.Load -> screen.requestLoad(command.track)
-            }
-        }
-        fun advance(manual: Boolean) {
-            apply(screen.advance(tracks, manual))
-        }
-        DisposableEffect(player) {
-            val listener = object : Player.Listener {
-                override fun onIsPlayingChanged(isPlaying: Boolean) { screen.playbackChanged(isPlaying) }
-                override fun onPlayerError(error: PlaybackException) { screen.report("Impossible de lire ce morceau.") }
-                override fun onPlaybackStateChanged(playbackState: Int) {
-                    if (playbackState != Player.STATE_ENDED || !screen.ready || !player.playWhenReady) return
-                    advance(manual = false)
-                }
-            }
-            player.addListener(listener)
-            onDispose { player.removeListener(listener) }
-        }
-        val sourceLoader = remember { MusicSourceLoader(contentResolver, cacheDir) }
-        LaunchedEffect(screen.selected) {
-            val track = screen.selected ?: return@LaunchedEffect
-            screen.preparing()
-            sourceLoader.load(track, player, onReset = { screen.report(null) }, onReady = screen::prepared,
-                autoPlay = { screen.autoPlay }, report = screen::report)
-        }
+        val tracks = library.tracks
+        SideEffect { if (library.loaded) playback.updateLibrary(tracks) }
         LaunchedEffect(screen.addedNotice) {
             if (screen.addedNotice != 0) {
                 delay(3_000)
@@ -103,17 +76,13 @@ class MainActivity : ComponentActivity() {
             }
         }
         BackHandler(screen.handlesBack, onBack = screen::back)
-        val progress = rememberPlaybackProgress(player, screen.selected)
-        MusicView(tracks, library.loaded, screen.selected, screen.playing, screen.ready, library.message ?: screen.message, library.chooseFolder, {
-            apply(screen.select(it, player.playbackState == Player.STATE_ENDED))
-        }, {
-            apply(screen.toggle(player.playbackState == Player.STATE_ENDED))
-        }, screen.entries, screen.showQueue, screen::changeQueueVisibility, screen::enqueue, screen::move,
-            screen.mode, screen::changeMode, screen.shuffle, screen::toggleShuffle,
-            screen.showPlayer, screen::changePlayerVisibility, progress,
-            screen.trackActions, screen::changeTrackActions, screen.addedNotice != 0, screen::dismissNotice, {
-                if (screen.ready && screen.selected != null) apply(screen.previous(tracks, player.currentPosition))
-            }, { advance(manual = true) })
+        val progress = rememberPlaybackProgress(playback.player, screen.selected)
+        MusicView(tracks, library.loaded, screen.selected, screen.playing, screen.ready, library.message ?: screen.message,
+            library.chooseFolder, playback::select, playback::toggle, screen.entries, screen.showQueue,
+            screen::changeQueueVisibility, screen::enqueue, screen::move, screen.mode, screen::changeMode,
+            screen.shuffle, screen::toggleShuffle, screen.showPlayer, screen::changePlayerVisibility, progress,
+            screen.trackActions, screen::changeTrackActions, screen.addedNotice != 0, screen::dismissNotice,
+            playback::previous, { playback.advance() })
     }
 
 }

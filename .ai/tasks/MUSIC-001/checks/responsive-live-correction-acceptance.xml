@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.music.FolderChoiceTest" tests="33" failures="4" errors="0" skipped="0" time="81.269" timestamp="2026-12-24T16:49:51" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":music" />
+  </properties>
+  <testcase name="cancellationAndMissingDataDoNotRequestAccess" classname="app.local.music.FolderChoiceTest" time="0.012" />
+  <testcase name="validRootIsAcceptedOnlyAfterItsReadGrantIsPersisted" classname="app.local.music.FolderChoiceTest" time="0.0" />
+  <testcase name="aSubfolderIsRejectedWithoutRequestingAccess" classname="app.local.music.FolderChoiceTest" time="0.0" />
+  <testcase name="startsInLibraryOrderOrSelectsFromTheLibraryWhenShuffled" classname="app.local.music.LibraryPlaybackTest" time="0.0" />
+  <testcase name="existingSelectionTogglesOnlyOnceReady" classname="app.local.music.LibraryPlaybackTest" time="0.001" />
+  <testcase name="queueCanBeOpenedFromTheLibraryBeforePlayingATrack" classname="app.local.music.LibraryQueueAccessTest" time="1.818" />
+  <testcase name="pressShrinksTheControlAndFocusDrawsAnIndependentRing" classname="app.local.music.TransportFeedbackTest" time="0.879" />
+  <testcase name="removesDeletedTracksWhenTheSameActivityResumes" classname="app.local.music.acceptance.LibraryRefreshTest" time="3.237" />
+  <testcase name="MUSIC001S01_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="0.853" />
+  <testcase name="MUSIC001S02_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="0.604" />
+  <testcase name="MUSIC001S03_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.556" />
+  <testcase name="MUSIC001S03_row2" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.381" />
+  <testcase name="MUSIC001S03_row3" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.41" />
+  <testcase name="MUSIC001S03_row4" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.332" />
+  <testcase name="MUSIC001S03_row5" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.481" />
+  <testcase name="MUSIC001S03_row6" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.255" />
+  <testcase name="MUSIC001S03_row7" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.358" />
+  <testcase name="MUSIC001S04_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.382" />
+  <testcase name="MUSIC001S04_row2" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.38" />
+  <testcase name="MUSIC001S05_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.662" />
+  <testcase name="MUSIC001S06_row1" classname="app.local.music.acceptance.MUSIC001F02AcceptanceTest" time="2.171">
+    <failure>java.lang.AssertionError: MUSIC-001-S06 Then la file affiche seulement B puis C à venir et A reste en cours
+at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:73)
+at app.local.music.acceptance.MUSIC001F02AcceptanceTest.MUSIC001S06_row1(MUSIC001F02AcceptanceTest.kt:7)
+... 52 trimmed
+Caused by: java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (Text + EditableText contains 'A.mp3' (ignoreCase: false))
+Node found:
+Node #960 at (l=209.0, t=1020.0, r=340.0, b=1072.0)px
+Text = '[A.mp3]'
+Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+
+at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:100)
+at app.local.music.acceptance.MusicSteps.assertQueueOrder(MusicSteps.kt:568)
+at app.local.music.acceptance.MusicSteps.literal(MusicSteps.kt:180)
+at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:103)
+... 55 more
+</failure>
+  </testcase>
+  <testcase name="MUSIC001S07_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.517" />
+  <testcase name="MUSIC001S08_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.791" />
+  <testcase name="MUSIC001S09_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.964" />
+  <testcase name="MUSIC001S10_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.52" />
+  <testcase name="MUSIC001S11_row1" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="2.189" />
+  <testcase name="MUSIC001S12_row1" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.016">
+    <failure>java.lang.AssertionError: MUSIC-001-S12 Then le visuel, le titre, la progression, les commandes et l’accès à la file restent accessibles sans chevauchement ni découpe
+at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:73)
+at app.local.music.acceptance.MUSIC001F04AcceptanceTest.MUSIC001S12_row1(MUSIC001F04AcceptanceTest.kt:18)
+... 52 trimmed
+Caused by: java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
+at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
+at app.local.music.acceptance.MusicSteps.assertPlayerGeometry(MusicSteps.kt:459)
+at app.local.music.acceptance.MusicSteps.literal(MusicSteps.kt:302)
+at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:103)
+... 55 more
+</failure>
+  </testcase>
+  <testcase name="MUSIC001S12_row2" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.864" />
+  <testcase name="MUSIC001S12_row3" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.114">
+    <failure>java.lang.AssertionError: MUSIC-001-S12 Then le visuel, le titre, la progression, les commandes et l’accès à la file restent accessibles sans chevauchement ni découpe
+at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:73)
+at app.local.music.acceptance.MUSIC001F04AcceptanceTest.MUSIC001S12_row3(MUSIC001F04AcceptanceTest.kt:60)
+... 52 trimmed
+Caused by: java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
+at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
+at app.local.music.acceptance.MusicSteps.assertPlayerGeometry(MusicSteps.kt:459)
+at app.local.music.acceptance.MusicSteps.literal(MusicSteps.kt:302)
+at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:103)
+... 55 more
+</failure>
+  </testcase>
+  <testcase name="MUSIC001S12_row4" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.391" />
+  <testcase name="MUSIC001S12_row5" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="3.987" />
+  <testcase name="MUSIC001S12_row6" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="11.188">
+    <failure>androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+at app.local.music.acceptance.MusicSteps.configurePhone(MusicSteps.kt:393)
+at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:69)
+at app.local.music.acceptance.MUSIC001F04AcceptanceTest.MUSIC001S12_row6(MUSIC001F04AcceptanceTest.kt:123)
+</failure>
+  </testcase>
+  <testcase name="MUSIC001S12_row7" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="7.145" />
+</testsuite>

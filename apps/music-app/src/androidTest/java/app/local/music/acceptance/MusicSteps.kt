@@ -1,5 +1,6 @@
 package app.local.music.acceptance
 
+import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Point
 import android.os.ParcelFileDescriptor
@@ -16,6 +17,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import app.local.music.MainActivity
+import app.local.music.MusicPlaybackService
+import org.junit.After
 import org.junit.Assert.*
 import org.junit.Rule
 
@@ -54,6 +57,50 @@ open class MusicSteps {
             assertSame(activity, ui.activity)
             ui.waitUntil(7_000) { ui.onAllNodesWithText(file).fetchSemanticsNodes().isEmpty() }
         } finally {
+            installed.forEach { shell("rm -f -- $it") }
+        }
+    }
+
+    @After fun stopPlaybackService() {
+        val context = instrumentation.targetContext
+        context.stopService(Intent(context, MusicPlaybackService::class.java))
+    }
+
+    protected fun verifyBackgroundPlayback() {
+        verifyFixtureDevice()
+        val next = "Background-B.mp3"
+        val scenario = ui.activityRule.scenario
+        try {
+            fixture("Layout-Playback.mp3", "Music", anchorName)
+            fixture("Layout-Playback.mp3", "Music", next)
+            selectAndPlay(anchorName)
+            waitForAudio()
+            addToQueue(next)
+            val player = ui.activity.player
+            scenario.moveToState(Lifecycle.State.CREATED)
+            var position = 0L
+            instrumentation.runOnMainSync {
+                assertTrue(player.isPlaying)
+                position = player.currentPosition
+            }
+            SystemClock.sleep(650)
+            instrumentation.runOnMainSync {
+                assertTrue(player.isPlaying && player.currentPosition > position)
+                player.seekTo(player.duration - 150)
+            }
+            val deadline = SystemClock.uptimeMillis() + 8_000
+            var advanced = false
+            while (!advanced && SystemClock.uptimeMillis() < deadline) {
+                instrumentation.runOnMainSync {
+                    advanced = player.isPlaying && player.currentMediaItem?.localConfiguration?.uri.toString().endsWith(next)
+                }
+                if (!advanced) SystemClock.sleep(50)
+            }
+            assertTrue("The queued track should start while the activity is stopped", advanced)
+            scenario.moveToState(Lifecycle.State.RESUMED)
+            ui.onNodeWithTag("mini-title", useUnmergedTree = true).assertTextEquals(next)
+        } finally {
+            stopPlaybackService()
             installed.forEach { shell("rm -f -- $it") }
         }
     }
@@ -475,7 +522,13 @@ open class MusicSteps {
         listOf("track-art", "playing-title", "track-progress", "transport").forEach { tag ->
             assertVisible(revealPlayerNode(hasTestTag(tag)), page)
         }
-        assertEquals(centerX(page), centerX(ui.onNodeWithTag("playing-title").getUnclippedBoundsInRoot()), 1f)
+        val title = ui.onNodeWithTag("playing-title").getUnclippedBoundsInRoot()
+        val art = ui.onNodeWithTag("track-art").getUnclippedBoundsInRoot()
+        val progress = ui.onNodeWithTag("track-progress").getUnclippedBoundsInRoot()
+        assertEquals(centerX(page), centerX(title), 1f)
+        assertTrue(bounds("player-heading").top - page.top >= 15.dp)
+        assertTrue(title.top - art.bottom >= 23.dp)
+        assertTrue(progress.top - title.bottom >= 19.dp)
         val transport = bounds("transport")
         val playing = hasContentDescription("Pause") or hasContentDescription("Lecture")
         val controls = listOf(hasContentDescription("Répéter : Jouer le titre suivant"), hasContentDescription("Titre précédent"),
@@ -490,9 +543,9 @@ open class MusicSteps {
         val queueRow = assertVisible(revealPlayerNode(hasTestTag("full-player-queue-row")), page)
         val queue = hasContentDescription("Ouvrir la file d’attente") and hasAnyAncestor(hasTestTag("full-player-queue"))
         assertEquals(queueRow.right.value, assertVisible(ui.onNode(queue), queueRow).right.value, 1f)
-        val progress = ui.onNodeWithTag("track-progress").getUnclippedBoundsInRoot()
         val transportBounds = ui.onNodeWithTag("transport").getUnclippedBoundsInRoot()
-        assertTrue(transportBounds.top - progress.bottom in 11.dp..29.dp)
+        val progressAfterScroll = ui.onNodeWithTag("track-progress").getUnclippedBoundsInRoot()
+        assertTrue(transportBounds.top - progressAfterScroll.bottom in 11.dp..29.dp)
         assertTrue(queueRow.top - transportBounds.bottom in 11.dp..29.dp)
     }
 

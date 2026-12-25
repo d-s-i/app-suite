@@ -1,0 +1,118 @@
+Physical size: 320x640
+Physical density: 160
+lock 1
+1.0
+config: en-rUS-ldltr-sw320dp-w640dp-h320dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 1347
+WaitTime: 1353
+Complete
+Musiques
+Ouvrir la file d’attente
+18 min
+Aléatoire : non
+Lire les fichiers locaux
+QA12-A.mp3
+Options pour QA12-A.mp3
+QA12-B.mp3
+Options pour QA12-B.mp3
+QA12-C.mp3
+Options pour QA12-C.mp3
+tap: QA12-A.mp3
+Musiques
+Ouvrir la file d’attente
+18 min
+Aléatoire : non
+Mettre les fichiers locaux en pause
+Morceau en cours de lecture
+QA12-A.mp3
+Options pour QA12-A.mp3
+Options pour QA12-B.mp3
+En cours de lecture
+Pause
+tap: Options pour QA12-B.mp3
+tap: Ajouter à la file d’attente
+Musiques
+Ouvrir la file d’attente
+18 min
+Aléatoire : non
+Mettre les fichiers locaux en pause
+Options pour QA12-A.mp3
+Options pour QA12-B.mp3
+Ajouté à la file d’attente
+Ouvrir
+En cours de lecture
+QA12-A.mp3
+Pause
+tap: Options pour QA12-C.mp3
+tap: Ajouter à la file d’attente
+Musiques
+Ouvrir la file d’attente
+18 min
+Aléatoire : non
+Mettre les fichiers locaux en pause
+QA12-B.mp3
+Options pour QA12-B.mp3
+Ajouté à la file d’attente
+Ouvrir
+En cours de lecture
+QA12-A.mp3
+Pause
+assert: Mettre les fichiers locaux en pause
+tap: Options pour QA12-D-titre-volontairement-long-pour-verifier-la-troncature-du-texte-sur-un-petit-telephone.mp3
+assert: Ouvrir la file d’attente
+tap: Ajouter à la file d’attente
+assert: Ouvrir
+tap: En cours de lecture
+Bibliothèque
+Music/
+QA12-A.mp3
+2:45
+9:20
+QA12-A.mp3
+2:48
+9:20
+Aléatoire : non
+Titre précédent
+Pause
+Titre suivant
+Répéter : Jouer le titre suivant
+Ouvrir la file d’attente
+tap: Ouvrir la file d’attente
+Poignée du panneau
+Retour au lecteur
+File d’attente
+Morceau en cours : QA12-A.mp3
+QA12-A.mp3
+Pause
+À venir
+QA12-B.mp3
+Déplacer QA12-B.mp3
+QA12-C.mp3
+Déplacer QA12-C.mp3
+Poignée du panneau
+Retour au lecteur
+File d’attente
+Morceau en cours : QA12-A.mp3
+QA12-A.mp3
+Pause
+À venir
+QA12-C.mp3
+Déplacer QA12-C.mp3
+QA12-D-titre-volontairement-long-pour-verifier-la-troncature-du-texte-sur-un-petit-telephone.mp3
+Déplacer QA12-D-titre-volontairement-long-pour-verifier-la-troncature-du-texte-sur-un-petit-telephone.mp3
+tap: Retour au lecteur
+QA12-A.mp3
+3:00
+9:20
+Aléatoire : non
+Titre précédent
+Pause
+Titre suivant
+Répéter : Jouer le titre suivant
+Ouvrir la file d’attente
+PARCOURS CAPTURÉ ; revue visuelle requise

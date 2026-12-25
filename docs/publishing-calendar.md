@@ -21,8 +21,9 @@ and attach the verified signed APK (and optionally its public checksum) in
   Set an approved `versionName` and a `versionCode` higher than those builds in
   `apps/calendar-app/build.gradle.kts`. Rebuild and verify; the release tag must
   match `versionName`.
-- Verify a secure external backup of the existing Calendar signing credentials.
-  Do not create a new key for this repository or copy credentials into it.
+- Verify a secure external backup of the existing Calendar signing credentials,
+  or record the owner's explicit waiver for this release. Do not create a new
+  key for this repository or copy credentials into it.
 - Review **all** intended files: the checkout includes pre-existing uncommitted
   work and untracked task documents. Preserve `.ai/tasks/{CAL-001,EVENTS-001,
   PERSISTENCE-001,REMINDERS-001,MONOREPO-001}` and existing Git history; do not
@@ -68,8 +69,7 @@ The agent has made no commits/pushes and has not created either remote repositor
 After the reviewed source and approved version have been committed and pushed,
 build from that exact commit with no local source changes included. Follow
 [the Calendar build/signing instructions](../apps/calendar-app/README.md#signed-release-for-github--obtainium).
-Run the full documented verification set including the existing CAL-001 UI
-acceptance on a separate offline emulator. Then:
+An explicit request from the owner to publish the specific release is sufficient approval to proceed without rerunning Android emulator tests. CAL-001 UI acceptance remains available for development verification but is not a publication prerequisite. Record it as not rerun if it was not run for the release; do not report a pass. The signed artifact checks remain required:
 
 ```sh
 ./gradlew :calendar:assembleRelease :calendar:testReleaseArtifact

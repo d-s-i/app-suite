@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.music.FolderChoiceTest" tests="34" failures="1" errors="0" skipped="0" time="75.448" timestamp="2026-12-24T20:03:17" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":music" />
+  </properties>
+  <testcase name="cancellationAndMissingDataDoNotRequestAccess" classname="app.local.music.FolderChoiceTest" time="0.006" />
+  <testcase name="validRootIsAcceptedOnlyAfterItsReadGrantIsPersisted" classname="app.local.music.FolderChoiceTest" time="0.0" />
+  <testcase name="aSubfolderIsRejectedWithoutRequestingAccess" classname="app.local.music.FolderChoiceTest" time="0.0" />
+  <testcase name="startsInLibraryOrderOrSelectsFromTheLibraryWhenShuffled" classname="app.local.music.LibraryPlaybackTest" time="0.0" />
+  <testcase name="existingSelectionTogglesOnlyOnceReady" classname="app.local.music.LibraryPlaybackTest" time="0.0" />
+  <testcase name="queueCanBeOpenedFromTheLibraryBeforePlayingATrack" classname="app.local.music.LibraryQueueAccessTest" time="2.097" />
+  <testcase name="indexSurvivesReopeningAndReplacesRemovedDocuments" classname="app.local.music.MusicIndexStoreTest" time="0.107">
+    <failure>android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/app.local.music.test/databases/music-index-test-2a4386de-4fec-440e-b49d-186e64144ba2.db' with flags 0x10000000: Directory /data/user/0/app.local.music.test/databases doesn't exist
+at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:275)
+at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:218)
+at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:535)
+at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:222)
+at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:214)
+at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1163)
+at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1143)
+at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:1007)
+at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:996)
+at android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked(SQLiteOpenHelper.java:373)
+at android.database.sqlite.SQLiteOpenHelper.getWritableDatabase(SQLiteOpenHelper.java:316)
+at app.local.music.MusicIndexStore.replace(MusicIndexStore.kt:39)
+at app.local.music.MusicIndexStoreTest.indexSurvivesReopeningAndReplacesRemovedDocuments(MusicIndexStoreTest.kt:15)
+... 31 trimmed
+Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:237)
+... 44 more
+</failure>
+  </testcase>
+  <testcase name="pressShrinksTheControlAndFocusDrawsAnIndependentRing" classname="app.local.music.TransportFeedbackTest" time="0.954" />
+  <testcase name="removesDeletedTracksWhenTheSameActivityResumes" classname="app.local.music.acceptance.LibraryRefreshTest" time="1.481" />
+  <testcase name="MUSIC001S01_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="0.954" />
+  <testcase name="MUSIC001S02_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="0.655" />
+  <testcase name="MUSIC001S03_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.733" />
+  <testcase name="MUSIC001S03_row2" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.408" />
+  <testcase name="MUSIC001S03_row3" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.408" />
+  <testcase name="MUSIC001S03_row4" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.308" />
+  <testcase name="MUSIC001S03_row5" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.557" />
+  <testcase name="MUSIC001S03_row6" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.233" />
+  <testcase name="MUSIC001S03_row7" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.333" />
+  <testcase name="MUSIC001S04_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.535" />
+  <testcase name="MUSIC001S04_row2" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.362" />
+  <testcase name="MUSIC001S05_row1" classname="app.local.music.acceptance.MUSIC001F01AcceptanceTest" time="1.708" />
+  <testcase name="MUSIC001S06_row1" classname="app.local.music.acceptance.MUSIC001F02AcceptanceTest" time="2.459" />
+  <testcase name="MUSIC001S07_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.539" />
+  <testcase name="MUSIC001S08_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.74" />
+  <testcase name="MUSIC001S09_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="4.072" />
+  <testcase name="MUSIC001S10_row1" classname="app.local.music.acceptance.MUSIC001F03AcceptanceTest" time="3.872" />
+  <testcase name="MUSIC001S11_row1" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="2.389" />
+  <testcase name="MUSIC001S12_row1" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.515" />
+  <testcase name="MUSIC001S12_row2" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.741" />
+  <testcase name="MUSIC001S12_row3" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.194" />
+  <testcase name="MUSIC001S12_row4" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.364" />
+  <testcase name="MUSIC001S12_row5" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="4.339" />
+  <testcase name="MUSIC001S12_row6" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="5.846" />
+  <testcase name="MUSIC001S12_row7" classname="app.local.music.acceptance.MUSIC001F04AcceptanceTest" time="5.793" />
+</testsuite>

@@ -1,0 +1,6 @@
+# Music 0.1.4 — publication GitHub
+
+- [Release publique `music-v0.1.4`](https://github.com/d-s-i/app-suite/releases/tag/music-v0.1.4), publiée le 25 décembre 2026 à 04:53:57 UTC, avec accord explicite du propriétaire. Le tag pointe sur `f2cbe9487bce3cb42c8a2a7821ed878c732ef39b`, poussé sur `main`. Les changements locaux de logo et de manifeste et les releases précédentes n’ont pas été inclus ni modifiés.
+- `:music:testDebugUnitTest :music:lintDebug :music:testReleaseArtifact` : succès ; 3/3 vérifications d’artefact (paquet `app.local.music`, version 0.1.4 / code 5, APK non debuggable, certificat conforme au pin et distinct du debug). Régression : 32/32 sur `monorepo-001-test` au dernier passage, dont les sept profils téléphone ; tentative antérieure avec la rotation du profil paysage en défaut, suivie d’une relance réussie sans changement.
+- `music-release.apk` SHA-256 `64561f75211c37ecd67dbf5a6d6676ce235dc5d3d3c49b78e42ff2993de9e85c`. APK et fichier `music-release.apk.sha256` vérifiés après publication via l’API publique. Les notes relient le code source exact, la licence, les notices et les sources Proton Core.
+- Installation, lancement et écoute de 0.1.4 sur téléphone via Obtainium : confirmation propriétaire en attente. Pas de verdict de QA sonore indépendante. Les émulateurs n’ont pas été redémarrés pour la publication.

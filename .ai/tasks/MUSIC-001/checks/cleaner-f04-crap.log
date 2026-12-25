@@ -1,0 +1,211 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+copying path '/nix/store/f13apkibkz9l26xayglavwilb0y11xxz-source' from 'https://cache.nixos.org'...
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResources UP-TO-DATE
+> Task :design:packageDebugResources UP-TO-DATE
+> Task :design:processDebugNavigationResources UP-TO-DATE
+> Task :design:parseDebugLocalResources UP-TO-DATE
+> Task :design:generateDebugRFile UP-TO-DATE
+> Task :design:compileDebugKotlin UP-TO-DATE
+> Task :design:javaPreCompileDebug UP-TO-DATE
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:processDebugJavaRes UP-TO-DATE
+> Task :design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :music:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugLibraryResources UP-TO-DATE
+> Task :design:writeDebugAarMetadata UP-TO-DATE
+> Task :music:preBuild UP-TO-DATE
+> Task :music:preDebugBuild UP-TO-DATE
+> Task :music:checkDebugAarMetadata UP-TO-DATE
+> Task :music:processDebugNavigationResources UP-TO-DATE
+> Task :music:compileDebugNavigationResources UP-TO-DATE
+> Task :music:generateDebugResValues UP-TO-DATE
+> Task :music:mapDebugSourceSetPaths UP-TO-DATE
+> Task :music:generateDebugResources UP-TO-DATE
+> Task :music:mergeDebugResources UP-TO-DATE
+> Task :music:packageDebugResources UP-TO-DATE
+> Task :music:parseDebugLocalResources UP-TO-DATE
+> Task :music:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :design:extractDeepLinksDebug UP-TO-DATE
+> Task :design:processDebugManifest UP-TO-DATE
+> Task :music:extractDeepLinksDebug UP-TO-DATE
+> Task :music:processDebugMainManifest UP-TO-DATE
+> Task :music:processDebugManifest UP-TO-DATE
+> Task :music:processDebugManifestForPackage UP-TO-DATE
+> Task :music:processDebugResources UP-TO-DATE
+> Task :music:compileDebugKotlin UP-TO-DATE
+> Task :music:javaPreCompileDebug UP-TO-DATE
+> Task :music:compileDebugJavaWithJavac NO-SOURCE
+> Task :music:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :music:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :music:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :music:preDebugUnitTestBuild UP-TO-DATE
+> Task :music:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :music:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :music:processDebugJavaRes UP-TO-DATE
+> Task :music:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :music:testDebugUnitTest UP-TO-DATE
+
+> Task :music:coverage
+Music coverage inputs: [/home/anon/Documents/Workspace/app-suite/apps/music-app/build/jacoco/testDebugUnitTest.exec, /tmp/music-cleaner-f04/final-picker/coverage.ec]
+
+BUILD SUCCESSFUL in 22s
+40 actionable tasks: 1 executed, 39 up-to-date
+CRAP Report
+===========
+Languages: kotlin
+
+Function                           Namespace                                      CC    Cov%     CRAP
+-----------------------------------------------------------------------------------------------------
+copyVorbisStream                   app.local.music.LocalAudioKt                    6 100.0%      6.0
+MusicScreen                        app.local.music.MainActivity                    6 100.0%      6.0
+MusicScreen.apply                  app.local.music.MainActivity                    6 100.0%      6.0
+MusicView                          app.local.music.MainActivityKt                  6 100.0%      6.0
+rememberMusicLibrary               app.local.music.MusicLibraryAccessKt            6  99.3%      6.0
+BoxScope.MusicPanel                app.local.music.MusicPanelKt                    6 100.0%      6.0
+select                             app.local.music.MusicTransport                  6 100.0%      6.0
+queueDragNeighborOffset            app.local.music.QueueDragKt                     6 100.0%      6.0
+onAttach                           app.local.music.TransportFeedbackNode           6 100.0%      6.0
+MusicDocument.readTags             app.local.music.MusicFolderKt                   5  75.3%      5.4
+LibraryTrackRow                    app.local.music.QueueViewKt                     5  79.2%      5.2
+listMusicDocuments                 app.local.music.MusicFolderKt                   5  84.7%      5.1
+PlaybackModeIcons                  app.local.music.PlaybackModeControlsKt          5  90.0%      5.0
+LibraryControls                    app.local.music.LibraryHeaderKt                 5 100.0%      5.0
+canReuse                           app.local.music.MusicDocument                   5 100.0%      5.0
+acceptFolder                       app.local.music.MusicLibraryAccessKt            5 100.0%      5.0
+after                              app.local.music.PlaybackOrder                   5 100.0%      5.0
+LibraryStatus                      app.local.music.MusicLibraryScreenKt            4  65.0%      4.7
+back                               app.local.music.MusicScreenState                4  78.9%      4.1
+loadMusicLibrary                   app.local.music.MusicLibraryAccessKt            4  85.2%      4.1
+switch                             app.local.music.MusicTransport                  4  88.0%      4.0
+load                               app.local.music.MusicSourceLoader               4  91.0%      4.0
+rowOffset                          app.local.music.QueueDrag                       4  94.6%      4.0
+readOggPage                        app.local.music.LocalAudioKt                    4  94.9%      4.0
+read                               app.local.music.MusicIndexStore                 4  95.2%      4.0
+move                               app.local.music.ManualQueue                     4  98.1%      4.0
+MusicScreen.onPlaybackStateChanged app.local.music.MainActivity.anonymous@81:28    4 100.0%      4.0
+BoxScope.TrackActionsPanel         app.local.music.MainActivityKt                  4 100.0%      4.0
+rememberMusicFolderPicker          app.local.music.MusicLibraryAccessKt            4 100.0%      4.0
+LibraryPlaybackFooter              app.local.music.MusicLibraryScreenKt            4 100.0%      4.0
+MusicLibraryScreen                 app.local.music.MusicLibraryScreenKt            4 100.0%      4.0
+playFromLibrary                    app.local.music.MusicLibraryScreenKt            4 100.0%      4.0
+PanelGrip                          app.local.music.MusicPanelKt                    4  99.3%      4.0
+toggle                             app.local.music.MusicTransport                  4 100.0%      4.0
+MiniPlayer                         app.local.music.NowPlayingViewKt                4 100.0%      4.0
+PlayerTransport                    app.local.music.NowPlayingViewKt                4 100.0%      4.0
+cycle                              app.local.music.PlaybackMode                    4 100.0%      4.0
+previous                           app.local.music.PlaybackOrder                   4 100.0%      4.0
+ColumnScope.UpcomingTracks         app.local.music.QueueViewKt                     4 100.0%      4.0
+animatedQueueOffset                app.local.music.QueueViewKt                     4 100.0%      4.0
+playbackUri                        app.local.music.MusicSourceLoader               3  78.6%      3.1
+IndexedTrack.toTrack               app.local.music.MusicFolderKt                   3  78.9%      3.1
+PlayerDetails                      app.local.music.NowPlayingViewKt                3  82.2%      3.1
+listMusicDocuments.optionalLong    app.local.music.MusicFolderKt                   3  84.6%      3.0
+QueueCurrentTrack                  app.local.music.QueueViewKt                     3  97.5%      3.0
+LibraryHeader                      app.local.music.LibraryHeaderKt                 3 100.0%      3.0
+LibraryPlaybackIndicator           app.local.music.LibraryPlaybackIndicatorKt      3 100.0%      3.0
+BoxScope.MusicPlayerOverlay        app.local.music.MainActivityKt                  3 100.0%      3.0
+rememberPlaybackProgress           app.local.music.MainActivityKt                  3 100.0%      3.0
+takeFirst                          app.local.music.ManualQueue                     3 100.0%      3.0
+isMusicFolder                      app.local.music.MusicFolderKt                   3 100.0%      3.0
+refreshMusicIndex                  app.local.music.MusicLibraryAccessKt            3 100.0%      3.0
+queuePanelFraction                 app.local.music.MusicPanelKt                    3 100.0%      3.0
+advance                            app.local.music.MusicTransport                  3 100.0%      3.0
+previous                           app.local.music.MusicTransport                  3 100.0%      3.0
+playerUsesAnchors                  app.local.music.NowPlayingViewKt                3 100.0%      3.0
+startsVorbis                       app.local.music.OggPage                         3 100.0%      3.0
+nextInLibrary                      app.local.music.PlaybackOrder                   3 100.0%      3.0
+QueueRow                           app.local.music.QueueViewKt                     3 100.0%      3.0
+ContentDrawScope.draw              app.local.music.TransportFeedbackNode           3 100.0%      3.0
+QueueTrackText                     app.local.music.QueueViewKt                     2  61.1%      2.2
+rememberPlayed                     app.local.music.PlaybackOrder                   2  71.4%      2.1
+readMusicIndex                     app.local.music.MusicLibraryAccessKt            2  77.8%      2.0
+anchorIndex                        app.local.music.PlaybackOrder                   2  86.4%      2.0
+shuffleCandidates                  app.local.music.PlaybackOrder                   2  95.0%      2.0
+PlayerArtwork                      app.local.music.NowPlayingViewKt                2  95.8%      2.0
+restoredMusicFolder                app.local.music.MusicLibraryAccessKt            2  96.7%      2.0
+isTrack                            app.local.music.LocalAudioKt                    2 100.0%      2.0
+MusicScreen.onPlayerError          app.local.music.MainActivity.anonymous@81:28    1   0.0%      2.0
+trackDuration                      app.local.music.MusicFolderKt                   2 100.0%      2.0
+onUpgrade                          app.local.music.MusicIndexStore                 1   0.0%      2.0
+replace                            app.local.music.MusicIndexStore                 2 100.0%      2.0
+reconcileMusicIndex                app.local.music.MusicLibraryIndexKt             2 100.0%      2.0
+previous                           app.local.music.MusicScreenState                1   0.0%      2.0
+NowPlayingView                     app.local.music.NowPlayingViewKt                2 100.0%      2.0
+playerDetailsHeight                app.local.music.NowPlayingViewKt                2 100.0%      2.0
+primaryPlaybackSize                app.local.music.NowPlayingViewKt                2 100.0%      2.0
+ShuffleButton                      app.local.music.PlaybackModeControlsKt          2 100.0%      2.0
+shuffleDescription                 app.local.music.PlaybackModeControlsKt          2 100.0%      2.0
+previousInLibrary                  app.local.music.PlaybackOrder                   2 100.0%      2.0
+drop                               app.local.music.QueueDrag                       2 100.0%      2.0
+shift                              app.local.music.QueueDrag                       2 100.0%      2.0
+ColumnScope.QueueView              app.local.music.QueueViewKt                     2 100.0%      2.0
+TrackActions                       app.local.music.QueueViewKt                     1  74.8%      1.0
+TrackTile                          app.local.music.QueueViewKt                     1  88.2%      1.0
+toggleShuffle                      app.local.music.MusicScreenState                1  88.9%      1.0
+AddedToQueueNotice                 app.local.music.LibraryHeaderKt                 1 100.0%      1.0
+MusicScreen.advance                app.local.music.MainActivity                    1 100.0%      1.0
+onCreate                           app.local.music.MainActivity                    1 100.0%      1.0
+onDestroy                          app.local.music.MainActivity                    1 100.0%      1.0
+onResume                           app.local.music.MainActivity                    1 100.0%      1.0
+onStop                             app.local.music.MainActivity                    1 100.0%      1.0
+MusicScreen.onIsPlayingChanged     app.local.music.MainActivity.anonymous@81:28    1 100.0%      1.0
+add                                app.local.music.ManualQueue                     1 100.0%      1.0
+MusicDocument.uriIn                app.local.music.MusicFolderKt                   1 100.0%      1.0
+cleanTrackTag                      app.local.music.MusicFolderKt                   1 100.0%      1.0
+MusicIconButton                    app.local.music.MusicIconButtonKt               1 100.0%      1.0
+onCreate                           app.local.music.MusicIndexStore                 1 100.0%      1.0
+musicFolderPicker                  app.local.music.MusicLibraryAccessKt            1 100.0%      1.0
+musicPanelSurface                  app.local.music.MusicPanelKt                    1 100.0%      1.0
+advance                            app.local.music.MusicScreenState                1 100.0%      1.0
+changeMode                         app.local.music.MusicScreenState                1 100.0%      1.0
+changePlayerVisibility             app.local.music.MusicScreenState                1 100.0%      1.0
+changeQueueVisibility              app.local.music.MusicScreenState                1 100.0%      1.0
+changeTrackActions                 app.local.music.MusicScreenState                1 100.0%      1.0
+dismissNotice                      app.local.music.MusicScreenState                1 100.0%      1.0
+enqueue                            app.local.music.MusicScreenState                1 100.0%      1.0
+move                               app.local.music.MusicScreenState                1 100.0%      1.0
+playbackChanged                    app.local.music.MusicScreenState                1 100.0%      1.0
+prepared                           app.local.music.MusicScreenState                1 100.0%      1.0
+preparing                          app.local.music.MusicScreenState                1 100.0%      1.0
+report                             app.local.music.MusicScreenState                1 100.0%      1.0
+requestLoad                        app.local.music.MusicScreenState                1 100.0%      1.0
+select                             app.local.music.MusicScreenState                1 100.0%      1.0
+toggle                             app.local.music.MusicScreenState                1 100.0%      1.0
+enqueue                            app.local.music.MusicTransport                  1 100.0%      1.0
+move                               app.local.music.MusicTransport                  1 100.0%      1.0
+PlayerHeader                       app.local.music.NowPlayingViewKt                1 100.0%      1.0
+PlayerQueueAccess                  app.local.music.NowPlayingViewKt                1 100.0%      1.0
+RecordArt                          app.local.music.NowPlayingViewKt                1 100.0%      1.0
+miniPlayerArtworkSize              app.local.music.NowPlayingViewKt                1 100.0%      1.0
+miniPlayerHeight                   app.local.music.NowPlayingViewKt                1 100.0%      1.0
+playerArtworkSize                  app.local.music.NowPlayingViewKt                1 100.0%      1.0
+playerArtworkTopOffset             app.local.music.NowPlayingViewKt                1 100.0%      1.0
+playerControlInset                 app.local.music.NowPlayingViewKt                1 100.0%      1.0
+playerDetailsTopOffset             app.local.music.NowPlayingViewKt                1 100.0%      1.0
+playerQueueTopOffset               app.local.music.NowPlayingViewKt                1 100.0%      1.0
+playerSectionGap                   app.local.music.NowPlayingViewKt                1 100.0%      1.0
+playerTransportTopOffset           app.local.music.NowPlayingViewKt                1 100.0%      1.0
+initialVorbisSerial                app.local.music.OggPage                         1 100.0%      1.0
+writeTo                            app.local.music.OggPage                         1 100.0%      1.0
+ActiveDot                          app.local.music.PlaybackModeControlsKt          1 100.0%      1.0
+RepeatOneBadge                     app.local.music.PlaybackModeControlsKt          1 100.0%      1.0
+repeatDescription                  app.local.music.PlaybackModeControlsKt          1 100.0%      1.0
+nextTrack                          app.local.music.PlaybackOrder                   1 100.0%      1.0
+select                             app.local.music.PlaybackOrder                   1 100.0%      1.0
+clock                              app.local.music.PlaybackProgress                1 100.0%      1.0
+queueDragTarget                    app.local.music.QueueDragKt                     1 100.0%      1.0
+TrackAction                        app.local.music.QueueViewKt                     1 100.0%      1.0
+create                             app.local.music.TransportFeedback               1 100.0%      1.0
+onDetach                           app.local.music.TransportFeedbackNode           1 100.0%      1.0
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/crap.edn
