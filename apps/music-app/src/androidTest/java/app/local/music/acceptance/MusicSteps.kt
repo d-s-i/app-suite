@@ -190,15 +190,17 @@ open class MusicSteps {
                 selectAndPlay(anchorName)
                 waitForAudio()
                 selectMode("Jouer le titre suivant", "Jouer le titre suivant")
-                ui.onNodeWithContentDescription("Aléatoire : non").assertIsDisplayed()
+                withPlayer { revealPlayerNode(hasContentDescription("Aléatoire : non")).assertIsDisplayed() }
                 expectedTransitions = 3
             }
             "A est le dernier titre affiché dans la bibliothèque et est en cours de lecture en mode Jouer le titre suivant, avec l’aléatoire activé" -> {
                 prepareOrder(last = true)
                 selectAndPlay(anchorName)
                 waitForAudio()
-                ui.onNodeWithContentDescription("Aléatoire : non").performClick()
-                ui.onNodeWithContentDescription("Aléatoire : oui").assertIsDisplayed()
+                withPlayer {
+                    revealPlayerNode(hasContentDescription("Aléatoire : non")).performClick()
+                    ui.onNodeWithContentDescription("Aléatoire : oui").assertIsDisplayed()
+                }
                 selectMode("Jouer le titre suivant", "Jouer le titre suivant")
                 expectedTransitions = 3
             }
@@ -209,7 +211,7 @@ open class MusicSteps {
             "D puis C sont joués dans cet ordre" -> assertEquals(listOf("D.mp3", "C.mp3"), transitions.take(2))
             "le titre suivant est choisi dans la bibliothèque en mode aléatoire" -> {
                 assertTrue(transitions.last() in listOf(anchorName, "B.mp3", "C.mp3", "D.mp3"))
-                ui.onNodeWithContentDescription("Aléatoire : oui").assertIsDisplayed()
+                withPlayer { revealPlayerNode(hasContentDescription("Aléatoire : oui")).assertIsDisplayed() }
             }
             "la file manuelle reste vide pendant ce titre" -> verifyQueue(null)
             "A est en cours de lecture avec une file manuelle contenant B puis C" -> {
@@ -563,6 +565,12 @@ open class MusicSteps {
         ui.onNodeWithTag("track-actions-panel").assertIsDisplayed()
         ui.onNodeWithText("Ajouter à la file d’attente").performClick()
         ui.onNodeWithTag("track-actions-panel").assertDoesNotExist()
+    }
+
+    private fun withPlayer(assertControls: () -> Unit) {
+        ui.onNodeWithContentDescription("En cours de lecture").performClick()
+        assertControls()
+        revealPlayerNode(hasContentDescription("Bibliothèque")).performClick()
     }
 
     private fun repeatControl(label: String) = ui.onNodeWithContentDescription("Répéter : $label")
