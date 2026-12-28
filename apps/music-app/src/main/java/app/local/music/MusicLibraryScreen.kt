@@ -21,7 +21,7 @@ internal fun MusicLibraryScreen(tracks: List<Track>, loaded: Boolean, selected: 
     message: String?, chooseFolder: (() -> Unit)?, select: (Track) -> Unit, toggle: () -> Unit,
     hiddenFromAccessibility: Boolean, progress: PlaybackProgress,
     openTrackActions: (Track) -> Unit, showAddedNotice: Boolean, openQueue: () -> Unit, openPlayer: () -> Unit,
-    sort: LibrarySort, setSort: (LibrarySort) -> Unit) {
+    sort: LibrarySort, setSort: (LibrarySort) -> Unit, showMusicFooter: Boolean = true) {
     val colors = SuiteColors.current()
     BoxWithConstraints(Modifier.fillMaxSize().then(if (hiddenFromAccessibility) Modifier.clearAndSetSemantics {} else Modifier)
         .background(Brush.verticalGradient(0f to lerp(colors.Background, colors.Accent, .26f),
@@ -34,12 +34,13 @@ internal fun MusicLibraryScreen(tracks: List<Track>, loaded: Boolean, selected: 
                 LibraryHeader(tracks, openQueue, compact, sort, setSort)
                 LibraryStatus(chooseFolder, message, loaded && tracks.isEmpty())
             }
-            LazyColumn(Modifier.weight(1f).then(libraryInset).testTag("music-library-list")) {
+            LazyColumn(Modifier.weight(1f).then(libraryInset).testTag("music-library-list"),
+                contentPadding = PaddingValues(bottom = if (showMusicFooter) 0.dp else 84.dp)) {
                 items(tracks, key = { it.uri.toString() }) { track ->
                     LibraryTrackRow(track, track.uri == selected?.uri, playing, compact, { select(track) }, { openTrackActions(track) })
                 }
             }
-            LibraryPlaybackFooter(showAddedNotice, openQueue, selected?.takeIf { ready }, playing, progress, openPlayer, toggle)
+            if (showMusicFooter) LibraryPlaybackFooter(showAddedNotice, openQueue, selected?.takeIf { ready }, playing, progress, openPlayer, toggle)
         }
     }
 }

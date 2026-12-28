@@ -13,7 +13,7 @@ import android.media.session.PlaybackState
 import androidx.media3.common.Player
 
 /** Bridges the local player to Android's notification, lock screen and media buttons. */
-internal class MusicSessionControls(private val context: Context, private val command: (String) -> Unit) {
+internal class MusicSessionControls(private val context: Context, private val command: (MediaCommand) -> Unit) {
     private val manager = context.getSystemService(NotificationManager::class.java)
     private val session = MediaSession(context, "Flow")
     private val launch = PendingIntent.getActivity(context, 0,
@@ -23,45 +23,54 @@ internal class MusicSessionControls(private val context: Context, private val co
         manager.createNotificationChannel(NotificationChannel(CHANNEL, "Lecture musicale", NotificationManager.IMPORTANCE_LOW))
         session.setSessionActivity(launch)
         session.setCallback(object : MediaSession.Callback() {
-            override fun onPlay() = command(PLAY)
-            override fun onPause() = command(PAUSE)
-            override fun onSkipToPrevious() = command(PREVIOUS)
-            override fun onSkipToNext() = command(NEXT)
-            override fun onStop() = command(PAUSE)
+            override fun onPlay() = command(MediaCommand.PLAY)
+            override fun onPause() = command(MediaCommand.PAUSE)
+            override fun onSkipToPrevious() = command(MediaCommand.PREVIOUS)
+            override fun onSkipToNext() = command(MediaCommand.NEXT)
+            override fun onStop() = command(MediaCommand.PAUSE)
         })
     }
 
     // Notifications tied to an active media session are exempt from POST_NOTIFICATIONS.
     @SuppressLint("NotificationPermission")
-    fun update(track: Track, player: Player, active: Boolean, loading: Boolean) {
+    fun update(title: String, artist: String?, durationMs: Long, player: Player, active: Boolean, loading: Boolean,
+        speed: Float = 1f, previousLabel: String = "Précédent", nextLabel: String = "Suivant",
+        positionMs: Long = player.currentPosition) {
         if (!session.isActive) session.isActive = true
-        session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, track.title)
-            .putString(MediaMetadata.METADATA_KEY_ARTIST, track.artist)
-            .putLong(MediaMetadata.METADATA_KEY_DURATION, player.duration.coerceAtLeast(0)).build())
-        val state = when {
-            loading || active && player.playbackState == Player.STATE_BUFFERING -> PlaybackState.STATE_BUFFERING
-            player.isPlaying -> PlaybackState.STATE_PLAYING
-            else -> PlaybackState.STATE_PAUSED
-        }
-        session.setPlaybackState(PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or
-            PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_SKIP_TO_PREVIOUS or PlaybackState.ACTION_SKIP_TO_NEXT)
-            .setState(state, player.currentPosition, if (player.isPlaying) 1f else 0f).build())
-        manager.notify(NOTIFICATION, notification(track, active))
+        session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title)
+            .putString(MediaMetadata.METADATA_KEY_ARTIST, artist)
+            .putLong(MediaMetadata.METADATA_KEY_DURATION, durationMs.coerceAtLeast(0)).build())
+        session.setPlaybackState(playbackState(player, active, loading, positionMs, speed))
+        manager.notify(NOTIFICATION, notification(title, artist, active, previousLabel, nextLabel))
     }
 
-    fun notification(track: Track, playing: Boolean): Notification = Notification.Builder(context, CHANNEL)
-        .setSmallIcon(android.R.drawable.ic_media_play).setContentTitle(track.title).setContentText(track.artist)
+    private fun playbackState(player: Player, active: Boolean, loading: Boolean, positionMs: Long, speed: Float): PlaybackState {
+        val state = sessionState(player, active, loading)
+        return PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or
+            PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_SKIP_TO_PREVIOUS or PlaybackState.ACTION_SKIP_TO_NEXT)
+            .setState(state, positionMs.coerceAtLeast(0), if (player.isPlaying) speed else 0f).build()
+    }
+
+    private fun sessionState(player: Player, active: Boolean, loading: Boolean): Int = when {
+        loading || active && player.playbackState == Player.STATE_BUFFERING -> PlaybackState.STATE_BUFFERING
+        player.isPlaying -> PlaybackState.STATE_PLAYING
+        else -> PlaybackState.STATE_PAUSED
+    }
+
+    fun notification(title: String, artist: String?, playing: Boolean,
+        previousLabel: String = "Précédent", nextLabel: String = "Suivant"): Notification = Notification.Builder(context, CHANNEL)
+        .setSmallIcon(android.R.drawable.ic_media_play).setContentTitle(title).setContentText(artist)
         .setContentIntent(launch).setOnlyAlertOnce(true).setOngoing(playing).setVisibility(Notification.VISIBILITY_PUBLIC)
-        .addAction(action(android.R.drawable.ic_media_previous, "Précédent", PREVIOUS))
-        .addAction(if (playing) action(android.R.drawable.ic_media_pause, "Pause", PAUSE)
-            else action(android.R.drawable.ic_media_play, "Lecture", PLAY))
-        .addAction(action(android.R.drawable.ic_media_next, "Suivant", NEXT))
+        .addAction(action(android.R.drawable.ic_media_previous, previousLabel, MediaCommand.PREVIOUS))
+        .addAction(if (playing) action(android.R.drawable.ic_media_pause, "Pause", MediaCommand.PAUSE)
+            else action(android.R.drawable.ic_media_play, "Lecture", MediaCommand.PLAY))
+        .addAction(action(android.R.drawable.ic_media_next, nextLabel, MediaCommand.NEXT))
         .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(0, 1, 2))
         .build()
 
-    private fun action(icon: Int, label: String, command: String) = Notification.Action.Builder(
+    private fun action(icon: Int, label: String, command: MediaCommand) = Notification.Action.Builder(
         android.graphics.drawable.Icon.createWithResource(context, icon), label, PendingIntent.getService(context, 0,
-            Intent(context, MusicPlaybackService::class.java).setAction(command), PendingIntent.FLAG_IMMUTABLE)).build()
+            Intent(context, MusicPlaybackService::class.java).setAction(command.action), PendingIntent.FLAG_IMMUTABLE)).build()
 
     fun release() {
         session.release()
@@ -71,9 +80,5 @@ internal class MusicSessionControls(private val context: Context, private val co
     companion object {
         const val NOTIFICATION = 1001
         private const val CHANNEL = "music-playback"
-        const val PLAY = "app.local.music.PLAY"
-        const val PAUSE = "app.local.music.PAUSE"
-        const val PREVIOUS = "app.local.music.PREVIOUS"
-        const val NEXT = "app.local.music.NEXT"
     }
 }

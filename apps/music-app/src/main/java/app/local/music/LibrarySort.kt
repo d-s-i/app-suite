@@ -18,11 +18,15 @@ internal enum class LibrarySort(val label: String) {
             TITLE_DESC -> title.reversed()
             ARTIST -> compareBy<Track> { it.artist.isNullOrBlank() }
                 .thenBy(text) { it.artist.orEmpty() }.then(title)
-            ADDED_NEWEST -> compareBy<Track, Long?>(nullsLast(reverseOrder<Long>())) { it.addedAt }.then(title)
-            ADDED_OLDEST -> compareBy<Track, Long?>(nullsLast(naturalOrder<Long>())) { it.addedAt }.then(title)
+            else -> compareAddedDates(newestFirst = this == ADDED_NEWEST).then(title)
         }
         return tracks.sortedWith(order.thenBy { it.name }.thenBy { it.uri.toString() })
     }
+}
+
+private fun compareAddedDates(newestFirst: Boolean): Comparator<Track> {
+    val dates = if (newestFirst) reverseOrder<Long>() else naturalOrder<Long>()
+    return compareBy<Track, Long?>(nullsLast(dates)) { it.addedAt }
 }
 
 internal class LibrarySortPreference(context: Context) {

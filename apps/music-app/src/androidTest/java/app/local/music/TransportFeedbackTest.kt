@@ -4,6 +4,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.FocusInteraction
+import androidx.compose.foundation.interaction.HoverInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,31 @@ import org.junit.Test
 
 class TransportFeedbackTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+
+    @Test fun rectangularControlDoesNotPaintHoverButKeepsFocus() {
+        val source = MutableInteractionSource()
+        ui.runOnIdle {
+            ui.activity.setContent {
+                Box(Modifier.size(120.dp, 48.dp).testTag("feedback")
+                    .indication(source, TransportFeedback(Color.Red, roundFocus = false))
+                    .background(Color.Blue))
+            }
+        }
+        fun pixels(): List<Color> {
+            val image = ui.onNodeWithTag("feedback").captureToImage().toPixelMap()
+            // Ignore capture-edge antialiasing while keeping the inset focus stroke in the sample.
+            return (1 until image.height - 1).map { image[image.width / 2, it] }
+        }
+        val baseline = pixels()
+        val hover = HoverInteraction.Enter()
+        runBlocking { source.emit(hover) }
+        assertEquals(baseline, pixels())
+        val focus = FocusInteraction.Focus()
+        runBlocking { source.emit(focus) }
+        assertTrue(pixels().any { it.red > .5f && it.blue < .5f })
+        runBlocking { source.emit(HoverInteraction.Exit(hover)); source.emit(FocusInteraction.Unfocus(focus)) }
+        assertEquals(baseline, pixels())
+    }
 
     @Test fun pressShrinksTheControlAndFocusDrawsAnIndependentRing() {
         val source = MutableInteractionSource()

@@ -17,10 +17,15 @@ android {
         applicationId = "app.local.music"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10
-        versionName = "0.1.9"
+        versionCode = 11
+        versionName = "0.1.10"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["musicVerifiedAvd"] = "monorepo-001-test"
+        providers.gradleProperty("musicAcceptanceFeature").orNull?.let { feature ->
+            require(feature.matches(Regex("MUSIC-001-F0[1-5]"))) { "Unknown musicAcceptanceFeature: $feature" }
+            testInstrumentationRunnerArguments["class"] =
+                "app.local.music.acceptance.${feature.replace("-", "")}AcceptanceTest"
+        }
     }
     signingConfigs {
         create("musicRelease") {
@@ -63,7 +68,7 @@ tasks.register<JacocoReport>("coverage") {
 
 val generateAcceptance by tasks.registering(Exec::class) {
     commandLine("node", "tools/generate-acceptance.mjs")
-    inputs.files(listOf("local-playback", "manual-queue", "playback-modes", "player-layout").map { rootProject.file(".ai/tasks/MUSIC-001/features/$it.feature") })
+    inputs.files(listOf("local-playback", "manual-queue", "playback-modes", "player-layout", "audiobooks-in-flow").map { rootProject.file(".ai/tasks/MUSIC-001/features/$it.feature") })
     inputs.files("tools/generate-acceptance.mjs", rootProject.file("apps/calendar-app/tools/generate-acceptance.mjs"))
     outputs.dir(rootProject.file(".ai/tasks/MUSIC-001/acceptance/generated"))
 }

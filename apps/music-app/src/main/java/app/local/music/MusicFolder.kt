@@ -45,17 +45,28 @@ private fun MusicDocument.uriIn(tree: Uri): Uri = DocumentsContract.buildDocumen
 
 internal fun MusicDocument.readAndroidAddedAt(context: Context, resolver: ContentResolver, tree: Uri): Long? {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
-    return try {
-        val media = MediaStore.getMediaUri(context, uriIn(tree)) ?: return null
-        resolver.query(media, arrayOf(MediaStore.MediaColumns.DATE_ADDED), null, null, null)?.use { cursor ->
-            // MediaStore timestamps are Unix seconds; there is no fallback to file modification time.
-            if (cursor.moveToFirst() && !cursor.isNull(0)) cursor.getLong(0).takeIf { it > 0 } else null
-        }
-    } catch (_: SecurityException) { null }
-      catch (_: IllegalArgumentException) { null }
-      catch (_: IllegalStateException) { null } // The document can disappear between listing and lookup.
-      catch (_: SQLiteException) { null }
+    return readMediaStoreAddedAt(context, resolver, tree)
 }
+
+@androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
+private fun MusicDocument.readMediaStoreAddedAt(context: Context, resolver: ContentResolver, tree: Uri): Long? =
+    withOptionalMediaStoreDate { resolver.queryAddedAtSeconds(MediaStore.getMediaUri(context, uriIn(tree))) }
+
+internal fun withOptionalMediaStoreDate(lookup: () -> Long?): Long? = try {
+    lookup()
+} catch (_: SecurityException) { null }
+  catch (_: IllegalArgumentException) { null }
+  catch (_: IllegalStateException) { null } // The document can disappear between listing and lookup.
+  catch (_: SQLiteException) { null }
+
+private fun ContentResolver.queryAddedAtSeconds(media: Uri?): Long? {
+    if (media == null) return null
+    return query(media, arrayOf(MediaStore.MediaColumns.DATE_ADDED), null, null, null)?.use { it.readAddedAtSeconds() }
+}
+
+// MediaStore timestamps are Unix seconds; there is no fallback to file modification time.
+private fun android.database.Cursor.readAddedAtSeconds(): Long? =
+    if (moveToFirst() && !isNull(0)) getLong(0).takeIf { it > 0 } else null
 
 internal fun MusicDocument.readTags(resolver: ContentResolver, tree: Uri): TrackTags? {
     val reader = MediaMetadataRetriever()

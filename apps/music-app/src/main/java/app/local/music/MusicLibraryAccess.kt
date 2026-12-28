@@ -39,8 +39,8 @@ internal fun rememberMusicLibrary(resolver: ContentResolver, refresh: Int, repor
             return@LaunchedEffect
         }
         loadMusicLibrary(context, resolver, tree, onCache = { cached ->
-            if (!loaded && cached.isNotEmpty()) {
-                tracks = cached.map { it.toTrack(tree) }
+            cachedTracksBeforeLoad(cached, loaded, tree)?.let {
+                tracks = it
                 loaded = true
             }
         }, onLoaded = { indexed ->
@@ -56,6 +56,11 @@ internal fun rememberMusicLibrary(resolver: ContentResolver, refresh: Int, repor
     }
     val chooseFolder = if (authorized == null) open else null
     return MusicLibrary(tracks, loaded, chooseFolder, scanMessage)
+}
+
+private fun cachedTracksBeforeLoad(cached: List<IndexedTrack>, loaded: Boolean, tree: Uri): List<Track>? {
+    if (loaded || cached.isEmpty()) return null
+    return cached.map { it.toTrack(tree) }
 }
 
 @Composable

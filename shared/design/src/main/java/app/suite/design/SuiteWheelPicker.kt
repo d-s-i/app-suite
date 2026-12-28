@@ -8,6 +8,7 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -80,7 +81,8 @@ private fun Modifier.inlineChoiceGestures(optionsSize: Int, stepPixels: Float,
 @Composable
 fun SuiteWheelPicker(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit,
     tag: String, modifier: Modifier = Modifier, startPadding: Dp = 12.dp, displayValue: String? = null,
-    step: Dp = 16.dp, title: String = "Choose value", showIndicator: Boolean = true) {
+    step: Dp = 16.dp, title: String = "Choose value", showIndicator: Boolean = true,
+    inlineAdjustmentEnabled: Boolean = true) {
     require(options.isNotEmpty())
     var dragging by remember { mutableStateOf(false) }
     var popupOpen by remember { mutableStateOf(false) }
@@ -89,29 +91,29 @@ fun SuiteWheelPicker(options: List<String>, selectedIndex: Int, onSelect: (Int) 
     val stepPixels = with(LocalDensity.current) { step.toPx() }
     val colors = ProtonTheme.colors
     val shape = RoundedCornerShape(8.dp)
+    val (labelAlignment, labelPadding) = if (showIndicator) {
+        Alignment.CenterStart to Modifier.padding(start = startPadding, end = 16.dp)
+    } else Alignment.Center to Modifier
     Box(modifier.background(activeColor(dragging, colors.backgroundSecondary, Color.Transparent), shape)
         .border(1.dp, activeColor(dragging, colors.brandNorm, Color.Transparent), shape)
         .testTag("$tag-adjuster")
         .clickable { popupOpen = true }
-        .inlineChoiceGestures(options.size, stepPixels, { currentIndex }, { currentSelect(it) }, { dragging = it })
+        .then(if (inlineAdjustmentEnabled) Modifier.inlineChoiceGestures(options.size, stepPixels,
+            { currentIndex }, { currentSelect(it) }, { dragging = it }) else Modifier.pointerInput(Unit) {
+                // Cancel the click once a drag crosses touch slop, even on a non-scrolling screen.
+                detectVerticalDragGestures { change, _ -> change.consume() }
+            })
         .semantics(mergeDescendants = true) {
-            progressBarRangeInfo = ProgressBarRangeInfo(currentIndex.toFloat(), 0f..options.lastIndex.toFloat(),
-                (options.size - 2).coerceAtLeast(0))
-            stateDescription = "Selected: ${choiceLabel(displayValue, options, currentIndex)}. Swipe up or down to change"
-            setProgress { value -> currentSelect(value.toInt().coerceIn(options.indices)); true }
-        }, contentAlignment = if (showIndicator) Alignment.CenterStart else Alignment.Center) {
+            if (inlineAdjustmentEnabled) {
+                progressBarRangeInfo = ProgressBarRangeInfo(currentIndex.toFloat(), 0f..options.lastIndex.toFloat(),
+                    (options.size - 2).coerceAtLeast(0))
+                stateDescription = "Selected: ${choiceLabel(displayValue, options, currentIndex)}. Swipe up or down to change"
+                setProgress { value -> currentSelect(value.toInt().coerceIn(options.indices)); true }
+            }
+        }, contentAlignment = labelAlignment) {
         BasicText(choiceLabel(displayValue, options, selectedIndex.coerceIn(options.indices)),
-            Modifier.testTag(tag).then(if (showIndicator) Modifier.padding(start = startPadding, end = 16.dp) else Modifier),
-            style = ProtonTheme.typography.defaultNorm)
-        if (showIndicator) Canvas(Modifier.align(Alignment.CenterEnd).padding(end = 6.dp).size(8.dp, 14.dp)) {
-            val stroke = 1.2.dp.toPx()
-            val mid = size.width / 2
-            val indicator = activeColor(dragging, colors.iconAccent, colors.iconHint)
-            drawLine(indicator, Offset(0f, 5.dp.toPx()), Offset(mid, 1.dp.toPx()), stroke, StrokeCap.Round)
-            drawLine(indicator, Offset(mid, 1.dp.toPx()), Offset(size.width, 5.dp.toPx()), stroke, StrokeCap.Round)
-            drawLine(indicator, Offset(0f, 9.dp.toPx()), Offset(mid, 13.dp.toPx()), stroke, StrokeCap.Round)
-            drawLine(indicator, Offset(mid, 13.dp.toPx()), Offset(size.width, 9.dp.toPx()), stroke, StrokeCap.Round)
-        }
+            Modifier.testTag(tag).then(labelPadding), style = ProtonTheme.typography.defaultNorm)
+        WheelIndicator(showIndicator, activeColor(dragging, colors.iconAccent, colors.iconHint))
     }
     if (popupOpen) {
         SuiteChoicePopup(options, selectedIndex.coerceIn(options.indices), title, tag,
@@ -119,6 +121,19 @@ fun SuiteWheelPicker(options: List<String>, selectedIndex: Int, onSelect: (Int) 
                 currentSelect(chosen)
                 popupOpen = false
             })
+    }
+}
+
+@Composable
+private fun BoxScope.WheelIndicator(visible: Boolean, color: Color) {
+    if (!visible) return
+    Canvas(Modifier.align(Alignment.CenterEnd).padding(end = 6.dp).size(8.dp, 14.dp)) {
+        val stroke = 1.2.dp.toPx()
+        val mid = size.width / 2
+        drawLine(color, Offset(0f, 5.dp.toPx()), Offset(mid, 1.dp.toPx()), stroke, StrokeCap.Round)
+        drawLine(color, Offset(mid, 1.dp.toPx()), Offset(size.width, 5.dp.toPx()), stroke, StrokeCap.Round)
+        drawLine(color, Offset(0f, 9.dp.toPx()), Offset(mid, 13.dp.toPx()), stroke, StrokeCap.Round)
+        drawLine(color, Offset(mid, 13.dp.toPx()), Offset(size.width, 9.dp.toPx()), stroke, StrokeCap.Round)
     }
 }
 
