@@ -21,6 +21,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.*
@@ -120,7 +122,7 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
     val dismiss = rememberUpdatedState(close)
     PlaybackScreenLayout("now-playing", "Liste de lecture", "Bibliothèque", close,
         art = { size -> RecordPlayerArtwork(size, dismiss.value) },
-        details = { PlayerDetails(track, progress, SuiteColors.current()) },
+        details = { PlayerDetails(track.title, track.artist, progress, SuiteColors.current()) },
         transport = { primary, side ->
             PlayerTransport(previous, next, ready, playing, toggle, primary, side, mode, setMode, shuffle, toggleShuffle)
         }, footer = { PlayerFooter(openQueue, stopAfterTrack, toggleStopAfterTrack) })
@@ -129,7 +131,8 @@ internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, prog
 @Composable
 internal fun PlaybackScreenLayout(tag: String, heading: String, backLabel: String, close: () -> Unit,
     backModifier: Modifier = Modifier, art: @Composable (Dp) -> Unit, details: @Composable () -> Unit,
-    transport: @Composable (Dp, Dp) -> Unit, pinTransport: Boolean = false, footer: (@Composable () -> Unit)? = null) {
+    transport: @Composable (Dp, Dp) -> Unit, pinTransport: Boolean = false, footer: (@Composable () -> Unit)? = null,
+    musicReferenceDetails: (@Composable () -> Unit)? = null) {
     val colors = SuiteColors.current()
     BoxWithConstraints(Modifier.fillMaxSize().testTag(tag)
         .background(Brush.verticalGradient(listOf(lerp(colors.Background, colors.Ink, .30f), colors.Background)))) {
@@ -137,43 +140,73 @@ internal fun PlaybackScreenLayout(tag: String, heading: String, backLabel: Strin
         val primary = primaryPlaybackSize(maxWidth)
         val inset = (maxWidth / 15).coerceIn(16.dp, 28.dp)
         val side = ((maxWidth - inset * 2) * .19f).coerceIn(48.dp, 62.dp)
-        // Short windows need the music footer to scroll with its artwork; books keep Chapitres accessible.
-        val alignedTransport = maxHeight >= 720.dp
-        val pinned = pinTransport || alignedTransport
-        val controlGap = playerGroupGap(maxHeight)
+        val alignBookToMusic = musicReferenceDetails != null && maxHeight >= 720.dp
+        val controls: @Composable () -> Unit = { transport(primary, side) }
+        val artwork: @Composable () -> Unit = { art(artSize) }
         Column(Modifier.fillMaxSize().padding(horizontal = inset)) {
             PlayerHeader(close, heading, backLabel, backModifier, Modifier.padding(top = 16.dp))
-            ScrollablePlayerDetails(Modifier.weight(1f).fillMaxWidth(), alignedTransport, controlGap,
-                art = { art(artSize) }, details = details) { gap ->
-                if (!pinned) ScrollingPlayerControls(gap, { transport(primary, side) }, footer)
-            }
-            if (pinned) {
-                Box(Modifier.align(Alignment.CenterHorizontally)
-                    .padding(vertical = if (alignedTransport) 0.dp else 8.dp)) { transport(primary, side) }
-            }
-            if (alignedTransport) {
-                Spacer(Modifier.height(controlGap))
-                Box(Modifier.fillMaxWidth().height(48.dp)) { footer?.invoke() }
+            val body = Modifier.weight(1f).fillMaxWidth()
+            if (alignBookToMusic && musicReferenceDetails != null) {
+                MusicAlignedBookBody(body, artSize, musicReferenceDetails, artwork, details, controls)
+            } else {
+                ScrollablePlayerDetails(body, artwork, details) { gap ->
+                    if (!pinTransport) ScrollingPlayerControls(gap, controls, footer)
+                }
+                if (pinTransport) {
+                    Box(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 8.dp)) { controls() }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun ScrollablePlayerDetails(modifier: Modifier, aligned: Boolean, controlGap: Dp,
-    art: @Composable () -> Unit, details: @Composable () -> Unit, controls: @Composable ColumnScope.(Dp) -> Unit) {
+private fun ScrollablePlayerDetails(modifier: Modifier, art: @Composable () -> Unit,
+    details: @Composable () -> Unit, controls: @Composable ColumnScope.(Dp) -> Unit = {}) {
     BoxWithConstraints(modifier) {
-        val gap = if (aligned) controlGap else playerGroupGap(maxHeight)
+        val gap = playerGroupGap(maxHeight)
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)
-            .padding(top = 12.dp, bottom = if (aligned) gap else 12.dp)) {
+            .padding(vertical = 12.dp)) {
             Spacer(Modifier.weight(1f))
             Box(Modifier.align(Alignment.CenterHorizontally)) { art() }
             Spacer(Modifier.height(gap + 12.dp))
             details()
             controls(gap)
-            if (!aligned) Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
         }
     }
+}
+
+// Use the original scrolling music layout as the reference; extra book details scroll independently.
+@Composable
+private fun MusicAlignedBookBody(modifier: Modifier, artSize: Dp, referenceDetails: @Composable () -> Unit,
+    art: @Composable () -> Unit, details: @Composable () -> Unit, transport: @Composable () -> Unit) {
+    Layout(modifier = modifier, content = {
+        Box { referenceDetails() }
+        Box { ScrollablePlayerDetails(Modifier.fillMaxSize(), art, details) }
+        Box(contentAlignment = Alignment.Center) { transport() }
+    }) { children, constraints ->
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val loose = constraints.copy(minHeight = 0, minWidth = 0)
+        val reference = children[0].measure(loose)
+        val controls = children[2].measure(loose)
+        val gap = playerGroupGap(height.toDp())
+        val before = 12.dp.roundToPx() + artSize.roundToPx() + (gap + 12.dp).roundToPx() +
+            reference.height + gap.roundToPx()
+        val after = gap.roundToPx() + 48.dp.roundToPx() + 12.dp.roundToPx()
+        val top = musicReferenceTransportTop(height, before, controls.height, after)
+        val body = children[1].measure(Constraints.fixed(width, top))
+        layout(width, height) {
+            body.placeRelative(0, 0)
+            controls.placeRelative((width - controls.width) / 2, top)
+        }
+    }
+}
+
+internal fun musicReferenceTransportTop(height: Int, before: Int, controls: Int, after: Int): Int {
+    val spare = (height - before - controls - after).coerceAtLeast(0)
+    return (before + (spare + 1) / 2).coerceAtMost((height - controls - 8).coerceAtLeast(0))
 }
 
 @Composable
@@ -215,9 +248,9 @@ private fun RecordPlayerArtwork(size: Dp, dismiss: () -> Unit) {
 }
 
 @Composable
-private fun PlayerDetails(track: Track, progress: PlaybackProgress, colors: SuitePalette) {
+internal fun PlayerDetails(title: String, artist: String?, progress: PlaybackProgress, colors: SuitePalette) {
     Column(Modifier.fillMaxWidth()) {
-        PlaybackTitle(track.title, track.artist, "playing-title")
+        PlaybackTitle(title, artist, "playing-title")
         Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("track-progress")) {
             Canvas(Modifier.fillMaxWidth().height(10.dp).semantics {
                 progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction, 0f..1f)

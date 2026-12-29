@@ -17,8 +17,8 @@ android {
         applicationId = "app.local.music"
         minSdk = 26
         targetSdk = 35
-        versionCode = 14
-        versionName = "0.1.13"
+        versionCode = 15
+        versionName = "0.1.14"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["musicVerifiedAvd"] = "monorepo-001-test"
         providers.gradleProperty("musicAcceptanceFeature").orNull?.let { feature ->

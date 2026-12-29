@@ -174,7 +174,9 @@ private fun BookReadingView(book: AudiobookBook, playback: MusicPlaybackService,
         playback.bookPlayerSpeed, playback.bookMessage.takeIf { active }, onBack,
         onToggle = { if (active) playback.toggleBook() else playback.playBook(book) }, onSeek = ::seek,
         onSkip = { seek(position + it) }, onSpeed = playback::setBookSpeed,
-        onPrevious = { navigate(-1) }, onNext = { navigate(1) }, onSelectChapter = { index ->
+        onPrevious = { navigate(-1) }, onNext = { navigate(1) },
+        musicReferenceHasArtist = playback.screen.selected?.let { it.artist != null } ?: true,
+        onSelectChapter = { index ->
             val trackId = book.tracks[index].id
             if (active) playback.selectBookChapter(book, trackId) else saveTarget(BookPlaybackTarget(trackId, 0))
         })

@@ -17,6 +17,12 @@ class PhoneLayoutTest {
         assertEquals(84.dp, primaryPlaybackSize(480.dp))
     }
 
+    @Test fun audiobookTransportUsesTheMusicLayoutSpacersAndFitsWhenDetailsAreTaller() {
+        assertEquals(511, musicReferenceTransportTop(height = 760, before = 460, controls = 80, after = 118))
+        assertEquals(512, musicReferenceTransportTop(height = 761, before = 460, controls = 80, after = 118))
+        assertEquals(672, musicReferenceTransportTop(height = 760, before = 700, controls = 80, after = 118))
+    }
+
     @Test fun shortQueueUsesAllAvailableHeightWithoutChangingPortraitExpansion() {
         assertEquals(1f, queuePanelFraction(300.dp, false))
         assertEquals(.61f, queuePanelFraction(560.dp, false))

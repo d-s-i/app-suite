@@ -33,7 +33,7 @@ import app.suite.design.SuiteWheelPicker
 internal fun AudiobookPlayerScreen(book: AudiobookBook, progress: BookProgress, positionMs: Long, playing: Boolean,
     speed: Float, message: String?, onBack: () -> Unit, onToggle: () -> Unit, onSeek: (Long) -> Unit,
     onSkip: (Long) -> Unit, onSpeed: (Float) -> Unit, onPrevious: () -> Unit,
-    onNext: () -> Unit, onSelectChapter: (Int) -> Unit) = FlowControlFeedback {
+    onNext: () -> Unit, musicReferenceHasArtist: Boolean, onSelectChapter: (Int) -> Unit) = FlowControlFeedback {
     val trackIndex = book.tracks.indexOfFirst { it.id == progress.trackId }.coerceAtLeast(0)
     val currentTitle = chapterTitle(book.tracks, trackIndex)
     var chaptersOpen by remember(book.id) { mutableStateOf(false) }
@@ -51,6 +51,10 @@ internal fun AudiobookPlayerScreen(book: AudiobookBook, progress: BookProgress, 
             message?.let { BookLabel(it, Modifier.padding(top = 6.dp), size = 14, secondary = true) }
         },
         pinTransport = true,
+        musicReferenceDetails = {
+            PlayerDetails(book.title, book.author.takeIf { musicReferenceHasArtist },
+                PlaybackProgress(0, book.durationMs), SuiteColors.current())
+        },
         transport = { primary, side ->
             BookTransport(primary, side, speed, playing, onToggle, onSkip, onSpeed,
                 openChapters = { chaptersOpen = true })
