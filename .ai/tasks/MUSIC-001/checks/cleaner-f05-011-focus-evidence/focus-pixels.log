@@ -1,0 +1,8 @@
+--------- beginning of main
+12-28 21:50:38.736  1760  1773 I FlowFocusTrace: event round=false
+12-28 21:50:38.746  1760  1760 I FlowFocusTrace: draw round=false size=Size(120.0, 48.0) width=1.0
+12-28 21:50:38.864  1760  1773 I FlowFocusTrace: rect pixels=[Color(0.5019608, 0.0, 0.5019608, 1.0, sRGB IEC61966-2.1), Color(0.5019608, 0.0, 0.5019608, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1)]
+12-28 21:50:40.054  1760  1773 I FlowFocusTrace: round pixels=[Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1)]
+12-28 21:50:40.148  1760  1773 I FlowFocusTrace: event round=true
+12-28 21:50:40.161  1760  1760 I FlowFocusTrace: draw round=true size=Size(64.0, 64.0) width=1.0
+12-28 21:50:40.215  1760  1773 I FlowFocusTrace: round pixels=[Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.49803922, 0.0, 0.5019608, 1.0, sRGB IEC61966-2.1), Color(0.49411765, 0.0, 0.5058824, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1), Color(0.0, 0.0, 1.0, 1.0, sRGB IEC61966-2.1)]

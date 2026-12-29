@@ -1,0 +1,60 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F05AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: MUSIC-001-S21 Then couverture, titre, auteur, statut et liste de chapitres restent accessibles par défilement
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row6(MUSIC001F05AcceptanceTest.kt:146)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:490)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S21_row6(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+java.lang.AssertionError: MUSIC-001-S21 Then couverture, titre, auteur, statut et liste de chapitres restent accessibles par défilement
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row6(MUSIC001F05AcceptanceTest.kt:146)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:490)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row6
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 4.746
+There was 1 failure:
+1) MUSIC001S21_row6(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+java.lang.AssertionError: MUSIC-001-S21 Then couverture, titre, auteur, statut et liste de chapitres restent accessibles par défilement
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row6(MUSIC001F05AcceptanceTest.kt:146)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:490)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

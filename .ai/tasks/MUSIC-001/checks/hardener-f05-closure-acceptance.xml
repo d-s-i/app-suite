@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.music.acceptance.MUSIC001F05AcceptanceTest" tests="29" failures="0" errors="0" skipped="0" time="584.566" timestamp="2026-12-28T02:17:01" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":music" />
+  </properties>
+  <testcase name="MUSIC001S13_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="5.65" />
+  <testcase name="MUSIC001S14_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="3.138" />
+  <testcase name="MUSIC001S15_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="3.182" />
+  <testcase name="MUSIC001S16_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="6.498" />
+  <testcase name="MUSIC001S16_row2" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="5.297" />
+  <testcase name="MUSIC001S16_row3" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="5.126" />
+  <testcase name="MUSIC001S17_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="7.8" />
+  <testcase name="MUSIC001S18_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.252" />
+  <testcase name="MUSIC001S19_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.593" />
+  <testcase name="MUSIC001S19_row2" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.919" />
+  <testcase name="MUSIC001S20_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.944" />
+  <testcase name="MUSIC001S21_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.934" />
+  <testcase name="MUSIC001S21_row2" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.218" />
+  <testcase name="MUSIC001S21_row3" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.103" />
+  <testcase name="MUSIC001S21_row4" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.437" />
+  <testcase name="MUSIC001S21_row5" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.367" />
+  <testcase name="MUSIC001S21_row6" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="3.84" />
+  <testcase name="MUSIC001S21_row7" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="3.891" />
+  <testcase name="MUSIC001S22_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.575" />
+  <testcase name="MUSIC001S23_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.339" />
+  <testcase name="MUSIC001S23_row2" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.309" />
+  <testcase name="MUSIC001S23_row3" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.262" />
+  <testcase name="MUSIC001S23_row4" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.443" />
+  <testcase name="MUSIC001S23_row5" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.381" />
+  <testcase name="MUSIC001S23_row6" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.411" />
+  <testcase name="MUSIC001S23_row7" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.541" />
+  <testcase name="MUSIC001S23_row8" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.707" />
+  <testcase name="MUSIC001S24_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="3.92" />
+  <testcase name="MUSIC001S25_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="0.611" />
+</testsuite>

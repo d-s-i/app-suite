@@ -1,0 +1,444 @@
+1 320 640 1.0 0
+config: en-rUS-ldltr-sw320dp-w320dp-h640dp-normal-long-notround-nowidecg-lowdr-port-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
+1.0
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:12:48 de lecture restante
+Reprendre : Atlas
+Musique
+Livres
+tap: Atlas
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:32
+00:13:20
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+assert: 16 - Chapitre final QA · 00:00:50
+tap: Cancel
+tap: Reprendre le livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:34
+00:13:20
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque
+CAPTURED 1 — visual review required
+2 320 640 1.5 0
+config: en-rUS-ldltr-sw320dp-w320dp-h640dp-normal-long-notround-nowidecg-lowdr-port-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
+1.5
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:12:43 de lecture restante
+Reprendre : Atlas
+En cours de lecture
+01 - Départ
+Reprend le livre
+Musique
+Livres
+tap: Atlas
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+assert: 16 - Chapitre final QA · 00:00:50
+tap: Cancel
+tap: Reprendre le livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque
+CAPTURED 2 — visual review required
+3 360 800 1.0 0
+config: en-rUS-ldltr-sw360dp-w360dp-h800dp-normal-long-notround-nowidecg-lowdr-port-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-800x360-v35
+abi: x86_64
+1.0
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:12:38 de lecture restante
+Reprendre : Atlas
+En cours de lecture
+02 - Traversée
+Reprend le livre
+Musique
+Livres
+tap: Atlas
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:42
+00:13:20
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+04 - Chapitre QA · 00:00:50
+Cancel
+Select
+assert: 16 - Chapitre final QA · 00:00:50
+tap: Cancel
+tap: Reprendre le livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:44
+00:13:20
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque
+CAPTURED 3 — visual review required
+4 412 915 1.3 0
+config: en-rUS-ldltr-sw412dp-w412dp-h915dp-normal-long-notround-nowidecg-lowdr-port-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-915x412-v35
+abi: x86_64
+1.3
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:12:33 de lecture restante
+Reprendre : Atlas
+En cours de lecture
+02 - Traversée
+Reprend le livre
+Musique
+Livres
+tap: Atlas
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:47
+00:13:20
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+04 - Chapitre QA · 00:00:50
+Cancel
+Select
+assert: 16 - Chapitre final QA · 00:00:50
+tap: Cancel
+tap: Reprendre le livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:49
+00:13:20
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque
+CAPTURED 4 — visual review required
+5 480 960 1.5 0
+config: en-rUS-ldltr-sw480dp-w480dp-h960dp-large-long-notround-nowidecg-lowdr-port-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-960x480-v35
+abi: x86_64
+1.5
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:12:28 de lecture restante
+Reprendre : Atlas
+En cours de lecture
+02 - Traversée
+Reprend le livre
+Musique
+Livres
+tap: Atlas
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:52
+00:13:20
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+04 - Chapitre QA · 00:00:50
+Cancel
+Select
+assert: 16 - Chapitre final QA · 00:00:50
+tap: Cancel
+tap: Reprendre le livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:54
+00:13:20
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque
+CAPTURED 5 — visual review required
+6 640 320 1.0 1
+config: en-rUS-ldltr-sw320dp-w640dp-h320dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
+1.0
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+Reprendre : Atlas
+En cours de lecture
+02 - Traversée
+Reprend le livre
+Musique
+Livres
+tap: Atlas
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+assert: 16 - Chapitre final QA · 00:00:50
+tap: Cancel
+tap: Reprendre le livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque
+CAPTURED 6 — visual review required
+7 800 360 1.3 1
+config: en-rUS-ldltr-sw360dp-w800dp-h360dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-800x360-v35
+abi: x86_64
+1.3
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:12:17 de lecture restante
+Reprendre : Atlas
+En cours de lecture
+02 - Traversée
+Reprend le livre
+Musique
+Livres
+tap: Atlas
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+04 - Chapitre QA · 00:00:50
+Cancel
+Select
+assert: 16 - Chapitre final QA · 00:00:50
+tap: Cancel
+tap: Reprendre le livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque
+CAPTURED 7 — visual review required

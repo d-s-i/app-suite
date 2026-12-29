@@ -19,6 +19,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
+import kotlin.math.abs
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Rule
@@ -26,6 +27,19 @@ import org.junit.Test
 
 class TransportFeedbackTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+
+    private fun assertFocusStroke(baseline: List<Color>, focused: List<Color>) {
+        assertEquals(baseline.size, focused.size)
+        val expectedInset = with(ui.density) { 2.dp.toPx() }
+        // Sample pixel centers around both crossings of the inset stroke, not pure red:
+        // a 1px antialiased stroke can straddle two pixels on a blue background.
+        for (edge in listOf(expectedInset, baseline.size - expectedInset)) {
+            assertTrue("Missing focus stroke near y=$edge", focused.indices.any { y ->
+                abs(y + .5f - edge) <= 1f &&
+                    focused[y].red - baseline[y].red > .2f && baseline[y].blue - focused[y].blue > .2f
+            })
+        }
+    }
 
     @Test fun rectangularControlDoesNotPaintHoverButKeepsFocus() {
         val source = MutableInteractionSource()
@@ -38,8 +52,7 @@ class TransportFeedbackTest {
         }
         fun pixels(): List<Color> {
             val image = ui.onNodeWithTag("feedback").captureToImage().toPixelMap()
-            // Ignore capture-edge antialiasing while keeping the inset focus stroke in the sample.
-            return (1 until image.height - 1).map { image[image.width / 2, it] }
+            return (0 until image.height).map { image[image.width / 2, it] }
         }
         val baseline = pixels()
         val hover = HoverInteraction.Enter()
@@ -47,7 +60,7 @@ class TransportFeedbackTest {
         assertEquals(baseline, pixels())
         val focus = FocusInteraction.Focus()
         runBlocking { source.emit(focus) }
-        assertTrue(pixels().any { it.red > .5f && it.blue < .5f })
+        assertFocusStroke(baseline, pixels())
         runBlocking { source.emit(HoverInteraction.Exit(hover)); source.emit(FocusInteraction.Unfocus(focus)) }
         assertEquals(baseline, pixels())
     }
@@ -65,23 +78,21 @@ class TransportFeedbackTest {
         }
         val node = ui.onNodeWithTag("feedback")
         fun corner(): Color = node.captureToImage().toPixelMap()[1, 1]
-        fun hasFocusRing(): Boolean {
+        fun centerPixels(): List<Color> {
             val pixels = node.captureToImage().toPixelMap()
-            return (0 until pixels.height).any { y ->
-                val pixel = pixels[pixels.width / 2, y]
-                pixel.red > .5f && pixel.blue < .5f
-            }
+            return (0 until pixels.height).map { pixels[pixels.width / 2, it] }
         }
         assertEquals(Color.Blue, corner())
-        assertFalse(hasFocusRing())
+        val baseline = centerPixels()
+        assertTrue(baseline.all { it == Color.Blue })
         val press = PressInteraction.Press(Offset.Zero)
         runBlocking { source.emit(press) }
         assertEquals(Color.White, corner())
         val focus = FocusInteraction.Focus()
         runBlocking { source.emit(focus); source.emit(PressInteraction.Release(press)) }
         assertEquals(Color.Blue, corner())
-        assertTrue(hasFocusRing())
+        assertFocusStroke(baseline, centerPixels())
         runBlocking { source.emit(FocusInteraction.Unfocus(focus)) }
-        assertFalse(hasFocusRing())
+        assertEquals(baseline, centerPixels())
     }
 }

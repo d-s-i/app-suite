@@ -1,0 +1,144 @@
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1×
+tap: 0.25×
+assert: 0.25×
+tap: Reprendre le livre
+/tmp/flow-qa-s22.Kq16u0/evidence/s23-025 {
+  before: {
+    elapsedLowerMs: 59420.88352699578,
+    elapsedUpperMs: 59728.71157100052
+  },
+  after: {
+    elapsedLowerMs: 60162.384521998465,
+    elapsedUpperMs: 60476.21478600055
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 0.25×
+tap: 0.5×
+assert: 0.5×
+tap: Reprendre le livre
+/tmp/flow-qa-s22.Kq16u0/evidence/s23-05 {
+  before: {
+    elapsedLowerMs: 59440.15824700147,
+    elapsedUpperMs: 59742.62651499361
+  },
+  after: {
+    elapsedLowerMs: 60180.83023700118,
+    elapsedUpperMs: 60487.8850639984
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 0.5×
+tap: 0.75×
+assert: 0.75×
+tap: Reprendre le livre
+/tmp/flow-qa-s22.Kq16u0/evidence/s23-075 {
+  before: {
+    elapsedLowerMs: 59440.62666799873,
+    elapsedUpperMs: 59728.30430699885
+  },
+  after: {
+    elapsedLowerMs: 60180.751271001995,
+    elapsedUpperMs: 60470.60547199845
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 0.75×
+tap: 1×
+assert: 1×
+tap: Reprendre le livre
+/tmp/flow-qa-s22.Kq16u0/evidence/s23-1 {
+  before: {
+    elapsedLowerMs: 59423.72429599613,
+    elapsedUpperMs: 59880.34585199505
+  },
+  after: {
+    elapsedLowerMs: 60165.04659400135,
+    elapsedUpperMs: 60597.134295001626
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1×
+tap: 1.25×
+assert: 1.25×
+tap: Reprendre le livre
+/tmp/flow-qa-s22.Kq16u0/evidence/s23-125 {
+  before: {
+    elapsedLowerMs: 59435.789215005934,
+    elapsedUpperMs: 59754.53016500175
+  },
+  after: {
+    elapsedLowerMs: 60175.86849800497,
+    elapsedUpperMs: 60494.29815300554
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.25×
+tap: 1.5×
+assert: 1.5×
+tap: Reprendre le livre
+/tmp/flow-qa-s22.Kq16u0/evidence/s23-15 {
+  before: {
+    elapsedLowerMs: 59421.79893500358,
+    elapsedUpperMs: 59788.09223400056
+  },
+  after: {
+    elapsedLowerMs: 60163.40424399823,
+    elapsedUpperMs: 60589.918791003525
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.5×
+tap: 1.75×
+assert: 1.75×
+tap: Reprendre le livre
+/tmp/flow-qa-s22.Kq16u0/evidence/s23-175 {
+  before: {
+    elapsedLowerMs: 59429.805375002325,
+    elapsedUpperMs: 59746.90803399682
+  },
+  after: {
+    elapsedLowerMs: 60170.39577899873,
+    elapsedUpperMs: 60497.73397099972
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.75×
+tap: 2×
+assert: 2×
+tap: Reprendre le livre
+/tmp/flow-qa-s22.Kq16u0/evidence/s23-2 {
+  before: {
+    elapsedLowerMs: 59419.90467299521,
+    elapsedUpperMs: 59754.612848997116
+  },
+  after: {
+    elapsedLowerMs: 60162.336609996855,
+    elapsedUpperMs: 60487.4590530023
+  }
+}
+tap: Pause le livre

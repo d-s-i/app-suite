@@ -1,0 +1,98 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Cancel
+tap: Chapitres · 02 - Traversée
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1×
+tap: 0.25×
+assert: 0.25×
+tap: Reprendre le livre
+/home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/evidence/f05-final-timing/s23-025 {
+  elapsedLowerMs: 59733.18600999564,
+  elapsedUpperMs: 60248.59700600058
+}
+tap: Pause le livre
+tap: Chapitres · 01 - Départ
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 0.25×
+tap: 0.5×
+assert: 0.5×
+tap: Reprendre le livre
+/home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/evidence/f05-final-timing/s23-05 {
+  elapsedLowerMs: 59847.22988899797,
+  elapsedUpperMs: 60311.12994300574
+}
+tap: Pause le livre
+tap: Chapitres · 01 - Départ
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 0.5×
+tap: 0.75×
+assert: 0.75×
+tap: Reprendre le livre
+/home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/evidence/f05-final-timing/s23-075 {
+  elapsedLowerMs: 59767.32352600247,
+  elapsedUpperMs: 60296.033422999084
+}
+tap: Pause le livre
+tap: Chapitres · 02 - Traversée
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 0.75×
+tap: 1×
+assert: 1×
+tap: Reprendre le livre
+/home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/evidence/f05-final-timing/s23-1 {
+  elapsedLowerMs: 59815.003890000284,
+  elapsedUpperMs: 60291.911934003234
+}
+tap: Pause le livre
+tap: Chapitres · 02 - Traversée
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1×
+tap: 1.25×
+assert: 1.25×
+tap: Reprendre le livre
+/home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/evidence/f05-final-timing/s23-125 {
+  elapsedLowerMs: 59829.647045999765,
+  elapsedUpperMs: 60269.00711199641
+}
+tap: Pause le livre
+tap: Chapitres · 02 - Traversée
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.25×
+tap: 1.5×
+assert: 1.5×
+tap: Reprendre le livre
+/home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/evidence/f05-final-timing/s23-15 {
+  elapsedLowerMs: 59764.186769001186,
+  elapsedUpperMs: 60215.90987700224
+}
+tap: Pause le livre
+tap: Chapitres · 03 - Arrivée
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.5×
+tap: 1.75×
+assert: 1.75×
+tap: Reprendre le livre
+/home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/evidence/f05-final-timing/s23-175 {
+  elapsedLowerMs: 59127.94477199763,
+  elapsedUpperMs: 60317.651473000646
+}
+tap: Pause le livre
+tap: Chapitres · 03 - Arrivée
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.75×
+tap: 2×
+assert: 2×
+tap: Reprendre le livre
+/home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/evidence/f05-final-timing/s23-2 {
+  elapsedLowerMs: 59747.50510700047,
+  elapsedUpperMs: 60324.016360998154
+}
+tap: Pause le livre

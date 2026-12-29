@@ -1,5 +1,134 @@
 {
   "task": "MUSIC-001",
+  "f05_011_after_s22_live_seek_fix": {
+    "status": "PASS",
+    "campaign_complete": true,
+    "apk_sha256": "e454de4a223e990c781d311511a088c7b0679a3cd8ca8556fe8769da5c50db01",
+    "public_pass": ["S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25"],
+    "configured_acceptance": "29_of_29_single_run",
+    "audible_checks": "waived_not_verified",
+    "report": "f05-011-s22-report.md"
+  },
+  "f05_011_after_filename_fix": {
+    "status": "FAIL",
+    "campaign_complete": false,
+    "apk_sha256": "0ac926e3885f3664f29a75ff76f01dab9eff563eb813f4decdc44351f5f1504d",
+    "public_pass": ["S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S23", "S24", "S25"],
+    "public_fail": ["S22"],
+    "partial_verification": {"S21": "seven_base_profiles_completed_confirmed_chapter_after_select_not_fully_verified"},
+    "audible_checks": "waived_not_verified",
+    "configured_acceptance": "29_of_29_single_run",
+    "report": "f05-011-filename-final-report.md"
+  },
+  "f05_011_final_candidate": {
+    "status": "FAIL",
+    "campaign_complete": false,
+    "apk_sha256": "202c18058780ccfd7df2ed9d3c622ee3f3c5f1ca905207559300ad2649d1ddfd",
+    "scenarios": [
+      {"id":"QA-MUSIC-001-S13","result":"FAIL","evidence":"evidence/f05-011-final/solo-reproduced.png"},
+      {"id":"QA-MUSIC-001-S14","result":"FAIL","evidence":"evidence/f05-011-final/s14-reproduced.png"},
+      {"id":"QA-MUSIC-001-S21","result":"PASS","evidence":"evidence/f05-011-final/landscape.log"},
+      {"id":"QA-MUSIC-001-S23","result":"PASS","evidence":"evidence/f05-011-final/elapsed.png"},
+      {"id":"QA-MUSIC-001-S24","result":"PASS","evidence":"evidence/f05-011-final/reboot-replay.log"}
+    ],
+    "audible_checks": "waived_not_verified",
+    "configured_acceptance": "29_of_29",
+    "report": "f05-011-final-report.md"
+  },
+  "f05_011": {
+    "status": "FAIL",
+    "campaign_complete": false,
+    "apk_sha256": "1f2bdc09e52c646e71b16ba9daef5acabee947d35553fa925243fb0f7605900c",
+    "scenarios": [
+      {"id":"QA-MUSIC-001-S18","result":"PASS","evidence":"evidence/f05-011/portrait-selection.log"},
+      {"id":"QA-MUSIC-001-S19","result":"PASS","evidence":"evidence/f05-011/portrait-selection.log"},
+      {"id":"QA-MUSIC-001-S21","result":"FAIL","evidence":"evidence/f05-011/land-repeat-dialog.png","scope":"640x320 dp landscape, font scale 1.0; Cancel and Select clipped"}
+    ],
+    "report": "f05-011-report.md"
+  },
+  "f05_s19_fixed_build": {
+    "status": "PASS",
+    "final": true,
+    "audible_checks": {"status":"WAIVED_BY_OWNER","verified":false,"scope":"Audibilité et repères oraux F05"},
+    "apk_sha256": "1c0902269a413ce9404eedcfd6df1643af38c2ab20358909e0df266165057ab0",
+    "scenarios": [
+      {"id":"QA-MUSIC-001-S13","result":"PASS","evidence":"evidence/f05-final-public-replay/s13.log"},
+      {"id":"QA-MUSIC-001-S14","result":"PASS","evidence":"evidence/f05-final-public-replay/s14.log"},
+      {"id":"QA-MUSIC-001-S15","result":"PASS","scope":"reprise par position affichée ; repère oral dispensé","evidence":"evidence/f05-final-public-replay/s15.log"},
+      {"id":"QA-MUSIC-001-S16","result":"PASS","evidence":"evidence/f05-final-public-replay/s16.log"},
+      {"id":"QA-MUSIC-001-S17","result":"PASS","scope":"file et position affichée ; exclusivité audible dispensée","evidence":"evidence/f05-final-timing/s17.log"},
+      {"id":"QA-MUSIC-001-S18","result":"PASS","evidence":"evidence/f05-final-public-replay/s18.log"},
+      {"id":"QA-MUSIC-001-S19","result":"PASS","scope":"reproduction après scan sans redémarrage","evidence":"evidence/f05-s19-fixed/public.log"},
+      {"id":"QA-MUSIC-001-S20","result":"PASS","evidence":"evidence/f05-final-public-replay/s20.log"},
+      {"id":"QA-MUSIC-001-S21","result":"PASS","evidence":"evidence/f05-profiles/matrix-overview.png","landscape_130_percent":"evidence/f05-profiles/p7b-full-playing.png"},
+      {"id":"QA-MUSIC-001-S22","result":"PASS","evidence":"evidence/f05-s19-visual/s22-retry-live-f.png"},
+      {"id":"QA-MUSIC-001-S23","result":"PASS","evidence":"evidence/f05-final-timing/s23-overview.png","boundary_recheck":"evidence/f05-final-timing/bracket/review.png"},
+      {"id":"QA-MUSIC-001-S24","result":"PASS","scope":"chapitre, temps et vitesse ; repère oral dispensé","evidence":"evidence/f05-s19-visual/s24.log"},
+      {"id":"QA-MUSIC-001-S25","result":"PASS","evidence":"evidence/f05-s19-visual/s25-assertions.log"}
+    ],
+    "s17_partial_evidence": "evidence/f05-s19-visual/s17.log",
+    "final_timing_regression": {"passed":29,"failed":0,"evidence":"evidence/f05-final-timing/regression.xml"},
+    "final_timing_report": "f05-final-timing-report.md",
+    "public_rechecks_pending_on_this_apk": [],
+    "closure_report": "f05-final-public-replay-report.md",
+    "profiles_regression": {"passed":29,"failed":0,"evidence":"evidence/f05-profiles/regression.xml"},
+    "profiles_report": "f05-profiles-report.md",
+    "visual_followup_regression": {"passed":28,"failed":1,"failure":"S18 : délai DocumentsUI","targeted_retry_passed":1,"evidence":"evidence/f05-s19-visual/regression.xml"},
+    "visual_followup_report": "f05-s19-visual-report.md",
+    "regression": {"passed":75,"failed":1,"targeted_retry_passed":2,"evidence":"../checks/s19-reverify-full.log"},
+    "report": "../checks/s19-fix.md"
+  },
+  "f05_current_build": {
+    "status": "FAIL",
+    "final": false,
+    "audible_checks": {"status":"WAIVED_BY_OWNER","verified":false,"scope":"Audibilité et repères oraux F05 ; hors verdict des autres critères"},
+    "apk_sha256": "2474f7753677e9819df2b0b9ca40be8dc749a36f5dd92c1dbda6833c72905293",
+    "scenarios": [
+      {"id":"QA-MUSIC-001-S14","result":"PASS","evidence":"evidence/f05-final-public/s14.log"},
+      {"id":"QA-MUSIC-001-S16","result":"PASS","evidence":"evidence/f05-final-public/s16.log"},
+      {"id":"QA-MUSIC-001-S18","result":"PASS","evidence":"evidence/f05-final-public/s18.log"},
+      {"id":"QA-MUSIC-001-S13","result":"PASS","evidence":"evidence/f05-waiver/s13.log"},
+      {"id":"QA-MUSIC-001-S15","result":"PASS","evidence":"evidence/f05-waiver/s15.log"},
+      {"id":"QA-MUSIC-001-S19","result":"FAIL","evidence":"evidence/f05-waiver/s19-repro.log"},
+      {"id":"QA-MUSIC-001-S20","result":"PASS","evidence":"evidence/f05-waiver/s19-control-s20.log"}
+    ],
+    "unclassified": ["S17","S21","S22","S23","S24","S25"],
+    "followup_regression": {"passed":28,"failed":1,"targeted_retry_passed":1,"evidence":"evidence/f05-waiver/regression.xml"},
+    "followup_report": "f05-waiver-report.md",
+    "s24_partial_evidence": "evidence/f05-final-public/s24.log",
+    "regression": {"passed":29,"failed":0,"evidence":"evidence/f05-final-public/regression.xml"},
+    "report": "f05-current-build-report.md"
+  },
+  "f05": {
+    "status": "FAIL",
+    "final": false,
+    "apk_sha256": "bde008c86107376b1d97411b0c2faec4c6553787efb9ccb006e520983468d721",
+    "scenarios": [
+      {"id":"QA-MUSIC-001-S16","result":"FAIL","evidence":"evidence/f05-visual/s16-reproduction.log"},
+      {"id":"QA-MUSIC-001-S19","result":"PASS","evidence":"evidence/f05-visual/s19.log"},
+      {"id":"QA-MUSIC-001-S20","result":"PASS","evidence":"evidence/f05/s20.log"},
+      {"id":"QA-MUSIC-001-S25","result":"PASS","evidence":"evidence/f05/public-assertions.log"}
+    ],
+    "unclassified": ["S13","S14","S15","S17","S18","S21","S22","S23","S24"],
+    "visual_followup": "f05-visual-report.md",
+    "s16_fix": {
+      "apk_sha256": "bdf1890a773dcd9251193abf14b93ff5dbfb24f775c4b375cedd1fbc89697f36",
+      "scenario": {"id":"QA-MUSIC-001-S16","result":"PASS","scope":"reproduction du défaut sur le filtre Terminés","evidence":"evidence/f05-s16-fix/public.log"},
+      "regression": {"passed":28,"failed":1,"failure":"S23 à 2× : 117 s au lieu de 120 s ±2 s","evidence":"evidence/f05-s16-fix/regression.xml"},
+      "delivery": "evidence/f05-s16-fix/delivery.log"
+    },
+    "s23_display_fix": {
+      "apk_sha256": "a18df904fae310591149bf161d6191eb8e141530535a1f232191342fc8d2d7a1",
+      "targeted_acceptance": {"passed":5,"failed":0,"evidence":"evidence/f05-s23-display/target-retry.log"},
+      "full_acceptance": {"passed":29,"failed":0,"evidence":"evidence/f05-s23-display/full.xml"},
+      "full_suite_displayed_progress_seconds": {"1.75x":104,"2x":119},
+      "delivery": "evidence/f05-s23-display/delivery.log"
+    },
+    "s24_partial_evidence": "evidence/f05/s24-resume-ready.xml",
+    "audio_preflight": "evidence/f05/audio-preflight.log",
+    "regression": {"passed":27,"failed":2,"targeted_retry_passed":2,"evidence":"evidence/f05/regression.xml"},
+    "report": "f05-report.md"
+  },
   "status": "BLOCKED",
   "final": false,
   "apk_sha256": "1b9ae7178eaeee9d581080d694ae1ed7e4898c5fef07ca2694554b6eec0df5da",

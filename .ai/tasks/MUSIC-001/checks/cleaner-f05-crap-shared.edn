@@ -1,0 +1,7 @@
+{:entries [
+  {:name "SuiteWheelPicker", :namespace "app.suite.design.SuiteWheelPickerKt", :complexity 7, :coverage 0.0, :crap 56.0}
+  {:name "Modifier.inlineChoiceGestures", :namespace "app.suite.design.SuiteWheelPickerKt", :complexity 2, :coverage 0.0, :crap 6.0}
+  {:name "SuiteChoicePopup", :namespace "app.suite.design.SuiteWheelPickerKt", :complexity 2, :coverage 0.0, :crap 6.0}
+  {:name "activeColor", :namespace "app.suite.design.SuiteWheelPickerKt", :complexity 2, :coverage 0.0, :crap 6.0}
+  {:name "choiceLabel", :namespace "app.suite.design.SuiteWheelPickerKt", :complexity 2, :coverage 0.0, :crap 6.0}
+]}

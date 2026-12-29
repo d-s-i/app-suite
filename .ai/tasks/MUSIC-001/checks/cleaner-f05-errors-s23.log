@@ -1,0 +1,9 @@
+--------- beginning of main
+12-27 02:53:44.702  1780  1796 I FlowS23 : Expected 15000 ms, observed 15000 ms; start=1ms:offset=39,speed=0.25; end=60024ms:offset=15484,speed=0.25; []
+12-27 02:54:46.705  1780  1796 I FlowS23 : Expected 30000 ms, observed 30000 ms; start=1ms:offset=20,speed=0.5; end=60024ms:offset=30317,speed=0.5; []
+12-27 02:55:48.694  1780  1796 I FlowS23 : Expected 45000 ms, observed 45000 ms; start=1ms:offset=29,speed=0.75; end=60048ms:offset=5047,speed=0.75; [53095ms:state=2,playing=false,offset=0, 53121ms:state=3,playing=true,offset=0]
+12-27 02:56:50.532  1780  1796 I FlowS23 : Expected 60000 ms, observed 59000 ms; start=1ms:offset=20,speed=1.0; end=60024ms:offset=19913,speed=1.0; [39971ms:state=2,playing=false,offset=0, 39996ms:state=3,playing=true,offset=0]
+12-27 02:57:52.369  1780  1796 I FlowS23 : Expected 75000 ms, observed 74000 ms; start=1ms:offset=28,speed=1.25; end=60024ms:offset=34627,speed=1.25; [32087ms:state=2,playing=false,offset=0, 32109ms:state=3,playing=true,offset=0]
+12-27 02:58:54.253  1780  1796 I FlowS23 : Expected 90000 ms, observed 89000 ms; start=1ms:offset=21,speed=1.5; end=60024ms:offset=49399,speed=1.5; [26837ms:state=2,playing=false,offset=0, 26873ms:state=3,playing=true,offset=0]
+12-27 02:59:56.172  1780  1796 I FlowS23 : Expected 105000 ms, observed 103000 ms; start=1ms:offset=29,speed=1.75; end=60025ms:offset=13947,speed=1.75; [23125ms:state=2,playing=false,offset=0, 23151ms:state=3,playing=true,offset=0, 51849ms:state=2,playing=false,offset=0, 51878ms:state=3,playing=true,offset=0]
+12-27 03:00:58.391  1780  1796 I FlowS23 : Expected 120000 ms, observed 117000 ms; start=1ms:offset=20,speed=2.0; end=60079ms:offset=28056,speed=2.0; [20335ms:state=2,playing=false,offset=0, 20435ms:state=3,playing=true,offset=0, 45627ms:state=2,playing=false,offset=0, 45925ms:state=3,playing=true,offset=0]

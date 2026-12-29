@@ -206,19 +206,12 @@ private fun AudiobookQuickPlayback(title: String, status: AudiobookStatus, playi
 @Composable
 internal fun AudiobookMiniPlayer(book: AudiobookBook, progress: BookProgress?, positionMs: Long,
     playing: Boolean, onOpen: () -> Unit, onToggle: () -> Unit) = FlowControlFeedback {
-    val colors = SuiteColors.current()
-    Row(Modifier.fillMaxWidth().background(colors.Soft, ProtonTheme.shapes.medium).padding(horizontal = 8.dp, vertical = 6.dp)
-        .testTag("audiobook-mini-player"), verticalAlignment = Alignment.CenterVertically) {
-        AudiobookCover(book.coverUri, 48.dp)
-        Column(Modifier.weight(1f).flowHandPointer().clickable(onClick = onOpen).padding(horizontal = 8.dp).testTag("audiobook-mini-title")) {
-            BookLabel(book.title, size = 14, lines = 1)
-            val track = book.tracks.firstOrNull { it.id == progress?.trackId }
-            BookLabel(track?.let { displayTrackTitle(it.title ?: it.name) } ?: formatBookDuration(positionMs),
-                size = 12, secondary = true, lines = 1)
-            AudiobookProgressBar(positionMs, book.durationMs, Modifier.fillMaxWidth())
-        }
-        MusicIconButton(if (playing) SuiteIcons.Pause else SuiteIcons.Play,
-            if (playing) "Pause le livre" else "Reprend le livre", onToggle, Modifier.testTag("audiobook-mini-toggle"))
+    val chapter = book.tracks.firstOrNull { it.id == progress?.trackId }
+        ?.chapterLabel
+    MiniPlayer(book.title, chapter ?: book.author, playing, PlaybackProgress(positionMs, book.durationMs),
+        onOpen, onToggle, tag = "audiobook-mini-player", titleTag = "audiobook-mini-title",
+        toggleTag = "audiobook-mini-toggle", playLabel = "Reprend le livre", pauseLabel = "Pause le livre") { size ->
+        AudiobookCover(book.coverUri, size)
     }
 }
 

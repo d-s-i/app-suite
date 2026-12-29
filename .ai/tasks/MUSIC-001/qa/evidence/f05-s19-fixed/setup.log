@@ -1,0 +1,35 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/01 - Départ.mp3: 1 file pushed, 0 skipped. 42.0 MB/s (161368 bytes in 0.004s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 87.3 MB/s (210884 bytes in 0.002s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/03 - Arrivée.mp3: 1 file pushed, 0 skipped. 121.5 MB/s (240498 bytes in 0.002s)
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 2056
+WaitTime: 2062
+Complete
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+4 livres
+Arrivée
+Alice Martin
+Terminé
+Réécouter : Arrivée
+Couverture du livre
+Atlas
+Pas commencé · 00:02:30
+Écouter : Atlas
+En cours · 00:00:38 de lecture restante
+Reprendre : En cours
+Pas commencé
+Pas commencé · 00:00:40
+Écouter : Pas commencé
+Musique
+Livres

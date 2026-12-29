@@ -1,0 +1,20 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+find: '/sdcard/Audiobooks': No such file or directory
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/01 - Départ.mp3: 1 file pushed, 0 skipped. 31.0 MB/s (161368 bytes in 0.005s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 173.2 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/03 - Arrivée.mp3: 1 file pushed, 0 skipped. 168.4 MB/s (240498 bytes in 0.001s)
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 1771
+WaitTime: 1777
+Complete
+tap: Livres
+Livres audio
+Choisir Audiobooks/
+Choisis le dossier Audiobooks/ pour commencer.
+Musique
+Livres

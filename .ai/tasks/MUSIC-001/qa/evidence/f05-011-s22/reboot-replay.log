@@ -1,0 +1,121 @@
++ set -e
++ v tap s24-speed-open 2×
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-speed-open 2×
+tap: 2×
++ v tap s24-speed-set 1.5×
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-speed-set 1.5×
+tap: 1.5×
++ v assert s24-speed-before 1.5×
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s24-speed-before 1.5×
+assert: 1.5×
++ v tap s24-chapters Chapitres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-chapters Chapitres
+tap: Chapitres
++ v tap s24-traversed '02 - Traversée · 00:00:50'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-traversed '02 - Traversée · 00:00:50'
+tap: 02 - Traversée · 00:00:50
++ v tap s24-skip 'Avancer de 15 secondes'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-skip 'Avancer de 15 secondes'
+tap: Avancer de 15 secondes
++ v tap s24-play 'Reprendre le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-play 'Reprendre le livre'
+tap: Reprendre le livre
++ v tap s24-pause 'Pause le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-pause 'Pause le livre'
+tap: Pause le livre
+++ v view s24-before
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s24-before
+++ grep -m1 -E '^00:[0-9]{2}:[0-9]{2}$'
++ before=00:00:59
++ echo 00:00:59
+00:00:59
+++ a cat /proc/sys/kernel/random/boot_id
+++ adb -s emulator-5562 shell cat /proc/sys/kernel/random/boot_id
++ boot=8476f838-0aa1-4826-9bc3-0efca91e2303
++ echo 8476f838-0aa1-4826-9bc3-0efca91e2303
+8476f838-0aa1-4826-9bc3-0efca91e2303
++ adb -s emulator-5562 reboot
++ adb -s emulator-5562 wait-for-device
++ for i in {1..70}
+++ a getprop sys.boot_completed
+++ adb -s emulator-5562 shell getprop sys.boot_completed
++ [[ '' != 1 ]]
++ sleep 2
++ for i in {1..70}
+++ a getprop sys.boot_completed
+++ adb -s emulator-5562 shell getprop sys.boot_completed
++ [[ '' != 1 ]]
++ sleep 2
++ for i in {1..70}
+++ a getprop sys.boot_completed
+++ adb -s emulator-5562 shell getprop sys.boot_completed
++ [[ '' != 1 ]]
++ sleep 2
++ for i in {1..70}
+++ a getprop sys.boot_completed
+++ adb -s emulator-5562 shell getprop sys.boot_completed
++ [[ '' != 1 ]]
++ sleep 2
++ for i in {1..70}
+++ a getprop sys.boot_completed
+++ adb -s emulator-5562 shell getprop sys.boot_completed
++ [[ '' != 1 ]]
++ sleep 2
++ for i in {1..70}
+++ a getprop sys.boot_completed
+++ adb -s emulator-5562 shell getprop sys.boot_completed
++ [[ '' != 1 ]]
++ sleep 2
++ for i in {1..70}
+++ a getprop sys.boot_completed
+++ adb -s emulator-5562 shell getprop sys.boot_completed
++ [[ '' != 1 ]]
++ sleep 2
++ for i in {1..70}
+++ a getprop sys.boot_completed
+++ adb -s emulator-5562 shell getprop sys.boot_completed
++ [[ 1 != 1 ]]
++ break
+++ a cat /proc/sys/kernel/random/boot_id
+++ adb -s emulator-5562 shell cat /proc/sys/kernel/random/boot_id
++ [[ 9c4eccb8-2a76-4737-8279-4b910c5e7cbf != 8476f838\-0aa1\-4826\-9bc3\-0efca91e2303 ]]
++ a cat /proc/sys/kernel/random/boot_id
++ adb -s emulator-5562 shell cat /proc/sys/kernel/random/boot_id
+9c4eccb8-2a76-4737-8279-4b910c5e7cbf
++ a wm dismiss-keyguard
++ adb -s emulator-5562 shell wm dismiss-keyguard
++ a am start -W -n app.local.music/.MainActivity
++ adb -s emulator-5562 shell am start -W -n app.local.music/.MainActivity
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 1468
+WaitTime: 1475
+Complete
++ v tap s24-reopen-tab Livres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-reopen-tab Livres
+tap: Livres
++ v tap s24-reopen-book Atlas
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-reopen-book Atlas
+tap: Atlas
++ v assert s24-restored-chapter 'Chapitres · 02 - Traversée'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s24-restored-chapter 'Chapitres · 02 - Traversée'
+assert: Chapitres · 02 - Traversée
++ v assert s24-restored-speed 1.5×
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s24-restored-speed 1.5×
+assert: 1.5×
++ v assert s24-restored-time 00:00:59
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s24-restored-time 00:00:59
+assert: 00:00:59
++ v tap s24-resume 'Reprendre le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-resume 'Reprendre le livre'
+tap: Reprendre le livre
++ v assert s24-resumed 'Pause le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s24-resumed 'Pause le livre'
+assert: Pause le livre
++ v tap s24-stop 'Pause le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s24-stop 'Pause le livre'
+tap: Pause le livre
++ echo PASS S24
+PASS S24

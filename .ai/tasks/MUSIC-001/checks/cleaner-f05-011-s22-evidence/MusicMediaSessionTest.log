@@ -1,0 +1,90 @@
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MusicMediaSessionTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MusicMediaSessionTest:
+INSTRUMENTATION_STATUS: test=musicMediaSessionRestartsEndedTrackFromTheBeginning
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MusicMediaSessionTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=musicMediaSessionRestartsEndedTrackFromTheBeginning
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MusicMediaSessionTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=musicMediaSessionPausesAndResumesFromTheSamePosition
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MusicMediaSessionTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'flow-tab-music')
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at app.local.music.acceptance.MusicSteps.openList(MusicSteps.kt:1552)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay(MusicSteps.kt:1562)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay$default(MusicSteps.kt:1561)
+	at app.local.music.acceptance.MusicSteps.verifyMusicMediaSession(MusicSteps.kt:829)
+	at app.local.music.acceptance.MusicMediaSessionTest.musicMediaSessionPausesAndResumesFromTheSamePosition(MusicMediaSessionTest.kt:6)
+
+INSTRUMENTATION_STATUS: stream=
+Error in musicMediaSessionPausesAndResumesFromTheSamePosition(app.local.music.acceptance.MusicMediaSessionTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'flow-tab-music')
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at app.local.music.acceptance.MusicSteps.openList(MusicSteps.kt:1552)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay(MusicSteps.kt:1562)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay$default(MusicSteps.kt:1561)
+	at app.local.music.acceptance.MusicSteps.verifyMusicMediaSession(MusicSteps.kt:829)
+	at app.local.music.acceptance.MusicMediaSessionTest.musicMediaSessionPausesAndResumesFromTheSamePosition(MusicMediaSessionTest.kt:6)
+
+INSTRUMENTATION_STATUS: test=musicMediaSessionPausesAndResumesFromTheSamePosition
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/app.local.music/hardener-MusicMediaSessionTest.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 5.645
+There was 1 failure:
+1) musicMediaSessionPausesAndResumesFromTheSamePosition(app.local.music.acceptance.MusicMediaSessionTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'flow-tab-music')
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at app.local.music.acceptance.MusicSteps.openList(MusicSteps.kt:1552)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay(MusicSteps.kt:1562)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay$default(MusicSteps.kt:1561)
+	at app.local.music.acceptance.MusicSteps.verifyMusicMediaSession(MusicSteps.kt:829)
+	at app.local.music.acceptance.MusicMediaSessionTest.musicMediaSessionPausesAndResumesFromTheSamePosition(MusicMediaSessionTest.kt:6)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
+Generated code coverage data to /data/data/app.local.music/hardener-MusicMediaSessionTest.ec
+INSTRUMENTATION_CODE: -1

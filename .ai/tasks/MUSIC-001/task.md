@@ -3,7 +3,7 @@
 - **Demande originale :** « jaimerais faire une app pour lire de la musique »
 - **Objectif compris :** permettre à une personne de choisir un morceau et de l’écouter dans l’application.
 - **Utilisateur concerné :** la personne qui souhaite écouter sa musique.
-- **Périmètre confirmé :** application Android distincte d’Audiobook, limitée à la lecture de fichiers musicaux déjà présents sur l’appareil.
+- **Périmètre initial (F01–F04) :** application Android distincte d’Audiobook, limitée à la lecture de fichiers musicaux déjà présents sur l’appareil. La reprise F05 étend Flow aux livres audio locaux.
 - **Parcours confirmé :** parcourir dans l’app les morceaux placés directement dans le dossier local `Music/` et y choisir un morceau. Les sous-dossiers sont exclus.
 - **Périmètre de lecture proposé :** lancer la lecture, la mettre en pause et la reprendre.
 - **Formats confirmés (option B) :** MP3, M4A (AAC), FLAC, Ogg Vorbis, Opus, WAV et MP4 audio seul, plus le son des vidéos MP4 et OGV sans afficher leur image.
@@ -28,6 +28,26 @@
 - **Limites de la révision :** le défilement et l’ellipse des noms de pistes sont permis ; aucun contrôle ne doit être coupé, superposé ou inaccessible. La taille tactile des composants reste régie par les conventions de design du dépôt, sans nouveau seuil dans S12.
 - **Hardener prévu : non**, confirmé par l’utilisateur pour cette reprise.
 - **Approbation :** le propriétaire a validé le plan F04 et ses huit essais QA (S11 en portrait et les sept profils S12) le 23 décembre 2026. Aucun essai n’est encore exécuté pour cette révision. Prochaine étape : Coder.
+
+## Reprise — F05 : Livres audio dans Flow
+
+- **Objectif :** intégrer les livres audio locaux à Flow, avec des bibliothèques Musique et Livres audio distinctes. Réutiliser le lecteur de Flow : un seul ExoPlayer, un seul service de lecture et une seule session média.
+- **À préserver :** la file et le parcours musicaux, ainsi que les fonctions de lecture d’Audiobook : navigation par chapitre, reprise par livre, recherche sur le livre entier à travers les pistes, sauts de ±15 s et vitesses 0,25× à 2× ; progression et vitesse conservées après fermeture/redémarrage.
+- **Source confirmée :** après autorisation initiale du dossier `Audiobooks/` via le sélecteur Android, Flow détecte automatiquement les livres à l’ouverture de l’onglet Livres audio, sans ajout manuel livre par livre, bouton d’actualisation ni surveillance en arrière-plan. Chaque sous-dossier direct contenant au moins un fichier MP3 ou M4A forme un livre, même s’il ne contient qu’un seul fichier. Les fichiers à la racine et les sous-dossiers imbriqués sont ignorés.
+- **Actualisation incrémentale confirmée :** ne pas réimporter les éléments inchangés à chaque ouverture. Détecter aussi les chapitres ajoutés dans un livre déjà connu, les placer dans l’ordre prévu et conserver la reprise dans le même fichier au même endroit, même si son rang change. La logique d’indexation de Musique est une piste de réutilisation, pas un critère d’acceptation.
+- **Référence UX confirmée :** s’inspirer des comportements et interfaces des apps de livres audio comme Audible pour la bibliothèque, la fiche livre et le lecteur. Conserver comme socle les fonctions de l’app indépendante ; pas de parité complète ni de reprise de la marque ou des ressources Audible.
+- **Ajouts demandés :** distinguer les livres « En cours », « Terminés » et « Pas commencés » dans la bibliothèque ; revoir l’accès et la navigation des chapitres, notamment depuis la fiche de chaque livre.
+- **Statuts automatiques confirmés :** filtres « Tous », « En cours », « Terminés » et « Pas commencés ». Un livre est « Pas commencé » avant sa première écoute, « En cours » dès qu’il est écouté et « Terminé » lorsque la lecture atteint la fin du dernier chapitre. Pas de marquage manuel en F05.
+- **Chapitres :** liste ordonnée sur la fiche du livre, avec durées et repère de reprise, également accessible depuis le lecteur. Dans Audible Android 26.51.02 observé sur Waydroid, choisir un chapitre depuis le panneau du lecteur démarre/maintient la lecture, que le livre soit en pause ou en lecture, et laisse le panneau ouvert jusqu’à Retour. Les actions Précédent/Suivant testées en pause vont au début du chapitre adjacent et restent en pause ; Précédent depuis le milieu du chapitre courant va au précédent, pas au début du courant. Le propriétaire a jugé l’échantillon suffisant (« je pense qu’on a compris ») ; sélectionner depuis la fiche Flow démarre donc aussi le chapitre et ouvre le lecteur. Voir la matrice pour les limites de vérification.
+- **Ordre de lecture :** les fichiers directs d’un livre forment ses chapitres, triés alphabétiquement par nom sans tenir compte de la casse. Le chapitre suivant démarre automatiquement ; après le dernier, la lecture s’arrête sans lancer un autre livre.
+- **Démarrage à zéro confirmé :** aucune migration depuis l’ancienne app. Flow enregistre sa propre progression pour les livres détectés. Aucun effacement ni désinstallation de l’ancienne app dans cette tranche.
+- **Navigation confirmée :** Flow s’ouvre sur la bibliothèque Musique, comme actuellement, avec deux onglets dans la navigation inférieure : une note au-dessus de « Musique », un livre ouvert au-dessus de « Livres ». Toucher un onglet affiche sa bibliothèque et marque la section active.
+- **Vérification clé :** passer de la musique à un livre, revenir à la musique, puis au livre, sans perdre la file musicale ni la position enregistrée dans Flow et sans lecture simultanée.
+- **Coder F05 :** intégration implémentée dans Flow et 40 tests JVM, génération acceptance, compilation acceptance, lint et APK debug vérifiés. L’acceptance Android n’a pas pu être lancée : le démarrage de `monorepo-001-test` a épuisé le swap disponible ; AVD arrêté avant les tests. Voir [`checks/coder-f05.md`](checks/coder-f05.md). Le Coder reste bloqué jusqu’à une nouvelle tentative sûre de l’acceptance sur l’AVD dédié.
+
+- **Révision UX demandée :** conserver l’accueil Livres et l’aligner sur Flow Musique ; toucher un livre ouvre le lecteur d’Audiobooks sans démarrer le son, à la place de l’ancienne fiche. La lecture directe reste disponible sur la rangée. Choisir un chapitre conserve lecture/pause et ferme la liste. Build, lint, JVM et compilation Android passent. Sur `monorepo-001-test`, l’ouverture directe en pause et le retour bibliothèque ont été vérifiés avec Solo. Pas de nouvelle suite Android complète ni de livraison `android-dev` : swap épuisé, AVD de démonstration conservé pour l’essai utilisateur.
+
+- **Validation Coder finale :** 29/29 cas F05 et 2/2 tests de survol/focus réussis sur l’AVD dédié en deux passages. APK debug installé sur `android-dev` sans effacement, Flow lancé et Calendar remis au premier plan. La QA indépendante et le redémarrage réel restent à faire. Voir [rapport de validation](checks/coder-f05-validation.md).
 
 ## Questions ouvertes
 

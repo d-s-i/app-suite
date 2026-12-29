@@ -1,0 +1,317 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResources UP-TO-DATE
+> Task :design:packageDebugResources UP-TO-DATE
+> Task :design:processDebugNavigationResources UP-TO-DATE
+> Task :design:parseDebugLocalResources UP-TO-DATE
+> Task :design:generateDebugRFile UP-TO-DATE
+> Task :design:compileDebugKotlin UP-TO-DATE
+> Task :design:javaPreCompileDebug UP-TO-DATE
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:processDebugJavaRes UP-TO-DATE
+> Task :design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :music:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugLibraryResources UP-TO-DATE
+> Task :design:writeDebugAarMetadata UP-TO-DATE
+> Task :music:preBuild UP-TO-DATE
+> Task :music:preDebugBuild UP-TO-DATE
+> Task :music:checkDebugAarMetadata UP-TO-DATE
+> Task :music:processDebugNavigationResources UP-TO-DATE
+> Task :music:compileDebugNavigationResources UP-TO-DATE
+> Task :music:generateDebugResValues UP-TO-DATE
+> Task :music:mapDebugSourceSetPaths UP-TO-DATE
+> Task :music:generateDebugResources UP-TO-DATE
+> Task :music:mergeDebugResources UP-TO-DATE
+> Task :music:packageDebugResources UP-TO-DATE
+> Task :music:parseDebugLocalResources UP-TO-DATE
+> Task :music:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :design:extractDeepLinksDebug UP-TO-DATE
+> Task :design:processDebugManifest UP-TO-DATE
+> Task :music:extractDeepLinksDebug UP-TO-DATE
+> Task :music:processDebugMainManifest UP-TO-DATE
+> Task :music:processDebugManifest UP-TO-DATE
+> Task :music:processDebugManifestForPackage UP-TO-DATE
+> Task :music:processDebugResources UP-TO-DATE
+> Task :music:compileDebugKotlin UP-TO-DATE
+> Task :music:javaPreCompileDebug UP-TO-DATE
+> Task :music:compileDebugJavaWithJavac NO-SOURCE
+> Task :music:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :music:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :music:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :music:preDebugUnitTestBuild UP-TO-DATE
+> Task :music:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :music:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :music:processDebugJavaRes
+> Task :music:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :music:testDebugUnitTest
+
+> Task :music:coverage
+Music coverage inputs: [/home/anon/Documents/Workspace/app-suite/apps/music-app/build/jacoco/testDebugUnitTest.exec, /tmp/flow-f05-cleaner.G8W5NC/coverage.ec]
+
+BUILD SUCCESSFUL in 28s
+40 actionable tasks: 3 executed, 37 up-to-date
+CRAP Report
+===========
+Languages: kotlin
+
+Function                         Namespace                                              CC    Cov%     CRAP
+-----------------------------------------------------------------------------------------------------------
+navigateBookChapter              app.local.music.MusicPlaybackService                    6   0.0%     42.0
+acceptFolder                     app.local.music.MusicLibraryAccessKt                    5   0.0%     30.0
+controlBook                      app.local.music.MusicPlaybackService                    5   0.0%     30.0
+controlMusic                     app.local.music.MusicPlaybackService                    5   0.0%     30.0
+resumeBook                       app.local.music.MusicPlaybackService                    5   0.0%     30.0
+applyMusic                       app.local.music.MusicPlaybackService                    9  43.7%     23.5
+resumeMusicFromSession           app.local.music.MusicPlaybackService                    4   0.0%     20.0
+PlayerTransport                  app.local.music.NowPlayingViewKt                        4   0.0%     20.0
+AudiobookLibraryScreen           app.local.music.AudiobookScreensKt                     14 100.0%     14.0
+MusicScreen                      app.local.music.MainActivity                           12 100.0%     12.0
+onUpgrade                        app.local.music.MusicIndexStore                         3   0.0%     12.0
+control                          app.local.music.MusicPlaybackService                    3   0.0%     12.0
+MusicDocument.readAndroidAddedAt app.local.music.MusicFolderKt                           9  70.2%     11.1
+rememberAudiobookLibrary         app.local.music.AudiobookLibraryAccessKt               10 100.0%     10.0
+AudiobookBookCard                app.local.music.AudiobookScreensKt                     10 100.0%     10.0
+playbackUri                      app.local.music.MusicSourceLoader                       3   8.7%      9.8
+onCreate.onPlaybackStateChanged  app.local.music.MusicPlaybackService.anonymous@87:28    6  58.8%      8.5
+isUnchangedAudioDocument         app.local.music.AudiobookRulesKt                        8  89.5%      8.1
+BookReadingView                  app.local.music.MainActivityKt                          8  99.2%      8.0
+update                           app.local.music.MusicSessionControls                    8 100.0%      8.0
+LibrarySortButton                app.local.music.LibraryHeaderKt                         6  63.8%      7.7
+AudiobookPlayerScreen            app.local.music.AudiobookPlayerScreenKt                 7 100.0%      7.0
+order                            app.local.music.LibrarySort                             6  74.1%      6.6
+seekBook                         app.local.music.MusicPlaybackService                    6  82.4%      6.2
+loadBookTarget                   app.local.music.MusicPlaybackService                    6  83.5%      6.2
+readMetadata                     app.local.music.AudiobookCatalog                        5  65.6%      6.0
+startBook                        app.local.music.MusicPlaybackService                    6  93.9%      6.0
+rememberMusicLibrary             app.local.music.MusicLibraryAccessKt                    6  98.0%      6.0
+copyVorbisStream                 app.local.music.LocalAudioKt                            6 100.0%      6.0
+MusicView                        app.local.music.MainActivityKt                          6  99.7%      6.0
+BoxScope.MusicPanel              app.local.music.MusicPanelKt                            6 100.0%      6.0
+advance                          app.local.music.MusicPlaybackService                    2   0.0%      6.0
+enterForeground()                app.local.music.MusicPlaybackService                    2   0.0%      6.0
+openBookPlayer                   app.local.music.MusicPlaybackService                    2   0.0%      6.0
+previous                         app.local.music.MusicPlaybackService                    2   0.0%      6.0
+skipBook                         app.local.music.MusicPlaybackService                    2   0.0%      6.0
+toggle                           app.local.music.MusicPlaybackService                    2   0.0%      6.0
+select                           app.local.music.MusicTransport                          6 100.0%      6.0
+PlayerArtwork                    app.local.music.NowPlayingViewKt                        2   0.0%      6.0
+PlayerDetails                    app.local.music.NowPlayingViewKt                        2   0.0%      6.0
+RepeatButton                     app.local.music.PlaybackModeControlsKt                  2   0.0%      6.0
+ShuffleButton                    app.local.music.PlaybackModeControlsKt                  2   0.0%      6.0
+shuffleDescription               app.local.music.PlaybackModeControlsKt                  2   0.0%      6.0
+queueDragNeighborOffset          app.local.music.QueueDragKt                             6 100.0%      6.0
+ContentDrawScope.draw            app.local.music.TransportFeedbackNode                   6  99.2%      6.0
+onAttach                         app.local.music.TransportFeedbackNode                   6 100.0%      6.0
+LibraryStatus                    app.local.music.MusicLibraryScreenKt                    4  50.3%      6.0
+rowOffset                        app.local.music.QueueDrag                               4  54.1%      5.6
+enterForeground(String,String?)  app.local.music.MusicPlaybackService                    5  74.1%      5.4
+MusicDocument.readTags           app.local.music.MusicFolderKt                           5  75.3%      5.4
+LibraryTrackRow                  app.local.music.QueueViewKt                             5  78.1%      5.3
+currentBookProgress              app.local.music.MusicPlaybackService                    4  57.1%      5.3
+MusicLibraryScreen               app.local.music.MusicLibraryScreenKt                    5  78.3%      5.3
+listMusicDocuments               app.local.music.MusicFolderKt                           5  84.7%      5.1
+read                             app.local.music.MusicIndexStore                         5  88.7%      5.0
+saveBookProgress                 app.local.music.MusicPlaybackService                    5  89.2%      5.0
+scanLibrary                      app.local.music.AudiobookCatalog                        5  99.0%      5.0
+BookTransport                    app.local.music.AudiobookPlayerScreenKt                 5 100.0%      5.0
+Modifier.timelineGestures        app.local.music.AudiobookPlayerScreenKt                 5 100.0%      5.0
+audiobookStatus                  app.local.music.AudiobookRulesKt                        5 100.0%      5.0
+AudiobookMiniPlayer              app.local.music.AudiobookScreensKt                      5 100.0%      5.0
+librarySummary                   app.local.music.LibraryHeaderKt                         5 100.0%      5.0
+canReuse                         app.local.music.MusicDocument                           5 100.0%      5.0
+after                            app.local.music.PlaybackOrder                           5 100.0%      5.0
+readAudiobookCover               app.local.music.AudiobookScreensKt                      4  71.8%      4.4
+refreshAudiobookTracks           app.local.music.AudiobookRulesKt                        4  77.9%      4.2
+back                             app.local.music.MusicScreenState                        4  78.9%      4.1
+animatedQueueOffset              app.local.music.QueueViewKt                             4  80.0%      4.1
+isAudiobooksRoot                 app.local.music.AudiobookCatalogKt                      4  83.3%      4.1
+loadMusicLibrary                 app.local.music.MusicLibraryAccessKt                    4  85.2%      4.1
+switch                           app.local.music.MusicTransport                          4  88.0%      4.0
+audiobookTarget                  app.local.music.AudiobookRulesKt                        4  89.3%      4.0
+listDocuments                    app.local.music.AudiobookCatalog                        4  89.6%      4.0
+load                             app.local.music.MusicSourceLoader                       4  91.0%      4.0
+ColumnScope.UpcomingTracks       app.local.music.QueueViewKt                             4  93.2%      4.0
+readOggPage                      app.local.music.LocalAudioKt                            4  94.9%      4.0
+finishBookTrack                  app.local.music.MusicPlaybackService                    4  96.2%      4.0
+BookTrackRecord.toJson           app.local.music.AudiobookCatalog                        4  96.8%      4.0
+audiobookTotalPosition           app.local.music.AudiobookRulesKt                        4  97.1%      4.0
+AudiobookTimeline                app.local.music.AudiobookPlayerScreenKt                 4  98.4%      4.0
+move                             app.local.music.ManualQueue                             4  98.1%      4.0
+AudiobookFilters                 app.local.music.AudiobookScreensKt                      4 100.0%      4.0
+BoxScope.TrackActionsPanel       app.local.music.MainActivityKt                          4  98.9%      4.0
+rememberMusicFolderPicker        app.local.music.MusicLibraryAccessKt                    4 100.0%      4.0
+LibraryPlaybackFooter            app.local.music.MusicLibraryScreenKt                    4 100.0%      4.0
+PanelGrip                        app.local.music.MusicPanelKt                            4  99.3%      4.0
+run                              app.local.music.MusicPlaybackService.anonymous@68:24    4 100.0%      4.0
+onCreate.onEvents                app.local.music.MusicPlaybackService.anonymous@87:28    4 100.0%      4.0
+toggle                           app.local.music.MusicTransport                          4 100.0%      4.0
+MiniPlayer                       app.local.music.NowPlayingViewKt                        4 100.0%      4.0
+previous                         app.local.music.PlaybackOrder                           4 100.0%      4.0
+displayName                      app.local.music.AudiobookCatalog                        3  64.0%      3.4
+onStartCommand                   app.local.music.MusicPlaybackService                    3  68.0%      3.3
+toggleBook                       app.local.music.MusicPlaybackService                    3  78.6%      3.1
+IndexedTrack.toTrack             app.local.music.MusicFolderKt                           3  80.5%      3.1
+listDocuments.optionalLong       app.local.music.AudiobookCatalog                        3  84.6%      3.0
+listMusicDocuments.optionalLong  app.local.music.MusicFolderKt                           3  84.6%      3.0
+updateBookControls               app.local.music.MusicPlaybackService                    3  85.5%      3.0
+selectBookChapter                app.local.music.MusicPlaybackService                    3  85.7%      3.0
+select                           app.local.music.MusicPlaybackService                    3  90.7%      3.0
+loadMusic                        app.local.music.MusicPlaybackService                    3  92.9%      3.0
+BoxScope.MusicPlayerOverlay      app.local.music.MainActivityKt                          3  93.0%      3.0
+refreshBookPosition              app.local.music.MusicPlaybackService                    3  93.3%      3.0
+currentMusicProgress             app.local.music.MusicPlaybackService                    3  93.5%      3.0
+updateControls                   app.local.music.MusicPlaybackService                    3  93.5%      3.0
+QueueRow                         app.local.music.QueueViewKt                             3  95.6%      3.0
+setBookSpeed                     app.local.music.MusicPlaybackService                    3  96.2%      3.0
+QueueCurrentTrack                app.local.music.QueueViewKt                             3  96.6%      3.0
+audiobookOpeningTarget           app.local.music.AudiobookRulesKt                        3 100.0%      3.0
+groupAudiobookFolders            app.local.music.AudiobookRulesKt                        3 100.0%      3.0
+isAudiobookTrack                 app.local.music.AudiobookRulesKt                        3 100.0%      3.0
+BookLabel                        app.local.music.AudiobookScreensKt                      3  98.8%      3.0
+LibraryHeader                    app.local.music.LibraryHeaderKt                         3 100.0%      3.0
+LibraryPlaybackIndicator         app.local.music.LibraryPlaybackIndicatorKt              3 100.0%      3.0
+rememberPlaybackProgress         app.local.music.MainActivityKt                          3 100.0%      3.0
+isMusicFolder                    app.local.music.MusicFolderKt                           3 100.0%      3.0
+refreshMusicIndex                app.local.music.MusicLibraryAccessKt                    3 100.0%      3.0
+queuePanelFraction               app.local.music.MusicPanelKt                            3 100.0%      3.0
+detachIdleForeground             app.local.music.MusicPlaybackService                    3 100.0%      3.0
+toggleLibraryBook                app.local.music.MusicPlaybackService                    3 100.0%      3.0
+advance                          app.local.music.MusicTransport                          3 100.0%      3.0
+previous                         app.local.music.MusicTransport                          3 100.0%      3.0
+startsVorbis                     app.local.music.OggPage                                 3 100.0%      3.0
+nextInLibrary                    app.local.music.PlaybackOrder                           3 100.0%      3.0
+QueueTrackText                   app.local.music.QueueViewKt                             2  61.1%      2.2
+JSONObject.putNullableLong       app.local.music.AudiobookCatalog                        2  61.5%      2.2
+rememberPlayed                   app.local.music.PlaybackOrder                           2  71.4%      2.1
+BookReadingView.navigate         app.local.music.MainActivityKt                          2  76.0%      2.1
+readMusicIndex                   app.local.music.MusicLibraryAccessKt                    2  77.8%      2.0
+onCreate.onPlayerError           app.local.music.MusicPlaybackService.anonymous@87:28    2  81.5%      2.0
+JSONObject.optNullableLong       app.local.music.AudiobookCatalog                        2  81.8%      2.0
+anchorIndex                      app.local.music.PlaybackOrder                           2  86.4%      2.0
+load                             app.local.music.LibrarySortPreference                   2  89.5%      2.0
+playerIsEngaged                  app.local.music.MusicPlaybackService                    2  91.7%      2.0
+AudiobookProgressBar             app.local.music.AudiobookScreensKt                      2  93.0%      2.0
+restoredMusicFolder              app.local.music.MusicLibraryAccessKt                    2  93.3%      2.0
+pauseBook                        app.local.music.MusicPlaybackService                    2  93.3%      2.0
+saveProgress                     app.local.music.AudiobookCatalog                        2  93.5%      2.0
+shuffleCandidates                app.local.music.PlaybackOrder                           2  95.0%      2.0
+replace                          app.local.music.MusicIndexStore                         2  95.4%      2.0
+ColumnScope.QueueView            app.local.music.QueueViewKt                             2  97.4%      2.0
+AudiobookBook.toJson             app.local.music.AudiobookCatalog                        2 100.0%      2.0
+formatBookSpeed                  app.local.music.AudiobookPlayerScreenKt                 2 100.0%      2.0
+AudiobookCover                   app.local.music.AudiobookScreensKt                      2 100.0%      2.0
+FlowNavigationTab                app.local.music.AudiobookScreensKt                      2 100.0%      2.0
+save                             app.local.music.LibrarySortPreference                   1   0.0%      2.0
+displayTrackTitle                app.local.music.LocalAudioKt                            2 100.0%      2.0
+isTrack                          app.local.music.LocalAudioKt                            2 100.0%      2.0
+onDestroy                        app.local.music.MainActivity                            2 100.0%      2.0
+onServiceDisconnected            app.local.music.MainActivity.anonymous@42:30            1   0.0%      2.0
+BookReadingView.seek             app.local.music.MainActivityKt                          2 100.0%      2.0
+takeFirst                        app.local.music.ManualQueue                             2 100.0%      2.0
+trackDuration                    app.local.music.MusicFolderKt                           2 100.0%      2.0
+onCreate                         app.local.music.MusicIndexStore                         1   0.0%      2.0
+musicFolderPicker                app.local.music.MusicLibraryAccessKt                    1   0.0%      2.0
+reconcileMusicIndex              app.local.music.MusicLibraryIndexKt                     2 100.0%      2.0
+nextLabel                        app.local.music.MusicPlaybackService                    2 100.0%      2.0
+onDestroy                        app.local.music.MusicPlaybackService                    2 100.0%      2.0
+previousLabel                    app.local.music.MusicPlaybackService                    2 100.0%      2.0
+updateMusicControls              app.local.music.MusicPlaybackService                    2  98.0%      2.0
+onCreate.onIsPlayingChanged      app.local.music.MusicPlaybackService.anonymous@87:28    2 100.0%      2.0
+advance                          app.local.music.MusicScreenState                        1   0.0%      2.0
+cancelAutoPlay                   app.local.music.MusicScreenState                        1   0.0%      2.0
+changeMode                       app.local.music.MusicScreenState                        1   0.0%      2.0
+move                             app.local.music.MusicScreenState                        1   0.0%      2.0
+previous                         app.local.music.MusicScreenState                        1   0.0%      2.0
+toggle                           app.local.music.MusicScreenState                        1   0.0%      2.0
+toggleShuffle                    app.local.music.MusicScreenState                        1   0.0%      2.0
+notification                     app.local.music.MusicSessionControls                    2 100.0%      2.0
+onPause                          app.local.music.MusicSessionControls.anonymous@25:29    1   0.0%      2.0
+onPlay                           app.local.music.MusicSessionControls.anonymous@25:29    1   0.0%      2.0
+onSkipToNext                     app.local.music.MusicSessionControls.anonymous@25:29    1   0.0%      2.0
+onSkipToPrevious                 app.local.music.MusicSessionControls.anonymous@25:29    1   0.0%      2.0
+onStop                           app.local.music.MusicSessionControls.anonymous@25:29    1   0.0%      2.0
+move                             app.local.music.MusicTransport                          1   0.0%      2.0
+NowPlayingView                   app.local.music.NowPlayingViewKt                        1   0.0%      2.0
+PlayerHeader                     app.local.music.NowPlayingViewKt                        1   0.0%      2.0
+PlayerQueueControl               app.local.music.NowPlayingViewKt                        1   0.0%      2.0
+playerGroupGap                   app.local.music.NowPlayingViewKt                        1   0.0%      2.0
+toggleRepeat                     app.local.music.PlaybackMode                            2 100.0%      2.0
+ActiveDot                        app.local.music.PlaybackModeControlsKt                  1   0.0%      2.0
+repeatDescription                app.local.music.PlaybackModeControlsKt                  1   0.0%      2.0
+previousInLibrary                app.local.music.PlaybackOrder                           2 100.0%      2.0
+drop                             app.local.music.QueueDrag                               2 100.0%      2.0
+shift                            app.local.music.QueueDrag                               2 100.0%      2.0
+bookTrackUri                     app.local.music.MusicPlaybackService                    1  59.1%      1.1
+navigateAudiobookChapter         app.local.music.AudiobookRulesKt                        1  67.7%      1.0
+TrackActions                     app.local.music.QueueViewKt                             1  74.8%      1.0
+progress                         app.local.music.AudiobookCatalog                        1  84.1%      1.0
+TrackTile                        app.local.music.QueueViewKt                             1  89.5%      1.0
+JSONObject.toTrack               app.local.music.AudiobookCatalog                        1  91.7%      1.0
+JSONObject.toBook                app.local.music.AudiobookCatalog                        1 100.0%      1.0
+all                              app.local.music.AudiobookCatalog                        1 100.0%      1.0
+progressKey                      app.local.music.AudiobookCatalog                        1 100.0%      1.0
+rememberRoot                     app.local.music.AudiobookCatalog                        1 100.0%      1.0
+saveLibraryScan                  app.local.music.AudiobookCatalog                        1 100.0%      1.0
+BookSkipButton                   app.local.music.AudiobookPlayerScreenKt                 1  98.1%      1.0
+audiobookTotalDuration           app.local.music.AudiobookRulesKt                        1 100.0%      1.0
+isAudiobookSpeed                 app.local.music.AudiobookRulesKt                        1 100.0%      1.0
+skipAudiobook                    app.local.music.AudiobookRulesKt                        1 100.0%      1.0
+FlowBottomNavigation             app.local.music.AudiobookScreensKt                      1 100.0%      1.0
+formatBookDuration               app.local.music.AudiobookScreensKt                      1 100.0%      1.0
+AddedToQueueNotice               app.local.music.LibraryHeaderKt                         1 100.0%      1.0
+onCreate                         app.local.music.MainActivity                            1 100.0%      1.0
+onResume                         app.local.music.MainActivity                            1 100.0%      1.0
+onServiceConnected               app.local.music.MainActivity.anonymous@42:30            1 100.0%      1.0
+BookReadingView.saveTarget       app.local.music.MainActivityKt                          1 100.0%      1.0
+add                              app.local.music.ManualQueue                             1 100.0%      1.0
+MusicDocument.uriIn              app.local.music.MusicFolderKt                           1 100.0%      1.0
+cleanTrackTag                    app.local.music.MusicFolderKt                           1 100.0%      1.0
+FlowControlFeedback              app.local.music.MusicIconButtonKt                       1 100.0%      1.0
+Modifier.flowHandPointer         app.local.music.MusicIconButtonKt                       1 100.0%      1.0
+MusicIconButton                  app.local.music.MusicIconButtonKt                       1 100.0%      1.0
+musicPanelSurface                app.local.music.MusicPanelKt                            1 100.0%      1.0
+closeBookPlayer                  app.local.music.MusicPlaybackService                    1 100.0%      1.0
+onBind                           app.local.music.MusicPlaybackService                    1 100.0%      1.0
+onCreate                         app.local.music.MusicPlaybackService                    1 100.0%      1.0
+playBook                         app.local.music.MusicPlaybackService                    1 100.0%      1.0
+rememberBookTarget               app.local.music.MusicPlaybackService                    1 100.0%      1.0
+updateLibrary                    app.local.music.MusicPlaybackService                    1 100.0%      1.0
+changePlayerVisibility           app.local.music.MusicScreenState                        1 100.0%      1.0
+changeQueueVisibility            app.local.music.MusicScreenState                        1 100.0%      1.0
+changeTrackActions               app.local.music.MusicScreenState                        1 100.0%      1.0
+dismissNotice                    app.local.music.MusicScreenState                        1 100.0%      1.0
+enqueue                          app.local.music.MusicScreenState                        1 100.0%      1.0
+playbackChanged                  app.local.music.MusicScreenState                        1 100.0%      1.0
+prepared                         app.local.music.MusicScreenState                        1 100.0%      1.0
+report                           app.local.music.MusicScreenState                        1 100.0%      1.0
+requestLoad                      app.local.music.MusicScreenState                        1 100.0%      1.0
+select                           app.local.music.MusicScreenState                        1 100.0%      1.0
+action                           app.local.music.MusicSessionControls                    1 100.0%      1.0
+release                          app.local.music.MusicSessionControls                    1 100.0%      1.0
+enqueue                          app.local.music.MusicTransport                          1 100.0%      1.0
+RecordArt                        app.local.music.NowPlayingViewKt                        1 100.0%      1.0
+miniPlayerArtworkSize            app.local.music.NowPlayingViewKt                        1 100.0%      1.0
+miniPlayerHeight                 app.local.music.NowPlayingViewKt                        1 100.0%      1.0
+playerArtworkSize                app.local.music.NowPlayingViewKt                        1 100.0%      1.0
+primaryPlaybackSize              app.local.music.NowPlayingViewKt                        1 100.0%      1.0
+initialVorbisSerial              app.local.music.OggPage                                 1 100.0%      1.0
+writeTo                          app.local.music.OggPage                                 1 100.0%      1.0
+nextTrack                        app.local.music.PlaybackOrder                           1 100.0%      1.0
+select                           app.local.music.PlaybackOrder                           1 100.0%      1.0
+clock                            app.local.music.PlaybackProgress                        1 100.0%      1.0
+queueDragTarget                  app.local.music.QueueDragKt                             1 100.0%      1.0
+TrackAction                      app.local.music.QueueViewKt                             1 100.0%      1.0
+create                           app.local.music.TransportFeedback                       1 100.0%      1.0
+onDetach                         app.local.music.TransportFeedbackNode                   1 100.0%      1.0
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/crap.edn
+CRAP threshold exceeded: 42.0 > 6.0

@@ -1,0 +1,26 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 1153
+WaitTime: 1162
+Complete
+tap: Livres
+tap: Atlas
+tap: Chapitres · 02 - Traversée
+tap: 01 - Départ · 00:00:40
+assert: Chapitres · 01 - Départ
+assert: Reprendre le livre
+tap: Chapitre suivant
+tap: Avancer de 15 secondes
+tap: Avancer de 15 secondes
+assert: 00:01:40
+tap: Chapitre précédent
+assert: 00:00:30
+assert: Chapitres · 01 - Départ
+assert: Reprendre le livre
+tap: Chapitre suivant
+assert: 00:01:10
+assert: Chapitres · 02 - Traversée
+assert: Reprendre le livre

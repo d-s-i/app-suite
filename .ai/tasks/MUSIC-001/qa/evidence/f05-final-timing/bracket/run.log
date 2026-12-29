@@ -1,0 +1,19 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Chapitres · 03 - Arrivée
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 2×
+tap: 1.75×
+assert: 1.75×
+tap: Reprendre le livre
+/home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/evidence/f05-final-timing/bracket/s23-175 {
+  before: {
+    elapsedLowerMs: 59357.97781600058,
+    elapsedUpperMs: 59885.1649459973
+  },
+  after: {
+    elapsedLowerMs: 60098.451728999615,
+    elapsedUpperMs: 60615.00191099942
+  }
+}
+tap: Pause le livre

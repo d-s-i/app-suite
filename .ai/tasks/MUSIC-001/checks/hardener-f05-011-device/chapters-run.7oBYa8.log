@@ -1,0 +1,117 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F05AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S18_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: MUSIC-001-S18 When l’auditeur ouvre la liste des chapitres
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S18_row1(MUSIC001F05AcceptanceTest.kt:67)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'book-current-chapter-popup')
+Node found:
+Node #139 at (l=44.0, t=44.0, r=726.0, b=943.0)px, Tag: 'book-current-chapter-popup'
+Has 4 children
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:100)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:430)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S18_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+java.lang.AssertionError: MUSIC-001-S18 When l’auditeur ouvre la liste des chapitres
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S18_row1(MUSIC001F05AcceptanceTest.kt:67)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'book-current-chapter-popup')
+Node found:
+Node #139 at (l=44.0, t=44.0, r=726.0, b=943.0)px, Tag: 'book-current-chapter-popup'
+Has 4 children
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:100)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:430)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: test=MUSIC001S18_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row6
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 11.309
+There was 1 failure:
+1) MUSIC001S18_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+java.lang.AssertionError: MUSIC-001-S18 When l’auditeur ouvre la liste des chapitres
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S18_row1(MUSIC001F05AcceptanceTest.kt:67)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'book-current-chapter-popup')
+Node found:
+Node #139 at (l=44.0, t=44.0, r=726.0, b=943.0)px, Tag: 'book-current-chapter-popup'
+Has 4 children
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:100)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:430)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

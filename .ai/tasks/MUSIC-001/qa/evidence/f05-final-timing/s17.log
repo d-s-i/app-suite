@@ -1,0 +1,68 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Musique
+tap: Piste musicale A
+tap: Options pour Piste musicale B
+tap: Ajouter à la file d’attente
+tap: Livres
+tap: Atlas
+tap: Chapitres · 02 - Traversée
+tap: 02 - Traversée · 00:00:50
+tap: Avancer de 15 secondes
+tap: Reprendre le livre
+tap: Pause le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:57
+00:13:20
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Retour à la bibliothèque
+tap: Musique
+tap: Ouvrir la file d’attente
+assert: Piste musicale B
+tap: Bibliothèque
+tap: Piste musicale A
+assert: Pause
+tap: Livres
+tap: Atlas
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:57
+00:13:20
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Reprendre le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:59
+00:13:20
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre

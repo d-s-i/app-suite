@@ -1,0 +1,129 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResources UP-TO-DATE
+> Task :design:packageDebugResources UP-TO-DATE
+> Task :design:processDebugNavigationResources UP-TO-DATE
+> Task :design:parseDebugLocalResources UP-TO-DATE
+> Task :design:generateDebugRFile UP-TO-DATE
+> Task :design:compileDebugKotlin UP-TO-DATE
+> Task :design:javaPreCompileDebug UP-TO-DATE
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:processDebugJavaRes UP-TO-DATE
+> Task :design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :music:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugLibraryResources UP-TO-DATE
+> Task :design:writeDebugAarMetadata UP-TO-DATE
+> Task :music:preBuild UP-TO-DATE
+> Task :music:preDebugBuild UP-TO-DATE
+> Task :music:checkDebugAarMetadata UP-TO-DATE
+> Task :music:processDebugNavigationResources UP-TO-DATE
+> Task :music:compileDebugNavigationResources UP-TO-DATE
+> Task :music:generateDebugResValues UP-TO-DATE
+> Task :music:mapDebugSourceSetPaths UP-TO-DATE
+> Task :music:generateDebugResources UP-TO-DATE
+> Task :music:mergeDebugResources UP-TO-DATE
+> Task :music:packageDebugResources UP-TO-DATE
+> Task :music:parseDebugLocalResources UP-TO-DATE
+> Task :music:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :design:extractDeepLinksDebug UP-TO-DATE
+> Task :design:processDebugManifest UP-TO-DATE
+> Task :music:extractDeepLinksDebug UP-TO-DATE
+> Task :music:processDebugMainManifest UP-TO-DATE
+> Task :music:processDebugManifest UP-TO-DATE
+> Task :music:processDebugManifestForPackage UP-TO-DATE
+> Task :music:processDebugResources UP-TO-DATE
+> Task :music:compileDebugKotlin UP-TO-DATE
+> Task :music:javaPreCompileDebug UP-TO-DATE
+> Task :music:compileDebugJavaWithJavac NO-SOURCE
+> Task :music:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :music:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :music:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :music:preDebugUnitTestBuild UP-TO-DATE
+> Task :music:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :music:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :music:generateDebugJacocoPropertiesFile UP-TO-DATE
+> Task :music:processDebugJavaRes
+> Task :music:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :music:testDebugUnitTest
+> Task :music:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :design:mergeDebugShaders UP-TO-DATE
+> Task :design:compileDebugShaders NO-SOURCE
+> Task :design:generateDebugAssets UP-TO-DATE
+> Task :design:mergeDebugAssets UP-TO-DATE
+> Task :music:mergeDebugShaders UP-TO-DATE
+> Task :music:compileDebugShaders NO-SOURCE
+> Task :music:generateDebugAssets UP-TO-DATE
+> Task :music:mergeDebugAssets UP-TO-DATE
+> Task :music:compressDebugAssets UP-TO-DATE
+> Task :music:desugarDebugFileDependencies UP-TO-DATE
+> Task :music:jacocoDebug UP-TO-DATE
+> Task :music:dexBuilderDebug
+> Task :music:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :music:mergeDebugJavaResource
+> Task :music:checkDebugDuplicateClasses
+> Task :music:mergeExtDexDebug
+> Task :design:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :music:mergeLibDexDebug
+> Task :music:mergeProjectDexDebug
+> Task :design:mergeDebugJniLibFolders UP-TO-DATE
+> Task :design:mergeDebugNativeLibs NO-SOURCE
+> Task :design:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :music:mergeDebugJniLibFolders UP-TO-DATE
+> Task :music:mergeDebugNativeLibs UP-TO-DATE
+> Task :music:stripDebugDebugSymbols UP-TO-DATE
+> Task :music:validateSigningDebug UP-TO-DATE
+> Task :music:writeDebugAppMetadata UP-TO-DATE
+> Task :music:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :music:packageDebug
+> Task :music:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :music:assembleDebug
+> Task :music:generateAcceptance UP-TO-DATE
+> Task :music:preDebugAndroidTestBuild SKIPPED
+> Task :music:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :music:processDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :music:compileDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :music:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :music:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :music:generateDebugAndroidTestResources UP-TO-DATE
+> Task :music:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :music:processDebugAndroidTestManifest UP-TO-DATE
+> Task :music:processDebugAndroidTestResources UP-TO-DATE
+> Task :music:compileDebugAndroidTestKotlin
+> Task :music:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :music:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :music:mergeDebugAndroidTestShaders UP-TO-DATE
+> Task :music:compileDebugAndroidTestShaders NO-SOURCE
+> Task :music:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :music:mergeDebugAndroidTestAssets UP-TO-DATE
+> Task :music:compressDebugAndroidTestAssets UP-TO-DATE
+> Task :music:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :music:dexBuilderDebugAndroidTest
+> Task :music:mergeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :music:processDebugAndroidTestJavaRes UP-TO-DATE
+> Task :music:mergeDebugAndroidTestJavaResource UP-TO-DATE
+> Task :music:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :music:mergeExtDexDebugAndroidTest UP-TO-DATE
+> Task :music:mergeLibDexDebugAndroidTest UP-TO-DATE
+> Task :music:mergeProjectDexDebugAndroidTest
+> Task :music:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :music:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :music:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :music:validateSigningDebugAndroidTest UP-TO-DATE
+> Task :music:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :music:packageDebugAndroidTest
+> Task :music:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :music:assembleDebugAndroidTest
+
+BUILD SUCCESSFUL in 43s
+94 actionable tasks: 13 executed, 81 up-to-date
+EXIT=0

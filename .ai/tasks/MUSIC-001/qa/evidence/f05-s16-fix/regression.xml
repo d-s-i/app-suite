@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.music.acceptance.MUSIC001F05AcceptanceTest" tests="29" failures="1" errors="0" skipped="0" time="582.601" timestamp="2026-12-27T16:30:29" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":music" />
+  </properties>
+  <testcase name="MUSIC001S13_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.982" />
+  <testcase name="MUSIC001S14_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.493" />
+  <testcase name="MUSIC001S15_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="3.515" />
+  <testcase name="MUSIC001S16_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="5.088" />
+  <testcase name="MUSIC001S16_row2" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="5.057" />
+  <testcase name="MUSIC001S16_row3" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="6.529" />
+  <testcase name="MUSIC001S17_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="5.659" />
+  <testcase name="MUSIC001S18_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.734" />
+  <testcase name="MUSIC001S19_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.78" />
+  <testcase name="MUSIC001S19_row2" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.897" />
+  <testcase name="MUSIC001S20_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.657" />
+  <testcase name="MUSIC001S21_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.673" />
+  <testcase name="MUSIC001S21_row2" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.756" />
+  <testcase name="MUSIC001S21_row3" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.687" />
+  <testcase name="MUSIC001S21_row4" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.711" />
+  <testcase name="MUSIC001S21_row5" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.806" />
+  <testcase name="MUSIC001S21_row6" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.607" />
+  <testcase name="MUSIC001S21_row7" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="4.803" />
+  <testcase name="MUSIC001S22_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.831" />
+  <testcase name="MUSIC001S23_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.805" />
+  <testcase name="MUSIC001S23_row2" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.904" />
+  <testcase name="MUSIC001S23_row3" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.577" />
+  <testcase name="MUSIC001S23_row4" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.217" />
+  <testcase name="MUSIC001S23_row5" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.06" />
+  <testcase name="MUSIC001S23_row6" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="61.962" />
+  <testcase name="MUSIC001S23_row7" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.108" />
+  <testcase name="MUSIC001S23_row8" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="62.09">
+    <failure>java.lang.AssertionError: MUSIC-001-S23 And après 60 secondes réelles, la progression avance de 120 secondes à une tolérance de 2 secondes
+at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row8(MUSIC001F05AcceptanceTest.kt:221)
+... 53 trimmed
+Caused by: java.lang.AssertionError: Expected 120000 ms, observed 117000 ms; start=[t=0ms, offset=22, book=22, published=22, speed=2.0], displayStart=0; display bracket=[t=60023ms, offset=28765, book=118933, published=117908, speed=2.0]..[t=60024ms, offset=28765, book=118933, published=117908, speed=2.0]; events=[20305ms:state=2,playing=false,offset=0, 20339ms:state=3,playing=true,offset=0, 45484ms:state=2,playing=false,offset=0, 45509ms:state=3,playing=true,offset=0]
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at app.local.music.acceptance.MusicSteps.assertNarrationProgress(MusicSteps.kt:795)
+at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:276)
+at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+... 56 more
+</failure>
+  </testcase>
+  <testcase name="MUSIC001S24_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.412" />
+  <testcase name="MUSIC001S25_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="0.482" />
+</testsuite>

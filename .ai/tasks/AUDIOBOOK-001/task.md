@@ -1,5 +1,7 @@
 # AUDIOBOOK-001 — Écouter et reprendre des livres audio locaux dans une application dédiée
 
+L’intégration des livres audio dans Flow est suivie dans [MUSIC-001 — F05](../MUSIC-001/task.md), sans migration des données. Cette tâche conserve le suivi de l’application indépendante.
+
 ## Demande initiale
 
 « créer la tache de ce projet de lecteur audio book avec ces features » — renvoie à la liste de fonctionnalités de base discutée juste avant cette demande.

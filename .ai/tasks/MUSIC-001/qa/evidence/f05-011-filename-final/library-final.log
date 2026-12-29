@@ -1,0 +1,37 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+assert: Chapitres · 02 - Traversée
+tap: Retour à la bibliothèque
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/00 - Prologue.mp3: 1 file pushed, 0 skipped. 122.6 MB/s (120545 bytes in 0.001s)
+tap: Musique
+tap: Livres
+tap: Atlas
+assert: Chapitres · 02 - Traversée
+assert: 00:01:36
+tap: Chapitres
+Chapitres
+00 - Prologue · 00:00:30
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+04 - Chapitre QA · 00:00:50
+Cancel
+Select
+assert: 00 - Prologue · 00:00:30
+tap: Cancel
+tap: Reprendre le livre
+assert: Chapitres · 02 - Traversée
+tap: Pause le livre
+tap: Retour à la bibliothèque
+PASS S15
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Pas commencé/: 1 file pushed, 0 skipped. 2.0 MB/s (20547 bytes in 0.010s)
+/tmp/flow-qa011.duOSSM/media/Audiobooks/En cours/: 1 file pushed, 0 skipped. 16.2 MB/s (80519 bytes in 0.005s)
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Terminé/: 1 file pushed, 0 skipped. 3.4 MB/s (20548 bytes in 0.006s)
+tap: Musique
+tap: Livres
+tap: Écouter : En cours
+tap: Mettre en pause : En cours
+tap: Écouter : Terminé
+tap: Pas commencés
+tap: En cours
+tap: Terminés
+PASS S16

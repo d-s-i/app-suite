@@ -1,0 +1,142 @@
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F05AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S13_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S13_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S14_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S14_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S15_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S15_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:620)
+	at app.local.music.acceptance.MusicSteps.startBook(MusicSteps.kt:887)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:349)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S16_row1(MUSIC001F05AcceptanceTest.kt:32)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S16_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:620)
+	at app.local.music.acceptance.MusicSteps.startBook(MusicSteps.kt:887)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:349)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S16_row1(MUSIC001F05AcceptanceTest.kt:32)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row3
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S17_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S17_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/app.local.music/hardener-F05-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 43.278
+There was 1 failure:
+1) MUSIC001S16_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:620)
+	at app.local.music.acceptance.MusicSteps.startBook(MusicSteps.kt:887)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:349)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S16_row1(MUSIC001F05AcceptanceTest.kt:32)
+
+FAILURES!!!
+Tests run: 7,  Failures: 1
+
+
+Generated code coverage data to /data/data/app.local.music/hardener-F05-1.ec
+INSTRUMENTATION_CODE: -1

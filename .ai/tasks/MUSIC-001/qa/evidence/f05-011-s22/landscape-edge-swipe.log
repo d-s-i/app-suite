@@ -1,0 +1,631 @@
++ set -euo pipefail
++ s=emulator-5562
++ out=/tmp/flow-qa-s22.Kq16u0/evidence
++ v assert landscape-preflight Atlas
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-preflight Atlas
+assert: Atlas
++ for spec in '6 320x640 1.0' '7 360x800 1.3'
++ read -r i size font
++ k=landscape-6
++ [[ 0 -gt 0 ]]
++ a wm density 160
++ adb -s emulator-5562 shell wm density 160
++ a wm size 320x640
++ adb -s emulator-5562 shell wm size 320x640
++ a wm user-rotation lock 1
++ adb -s emulator-5562 shell wm user-rotation lock 1
++ a settings put system font_scale 1.0
++ adb -s emulator-5562 shell settings put system font_scale 1.0
++ sleep 2
++ a am get-config
++ adb -s emulator-5562 shell am get-config
+config: en-rUS-ldltr-sw320dp-w640dp-h320dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
++ a settings get system font_scale
++ adb -s emulator-5562 shell settings get system font_scale
+1.0
++ v tap landscape-6-books Livres
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-books Livres
+tap: Livres
++ v tap landscape-6-entry Atlas
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-entry Atlas
+tap: Atlas
++ v tap landscape-6-open Chapitres
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-open Chapitres
+tap: Chapitres
++ v view landscape-6-scroll-source
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-6-scroll-source
+Chapitres
+07 - Chapitre QA · 00:00:50
+08 - Chapitre QA · 00:00:50
+09 - Chapitre QA · 00:00:50
+Cancel
+Select
++ scroll landscape-6-scroll-source last
++ local x t b left start end
++ read -r x t b left
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-scroll-source.xml
++ start=236
++ end=83
++ [[ last == first ]]
++ local count=15
++ [[ '' == reader ]]
++ local j
++ (( j=0 ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ (( j++ ))
++ (( j<count ))
++ v view landscape-6-centered-last
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-6-centered-last
+Chapitres
+15 - Chapitre QA · 00:00:50
+16 - Chapitre final QA · 00:00:50
+Cancel
+Select
+++ selected landscape-6-centered-last
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-centered-last.xml
++ choice='16 - Chapitre final QA'
++ echo 'Centered while paused: 16 - Chapitre final QA'
+Centered while paused: 16 - Chapitre final QA
++ [[ 16 - Chapitre final QA == 16 \- Chapitre final QA ]]
++ v tap landscape-6-select-paused Select
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-select-paused Select
+tap: Select
++ reader_choice landscape-6-selected-paused '16 - Chapitre final QA' 'Reprendre le livre'
++ v assert landscape-6-selected-paused-transport 'Reprendre le livre'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-6-selected-paused-transport 'Reprendre le livre'
+assert: Reprendre le livre
++ scroll landscape-6-selected-paused-transport last 2 reader
++ local x t b left start end
++ read -r x t b left
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-selected-paused-transport.xml
++ start=212
++ end=96
++ [[ last == first ]]
++ local count=2
++ [[ reader == reader ]]
++ x=33
++ local j
++ (( j=0 ))
++ (( j<count ))
++ a input swipe 33 212 33 96 150
++ adb -s emulator-5562 shell input swipe 33 212 33 96 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 33 212 33 96 150
++ adb -s emulator-5562 shell input swipe 33 212 33 96 150
++ (( j++ ))
++ (( j<count ))
++ v assert landscape-6-selected-paused-name 'Chapitres · 16 - Chapitre final QA'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-6-selected-paused-name 'Chapitres · 16 - Chapitre final QA'
+assert: Chapitres · 16 - Chapitre final QA
++ v assert landscape-6-selected-paused-state 'Reprendre le livre'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-6-selected-paused-state 'Reprendre le livre'
+assert: Reprendre le livre
++ v tap landscape-6-open-cancel Chapitres
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-open-cancel Chapitres
+tap: Chapitres
++ v view landscape-6-cancel-scroll
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-6-cancel-scroll
+Chapitres
+15 - Chapitre QA · 00:00:50
+16 - Chapitre final QA · 00:00:50
+Cancel
+Select
++ scroll landscape-6-cancel-scroll first
++ local x t b left start end
++ read -r x t b left
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-cancel-scroll.xml
++ start=236
++ end=83
++ [[ first == first ]]
++ start=83
++ end=236
++ local count=15
++ [[ '' == reader ]]
++ local j
++ (( j=0 ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ v view landscape-6-before-cancel
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-6-before-cancel
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+Cancel
+Select
+++ selected landscape-6-before-cancel
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-before-cancel.xml
++ [[ 01 - Départ == 01 \- Départ ]]
++ v tap landscape-6-cancel Cancel
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-cancel Cancel
+tap: Cancel
++ reader_choice landscape-6-cancel-unchanged '16 - Chapitre final QA' 'Reprendre le livre'
++ v assert landscape-6-cancel-unchanged-transport 'Reprendre le livre'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-6-cancel-unchanged-transport 'Reprendre le livre'
+assert: Reprendre le livre
++ scroll landscape-6-cancel-unchanged-transport last 2 reader
++ local x t b left start end
++ read -r x t b left
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-cancel-unchanged-transport.xml
++ start=212
++ end=96
++ [[ last == first ]]
++ local count=2
++ [[ reader == reader ]]
++ x=33
++ local j
++ (( j=0 ))
++ (( j<count ))
++ a input swipe 33 212 33 96 150
++ adb -s emulator-5562 shell input swipe 33 212 33 96 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 33 212 33 96 150
++ adb -s emulator-5562 shell input swipe 33 212 33 96 150
++ (( j++ ))
++ (( j<count ))
++ v assert landscape-6-cancel-unchanged-name 'Chapitres · 16 - Chapitre final QA'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-6-cancel-unchanged-name 'Chapitres · 16 - Chapitre final QA'
+assert: Chapitres · 16 - Chapitre final QA
++ v assert landscape-6-cancel-unchanged-state 'Reprendre le livre'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-6-cancel-unchanged-state 'Reprendre le livre'
+assert: Reprendre le livre
++ v tap landscape-6-play 'Reprendre le livre'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-play 'Reprendre le livre'
+tap: Reprendre le livre
++ v tap landscape-6-open-playing Chapitres
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-open-playing Chapitres
+tap: Chapitres
++ v view landscape-6-playing-scroll
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-6-playing-scroll
+Chapitres
+15 - Chapitre QA · 00:00:50
+16 - Chapitre final QA · 00:00:50
+Cancel
+Select
++ scroll landscape-6-playing-scroll first
++ local x t b left start end
++ read -r x t b left
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-playing-scroll.xml
++ start=236
++ end=83
++ [[ first == first ]]
++ start=83
++ end=236
++ local count=15
++ [[ '' == reader ]]
++ local j
++ (( j=0 ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 296 83 296 236 150
++ adb -s emulator-5562 shell input swipe 296 83 296 236 150
++ (( j++ ))
++ (( j<count ))
++ v view landscape-6-centered-first
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-6-centered-first
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+Cancel
+Select
+++ selected landscape-6-centered-first
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-centered-first.xml
++ choice='01 - Départ'
++ echo 'Centered while playing: 01 - Départ'
+Centered while playing: 01 - Départ
++ [[ 01 - Départ == 01 \- Départ ]]
++ v tap landscape-6-select-playing Select
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-select-playing Select
+tap: Select
++ reader_choice landscape-6-selected-playing '01 - Départ' 'Pause le livre'
++ v assert landscape-6-selected-playing-transport 'Pause le livre'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-6-selected-playing-transport 'Pause le livre'
+assert: Pause le livre
++ scroll landscape-6-selected-playing-transport last 2 reader
++ local x t b left start end
++ read -r x t b left
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-selected-playing-transport.xml
++ start=212
++ end=96
++ [[ last == first ]]
++ local count=2
++ [[ reader == reader ]]
++ x=33
++ local j
++ (( j=0 ))
++ (( j<count ))
++ a input swipe 33 212 33 96 150
++ adb -s emulator-5562 shell input swipe 33 212 33 96 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 33 212 33 96 150
++ adb -s emulator-5562 shell input swipe 33 212 33 96 150
++ (( j++ ))
++ (( j<count ))
++ v assert landscape-6-selected-playing-name 'Chapitres · 01 - Départ'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-6-selected-playing-name 'Chapitres · 01 - Départ'
+assert: Chapitres · 01 - Départ
++ v assert landscape-6-selected-playing-state 'Pause le livre'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-6-selected-playing-state 'Pause le livre'
+assert: Pause le livre
++ v tap landscape-6-pause 'Pause le livre'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-pause 'Pause le livre'
+tap: Pause le livre
++ v tap landscape-6-back 'Retour à la bibliothèque'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-back 'Retour à la bibliothèque'
+tap: Retour à la bibliothèque
++ echo 'PASS landscape 6'
+PASS landscape 6
++ for spec in '6 320x640 1.0' '7 360x800 1.3'
++ read -r i size font
++ k=landscape-7
++ [[ 0 -gt 0 ]]
++ a wm density 160
++ adb -s emulator-5562 shell wm density 160
++ a wm size 360x800
++ adb -s emulator-5562 shell wm size 360x800
++ a wm user-rotation lock 1
++ adb -s emulator-5562 shell wm user-rotation lock 1
++ a settings put system font_scale 1.3
++ adb -s emulator-5562 shell settings put system font_scale 1.3
++ sleep 2
++ a am get-config
++ adb -s emulator-5562 shell am get-config
+config: en-rUS-ldltr-sw360dp-w800dp-h360dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-800x360-v35
+abi: x86_64
++ a settings get system font_scale
++ adb -s emulator-5562 shell settings get system font_scale
+1.3
++ v tap landscape-7-books Livres
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-7-books Livres
+tap: Livres
++ v tap landscape-7-entry Atlas
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-7-entry Atlas
+tap: Atlas
++ v tap landscape-7-open Chapitres
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-7-open Chapitres
+tap: Chapitres
++ v view landscape-7-scroll-source
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-7-scroll-source
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
++ scroll landscape-7-scroll-source last
++ local x t b left start end
++ read -r x t b left
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-7-scroll-source.xml
++ start=276
++ end=88
++ [[ last == first ]]
++ local count=15
++ [[ '' == reader ]]
++ local j
++ (( j=0 ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 376 276 376 88 150
++ adb -s emulator-5562 shell input swipe 376 276 376 88 150
++ (( j++ ))
++ (( j<count ))
++ v view landscape-7-centered-last
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-7-centered-last
+Chapitres
+14 - Chapitre QA · 00:00:50
+15 - Chapitre QA · 00:00:50
+16 - Chapitre final QA · 00:00:50
+Cancel
+Select
+++ selected landscape-7-centered-last
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-7-centered-last.xml
++ choice='16 - Chapitre final QA'
++ echo 'Centered while paused: 16 - Chapitre final QA'
+Centered while paused: 16 - Chapitre final QA
++ [[ 16 - Chapitre final QA == 16 \- Chapitre final QA ]]
++ v tap landscape-7-select-paused Select
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-7-select-paused Select
+tap: Select
++ reader_choice landscape-7-selected-paused '16 - Chapitre final QA' 'Reprendre le livre'
++ v assert landscape-7-selected-paused-transport 'Reprendre le livre'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-7-selected-paused-transport 'Reprendre le livre'
+assert: Reprendre le livre
++ scroll landscape-7-selected-paused-transport last 2 reader
++ local x t b left start end
++ read -r x t b left
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-7-selected-paused-transport.xml
++ start=252
++ end=96
++ [[ last == first ]]
++ local count=2
++ [[ reader == reader ]]
++ x=33
++ local j
++ (( j=0 ))
++ (( j<count ))
++ a input swipe 33 252 33 96 150
++ adb -s emulator-5562 shell input swipe 33 252 33 96 150
++ (( j++ ))
++ (( j<count ))
++ a input swipe 33 252 33 96 150
++ adb -s emulator-5562 shell input swipe 33 252 33 96 150
++ (( j++ ))
++ (( j<count ))
++ v assert landscape-7-selected-paused-name 'Chapitres · 16 - Chapitre final QA'
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-7-selected-paused-name 'Chapitres · 16 - Chapitre final QA'
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: Chapitres · 16 - Chapitre final QA
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

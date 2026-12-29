@@ -1,0 +1,145 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.5×
+tap: 0.25×
+assert: 0.25×
+tap: Reprendre le livre
+/tmp/flow-final-qa.9joRrJ/evidence/s23-025 {
+  before: {
+    elapsedLowerMs: 59446.25476399809,
+    elapsedUpperMs: 59707.35965599865
+  },
+  after: {
+    elapsedLowerMs: 60187.39500799775,
+    elapsedUpperMs: 60444.73410699889
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 0.25×
+tap: 0.5×
+assert: 0.5×
+tap: Reprendre le livre
+/tmp/flow-final-qa.9joRrJ/evidence/s23-05 {
+  before: {
+    elapsedLowerMs: 59445.192509997636,
+    elapsedUpperMs: 59709.03939399868
+  },
+  after: {
+    elapsedLowerMs: 60186.394251998514,
+    elapsedUpperMs: 60431.903767000884
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 0.5×
+tap: 0.75×
+assert: 0.75×
+tap: Reprendre le livre
+/tmp/flow-final-qa.9joRrJ/evidence/s23-075 {
+  before: {
+    elapsedLowerMs: 59438.579358998686,
+    elapsedUpperMs: 59710.544799000025
+  },
+  after: {
+    elapsedLowerMs: 60181.168545000255,
+    elapsedUpperMs: 60458.02878399938
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 0.75×
+tap: 1×
+assert: 1×
+tap: Reprendre le livre
+/tmp/flow-final-qa.9joRrJ/evidence/s23-1 {
+  before: {
+    elapsedLowerMs: 59430.56781899929,
+    elapsedUpperMs: 59701.458656001836
+  },
+  after: {
+    elapsedLowerMs: 60176.85888199881,
+    elapsedUpperMs: 60464.04610900208
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1×
+tap: 1.25×
+assert: 1.25×
+tap: Reprendre le livre
+/tmp/flow-final-qa.9joRrJ/evidence/s23-125 {
+  before: {
+    elapsedLowerMs: 59436.781392000616,
+    elapsedUpperMs: 59732.195955999196
+  },
+  after: {
+    elapsedLowerMs: 60179.37047699839,
+    elapsedUpperMs: 60488.04554799944
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.25×
+tap: 1.5×
+assert: 1.5×
+tap: Reprendre le livre
+/tmp/flow-final-qa.9joRrJ/evidence/s23-15 {
+  before: {
+    elapsedLowerMs: 59437.375354997814,
+    elapsedUpperMs: 59724.38042299822
+  },
+  after: {
+    elapsedLowerMs: 60177.9708949998,
+    elapsedUpperMs: 60467.866663999856
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.5×
+tap: 1.75×
+assert: 1.75×
+tap: Reprendre le livre
+/tmp/flow-final-qa.9joRrJ/evidence/s23-175 {
+  before: {
+    elapsedLowerMs: 59432.42490900308,
+    elapsedUpperMs: 59746.24807599932
+  },
+  after: {
+    elapsedLowerMs: 60173.58666900173,
+    elapsedUpperMs: 60482.66967000067
+  }
+}
+tap: Pause le livre
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+tap: 1.75×
+tap: 2×
+assert: 2×
+tap: Reprendre le livre
+/tmp/flow-final-qa.9joRrJ/evidence/s23-2 {
+  before: {
+    elapsedLowerMs: 59446.971339996904,
+    elapsedUpperMs: 59697.38638199866
+  },
+  after: {
+    elapsedLowerMs: 60188.59186899662,
+    elapsedUpperMs: 60436.630068000406
+  }
+}
+tap: Pause le livre

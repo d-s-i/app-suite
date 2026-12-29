@@ -1,0 +1,109 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/01 - Départ.mp3: 1 file pushed, 0 skipped. 51.6 MB/s (161368 bytes in 0.003s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 135.3 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/Annexes/99 - Bonus.mp3: 1 file pushed, 0 skipped. 122.8 MB/s (80523 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Solo/01 - Livre.mp3: 1 file pushed, 0 skipped. 111.9 MB/s (80521 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Racine.mp3: 1 file pushed, 0 skipped. 112.8 MB/s (80525 bytes in 0.001s)
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+2 livres
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:01:29 de lecture restante
+Reprendre : Atlas
+Solo
+Pas commencé · 00:00:20
+Écouter : Solo
+Musique
+Livres
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Atlas
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: Chapitres · 01 - Départ
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:01:00
+00:02:30
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Chapitres · 02 - Traversée
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+tap: Cancel
+tap: Retour à la bibliothèque
+tap: Solo
+Retour à la bibliothèque
+Solo
+Alice Martin
+Livre solo
+Progression du livre
+00:00:00
+00:00:20
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Retour à la bibliothèque
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Neuf/01 - Première piste.mp3: 1 file pushed, 0 skipped. 88.2 MB/s (80524 bytes in 0.001s)
+tap: Musique
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+3 livres
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:01:29 de lecture restante
+Reprendre : Atlas
+Neuf
+Pas commencé · 00:00:20
+Écouter : Neuf
+Solo
+Écouter : Solo
+Musique
+Livres
+tap: Neuf
+Retour à la bibliothèque
+Neuf
+Alice Martin
+Nouveau livre
+Progression du livre
+00:00:00
+00:00:20
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×

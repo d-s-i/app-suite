@@ -1,0 +1,124 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Retour à la bibliothèque
+tap: Musique
+/tmp/music-f05-qa.0sQkHh/media/Music/B - File.mp3: 1 file pushed, 0 skipped. 110.5 MB/s (360560 bytes in 0.003s)
+tap: Piste musicale A
+tap: Options pour Piste musicale B
+Poignée du panneau
+Piste musicale B
+Alice Martin
+Ajouter à la file d’attente
+Ouvrir la file d’attente
+Musique
+Livres
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Ajouter à la file d’attente
+tap: Livres
+tap: Atlas
+tap: Chapitres · 01 - Départ
+tap: 02 - Traversée · 00:00:50
+tap: Avancer de 15 secondes
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:55
+00:02:30
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Reprendre le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:56
+00:02:30
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Retour à la bibliothèque
+tap: Musique
+tap: Ouvrir la file d’attente
+Poignée du panneau
+Bibliothèque
+File d’attente
+Morceau en cours : Piste musicale A
+Piste musicale A
+Alice Martin
+Lecture
+À venir
+Piste musicale B
+Déplacer Piste musicale B
+Couverture du livre
+Atlas
+02 - Traversée
+Pause le livre
+Musique
+Livres
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+assert: Piste musicale B
+tap: Bibliothèque
+tap: Piste musicale A
+Musiques
+2 morceaux · 3 min
+Trier les titres
+Ouvrir la file d’attente
+Morceau en cours de lecture
+Piste musicale A
+Alice Martin
+Options pour Piste musicale A
+Piste musicale B
+Options pour Piste musicale B
+En cours de lecture
+Pause
+Musique
+Livres
+tap: Livres
+tap: Atlas
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:01:25
+00:02:30
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Reprendre le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:01:27
+00:02:30
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque
+tap: Musique

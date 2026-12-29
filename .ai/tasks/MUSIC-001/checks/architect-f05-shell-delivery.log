@@ -1,0 +1,20 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+android-dev: emulator-5554
+26949d778b64ec9333079b4a12a7c3102721f789de4070e1556ec788ef2ad609  apps/music-app/build/outputs/apk/debug/music-debug.apk
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 588
+WaitTime: 594
+Complete
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: app.local.calendar/.MainActivity
+TotalTime: 513
+WaitTime: 516
+Complete
+  mCurrentFocus=Window{f301610 u0 app.local.calendar/app.local.calendar.MainActivity}

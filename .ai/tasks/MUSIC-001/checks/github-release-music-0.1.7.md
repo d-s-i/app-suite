@@ -1,0 +1,6 @@
+# Flow 0.1.7 — publication GitHub
+
+- [Release publique `music-v0.1.7`](https://github.com/d-s-i/app-suite/releases/tag/music-v0.1.7), publiée le 25 décembre 2026 à 14:23:25 UTC après approbation explicite. Tag vérifié sur `e27c481d0c252cf18d3bb954d0c1cbe95f2019c0`, poussé sur `main`.
+- Tests JVM, lint et trois contrôles de l’APK signé réussis. APK `app.local.music`, version 0.1.7 / code 8, non debuggable, certificat conforme au pin et distinct du debug. Le build de développement précédent la mise à jour des numéros de version a passé les 33 tests Android, dont la continuité de la lecture et de la file en arrière-plan.
+- SHA-256 de `music-release.apk` : `0db73171bba022c82ec4250f26a727da239d431966717c96ca06a65215a50160`. Les empreintes des deux pièces jointes ont été vérifiées via l’API publique. Les notes relient le code exact, la licence et les notices et sources Proton Core.
+- `Flow 0.1.7` est la première release publique et stable correspondant au filtre de titres `^(Flow|Music)\s` dans la liste publique vérifiée. Installation, lancement, écoute et commandes sur écran verrouillé via le téléphone restent à confirmer par le propriétaire. Les émulateurs sont restés arrêtés pendant la publication.

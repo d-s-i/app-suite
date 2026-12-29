@@ -1,0 +1,721 @@
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F05AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S13_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:293)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S13_row1(MUSIC001F05AcceptanceTest.kt:7)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S13_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:293)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S13_row1(MUSIC001F05AcceptanceTest.kt:7)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S13_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S14_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:313)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S14_row1(MUSIC001F05AcceptanceTest.kt:16)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S14_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:313)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S14_row1(MUSIC001F05AcceptanceTest.kt:16)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S14_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S15_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:323)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S15_row1(MUSIC001F05AcceptanceTest.kt:24)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S15_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:323)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S15_row1(MUSIC001F05AcceptanceTest.kt:24)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S15_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:347)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S16_row1(MUSIC001F05AcceptanceTest.kt:32)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S16_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:347)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S16_row1(MUSIC001F05AcceptanceTest.kt:32)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:347)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S16_row2(MUSIC001F05AcceptanceTest.kt:40)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S16_row2(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:347)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S16_row2(MUSIC001F05AcceptanceTest.kt:40)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row2
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:347)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S16_row3(MUSIC001F05AcceptanceTest.kt:48)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S16_row3(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:347)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S16_row3(MUSIC001F05AcceptanceTest.kt:48)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row3
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S17_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:371)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S17_row1(MUSIC001F05AcceptanceTest.kt:56)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S17_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:371)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S17_row1(MUSIC001F05AcceptanceTest.kt:56)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S17_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S18_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:414)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S18_row1(MUSIC001F05AcceptanceTest.kt:67)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S18_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:414)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S18_row1(MUSIC001F05AcceptanceTest.kt:67)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S18_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:249)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row1(MUSIC001F05AcceptanceTest.kt:79)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S19_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:249)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row1(MUSIC001F05AcceptanceTest.kt:79)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:249)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row2(MUSIC001F05AcceptanceTest.kt:86)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S19_row2(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:249)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row2(MUSIC001F05AcceptanceTest.kt:86)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row2
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S20_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:254)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S20_row1(MUSIC001F05AcceptanceTest.kt:93)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S20_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.prepareAtlas(MusicSteps.kt:596)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:254)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S20_row1(MUSIC001F05AcceptanceTest.kt:93)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S20_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row1(MUSIC001F05AcceptanceTest.kt:101)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S21_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row1(MUSIC001F05AcceptanceTest.kt:101)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row2(MUSIC001F05AcceptanceTest.kt:110)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S21_row2(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row2(MUSIC001F05AcceptanceTest.kt:110)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row2
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row3(MUSIC001F05AcceptanceTest.kt:119)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S21_row3(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row3(MUSIC001F05AcceptanceTest.kt:119)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row3
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row4(MUSIC001F05AcceptanceTest.kt:128)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S21_row4(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row4(MUSIC001F05AcceptanceTest.kt:128)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row4
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row5
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row5(MUSIC001F05AcceptanceTest.kt:137)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S21_row5(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row5(MUSIC001F05AcceptanceTest.kt:137)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row5
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row6(MUSIC001F05AcceptanceTest.kt:146)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S21_row6(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row6(MUSIC001F05AcceptanceTest.kt:146)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row6
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row7
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row7(MUSIC001F05AcceptanceTest.kt:155)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S21_row7(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:472)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row7(MUSIC001F05AcceptanceTest.kt:155)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row7
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S22_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:677)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:487)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S22_row1(MUSIC001F05AcceptanceTest.kt:164)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S22_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:677)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:487)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S22_row1(MUSIC001F05AcceptanceTest.kt:164)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S22_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S23_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:677)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:280)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row1(MUSIC001F05AcceptanceTest.kt:172)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S23_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:677)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:280)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row1(MUSIC001F05AcceptanceTest.kt:172)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S23_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S23_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:677)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:280)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row2(MUSIC001F05AcceptanceTest.kt:179)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S23_row2(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.openAudiobooksTab(MusicSteps.kt:584)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:677)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:280)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row2(MUSIC001F05AcceptanceTest.kt:179)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S23_row2
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=34
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S23_row3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

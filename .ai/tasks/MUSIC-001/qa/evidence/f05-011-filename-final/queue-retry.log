@@ -1,0 +1,65 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+apps/music-app/build/outputs/apk/debug/music-debug.apk: OK
+Performing Streamed Install
+Success
+/tmp/flow-qa011.duOSSM/media/Music/A - Morceau.mp3: 1 file pushed, 0 skipped. 117.5 MB/s (360560 bytes in 0.003s)
+/tmp/flow-qa011.duOSSM/media/Music/B - File.mp3: 1 file pushed, 0 skipped. 173.7 MB/s (360560 bytes in 0.002s)
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/01 - Départ.mp3: 1 file pushed, 0 skipped. 117.6 MB/s (161368 bytes in 0.001s)
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 122.2 MB/s (210884 bytes in 0.002s)
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/03 - Arrivée.mp3: 1 file pushed, 0 skipped. 127.8 MB/s (240498 bytes in 0.002s)
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 887
+WaitTime: 892
+Complete
+tap: Choisir Music/
+Android SDK built for x86_64
+Music
+Files in Music
+List view
+Show roots
+New folder
+Sort by...
+More options
+Album
+Livre-audio-test-LibriVox
+Preview the file A - Morceau.mp3
+A - Morceau.mp3
+361 kB
+Dec 28
+Preview the file B - File.mp3
+B - File.mp3
+USE THIS FOLDER
+tap: USE THIS FOLDER
+tap: ALLOW
+tap: Piste musicale A
+tap: Options pour Piste musicale B
+tap: Ajouter à la file d’attente
+tap: Livres
+tap: Choisir Audiobooks/
+tap: USE THIS FOLDER
+tap: ALLOW
+tap: Atlas
+tap: Chapitres
+tap: 02 - Traversée · 00:00:50
+tap: Avancer de 15 secondes
+tap: Reprendre le livre
+assert: Pause le livre
+tap: Pause le livre
+tap: Retour à la bibliothèque
+tap: Musique
+tap: Ouvrir la file d’attente
+assert: Piste musicale B
+tap: Bibliothèque
+tap: Piste musicale A
+assert: Pause
+tap: Livres
+tap: Atlas
+assert: 00:00:59
+assert: Chapitres · 02 - Traversée
+tap: Reprendre le livre
+assert: Pause le livre
+tap: Pause le livre
+PASS S17

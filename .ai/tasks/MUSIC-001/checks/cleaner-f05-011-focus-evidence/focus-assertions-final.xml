@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.music.TransportFeedbackTest" tests="2" failures="0" errors="0" skipped="0" time="3.705" timestamp="2026-12-28T20:54:49" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":music" />
+  </properties>
+  <testcase name="rectangularControlDoesNotPaintHoverButKeepsFocus" classname="app.local.music.TransportFeedbackTest" time="1.851" />
+  <testcase name="pressShrinksTheControlAndFocusDrawsAnIndependentRing" classname="app.local.music.TransportFeedbackTest" time="0.97" />
+</testsuite>

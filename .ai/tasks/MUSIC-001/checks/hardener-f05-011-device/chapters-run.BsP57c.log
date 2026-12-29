@@ -1,0 +1,285 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F05AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S18_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: MUSIC-001-S18 Then les trois chapitres d’Atlas sont affichés dans l’ordre avec leur durée
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S18_row1(MUSIC001F05AcceptanceTest.kt:67)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [01 - Départ · 00:00:40])
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-item-0')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:263)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:255)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:435)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S18_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+java.lang.AssertionError: MUSIC-001-S18 Then les trois chapitres d’Atlas sont affichés dans l’ordre avec leur durée
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S18_row1(MUSIC001F05AcceptanceTest.kt:67)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [01 - Départ · 00:00:40])
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-item-0')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:263)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:255)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:435)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: test=MUSIC001S18_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: MUSIC-001-S19 Given Atlas est en pause dans Traversée
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row1(MUSIC001F05AcceptanceTest.kt:79)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-item-1')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:815)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:250)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S19_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+java.lang.AssertionError: MUSIC-001-S19 Given Atlas est en pause dans Traversée
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row1(MUSIC001F05AcceptanceTest.kt:79)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-item-1')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:815)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:250)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: MUSIC-001-S19 Given Atlas est en lecture dans Traversée
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row2(MUSIC001F05AcceptanceTest.kt:86)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-item-1')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:815)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:250)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S19_row2(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+java.lang.AssertionError: MUSIC-001-S19 Given Atlas est en lecture dans Traversée
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row2(MUSIC001F05AcceptanceTest.kt:86)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-item-1')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:815)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:250)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: test=MUSIC001S19_row2
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: MUSIC-001-S21 Then couverture, titre, auteur, statut et liste de chapitres restent accessibles par défilement
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row6(MUSIC001F05AcceptanceTest.kt:146)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-list')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode$default(SemanticsNodeInteraction.kt:83)
+	at app.local.music.acceptance.MusicSteps.revealBookNode(MusicSteps.kt:926)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:484)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S21_row6(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+java.lang.AssertionError: MUSIC-001-S21 Then couverture, titre, auteur, statut et liste de chapitres restent accessibles par défilement
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row6(MUSIC001F05AcceptanceTest.kt:146)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-list')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode$default(SemanticsNodeInteraction.kt:83)
+	at app.local.music.acceptance.MusicSteps.revealBookNode(MusicSteps.kt:926)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:484)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: test=MUSIC001S21_row6
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 10.164
+There were 4 failures:
+1) MUSIC001S18_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+java.lang.AssertionError: MUSIC-001-S18 Then les trois chapitres d’Atlas sont affichés dans l’ordre avec leur durée
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S18_row1(MUSIC001F05AcceptanceTest.kt:67)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [01 - Départ · 00:00:40])
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-item-0')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:263)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:255)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:435)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+2) MUSIC001S19_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+java.lang.AssertionError: MUSIC-001-S19 Given Atlas est en pause dans Traversée
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row1(MUSIC001F05AcceptanceTest.kt:79)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-item-1')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:815)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:250)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+3) MUSIC001S19_row2(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+java.lang.AssertionError: MUSIC-001-S19 Given Atlas est en lecture dans Traversée
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S19_row2(MUSIC001F05AcceptanceTest.kt:86)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-item-1')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at app.local.music.acceptance.MusicSteps.startAtlasChapter(MusicSteps.kt:815)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:250)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+4) MUSIC001S21_row6(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+java.lang.AssertionError: MUSIC-001-S21 Then couverture, titre, auteur, statut et liste de chapitres restent accessibles par défilement
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S21_row6(MUSIC001F05AcceptanceTest.kt:146)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'book-current-chapter-popup-list')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode$default(SemanticsNodeInteraction.kt:83)
+	at app.local.music.acceptance.MusicSteps.revealBookNode(MusicSteps.kt:926)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:484)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+FAILURES!!!
+Tests run: 4,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1

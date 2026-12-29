@@ -1,0 +1,201 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResources UP-TO-DATE
+> Task :design:packageDebugResources UP-TO-DATE
+> Task :design:processDebugNavigationResources UP-TO-DATE
+> Task :design:parseDebugLocalResources UP-TO-DATE
+> Task :design:generateDebugRFile UP-TO-DATE
+> Task :design:compileDebugKotlin
+> Task :design:javaPreCompileDebug UP-TO-DATE
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibRuntimeToJarDebug
+> Task :design:processDebugJavaRes UP-TO-DATE
+> Task :design:bundleLibCompileToJarDebug
+> Task :music:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugLibraryResources UP-TO-DATE
+> Task :design:writeDebugAarMetadata UP-TO-DATE
+> Task :music:preBuild UP-TO-DATE
+> Task :music:preDebugBuild UP-TO-DATE
+> Task :music:checkDebugAarMetadata UP-TO-DATE
+> Task :music:processDebugNavigationResources UP-TO-DATE
+> Task :music:compileDebugNavigationResources UP-TO-DATE
+> Task :music:generateDebugResValues UP-TO-DATE
+> Task :music:mapDebugSourceSetPaths UP-TO-DATE
+> Task :music:generateDebugResources UP-TO-DATE
+> Task :music:mergeDebugResources UP-TO-DATE
+> Task :music:packageDebugResources UP-TO-DATE
+> Task :music:parseDebugLocalResources UP-TO-DATE
+> Task :music:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :design:extractDeepLinksDebug UP-TO-DATE
+> Task :design:processDebugManifest UP-TO-DATE
+> Task :music:extractDeepLinksDebug UP-TO-DATE
+> Task :music:processDebugMainManifest UP-TO-DATE
+> Task :music:processDebugManifest UP-TO-DATE
+> Task :music:processDebugManifestForPackage UP-TO-DATE
+> Task :music:processDebugResources UP-TO-DATE
+> Task :music:compileDebugKotlin
+> Task :music:javaPreCompileDebug UP-TO-DATE
+> Task :music:compileDebugJavaWithJavac NO-SOURCE
+> Task :music:bundleDebugClassesToRuntimeJar
+> Task :music:bundleDebugClassesToCompileJar
+> Task :music:compileDebugUnitTestKotlin
+> Task :music:preDebugUnitTestBuild UP-TO-DATE
+> Task :music:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :music:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :music:generateDebugJacocoPropertiesFile UP-TO-DATE
+> Task :music:processDebugJavaRes
+> Task :music:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :music:testDebugUnitTest
+> Task :design:checkDebugAarMetadata UP-TO-DATE
+> Task :design:mergeDebugJniLibFolders UP-TO-DATE
+> Task :design:mergeDebugNativeLibs NO-SOURCE
+> Task :design:stripDebugDebugSymbols NO-SOURCE
+> Task :design:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :design:extractDebugAnnotations
+> Task :design:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :design:mergeDebugShaders UP-TO-DATE
+> Task :design:compileDebugShaders NO-SOURCE
+> Task :design:generateDebugAssets UP-TO-DATE
+> Task :design:mergeDebugAssets UP-TO-DATE
+> Task :design:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :design:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :design:prepareDebugArtProfile UP-TO-DATE
+> Task :design:prepareLintJarForPublish UP-TO-DATE
+> Task :design:mergeDebugJavaResource UP-TO-DATE
+> Task :design:syncDebugLibJars
+> Task :design:bundleDebugLocalLintAar
+> Task :design:createFullJarDebug
+> Task :design:preDebugAndroidTestBuild UP-TO-DATE
+> Task :design:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :design:writeDebugLintModelMetadata UP-TO-DATE
+> Task :design:generateDebugAndroidTestLintModel
+> Task :design:extractProguardFiles UP-TO-DATE
+> Task :design:generateDebugLintModel
+> Task :design:preDebugUnitTestBuild UP-TO-DATE
+> Task :design:generateDebugUnitTestLintModel
+> Task :design:lintAnalyzeDebug
+> Task :design:lintAnalyzeDebugAndroidTest
+> Task :design:lintAnalyzeDebugUnitTest
+> Task :music:generateAcceptance UP-TO-DATE
+> Task :music:preDebugAndroidTestBuild SKIPPED
+> Task :music:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :music:generateDebugAndroidTestLintModel
+> Task :music:extractProguardFiles UP-TO-DATE
+> Task :music:generateDebugLintReportModel
+> Task :music:generateDebugUnitTestLintModel
+> Task :music:lintAnalyzeDebug
+> Task :music:lintAnalyzeDebugAndroidTest
+> Task :music:lintAnalyzeDebugUnitTest
+
+> Task :music:lintReportDebug
+Wrote HTML report to file:///home/anon/Documents/Workspace/app-suite/apps/music-app/build/reports/lint-results-debug.html
+Lint found 1 error and 12 warnings. First failure:
+/home/anon/Documents/Workspace/app-suite/apps/music-app/src/main/java/app/local/music/MusicFolder.kt:52: Error: Call requires API level 29 (current min is 26): android.provider.MediaStore#getMediaUri [NewApi]
+    resolver.queryAddedAtSeconds(MediaStore.getMediaUri(context, uriIn(tree)))
+                                            ~~~~~~~~~~~
+
+
+> Task :music:lintDebug FAILED
+Lint found 1 error, 12 warnings. First failure:
+
+/home/anon/Documents/Workspace/app-suite/apps/music-app/src/main/java/app/local/music/MusicFolder.kt:52: Error: Call requires API level 29 (current min is 26): android.provider.MediaStore#getMediaUri [NewApi]
+    resolver.queryAddedAtSeconds(MediaStore.getMediaUri(context, uriIn(tree)))
+                                            ~~~~~~~~~~~
+
+   Explanation for issues of type "NewApi":
+   This check scans through all the Android API calls in the application and
+   warns about any calls that are not available on all versions targeted by
+   this application (according to its minimum SDK attribute in the manifest).
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+   If you are deliberately setting android: attributes in style definitions,
+   make sure you place this in a values-vNN folder in order to avoid running
+   into runtime conflicts on certain devices where manufacturers have added
+   custom attributes whose ids conflict with the new ones on later platforms.
+
+   Similarly, you can use tools:targetApi="11" in an XML file to indicate that
+   the element will only be inflated in an adequate context.
+
+
+The full lint text report is located at:
+  /home/anon/Documents/Workspace/app-suite/apps/music-app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':music:lintDebug'.
+> Lint found errors in the project; aborting build.
+  
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  Lint found 1 error, 12 warnings. First failure:
+  
+  /home/anon/Documents/Workspace/app-suite/apps/music-app/src/main/java/app/local/music/MusicFolder.kt:52: Error: Call requires API level 29 (current min is 26): android.provider.MediaStore#getMediaUri [NewApi]
+      resolver.queryAddedAtSeconds(MediaStore.getMediaUri(context, uriIn(tree)))
+                                              ~~~~~~~~~~~
+  
+     Explanation for issues of type "NewApi":
+     This check scans through all the Android API calls in the application and
+     warns about any calls that are not available on all versions targeted by
+     this application (according to its minimum SDK attribute in the manifest).
+  
+     If you really want to use this API and don't need to support older devices
+     just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+     files.
+  
+     If your code is deliberately accessing newer APIs, and you have ensured
+     (e.g. with conditional execution) that this code will only ever be called
+     on a supported platform, then you can annotate your class or method with
+     the @TargetApi annotation specifying the local minimum SDK to apply, such
+     as @TargetApi(11), such that this check considers 11 rather than your
+     manifest file's minimum SDK as the required API level.
+  
+     If you are deliberately setting android: attributes in style definitions,
+     make sure you place this in a values-vNN folder in order to avoid running
+     into runtime conflicts on certain devices where manufacturers have added
+     custom attributes whose ids conflict with the new ones on later platforms.
+  
+     Similarly, you can use tools:targetApi="11" in an XML file to indicate that
+     the element will only be inflated in an adequate context.
+  
+  
+  The full lint text report is located at:
+    /home/anon/Documents/Workspace/app-suite/apps/music-app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 49s
+75 actionable tasks: 27 executed, 48 up-to-date
+EXIT=1

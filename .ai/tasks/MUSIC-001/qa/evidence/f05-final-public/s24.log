@@ -1,0 +1,99 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Tous
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: Atlas
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Atlas
+tap: 1×
+tap: 1.5×
+tap: Reprendre le livre
+tap: Pause le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:51
+00:02:30
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1.5×
+Emergency
+Power off
+Restart
+tap: Restart
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 980
+WaitTime: 986
+Complete
+tap: Livres
+tap: Atlas
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:51
+00:02:30
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1.5×
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:8
+if (!/^emulator-\d+$/.test(serial ?? '') || !dir || !/^[\w-]+$/.test(label ?? '')) throw Error('Set ANDROID_SERIAL and MUSIC_QA_EVIDENCE; provide action and evidence label');
+                                                                                         ^
+
+Error: Set ANDROID_SERIAL and MUSIC_QA_EVIDENCE; provide action and evidence label
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:8:90
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+assert: Chapitres · 02 - Traversée
+assert: 00:00:51
+assert: 1.5×
+tap: Reprendre le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:54
+00:02:30
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1.5×
+tap: Pause le livre
+tap: 1.5×
+tap: 1×
+tap: Retour à la bibliothèque
+tap: Musique

@@ -1,0 +1,109 @@
++ set -euo pipefail
++ s=emulator-5562
++ out=/tmp/flow-qa-s22.Kq16u0/evidence
++ v assert landscape-preflight Atlas
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-preflight Atlas
+assert: Atlas
++ for spec in '6 320x640 1.0' '7 360x800 1.3'
++ read -r i size font
++ k=landscape-6
++ a wm density 160
++ adb -s emulator-5562 shell wm density 160
++ a wm size 320x640
++ adb -s emulator-5562 shell wm size 320x640
++ a wm user-rotation lock 1
++ adb -s emulator-5562 shell wm user-rotation lock 1
++ a settings put system font_scale 1.0
++ adb -s emulator-5562 shell settings put system font_scale 1.0
++ sleep 2
++ a am get-config
++ adb -s emulator-5562 shell am get-config
+config: en-rUS-ldltr-sw320dp-w640dp-h320dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
++ a settings get system font_scale
++ adb -s emulator-5562 shell settings get system font_scale
+1.0
++ v tap landscape-6-entry Atlas
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-entry Atlas
+tap: Atlas
++ v tap landscape-6-open Chapitres
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-open Chapitres
+tap: Chapitres
++ v view landscape-6-scroll-source
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-6-scroll-source
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
++ scroll landscape-6-scroll-source last
++ local x t b start end
++ read -r x t b
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-scroll-source.xml
++ start=236
++ end=83
++ [[ last == first ]]
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ for _ in {1..15}
++ a input swipe 296 236 296 83 150
++ adb -s emulator-5562 shell input swipe 296 236 296 83 150
++ v view landscape-6-centered-last
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view landscape-6-centered-last
+Chapitres
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+++ selected landscape-6-centered-last
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/landscape-6-centered-last.xml
++ choice='03 - Arrivée'
++ echo 'Centered while paused: 03 - Arrivée'
+Centered while paused: 03 - Arrivée
++ [[ 03 - Arrivée == 16 \- Chapitre final QA ]]

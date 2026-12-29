@@ -1,0 +1,9 @@
+tap: Cancel
+tap: Chapitres
+assert: Livre solo · 00:00:20
+tap: Cancel
+tap: Retour à la bibliothèque
+tap: Musique
+tap: Livres
+assert: 3 livres
+tap: Neuf

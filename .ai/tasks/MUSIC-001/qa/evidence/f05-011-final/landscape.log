@@ -1,0 +1,98 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+config: en-rUS-ldltr-sw320dp-w640dp-h320dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
+tap: Livres
+tap: Atlas
+assert: Chapitres
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+Cancel
+Select
+tap: Cancel
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+Cancel
+Select
+assert: 16 - Chapitre final QA · 00:00:50
+tap: Select
+assert: Reprendre le livre
+tap: Chapitres
+tap: Cancel
+tap: Reprendre le livre
+assert: Pause le livre
+tap: Chapitres
+Chapitres
+15 - Chapitre QA · 00:00:50
+16 - Chapitre final QA · 00:00:50
+Cancel
+Select
+assert: 01 - Départ · 00:00:40
+tap: Select
+assert: Pause le livre
+tap: Pause le livre
+tap: Retour à la bibliothèque
+PASS landscape 6
+config: en-rUS-ldltr-sw360dp-w800dp-h360dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-800x360-v35
+abi: x86_64
+tap: Livres
+tap: Atlas
+assert: Chapitres
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+tap: Cancel
+tap: Chapitres
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+assert: 16 - Chapitre final QA · 00:00:50
+tap: Select
+assert: Reprendre le livre
+tap: Chapitres
+tap: Cancel
+tap: Reprendre le livre
+assert: Pause le livre
+tap: Chapitres
+Chapitres
+14 - Chapitre QA · 00:00:50
+15 - Chapitre QA · 00:00:50
+16 - Chapitre final QA · 00:00:50
+Cancel
+Select
+assert: 01 - Départ · 00:00:40
+tap: Select
+assert: Pause le livre
+tap: Pause le livre
+tap: Retour à la bibliothèque
+PASS landscape 7
+tap: Livres
+tap: Atlas
+assert: 1×
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:04
+00:13:20
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×

@@ -1,0 +1,78 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F05AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S17_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: MUSIC-001-S17 Given A est en lecture dans Musique et B est le prochain morceau de la file manuelle
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S17_row1(MUSIC001F05AcceptanceTest.kt:56)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay(MusicSteps.kt:1500)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:367)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S17_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+java.lang.AssertionError: MUSIC-001-S17 Given A est en lecture dans Musique et B est le prochain morceau de la file manuelle
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S17_row1(MUSIC001F05AcceptanceTest.kt:56)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay(MusicSteps.kt:1500)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:367)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: test=MUSIC001S17_row1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.AudiobookLibraryPlaybackTest:
+INSTRUMENTATION_STATUS: test=libraryPlaybackStaysOnTheListAndResumesWithoutLosingTheDetailAction
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=libraryPlaybackStaysOnTheListAndResumesWithoutLosingTheDetailAction
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 8.857
+There was 1 failure:
+1) MUSIC001S17_row1(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+java.lang.AssertionError: MUSIC-001-S17 Given A est en lecture dans Musique et B est le prochain morceau de la file manuelle
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S17_row1(MUSIC001F05AcceptanceTest.kt:56)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay(MusicSteps.kt:1500)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:367)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

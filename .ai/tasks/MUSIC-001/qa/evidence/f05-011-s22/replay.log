@@ -1,0 +1,219 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+/sdcard/Audiobooks:
+total 100
+drwxrws--- 3 u0_a130 media_rw  4096 2026-12-29 03:54 Atlas
+-rw-rw---- 1 u0_a130 media_rw 80525 2026-12-28 18:43 Racine.mp3
+drwxrws--- 2 u0_a130 media_rw  4096 2026-12-29 03:54 Solo
+
+/sdcard/Music:
+total 24
+drwxrws--- 2 u0_a130 media_rw 4096 2026-11-25 03:47 .thumbnails
+drwxrws--- 2 u0_a130 media_rw 4096 2026-12-29 03:33 Album
+drwxrws--- 2 u0_a130 media_rw 4096 2026-11-25 21:45 Livre-audio-test-LibriVox
++ set -euo pipefail
+++ dirname /tmp/flow-qa-s22.Kq16u0/first
++ d=/tmp/flow-qa-s22.Kq16u0
++ export ANDROID_SERIAL=emulator-5562 MUSIC_QA_EVIDENCE=/tmp/flow-qa-s22.Kq16u0/evidence
++ ANDROID_SERIAL=emulator-5562
++ MUSIC_QA_EVIDENCE=/tmp/flow-qa-s22.Kq16u0/evidence
++ s=emulator-5562
+++ adb devices
+++ awk 'NR>1 && NF{print $1}'
++ [[ emulator-5562 == emulator\-5562 ]]
+++ adb -s emulator-5562 emu avd name
+++ head -1
+++ tr -d '\r'
++ [[ monorepo-001-test == monorepo-001-test ]]
+++ adb -s emulator-5562 shell settings get global airplane_mode_on
++ [[ 1 == 1 ]]
+++ adb -s emulator-5562 shell settings get global wifi_on
++ [[ 0 == 0 ]]
++ adb -s emulator-5562 shell pm list packages
++ grep -Eq 'com.google.android.gms|com.android.vending'
++ m=/tmp/flow-qa011.duOSSM/media
++ apk=/tmp/flow-qa-s22.Kq16u0/candidate.apk
++ sha256sum -c /tmp/flow-qa-s22.Kq16u0/apk.sha
+/tmp/flow-qa-s22.Kq16u0/candidate.apk: OK
++ a install -r /tmp/flow-qa-s22.Kq16u0/candidate.apk
++ adb -s emulator-5562 install -r /tmp/flow-qa-s22.Kq16u0/candidate.apk
+Performing Streamed Install
+Success
++ a shell pm clear app.local.music
++ adb -s emulator-5562 shell pm clear app.local.music
+Success
++ a shell wm density 160
++ adb -s emulator-5562 shell wm density 160
++ a shell wm size 412x915
++ adb -s emulator-5562 shell wm size 412x915
++ a shell wm user-rotation lock 0
++ adb -s emulator-5562 shell wm user-rotation lock 0
++ a shell settings put system font_scale 1.0
++ adb -s emulator-5562 shell settings put system font_scale 1.0
++ a shell wm dismiss-keyguard
++ adb -s emulator-5562 shell wm dismiss-keyguard
++ for f in 'Audiobooks/Atlas/01 - Départ.mp3' 'Audiobooks/Atlas/02 - Traversée.m4a' 'Audiobooks/Atlas/Annexes/99 - Bonus.mp3' 'Audiobooks/Solo/01 - Livre.mp3' Audiobooks/Racine.mp3
++ a shell 'mkdir -p '\''/sdcard/Audiobooks/Atlas'\'''
++ adb -s emulator-5562 shell 'mkdir -p '\''/sdcard/Audiobooks/Atlas'\'''
++ a push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/01 - Départ.mp3' '/sdcard/Audiobooks/Atlas/01 - Départ.mp3'
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/01 - Départ.mp3' '/sdcard/Audiobooks/Atlas/01 - Départ.mp3'
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/01 - Départ.mp3: 1 file pushed, 0 skipped. 133.1 MB/s (161368 bytes in 0.001s)
++ for f in 'Audiobooks/Atlas/01 - Départ.mp3' 'Audiobooks/Atlas/02 - Traversée.m4a' 'Audiobooks/Atlas/Annexes/99 - Bonus.mp3' 'Audiobooks/Solo/01 - Livre.mp3' Audiobooks/Racine.mp3
++ a shell 'mkdir -p '\''/sdcard/Audiobooks/Atlas'\'''
++ adb -s emulator-5562 shell 'mkdir -p '\''/sdcard/Audiobooks/Atlas'\'''
++ a push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/02 - Traversée.m4a' '/sdcard/Audiobooks/Atlas/02 - Traversée.m4a'
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/02 - Traversée.m4a' '/sdcard/Audiobooks/Atlas/02 - Traversée.m4a'
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 180.8 MB/s (210884 bytes in 0.001s)
++ for f in 'Audiobooks/Atlas/01 - Départ.mp3' 'Audiobooks/Atlas/02 - Traversée.m4a' 'Audiobooks/Atlas/Annexes/99 - Bonus.mp3' 'Audiobooks/Solo/01 - Livre.mp3' Audiobooks/Racine.mp3
++ a shell 'mkdir -p '\''/sdcard/Audiobooks/Atlas/Annexes'\'''
++ adb -s emulator-5562 shell 'mkdir -p '\''/sdcard/Audiobooks/Atlas/Annexes'\'''
++ a push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/Annexes/99 - Bonus.mp3' '/sdcard/Audiobooks/Atlas/Annexes/99 - Bonus.mp3'
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/Annexes/99 - Bonus.mp3' '/sdcard/Audiobooks/Atlas/Annexes/99 - Bonus.mp3'
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/Annexes/99 - Bonus.mp3: 1 file pushed, 0 skipped. 103.2 MB/s (80523 bytes in 0.001s)
++ for f in 'Audiobooks/Atlas/01 - Départ.mp3' 'Audiobooks/Atlas/02 - Traversée.m4a' 'Audiobooks/Atlas/Annexes/99 - Bonus.mp3' 'Audiobooks/Solo/01 - Livre.mp3' Audiobooks/Racine.mp3
++ a shell 'mkdir -p '\''/sdcard/Audiobooks/Solo'\'''
++ adb -s emulator-5562 shell 'mkdir -p '\''/sdcard/Audiobooks/Solo'\'''
++ a push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Solo/01 - Livre.mp3' '/sdcard/Audiobooks/Solo/01 - Livre.mp3'
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Solo/01 - Livre.mp3' '/sdcard/Audiobooks/Solo/01 - Livre.mp3'
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Solo/01 - Livre.mp3: 1 file pushed, 0 skipped. 114.0 MB/s (80521 bytes in 0.001s)
++ for f in 'Audiobooks/Atlas/01 - Départ.mp3' 'Audiobooks/Atlas/02 - Traversée.m4a' 'Audiobooks/Atlas/Annexes/99 - Bonus.mp3' 'Audiobooks/Solo/01 - Livre.mp3' Audiobooks/Racine.mp3
++ a shell 'mkdir -p '\''/sdcard/Audiobooks'\'''
++ adb -s emulator-5562 shell 'mkdir -p '\''/sdcard/Audiobooks'\'''
++ a push /tmp/flow-qa011.duOSSM/media/Audiobooks/Racine.mp3 /sdcard/Audiobooks/Racine.mp3
++ adb -s emulator-5562 push /tmp/flow-qa011.duOSSM/media/Audiobooks/Racine.mp3 /sdcard/Audiobooks/Racine.mp3
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Racine.mp3: 1 file pushed, 0 skipped. 91.6 MB/s (80525 bytes in 0.001s)
++ a shell am start -W -n app.local.music/.MainActivity
++ adb -s emulator-5562 shell am start -W -n app.local.music/.MainActivity
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 755
+WaitTime: 759
+Complete
++ v tap setup-books Livres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap setup-books Livres
+tap: Livres
++ v tap setup-grant 'Choisir Audiobooks/'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap setup-grant 'Choisir Audiobooks/'
+tap: Choisir Audiobooks/
++ v tap setup-use 'USE THIS FOLDER'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap setup-use 'USE THIS FOLDER'
+tap: USE THIS FOLDER
++ v tap setup-allow ALLOW
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap setup-allow ALLOW
+tap: ALLOW
++ v assert s13-count '2 livres'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s13-count '2 livres'
+assert: 2 livres
++ v tap s13-atlas Atlas
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-atlas Atlas
+tap: Atlas
++ v tap s13-open Chapitres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-open Chapitres
+tap: Chapitres
+++ v view s13-order
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s13-order
++ labels=$'Chapitres\n01 - Départ · 00:00:40\n02 - Traversée · 00:00:50\nCancel\nSelect'
++ printf '%s\n' $'Chapitres\n01 - Départ · 00:00:40\n02 - Traversée · 00:00:50\nCancel\nSelect'
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+Cancel
+Select
++ [[ Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+Cancel
+Select == *01 \- Départ · 00\:00\:40
+02 \- Traversée · 00\:00\:50* ]]
++ grep -Eq 'Bonus|Racine'
++ v tap s13-cancel Cancel
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-cancel Cancel
+tap: Cancel
++ v tap s13-back 'Retour à la bibliothèque'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-back 'Retour à la bibliothèque'
+tap: Retour à la bibliothèque
++ v tap s13-solo Solo
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-solo Solo
+tap: Solo
++ v assert s13-reader '01 - Livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s13-reader '01 - Livre'
+assert: 01 - Livre
++ v tap s13-solo-open Chapitres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-solo-open Chapitres
+tap: Chapitres
++ v assert s13-solo-file '01 - Livre · 00:00:20'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s13-solo-file '01 - Livre · 00:00:20'
+assert: 01 - Livre · 00:00:20
++ v tap s13-solo-cancel Cancel
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-solo-cancel Cancel
+tap: Cancel
++ v tap s13-solo-library 'Retour à la bibliothèque'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-solo-library 'Retour à la bibliothèque'
+tap: Retour à la bibliothèque
++ v tap s13-play 'Écouter : Solo'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-play 'Écouter : Solo'
+tap: Écouter : Solo
++ v assert s13-mini '01 - Livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s13-mini '01 - Livre'
+assert: 01 - Livre
++ a shell cmd statusbar expand-notifications
++ adb -s emulator-5562 shell cmd statusbar expand-notifications
++ v view s13-notification
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s13-notification
+ERROR: could not get idle state.
+
++ a shell cmd statusbar collapse
++ adb -s emulator-5562 shell cmd statusbar collapse
++ v tap s13-stop 'Mettre en pause : Solo'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s13-stop 'Mettre en pause : Solo'
+tap: Mettre en pause : Solo
++ a push /tmp/flow-qa011.duOSSM/media/Audiobooks/Neuf /sdcard/Audiobooks/
++ adb -s emulator-5562 push /tmp/flow-qa011.duOSSM/media/Audiobooks/Neuf /sdcard/Audiobooks/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Neuf/: 1 file pushed, 0 skipped. 7.2 MB/s (80524 bytes in 0.011s)
++ v tap s14-away Musique
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s14-away Musique
+tap: Musique
++ v tap s14-return Livres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s14-return Livres
+tap: Livres
++ v assert s14-count '3 livres'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s14-count '3 livres'
+assert: 3 livres
++ v tap s14-book Neuf
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s14-book Neuf
+tap: Neuf
++ v assert s14-reader '01 - Première piste'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s14-reader '01 - Première piste'
+assert: 01 - Première piste
++ v tap s14-picker Chapitres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s14-picker Chapitres
+tap: Chapitres
++ v assert s14-chapter '01 - Première piste · 00:00:20'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s14-chapter '01 - Première piste · 00:00:20'
+assert: 01 - Première piste · 00:00:20
++ v tap s14-cancel Cancel
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s14-cancel Cancel
+tap: Cancel
++ v tap s14-back 'Retour à la bibliothèque'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s14-back 'Retour à la bibliothèque'
+tap: Retour à la bibliothèque
++ v tap s14-play 'Écouter : Neuf'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s14-play 'Écouter : Neuf'
+tap: Écouter : Neuf
++ v assert s14-mini '01 - Première piste'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s14-mini '01 - Première piste'
+assert: 01 - Première piste
++ a shell cmd statusbar expand-notifications
++ adb -s emulator-5562 shell cmd statusbar expand-notifications
++ v view s14-notification
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s14-notification
+ERROR: could not get idle state.
+
++ a shell cmd statusbar collapse
++ adb -s emulator-5562 shell cmd statusbar collapse
++ v tap s14-pause 'Mettre en pause : Neuf'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s14-pause 'Mettre en pause : Neuf'
+tap: Mettre en pause : Neuf
++ for n in 13 14
++ grep -q '01 - ' /tmp/flow-qa-s22.Kq16u0/evidence/s13-notification.xml

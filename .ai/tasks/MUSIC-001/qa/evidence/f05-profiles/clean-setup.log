@@ -1,0 +1,3 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+restarting adbd as root
+mkdir: '/storage/emulated/10': Permission denied

@@ -1,0 +1,5 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+OK: killing emulator, bye bye
+OK
+2156010 /nix/store/dpjkrvmpdzp4m4663gklvv99d1mjg6g1-android-sdk-emulator-36.5.11/libexec/android-sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless -avd monorepo-001-test -port 5562 -no-window -no-audio -gpu swiftshader_indirect -cores 2 -memory 1024 -no-snapshot
+2156010 /nix/store/dpjkrvmpdzp4m4663gklvv99d1mjg6g1-android-sdk-emulator-36.5.11/libexec/android-sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless -avd monorepo-001-test -port 5562 -no-window -no-audio -gpu swiftshader_indirect -cores 2 -memory 1024 -no-snapshot

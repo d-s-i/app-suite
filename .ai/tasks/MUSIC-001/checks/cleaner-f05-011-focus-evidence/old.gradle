@@ -1,0 +1,14 @@
+gradle.afterProject { p ->
+    if (p.path != ':design') return
+    p.tasks.matching { it.name == 'compileDebugKotlin' }.configureEach { t ->
+        def old = new File('/tmp/flow-focus-ab.NWQEZc/SuiteWheelPicker.kt')
+        def current = p.file('src/main/java/app/suite/design/SuiteWheelPicker.kt')
+        t.exclude { it.file.canonicalFile == current.canonicalFile }
+        t.source(old)
+        t.doFirst {
+            def sources = t.sources.files
+            assert sources.contains(old) && !sources.contains(current)
+            println('Pre-fix picker source: ' + old)
+        }
+    }
+}

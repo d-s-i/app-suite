@@ -286,7 +286,8 @@ open class MusicSteps {
                 fixture("F05/02-traversee.m4a", "Audiobooks/Atlas", "02 - Traversée.m4a")
             }
             "Audiobooks/Solo/01 - Livre.mp3, Audiobooks/Racine.mp3 et Audiobooks/Atlas/Annexes/99 - Bonus.mp3 sont présents" -> {
-                fixture("F05/solo.mp3", "Audiobooks/Solo", "01 - Livre.mp3")
+                // Keep the embedded title different from the filename to exercise naming precedence.
+                fixture("F05/nouveau.mp3", "Audiobooks/Solo", "01 - Livre.mp3")
                 fixture("F05/solo.mp3", "Audiobooks", "Racine.mp3")
                 fixture("F05/solo.mp3", "Audiobooks/Atlas/Annexes", "99 - Bonus.mp3")
             }
@@ -313,11 +314,11 @@ open class MusicSteps {
                 openAudiobooksTab()
             }
             "Audiobooks/Nouveau/01 - Première piste.mp3 vient d’être ajouté" ->
-                fixture("F05/nouveau.mp3", "Audiobooks/Nouveau", "01 - Première piste.mp3")
+                fixture("F05/solo.mp3", "Audiobooks/Nouveau", "01 - Première piste.mp3")
             "la bibliothèque affiche Nouveau sans ajout manuel du livre" -> waitForBookCard("Nouveau").assertIsDisplayed()
             "la bibliothèque affiche Première piste comme son unique chapitre" -> {
                 ui.onNodeWithTag("book-card-Nouveau").performClick()
-                ui.onNodeWithTag("book-current-chapter", useUnmergedTree = true).assertTextContains("Première piste", substring = true)
+                ui.onNodeWithTag("book-current-chapter", useUnmergedTree = true).assertTextEquals("01 - Première piste")
             }
             "le livre Atlas est en pause dans Traversée à une position connue" -> {
                 prepareAtlas()
@@ -364,7 +365,7 @@ open class MusicSteps {
                 fixture("Piste-MP3.mp3", "Music", "A.mp3")
                 fixture("Piste-MP3.mp3", "Music", "B.mp3")
                 openList()
-                selectAndPlay("A.mp3")
+                selectAndPlay("A.mp3", verifyMiniPlayer = true)
                 addToQueue("B.mp3")
             }
             "Atlas a une progression enregistrée dans Traversée" -> {
@@ -429,6 +430,10 @@ open class MusicSteps {
                 assertEquals(before, chapter.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text])
                 ui.onNodeWithTag("book-current-chapter-popup").assertDoesNotExist()
                 openBookChapters()
+                ui.onNodeWithTag("book-current-chapter-popup-cancel").performClick()
+                ui.onNodeWithTag("book-current-chapter-popup").assertDoesNotExist()
+                assertEquals(before, chapter.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text])
+                openBookChapters()
             }
             "les trois chapitres d’Atlas sont affichés dans l’ordre avec leur durée" -> {
                 listOf("01 - Départ · 00:00:40", "02 - Traversée · 00:00:50", "03 - Arrivée · 00:01:00")
@@ -484,9 +489,21 @@ open class MusicSteps {
                 revealBookNode("book-current-chapter-popup-list")
                 ui.onNodeWithTag("book-current-chapter-popup-list").performScrollToIndex(15)
                 ui.onNodeWithTag("book-current-chapter-popup-item-15").assertIsDisplayed()
-                ui.onNodeWithTag("book-current-chapter-popup-cancel").performClick()
+                ui.onNodeWithTag("book-current-chapter-popup-confirm").assertIsDisplayed()
+                ui.onNodeWithTag("book-current-chapter-popup-cancel").assertIsDisplayed().performClick()
+                ui.onNodeWithTag("book-current-chapter-popup").assertDoesNotExist()
+                if (matchesPhone(PhoneProfile(640, 320, true, 1f))) {
+                    assertBookPositionNear(0)
+                    confirmCenteredChapter(15)
+                    assertBookPositionNear(750_000L)
+                    confirmCenteredChapter(0)
+                    assertBookPositionNear(0)
+                }
             }
-            "l’auditeur lance Atlas" -> ui.onNodeWithTag("book-play-pause").performClick()
+            "l’auditeur lance Atlas" -> {
+                revealBookNode("book-play-pause")
+                ui.onNodeWithTag("book-play-pause").performClick()
+            }
             "le lecteur présente la couverture, le chapitre courant, la progression du livre et ses commandes sans chevauchement ni découpe" -> assertBookPlayerGeometry()
             "Atlas joue à 35 secondes de Départ, dont la durée est de 40 secondes" -> startAtlasChapter(index = 0, trackOffsetMs = 35_000, playing = true)
             "l’auditeur avance de quinze secondes" -> ui.onNodeWithTag("book-forward15").performClick()
@@ -574,9 +591,24 @@ open class MusicSteps {
         }
     }
 
+    private fun confirmCenteredChapter(index: Int) {
+        openBookChapters()
+        val listTag = "book-current-chapter-popup-list"
+        val itemTag = "book-current-chapter-popup-item-$index"
+        ui.onNodeWithTag(listTag).performScrollToIndex(index)
+        ui.onNodeWithTag(itemTag).assertIsSelected()
+        val list = bounds(listTag)
+        val item = bounds(itemTag)
+        assertEquals("Chapter $index must be centered", (list.top.value + list.bottom.value) / 2,
+            (item.top.value + item.bottom.value) / 2, 1f)
+        ui.onNodeWithTag("book-current-chapter-popup-confirm").assertIsDisplayed().performClick()
+        ui.onNodeWithTag("book-current-chapter-popup").assertDoesNotExist()
+        ui.onNodeWithTag("book-play-pause").assert(hasContentDescription("Reprendre le livre"))
+        assertFalse(read { isPlaying })
+    }
+
     private fun openBookChapters() {
-        revealBookNode("book-current-chapter-adjuster")
-        ui.onNodeWithTag("book-current-chapter-adjuster").performClick()
+        ui.onNodeWithTag("book-current-chapter-adjuster").assertIsDisplayed().performClick()
     }
 
     private fun openAudiobooksTab() {
@@ -600,6 +632,70 @@ open class MusicSteps {
         openAudiobooksTab()
     }
 
+    protected fun verifyInlineBookSpeed() {
+        verifyFixtureDevice()
+        resetAudiobookFixture()
+        try {
+            startAtlasChapter(index = 0, trackOffsetMs = 0, playing = true)
+            val play = ui.onNodeWithTag("book-play-pause").performClick()
+            ui.waitUntil(5_000) { read { !isPlaying && !playWhenReady } }
+            val speed = ui.onNodeWithTag("book-speed-adjuster").assertIsDisplayed()
+            ui.onNodeWithTag("book-speed", useUnmergedTree = true).assertTextEquals("1×")
+            speed.performTouchInput { swipeUp() }
+            ui.onNodeWithTag("book-speed-popup").assertDoesNotExist()
+            val multiplier = read { playbackParameters.speed }
+            assertTrue("Swiping up must increase playback speed; actual: $multiplier", multiplier > 1f)
+            val expected = mapOf(1.25f to "1.25×", 1.5f to "1.5×", 1.75f to "1.75×", 2f to "2×")
+            ui.onNodeWithTag("book-speed", useUnmergedTree = true).assertTextEquals(expected.getValue(multiplier))
+            play.assert(hasContentDescription("Reprendre le livre"))
+            assertFalse(read { isPlaying || playWhenReady })
+        } finally {
+            stopPlaybackService()
+            installed.forEach { shell("rm -f -- ${shellQuote(it)}") }
+        }
+    }
+
+    protected fun verifyBookTimelineAfterPlaybackStarts() {
+        verifyFixtureDevice()
+        resetAudiobookFixture()
+        try {
+            startAtlasChapter(index = 0, trackOffsetMs = 35_000, playing = false)
+            ui.onNodeWithTag("book-play-pause").assert(hasContentDescription("Reprendre le livre")).performClick()
+            ui.waitUntil(7_000) { read { isPlaying } }
+            tapBookTimeline(75_000L, 150_000L)
+            ui.waitUntil(5_000) { read { isPlaying } && kotlin.math.abs(displayedBookPosition() - 75_000L) <= 1_500 }
+            ui.onNodeWithTag("book-current-chapter", useUnmergedTree = true)
+                .assertTextContains("02 - Traversée", substring = true)
+            assertBookPositionNear(75_000L)
+            assertTrue(read { isPlaying })
+        } finally {
+            stopPlaybackService()
+            installed.forEach { shell("rm -f -- ${shellQuote(it)}") }
+        }
+    }
+
+    protected fun verifyBookChapterLabelOnPlaybackSurfaces() {
+        verifyFixtureDevice()
+        resetAudiobookFixture()
+        try {
+            // Its embedded title is “01 - Première piste”.
+            fixture("F05/nouveau.mp3", "Audiobooks/Solo", "01 - Livre.mp3")
+            openAudiobooksTab()
+            waitForBookCard("Solo")
+            ui.onNodeWithTag("book-direct-play-Solo").performClick()
+            waitForAudio()
+            ui.onNode(hasText("01 - Livre") and hasAnyAncestor(hasTestTag("audiobook-mini-player")),
+                useUnmergedTree = true).assertIsDisplayed()
+            val notifications = ui.activity.getSystemService(android.app.NotificationManager::class.java)
+            val notification = notifications.activeNotifications.single { it.id == app.local.music.MusicSessionControls.NOTIFICATION }
+            assertEquals("Solo", notification.notification.extras.getCharSequence(android.app.Notification.EXTRA_TITLE)?.toString())
+            assertEquals("01 - Livre", notification.notification.extras.getCharSequence(android.app.Notification.EXTRA_TEXT)?.toString())
+        } finally {
+            stopPlaybackService()
+            installed.forEach { shell("rm -f -- ${shellQuote(it)}") }
+        }
+    }
+
     protected fun verifyLibraryDirectPlayback() {
         verifyFixtureDevice()
         resetAudiobookFixture()
@@ -612,6 +708,13 @@ open class MusicSteps {
             ui.onNodeWithTag("audiobook-library").assertIsDisplayed()
             ui.onNodeWithTag("audiobook-player").assertDoesNotExist()
             ui.onNodeWithTag("audiobook-mini-player").assertIsDisplayed()
+            val mini = bounds("audiobook-mini-player")
+            val art = bounds("mini-art", useUnmergedTree = true)
+            val title = bounds("audiobook-mini-title", useUnmergedTree = true)
+            val button = bounds("audiobook-mini-toggle")
+            val progress = bounds("mini-progress")
+            assertTrue(art.right <= title.left && title.right <= button.left)
+            assertTrue(progress.top >= button.bottom && progress.bottom == mini.bottom)
             rowControl.assert(hasContentDescription("Mettre en pause : Atlas")).performClick()
             ui.waitUntil(5_000) { !read { isPlaying } }
             val saved = read { currentPosition }
@@ -873,7 +976,7 @@ open class MusicSteps {
 
     private fun assertBookPlayerGeometry() {
         ui.onNodeWithTag("audiobook-player").assertIsDisplayed()
-        listOf("audiobook-cover", "book-current-chapter", "book-timeline", "book-back15",
+        listOf("audiobook-cover", "book-title", "book-current-chapter", "book-timeline", "book-back15",
             "book-play-pause", "book-forward15", "book-speed").forEach(::revealBookNode)
         val transport = bounds("book-transport")
         val play = bounds("book-play-pause")
@@ -881,7 +984,9 @@ open class MusicSteps {
         val forward = bounds("book-forward15")
         val speed = bounds("book-speed-adjuster")
         assertEquals(centerX(transport), centerX(play), 1f)
-        assertTrue(back.right <= play.left && play.right <= forward.left && forward.right <= speed.left)
+        val chapters = bounds("book-current-chapter-adjuster")
+        assertTrue(chapters.right <= back.left && back.right <= play.left &&
+            play.right <= forward.left && forward.right <= speed.left)
     }
 
     private fun revealBookNode(tag: String) {
@@ -1348,7 +1453,10 @@ open class MusicSteps {
 
     private fun centerX(rect: androidx.compose.ui.unit.DpRect) = (rect.left.value + rect.right.value) / 2f
 
-    private fun bounds(tag: String) = ui.onNodeWithTag(tag).assertIsDisplayed().getUnclippedBoundsInRoot()
+    private fun bounds(tag: String) = bounds(tag, useUnmergedTree = false)
+
+    private fun bounds(tag: String, useUnmergedTree: Boolean) =
+        ui.onNodeWithTag(tag, useUnmergedTree = useUnmergedTree).assertIsDisplayed().getUnclippedBoundsInRoot()
 
     private fun assertNoExtraControls() {
         for (label in listOf("minuteur", "paroles", "recommandations", "partage", "diffusion", "enregistrer la playlist")) {
@@ -1399,8 +1507,9 @@ open class MusicSteps {
     }
 
     private fun verifyQueue(title: String?) {
-        val fromPlayer = ui.onAllNodesWithContentDescription("En cours de lecture").fetchSemanticsNodes().isNotEmpty()
-        if (fromPlayer) ui.onNodeWithContentDescription("En cours de lecture").performClick()
+        val musicMiniPlayer = hasContentDescription("En cours de lecture") and hasAnyAncestor(hasTestTag("mini-player"))
+        val fromPlayer = ui.onAllNodes(musicMiniPlayer).fetchSemanticsNodes().isNotEmpty()
+        if (fromPlayer) ui.onNode(musicMiniPlayer).performClick()
         ui.onNodeWithContentDescription("Ouvrir la file d’attente").performClick()
         if (title == null) ui.onNodeWithText("File vide").assertIsDisplayed()
         else ui.onNodeWithText(titleOf(title)).assertIsDisplayed()
@@ -1449,10 +1558,14 @@ open class MusicSteps {
         }
     }
 
-    private fun selectAndPlay(file: String) {
+    private fun selectAndPlay(file: String, verifyMiniPlayer: Boolean = false) {
         openList()
         ui.waitUntil(7_000) { ui.onAllNodesWithText(titleOf(file)).fetchSemanticsNodes().isNotEmpty() }
         ui.onNodeWithText(titleOf(file)).performClick()
+        if (verifyMiniPlayer) {
+            ui.waitUntil(9_000) { read { isPlaying } }
+            ui.onNodeWithTag("mini-player").assertIsDisplayed()
+        }
         ui.waitUntil(9_000) { ui.onAllNodesWithContentDescription("Pause").fetchSemanticsNodes().isNotEmpty() }
         assertTrue(read { isPlaying })
         selected = file

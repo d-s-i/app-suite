@@ -1,0 +1,70 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+PASS FolderChoiceTest
+PASS LibraryQueueAccessTest
+PASS MediaStoreDateLookupTest
+PASS MusicIndexStoreTest
+PASS TransportFeedbackTest
+PASS AndroidAddedDateTest
+PASS AudiobookLibraryPlaybackTest
+PASS BackgroundPlaybackTest
+PASS LibraryRefreshTest
+PASS LibrarySortTest
+PASS MUSIC001F01AcceptanceTest
+PASS MUSIC001F02AcceptanceTest
+FAIL MUSIC001F03AcceptanceTest — full lot discarded
+PASS MUSIC001F03AcceptanceTest-retry-1 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S07_row1
+PASS MUSIC001F03AcceptanceTest-retry-2 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S08_row1
+PASS MUSIC001F03AcceptanceTest-retry-3 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S09_row1
+PASS MUSIC001F03AcceptanceTest-retry-4 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S10_row1
+PASS MUSIC001S11_row1
+PASS MUSIC001S12_row1
+PASS MUSIC001S12_row2
+PASS MUSIC001S12_row3
+PASS MUSIC001S12_row4
+PASS MUSIC001S12_row5
+PASS MUSIC001S12_row6
+PASS MUSIC001S12_row7
+PASS F05-1
+PASS F05-8
+PASS F05-15
+PASS F05-22
+PASS F05-29
+PASS MusicMediaSessionTest
+--- /tmp/flow-hard-crap.q5T76B/expected.txt	2026-12-28 22:51:56.217456507 +0100
++++ /tmp/flow-hard-crap.q5T76B/observed.txt	2026-12-28 23:11:05.882776127 +0100
+@@ -1,14 +1,3 @@
+-app.local.music.FolderChoiceTest#aSubfolderIsRejectedWithoutRequestingAccess
+-app.local.music.FolderChoiceTest#cancellationAndMissingDataDoNotRequestAccess
+-app.local.music.FolderChoiceTest#validRootIsAcceptedOnlyAfterItsReadGrantIsPersisted
+-app.local.music.LibraryQueueAccessTest#queueCanBeOpenedFromTheLibraryBeforePlayingATrack
+-app.local.music.MediaStoreDateLookupTest#missingOrInaccessibleDatesDoNotPreventIndexing
+-app.local.music.MediaStoreDateLookupTest#unexpectedErrorsAreNotSwallowed
+-app.local.music.MusicIndexStoreTest#dateSortUsesFirstSeenDateAndLeavesUnknownDatesAtTheEnd
+-app.local.music.MusicIndexStoreTest#indexSurvivesReopeningAndReplacesRemovedDocuments
+-app.local.music.MusicIndexStoreTest#upgradeKeepsCachedMetadataWithoutInventingAnAdditionDate
+-app.local.music.TransportFeedbackTest#pressShrinksTheControlAndFocusDrawsAnIndependentRing
+-app.local.music.TransportFeedbackTest#rectangularControlDoesNotPaintHoverButKeepsFocus
+ app.local.music.acceptance.AndroidAddedDateTest#readsAndroidDateWithExistingMusicFolderGrant
+ app.local.music.acceptance.AudiobookLibraryPlaybackTest#audiobookMediaSessionNavigatesWhilePausedAndResumes
+ app.local.music.acceptance.AudiobookLibraryPlaybackTest#audiobookServiceActionsNavigateWhilePausedAndResume
+@@ -75,3 +64,14 @@
+ app.local.music.acceptance.MUSIC001F05AcceptanceTest#MUSIC001S25_row1
+ app.local.music.acceptance.MusicMediaSessionTest#musicMediaSessionPausesAndResumesFromTheSamePosition
+ app.local.music.acceptance.MusicMediaSessionTest#musicMediaSessionRestartsEndedTrackFromTheBeginning
++app.local.music.FolderChoiceTest#aSubfolderIsRejectedWithoutRequestingAccess
++app.local.music.FolderChoiceTest#cancellationAndMissingDataDoNotRequestAccess
++app.local.music.FolderChoiceTest#validRootIsAcceptedOnlyAfterItsReadGrantIsPersisted
++app.local.music.LibraryQueueAccessTest#queueCanBeOpenedFromTheLibraryBeforePlayingATrack
++app.local.music.MediaStoreDateLookupTest#missingOrInaccessibleDatesDoNotPreventIndexing
++app.local.music.MediaStoreDateLookupTest#unexpectedErrorsAreNotSwallowed
++app.local.music.MusicIndexStoreTest#dateSortUsesFirstSeenDateAndLeavesUnknownDatesAtTheEnd
++app.local.music.MusicIndexStoreTest#indexSurvivesReopeningAndReplacesRemovedDocuments
++app.local.music.MusicIndexStoreTest#upgradeKeepsCachedMetadataWithoutInventingAnAdditionDate
++app.local.music.TransportFeedbackTest#pressShrinksTheControlAndFocusDrawsAnIndependentRing
++app.local.music.TransportFeedbackTest#rectangularControlDoesNotPaintHoverButKeepsFocus

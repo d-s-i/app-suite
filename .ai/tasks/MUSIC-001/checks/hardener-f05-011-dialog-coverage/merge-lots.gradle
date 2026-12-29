@@ -1,0 +1,20 @@
+gradle.afterProject { p ->
+    if (p.path != ':music') return
+    p.tasks.named('coverage', org.gradle.testing.jacoco.tasks.JacocoReport).configure { report ->
+        def ec = p.fileTree('/tmp/flow-hard-crap.q5T76B/valid') { include '*.ec' }
+        report.executionData.from(ec)
+        report.doFirst {
+            assert !ec.files.empty
+            assert report.executionData.files.every { it.length() > 0 }
+            println('Music coverage inputs: ' + report.executionData.files)
+        }
+    }
+}
+gradle.afterProject { p ->
+    if (p.path != ':music') return
+    p.tasks.named('coverage', org.gradle.testing.jacoco.tasks.JacocoReport).configure { report ->
+        def design = p.rootProject.project(':design')
+        report.sourceDirectories.from(design.file('src/main/java'))
+        report.classDirectories.from(design.layout.buildDirectory.dir('tmp/kotlin-classes/debug'))
+    }
+}

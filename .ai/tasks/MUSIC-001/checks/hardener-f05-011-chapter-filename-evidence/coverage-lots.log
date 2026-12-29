@@ -1,0 +1,47 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+PASS FolderChoiceTest
+PASS LibraryQueueAccessTest
+PASS MediaStoreDateLookupTest
+PASS MusicIndexStoreTest
+PASS TransportFeedbackTest
+FAIL AndroidAddedDateTest — full lot discarded
+PASS AndroidAddedDateTest-retry-1 app.local.music.acceptance.AndroidAddedDateTest#readsAndroidDateWithExistingMusicFolderGrant
+PASS AudiobookLibraryPlaybackTest
+PASS BackgroundPlaybackTest
+PASS LibraryRefreshTest
+PASS LibrarySortTest
+PASS MUSIC001F01AcceptanceTest
+PASS MUSIC001F02AcceptanceTest
+FAIL MUSIC001F03AcceptanceTest — full lot discarded
+PASS MUSIC001F03AcceptanceTest-retry-1 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S07_row1
+PASS MUSIC001F03AcceptanceTest-retry-2 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S08_row1
+PASS MUSIC001F03AcceptanceTest-retry-3 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S09_row1
+PASS MUSIC001F03AcceptanceTest-retry-4 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S10_row1
+PASS MUSIC001S11_row1
+PASS MUSIC001S12_row1
+PASS MUSIC001S12_row2
+PASS MUSIC001S12_row3
+PASS MUSIC001S12_row4
+PASS MUSIC001S12_row5
+PASS MUSIC001S12_row6
+PASS MUSIC001S12_row7
+FAIL F05-1 — full lot discarded
+PASS F05-1-retry-1 app.local.music.acceptance.MUSIC001F05AcceptanceTest#MUSIC001S13_row1
+PASS F05-1-retry-2 app.local.music.acceptance.MUSIC001F05AcceptanceTest#MUSIC001S14_row1
+PASS F05-1-retry-3 app.local.music.acceptance.MUSIC001F05AcceptanceTest#MUSIC001S15_row1
+PASS F05-1-retry-4 app.local.music.acceptance.MUSIC001F05AcceptanceTest#MUSIC001S16_row1
+PASS F05-1-retry-5 app.local.music.acceptance.MUSIC001F05AcceptanceTest#MUSIC001S16_row2
+PASS F05-1-retry-6 app.local.music.acceptance.MUSIC001F05AcceptanceTest#MUSIC001S16_row3
+PASS F05-1-retry-7 app.local.music.acceptance.MUSIC001F05AcceptanceTest#MUSIC001S17_row1
+PASS F05-8
+PASS F05-15
+PASS F05-22
+PASS F05-29
+PASS MusicMediaSessionTest
+CRAP=0

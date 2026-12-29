@@ -1,0 +1,32 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/01 - Départ.mp3: 1 file pushed, 0 skipped. 98.9 MB/s (161368 bytes in 0.002s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 162.1 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/03 - Arrivée.mp3: 1 file pushed, 0 skipped. 138.2 MB/s (240498 bytes in 0.002s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 165.4 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 180.1 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 134.9 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 214.1 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 96.4 MB/s (210884 bytes in 0.002s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 188.2 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 159.7 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 74.1 MB/s (210884 bytes in 0.003s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 154.6 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 160.0 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 149.8 MB/s (210884 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 98.1 MB/s (210884 bytes in 0.002s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 178.9 MB/s (210884 bytes in 0.001s)
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 1224
+WaitTime: 1229
+Complete
+tap: Livres
+Livres audio
+Choisir Audiobooks/
+Choisis le dossier Audiobooks/ pour commencer.
+Musique
+Livres

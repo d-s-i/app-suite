@@ -1,0 +1,27 @@
+tap: 2×
+tap: 1.5×
+assert: 1.5×
+tap: Chapitres
+tap: 02 - Traversée · 00:00:50
+tap: Avancer de 15 secondes
+tap: Reprendre le livre
+tap: Pause le livre
+00:00:59
+be27b78e-7602-4de8-a744-cbd5d470c246
+9602020a-486c-4ddc-8d51-14c2f377bc46
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 1845
+WaitTime: 1849
+Complete
+tap: Livres
+tap: Atlas
+assert: Chapitres · 02 - Traversée
+assert: 1.5×
+assert: 00:00:59
+tap: Reprendre le livre
+assert: Pause le livre
+tap: Pause le livre
+PASS S24

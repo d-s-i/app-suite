@@ -1,0 +1,40 @@
+Audiobooks/Atlas/01 - Départ.mp3 — 40s — Atlas départ
+stream|codec_name=mp3|codec_type=audio
+stream|codec_name=png|codec_type=video
+format|duration=40.000000
+Audiobooks/Atlas/02 - Traversée.m4a — 50s — Atlas traversée
+stream|codec_name=aac|codec_type=audio
+format|duration=50.000000
+Audiobooks/Atlas/03 - Arrivée.mp3 — 60s — Atlas arrivée
+stream|codec_name=mp3|codec_type=audio
+format|duration=60.000000
+Audiobooks/Atlas/Annexes/99 - Bonus.mp3 — 20s — Annexe bonus
+stream|codec_name=mp3|codec_type=audio
+format|duration=20.000000
+Audiobooks/Racine.mp3 — 20s — Fichier racine
+stream|codec_name=mp3|codec_type=audio
+format|duration=20.000000
+Audiobooks/Solo/01 - Livre.mp3 — 20s — Livre solo
+stream|codec_name=mp3|codec_type=audio
+format|duration=20.000000
+Audiobooks/Neuf/01 - Première piste.mp3 — 20s — Nouveau livre
+stream|codec_name=mp3|codec_type=audio
+format|duration=20.000000
+Audiobooks/Atlas/00 - Prologue.mp3 — 30s — Atlas prologue
+stream|codec_name=mp3|codec_type=audio
+format|duration=30.000000
+Audiobooks/Pas commencé/01 - Départ.mp3 — 5s — Pas commencé
+stream|codec_name=mp3|codec_type=audio
+format|duration=5.000000
+Audiobooks/En cours/01 - Départ.mp3 — 20s — En cours
+stream|codec_name=mp3|codec_type=audio
+format|duration=20.000000
+Audiobooks/Terminé/01 - Départ.mp3 — 5s — Livre terminé
+stream|codec_name=mp3|codec_type=audio
+format|duration=5.000000
+Music/A - Morceau.mp3 — 90s — Piste musicale A
+stream|codec_name=mp3|codec_type=audio
+format|duration=90.000000
+Music/B - File.mp3 — 90s — Piste musicale B
+stream|codec_name=mp3|codec_type=audio
+format|duration=90.000000

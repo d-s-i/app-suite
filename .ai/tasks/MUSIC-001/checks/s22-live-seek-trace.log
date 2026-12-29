@@ -1,0 +1,11 @@
+--------- beginning of main
+12-29 03:09:58.630  3635  3635 I SeekTrace: gesture 0.23333353 150252
+12-29 03:09:58.630  3635  3635 I SeekTrace: reader 35058 active=false
+12-29 03:09:58.940  3635  3635 I SeekTrace: gesture 0.5 150252
+12-29 03:09:58.941  3635  3635 I SeekTrace: reader 75126 active=false
+12-29 03:10:06.403  3635  3635 I SeekTrace: gesture 0.23333353 150252
+12-29 03:10:06.405  3635  3635 I SeekTrace: reader 35058 active=false
+12-29 03:10:06.578  3635  3635 I SeekTrace: reader 50081 active=true
+12-29 03:10:06.578  3635  3635 I SeekTrace: service 50081 playing=true
+12-29 03:10:06.642  3635  3635 I SeekTrace: reader 35081 active=true
+12-29 03:10:06.642  3635  3635 I SeekTrace: service 35081 playing=false

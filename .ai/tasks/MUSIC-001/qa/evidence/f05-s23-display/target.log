@@ -1,0 +1,155 @@
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F05AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S16_row3
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S20_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S20_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S22_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S22_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S23_row7
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: MUSIC-001-S23 And après 60 secondes réelles, la progression avance de 105 secondes à une tolérance de 2 secondes
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row7(MUSIC001F05AcceptanceTest.kt:214)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Expected 105000 ms, observed 0 ms; start=[t=4ms, offset=19, book=19, published=19, speed=1.75], displayStart=0; display bracket=[t=60085ms, offset=14117, book=104285, published=104006, speed=1.75]..[t=60120ms, offset=14139, book=104307, published=104006, speed=1.75]; events=[22977ms:state=2,playing=false,offset=0, 23033ms:state=3,playing=true,offset=0, 51779ms:state=2,playing=false,offset=0, 51890ms:state=3,playing=true,offset=0]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at app.local.music.acceptance.MusicSteps.assertNarrationProgress(MusicSteps.kt:795)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:276)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S23_row7(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+java.lang.AssertionError: MUSIC-001-S23 And après 60 secondes réelles, la progression avance de 105 secondes à une tolérance de 2 secondes
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row7(MUSIC001F05AcceptanceTest.kt:214)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Expected 105000 ms, observed 0 ms; start=[t=4ms, offset=19, book=19, published=19, speed=1.75], displayStart=0; display bracket=[t=60085ms, offset=14117, book=104285, published=104006, speed=1.75]..[t=60120ms, offset=14139, book=104307, published=104006, speed=1.75]; events=[22977ms:state=2,playing=false,offset=0, 23033ms:state=3,playing=true,offset=0, 51779ms:state=2,playing=false,offset=0, 51890ms:state=3,playing=true,offset=0]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at app.local.music.acceptance.MusicSteps.assertNarrationProgress(MusicSteps.kt:795)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:276)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: test=MUSIC001S23_row7
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S23_row8
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F05AcceptanceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: MUSIC-001-S23 And après 60 secondes réelles, la progression avance de 120 secondes à une tolérance de 2 secondes
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row8(MUSIC001F05AcceptanceTest.kt:221)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Expected 120000 ms, observed 0 ms; start=[t=42ms, offset=1445, book=1445, published=994, speed=2.0], displayStart=0; display bracket=[t=60033ms, offset=29913, book=120081, published=119550, speed=2.0]..[t=60043ms, offset=30164, book=120332, published=119550, speed=2.0]; events=[19502ms:state=2,playing=false,offset=0, 19653ms:state=3,playing=true,offset=0, 44781ms:state=2,playing=false,offset=0, 44839ms:state=3,playing=true,offset=0]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at app.local.music.acceptance.MusicSteps.assertNarrationProgress(MusicSteps.kt:795)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:276)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S23_row8(app.local.music.acceptance.MUSIC001F05AcceptanceTest):
+java.lang.AssertionError: MUSIC-001-S23 And après 60 secondes réelles, la progression avance de 120 secondes à une tolérance de 2 secondes
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row8(MUSIC001F05AcceptanceTest.kt:221)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Expected 120000 ms, observed 0 ms; start=[t=42ms, offset=1445, book=1445, published=994, speed=2.0], displayStart=0; display bracket=[t=60033ms, offset=29913, book=120081, published=119550, speed=2.0]..[t=60043ms, offset=30164, book=120332, published=119550, speed=2.0]; events=[19502ms:state=2,playing=false,offset=0, 19653ms:state=3,playing=true,offset=0, 44781ms:state=2,playing=false,offset=0, 44839ms:state=3,playing=true,offset=0]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at app.local.music.acceptance.MusicSteps.assertNarrationProgress(MusicSteps.kt:795)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:276)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+INSTRUMENTATION_STATUS: test=MUSIC001S23_row8
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 165.102
+There were 2 failures:
+1) MUSIC001S23_row7(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+java.lang.AssertionError: MUSIC-001-S23 And après 60 secondes réelles, la progression avance de 105 secondes à une tolérance de 2 secondes
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row7(MUSIC001F05AcceptanceTest.kt:214)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Expected 105000 ms, observed 0 ms; start=[t=4ms, offset=19, book=19, published=19, speed=1.75], displayStart=0; display bracket=[t=60085ms, offset=14117, book=104285, published=104006, speed=1.75]..[t=60120ms, offset=14139, book=104307, published=104006, speed=1.75]; events=[22977ms:state=2,playing=false,offset=0, 23033ms:state=3,playing=true,offset=0, 51779ms:state=2,playing=false,offset=0, 51890ms:state=3,playing=true,offset=0]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at app.local.music.acceptance.MusicSteps.assertNarrationProgress(MusicSteps.kt:795)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:276)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+2) MUSIC001S23_row8(app.local.music.acceptance.MUSIC001F05AcceptanceTest)
+java.lang.AssertionError: MUSIC-001-S23 And après 60 secondes réelles, la progression avance de 120 secondes à une tolérance de 2 secondes
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F05AcceptanceTest.MUSIC001S23_row8(MUSIC001F05AcceptanceTest.kt:221)
+	... 53 trimmed
+Caused by: java.lang.AssertionError: Expected 120000 ms, observed 0 ms; start=[t=42ms, offset=1445, book=1445, published=994, speed=2.0], displayStart=0; display bracket=[t=60033ms, offset=29913, book=120081, published=119550, speed=2.0]..[t=60043ms, offset=30164, book=120332, published=119550, speed=2.0]; events=[19502ms:state=2,playing=false,offset=0, 19653ms:state=3,playing=true,offset=0, 44781ms:state=2,playing=false,offset=0, 44839ms:state=3,playing=true,offset=0]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at app.local.music.acceptance.MusicSteps.assertNarrationProgress(MusicSteps.kt:795)
+	at app.local.music.acceptance.MusicSteps.audiobookStep(MusicSteps.kt:276)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:209)
+	... 56 more
+
+FAILURES!!!
+Tests run: 5,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

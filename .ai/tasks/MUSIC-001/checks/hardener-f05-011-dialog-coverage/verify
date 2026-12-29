@@ -1,0 +1,44 @@
+set -euo pipefail
+d=$(dirname "$0"); s=emulator-5562
+for i in {1..70}; do [[ $(adb -s "$s" shell getprop sys.boot_completed 2>/dev/null) != 1 ]] || break; sleep 2; done
+[[ $(adb devices | awk 'NR>1 && NF{print $1}') == "$s" && $(adb -s "$s" emu avd name | head -1 | tr -d '\r') == monorepo-001-test && $(adb -s "$s" shell settings get global airplane_mode_on) == 1 && $(adb -s "$s" shell settings get global wifi_on) == 0 ]]
+! adb -s "$s" shell pm list packages | grep -Eq 'com.google.android.gms|com.android.vending'
+a(){ adb -s "$s" "$@" </dev/null; }
+a shell wm dismiss-keyguard
+g=(./gradlew --offline --max-workers=1 -Dorg.gradle.jvmargs=-Xmx1024m -Pkotlin.compiler.execution.strategy=in-process -Pkotlin.incremental=false)
+"${g[@]}" -I "$d/device.gradle" :music:assembleDebug :music:assembleDebugAndroidTest :audiobook:assembleDebug >"$d/build.log" 2>&1
+p=apps/music-app/build/outputs/apk
+a install -r apps/audiobook-app/build/outputs/apk/debug/audiobook-debug.apk
+a install -r "$p/debug/music-debug.apk"
+a install -r "$p/androidTest/debug/music-debug-androidTest.apk"
+mkdir -p "$d/valid"
+run() {
+  local n=$1 classes=$2 target="/data/data/app.local.music/hardener-${1}.ec"
+  a shell run-as app.local.music rm -f "${target##*/}"
+  a shell am instrument -w -r -e coverage true -e coverageFile "$target" -e musicVerifiedAvd monorepo-001-test -e class "$classes" app.local.music.test/androidx.test.runner.AndroidJUnitRunner >"$d/$n.log" 2>&1 || return 1
+  awk -F= '/^INSTRUMENTATION_STATUS: class=/ {c=$2} /^INSTRUMENTATION_STATUS: test=/ {t=$2} /^INSTRUMENTATION_STATUS_CODE: 0\r?$/ {if(c&&t)print c"#"t; c=t=""}' "$d/$n.log" |tr -d '\r'|sort >"$d/$n.passed"
+  tr ',' '\n' <<< "$classes" |sort >"$d/$n.expected"
+  diff -u "$d/$n.expected" "$d/$n.passed" >"$d/$n.diff" || return 1
+  grep -q '^OK (' "$d/$n.log" || return 1
+  a exec-out run-as app.local.music cat "${target##*/}" >"$d/$n.ec" || return 1
+  [[ $(od -An -tx1 -N3 "$d/$n.ec" | tr -d " \n") == 01c0c0 ]] || return 1
+  mv "$d/$n.ec" "$d/valid/$n.ec"; cp "$d/$n.passed" "$d/valid/$n.passed"
+}
+while IFS=$'\t' read -r n classes; do
+  if run "$n" "$classes"; then echo "PASS $n"; else
+    echo "FAIL $n — full lot discarded"; k=0
+    while read -r test; do
+      k=$((k+1)); a shell am force-stop app.local.music
+      if run "$n-retry-$k" "$test"; then echo "PASS $n-retry-$k $test"; else echo "FAIL $n-retry-$k $test"; fi
+    done < <(tr ',' '\n' <<< "$classes")
+  fi
+done <"$d/batches.tsv"
+sort "$d"/valid/*.passed >"$d/observed.txt"
+diff -u "$d/expected.txt" "$d/observed.txt"
+sha256sum "$d"/valid/*.ec >"$d/counters.sha"
+# Same JaCoCo adapter as the previous campaign, with all validated Android files as inputs.
+awk -v path="$d/valid" '{sub(/def ec = new File\(.*/,"def ec = p.fileTree(\047" path "\047) { include \047*.ec\047 }");sub(/assert ec.length\(\) > 0/,"assert !ec.files.empty");print}' "$d/merge.gradle" >"$d/merge-lots.gradle"
+rc=0; crap "${g[*]} -I '$d/merge-lots.gradle' :music:testDebugUnitTest --rerun :music:coverage --rerun" apps/music-app/src/main/java shared/design/src/main/java/app/suite/design/SuiteWheelPicker.kt --threshold 6 >"$d/crap.log" 2>&1 || rc=$?
+echo "CRAP=$rc"; if [[ $rc == 0 || $rc == 2 ]]; then cp .metrics/crap.edn "$d/crap.edn"; fi
+uml-quality >"$d/uml.log" 2>&1
+exit "$rc"

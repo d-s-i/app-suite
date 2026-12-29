@@ -1,0 +1,891 @@
+INSTRUMENTATION_STATUS: class=app.local.music.FolderChoiceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.FolderChoiceTest:
+INSTRUMENTATION_STATUS: test=cancellationAndMissingDataDoNotRequestAccess
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.FolderChoiceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cancellationAndMissingDataDoNotRequestAccess
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.FolderChoiceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=validRootIsAcceptedOnlyAfterItsReadGrantIsPersisted
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.FolderChoiceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=validRootIsAcceptedOnlyAfterItsReadGrantIsPersisted
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.FolderChoiceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aSubfolderIsRejectedWithoutRequestingAccess
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.FolderChoiceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aSubfolderIsRejectedWithoutRequestingAccess
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.LibraryQueueAccessTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.LibraryQueueAccessTest:
+INSTRUMENTATION_STATUS: test=queueCanBeOpenedFromTheLibraryBeforePlayingATrack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.LibraryQueueAccessTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=queueCanBeOpenedFromTheLibraryBeforePlayingATrack
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.MediaStoreDateLookupTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.MediaStoreDateLookupTest:
+INSTRUMENTATION_STATUS: test=unexpectedErrorsAreNotSwallowed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.MediaStoreDateLookupTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unexpectedErrorsAreNotSwallowed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.MediaStoreDateLookupTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=missingOrInaccessibleDatesDoNotPreventIndexing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.MediaStoreDateLookupTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=missingOrInaccessibleDatesDoNotPreventIndexing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.MusicIndexStoreTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.MusicIndexStoreTest:
+INSTRUMENTATION_STATUS: test=dateSortUsesFirstSeenDateAndLeavesUnknownDatesAtTheEnd
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.MusicIndexStoreTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=dateSortUsesFirstSeenDateAndLeavesUnknownDatesAtTheEnd
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.MusicIndexStoreTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=indexSurvivesReopeningAndReplacesRemovedDocuments
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.MusicIndexStoreTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=indexSurvivesReopeningAndReplacesRemovedDocuments
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.MusicIndexStoreTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=upgradeKeepsCachedMetadataWithoutInventingAnAdditionDate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.MusicIndexStoreTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=upgradeKeepsCachedMetadataWithoutInventingAnAdditionDate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.TransportFeedbackTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.TransportFeedbackTest:
+INSTRUMENTATION_STATUS: test=rectangularControlDoesNotPaintHoverButKeepsFocus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.TransportFeedbackTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=rectangularControlDoesNotPaintHoverButKeepsFocus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.TransportFeedbackTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pressShrinksTheControlAndFocusDrawsAnIndependentRing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.TransportFeedbackTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pressShrinksTheControlAndFocusDrawsAnIndependentRing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AndroidAddedDateTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.AndroidAddedDateTest:
+INSTRUMENTATION_STATUS: test=readsAndroidDateWithExistingMusicFolderGrant
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AndroidAddedDateTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stack=java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at app.local.music.acceptance.MusicSteps.verifyAndroidAddedDate(MusicSteps.kt:1614)
+	at app.local.music.acceptance.AndroidAddedDateTest.readsAndroidDateWithExistingMusicFolderGrant(AndroidAddedDateTest.kt:6)
+
+INSTRUMENTATION_STATUS: stream=
+Error in readsAndroidDateWithExistingMusicFolderGrant(app.local.music.acceptance.AndroidAddedDateTest):
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at app.local.music.acceptance.MusicSteps.verifyAndroidAddedDate(MusicSteps.kt:1614)
+	at app.local.music.acceptance.AndroidAddedDateTest.readsAndroidDateWithExistingMusicFolderGrant(AndroidAddedDateTest.kt:6)
+
+INSTRUMENTATION_STATUS: test=readsAndroidDateWithExistingMusicFolderGrant
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.AudiobookLibraryPlaybackTest:
+INSTRUMENTATION_STATUS: test=speedSwipeChangesNarrationWithoutOpeningThePickerOrStartingPlayback
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=speedSwipeChangesNarrationWithoutOpeningThePickerOrStartingPlayback
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=movedChapterCanBeSelectedAfterRescanWhilePaused
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=movedChapterCanBeSelectedAfterRescanWhilePaused
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=newChapterCanBeSelectedAfterRescanWhilePlaying
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=newChapterCanBeSelectedAfterRescanWhilePlaying
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=audiobookMediaSessionNavigatesWhilePausedAndResumes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=audiobookMediaSessionNavigatesWhilePausedAndResumes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=libraryPlaybackStaysOnTheListAndResumesWithoutLosingTheDetailAction
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=libraryPlaybackStaysOnTheListAndResumesWithoutLosingTheDetailAction
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=audiobookServiceActionsNavigateWhilePausedAndResume
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.AudiobookLibraryPlaybackTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=audiobookServiceActionsNavigateWhilePausedAndResume
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.BackgroundPlaybackTest:
+INSTRUMENTATION_STATUS: test=playbackAndQueueContinueWithActivityStopped
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=playbackAndQueueContinueWithActivityStopped
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.LibraryRefreshTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.LibraryRefreshTest:
+INSTRUMENTATION_STATUS: test=removesDeletedTracksWhenTheSameActivityResumes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.LibraryRefreshTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=removesDeletedTracksWhenTheSameActivityResumes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.LibrarySortTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.LibrarySortTest:
+INSTRUMENTATION_STATUS: test=changingSortReordersLibraryAndSurvivesReopening
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.LibrarySortTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=changingSortReordersLibraryAndSurvivesReopening
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F01AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S01_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S01_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S02_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S02_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row3
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row4
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row5
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row5
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row6
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row7
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S03_row7
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S04_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S04_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S04_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S04_row2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S05_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F01AcceptanceTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S05_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F02AcceptanceTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F02AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S06_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F02AcceptanceTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S06_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F03AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S07_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S07_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S08_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S08_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S09_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S09_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S10_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F03AcceptanceTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S10_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.MUSIC001F04AcceptanceTest:
+INSTRUMENTATION_STATUS: test=MUSIC001S11_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S11_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row3
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row4
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row5
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: java.util.concurrent.ExecutionException: java.lang.IllegalArgumentException: performMeasureAndLayout called during measure layout
+	at androidx.test.espresso.Espresso.onIdle(Espresso.java:18)
+	at androidx.test.espresso.Espresso.onIdle(Espresso.java:1)
+	at androidx.compose.ui.test.EspressoLink_androidKt.runEspressoOnIdle(EspressoLink.android.kt:92)
+	at androidx.compose.ui.test.EspressoLink.runUntilIdle(EspressoLink.android.kt:79)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.waitForIdle(ComposeUiTest.android.kt:346)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$waitForIdle(ComposeUiTest.android.kt:219)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidTestOwner.getRoots(ComposeUiTest.android.kt:543)
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:86)
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release$default(TestOwner.kt:81)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:256)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:249)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay$lambda$0(MusicSteps.kt:1521)
+	at app.local.music.acceptance.MusicSteps.$r8$lambda$HUHofIwQak5-6woCkVw0T2dQbIc(Unknown Source:0)
+	at app.local.music.acceptance.MusicSteps$$ExternalSyntheticLambda46.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:434)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay(MusicSteps.kt:1521)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay$default(MusicSteps.kt:1519)
+	at app.local.music.acceptance.MusicSteps.literal(MusicSteps.kt:1123)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:230)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F04AcceptanceTest.MUSIC001S12_row5(MUSIC001F04AcceptanceTest.kt:102)
+	... 53 trimmed
+Caused by: java.util.concurrent.ExecutionException: java.lang.IllegalArgumentException: performMeasureAndLayout called during measure layout
+	at java.util.concurrent.FutureTask.report(FutureTask.java:122)
+	at java.util.concurrent.FutureTask.get(FutureTask.java:191)
+	at androidx.test.espresso.Espresso.onIdle(Espresso.java:12)
+	... 75 more
+Caused by: java.lang.IllegalArgumentException: performMeasureAndLayout called during measure layout
+	at androidx.compose.ui.internal.InlineClassHelperKt.throwIllegalArgumentException(InlineClassHelper.kt:34)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.measureAndLayout(MeasureAndLayoutDelegate.kt:779)
+	at androidx.compose.ui.platform.AndroidComposeView.measureAndLayout(AndroidComposeView.android.kt:1268)
+	at androidx.compose.ui.node.Owner.measureAndLayout$default(Owner.kt:248)
+	at androidx.compose.ui.platform.AndroidComposeView.dispatchDraw(AndroidComposeView.android.kt:1556)
+	at android.view.View.draw(View.java:24845)
+	at android.view.View.updateDisplayListIfDirty(View.java:23692)
+	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4521)
+	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4494)
+	at android.view.View.updateDisplayListIfDirty(View.java:23646)
+	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4521)
+	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4494)
+	at android.view.View.updateDisplayListIfDirty(View.java:23646)
+	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4521)
+	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4494)
+	at android.view.View.updateDisplayListIfDirty(View.java:23646)
+	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4521)
+	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4494)
+	at android.view.View.updateDisplayListIfDirty(View.java:23646)
+	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:694)
+	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:700)
+	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:798)
+	at android.view.ViewRootImpl.draw(ViewRootImpl.java:5659)
+	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:5312)
+	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:4303)
+	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2917)
+	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:10324)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1406)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1415)
+	at android.view.Choreographer.doCallbacks(Choreographer.java:1015)
+	at android.view.Choreographer.doFrame(Choreographer.java:945)
+	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1389)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at androidx.test.espresso.base.Interrogator.loopAndInterrogate(Interrogator.java:14)
+	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:8)
+	at androidx.test.espresso.base.UiControllerImpl.loopMainThreadUntilIdle(UiControllerImpl.java:16)
+	at androidx.test.espresso.Espresso$1.run(Espresso.java:1)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+
+INSTRUMENTATION_STATUS: stream=
+Error in MUSIC001S12_row5(app.local.music.acceptance.MUSIC001F04AcceptanceTest):
+java.lang.RuntimeException: java.util.concurrent.ExecutionException: java.lang.IllegalArgumentException: performMeasureAndLayout called during measure layout
+	at androidx.test.espresso.Espresso.onIdle(Espresso.java:18)
+	at androidx.test.espresso.Espresso.onIdle(Espresso.java:1)
+	at androidx.compose.ui.test.EspressoLink_androidKt.runEspressoOnIdle(EspressoLink.android.kt:92)
+	at androidx.compose.ui.test.EspressoLink.runUntilIdle(EspressoLink.android.kt:79)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.waitForIdle(ComposeUiTest.android.kt:346)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$waitForIdle(ComposeUiTest.android.kt:219)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidTestOwner.getRoots(ComposeUiTest.android.kt:543)
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release(TestOwner.kt:86)
+	at androidx.compose.ui.test.TestContext.getAllSemanticsNodes$ui_test_release$default(TestOwner.kt:81)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:256)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:249)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay$lambda$0(MusicSteps.kt:1521)
+	at app.local.music.acceptance.MusicSteps.$r8$lambda$HUHofIwQak5-6woCkVw0T2dQbIc(Unknown Source:0)
+	at app.local.music.acceptance.MusicSteps$$ExternalSyntheticLambda46.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:434)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay(MusicSteps.kt:1521)
+	at app.local.music.acceptance.MusicSteps.selectAndPlay$default(MusicSteps.kt:1519)
+	at app.local.music.acceptance.MusicSteps.literal(MusicSteps.kt:1123)
+	at app.local.music.acceptance.MusicSteps.step(MusicSteps.kt:230)
+	at app.local.music.acceptance.MusicSteps.runScenario(MusicSteps.kt:186)
+	at app.local.music.acceptance.MUSIC001F04AcceptanceTest.MUSIC001S12_row5(MUSIC001F04AcceptanceTest.kt:102)
+	... 53 trimmed
+Caused by: java.util.concurrent.ExecutionException: java.lang.IllegalArgumentException: performMeasureAndLayout called during measure layout
+	at java.util.concurrent.FutureTask.report(FutureTask.java:122)
+	at java.util.concurrent.FutureTask.get(FutureTask.java:191)
+	at androidx.test.espresso.Espresso.onIdle(Espresso.java:12)
+	... 75 more
+Caused by: java.lang.IllegalArgumentException: performMeasureAndLayout called during measure layout
+	at androidx.compose.ui.internal.InlineClassHelperKt.throwIllegalArgumentException(InlineClassHelper.kt:34)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.measureAndLayout(MeasureAndLayoutDelegate.kt:779)
+	at androidx.compose.ui.platform.AndroidComposeView.measureAndLayout(AndroidComposeView.android.kt:1268)
+	at androidx.compose.ui.node.Owner.measureAndLayout$default(Owner.kt:248)
+	at androidx.compose.ui.platform.AndroidComposeView.dispatchDraw(AndroidComposeView.android.kt:1556)
+	at android.view.View.draw(View.java:24845)
+	at android.view.View.updateDisplayListIfDirty(View.java:23692)
+	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4521)
+	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4494)
+	at android.view.View.updateDisplayListIfDirty(View.java:23646)
+	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4521)
+	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4494)
+	at android.view.View.updateDisplayListIfDirty(View.java:23646)
+	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4521)
+	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4494)
+	at android.view.View.updateDisplayListIfDirty(View.java:23646)
+	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:4521)
+	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:4494)
+	at android.view.View.updateDisplayListIfDirty(View.java:23646)
+	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:694)
+	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:700)
+	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:798)
+	at android.view.ViewRootImpl.draw(ViewRootImpl.java:5659)
+	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:5312)
+	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:4303)
+	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2917)
+	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:10324)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1406)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1415)
+	at android.view.Choreographer.doCallbacks(Choreographer.java:1015)
+	at android.view.Choreographer.doFrame(Choreographer.java:945)
+	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1389)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at androidx.test.espresso.base.Interrogator.loopAndInterrogate(Interrogator.java:14)
+	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:8)
+	at androidx.test.espresso.base.UiControllerImpl.loopMainThreadUntilIdle(UiControllerImpl.java:16)
+	at androidx.test.espresso.Espresso$1.run(Espresso.java:1)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row5
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.MUSIC001F04AcceptanceTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=77
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: Detected multithreaded access to SnapshotStateObserver: previousThreadId=42), currentThread={id=2, name=main}. Note that observation on multiple threads in layout/draw is not supported. Make sure your measure/layout/draw for each Owner (AndroidComposeView) is executed on the same thread.
+	at androidx.compose.runtime.PreconditionsKt.throwIllegalArgumentException(Preconditions.kt:26)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:708)
+	at androidx.compose.ui.node.OwnerSnapshotObserver.observeReads$ui_release(OwnerSnapshotObserver.kt:133)
+	at androidx.compose.ui.node.OwnerSnapshotObserver.observeMeasureSnapshotReads$ui_release(OwnerSnapshotObserver.kt:113)
+	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performMeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:1782)
+	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.access$performMeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:40)
+	at androidx.compose.ui.node.LayoutNodeLayoutDelegate$MeasurePassDelegate.remeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:696)
+	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release(LayoutNode.kt:1222)
+	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release$default(LayoutNode.kt:1213)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.doRemeasure-sdFAvZA(MeasureAndLayoutDelegate.kt:369)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.remeasureAndRelayoutIfNeeded(MeasureAndLayoutDelegate.kt:566)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.onlyRemeasureIfScheduled(MeasureAndLayoutDelegate.kt:660)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal(MeasureAndLayoutDelegate.kt:686)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal(MeasureAndLayoutDelegate.kt:693)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal(MeasureAndLayoutDelegate.kt:693)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal(MeasureAndLayoutDelegate.kt:693)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtree(MeasureAndLayoutDelegate.kt:649)
+	at androidx.compose.ui.platform.AndroidComposeView.forceMeasureTheSubtree(AndroidComposeView.android.kt:1299)
+	at androidx.compose.ui.node.Owner.forceMeasureTheSubtree$default(Owner.kt:263)
+	at androidx.compose.ui.node.LayoutNodeLayoutDelegate$MeasurePassDelegate.remeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:708)
+	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release(LayoutNode.kt:1222)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.doRemeasure-sdFAvZA(MeasureAndLayoutDelegate.kt:367)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.measureAndLayout-0kLqBqw(MeasureAndLayoutDelegate.kt:463)
+	at androidx.compose.ui.platform.AndroidComposeView.measureAndLayout-0kLqBqw(AndroidComposeView.android.kt:1280)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState$precompose$2.premeasure-0kLqBqw(SubcomposeLayout.kt:828)
+	at androidx.compose.foundation.lazy.layout.PrefetchHandleProvider$HandleAndRequestImpl.performMeasure-BRTryo0(LazyLayoutPrefetchState.kt:386)
+	at androidx.compose.foundation.lazy.layout.PrefetchHandleProvider$HandleAndRequestImpl.execute(LazyLayoutPrefetchState.kt:350)
+	at androidx.compose.foundation.lazy.layout.AndroidPrefetchScheduler.run(PrefetchScheduler.android.kt:137)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+
+INSTRUMENTATION_STATUS: stream=
+Process crashed while executing MUSIC001S12_row6(app.local.music.acceptance.MUSIC001F04AcceptanceTest):
+java.lang.IllegalArgumentException: Detected multithreaded access to SnapshotStateObserver: previousThreadId=42), currentThread={id=2, name=main}. Note that observation on multiple threads in layout/draw is not supported. Make sure your measure/layout/draw for each Owner (AndroidComposeView) is executed on the same thread.
+	at androidx.compose.runtime.PreconditionsKt.throwIllegalArgumentException(Preconditions.kt:26)
+	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:708)
+	at androidx.compose.ui.node.OwnerSnapshotObserver.observeReads$ui_release(OwnerSnapshotObserver.kt:133)
+	at androidx.compose.ui.node.OwnerSnapshotObserver.observeMeasureSnapshotReads$ui_release(OwnerSnapshotObserver.kt:113)
+	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performMeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:1782)
+	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.access$performMeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:40)
+	at androidx.compose.ui.node.LayoutNodeLayoutDelegate$MeasurePassDelegate.remeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:696)
+	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release(LayoutNode.kt:1222)
+	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release$default(LayoutNode.kt:1213)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.doRemeasure-sdFAvZA(MeasureAndLayoutDelegate.kt:369)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.remeasureAndRelayoutIfNeeded(MeasureAndLayoutDelegate.kt:566)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.onlyRemeasureIfScheduled(MeasureAndLayoutDelegate.kt:660)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal(MeasureAndLayoutDelegate.kt:686)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal(MeasureAndLayoutDelegate.kt:693)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal(MeasureAndLayoutDelegate.kt:693)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal(MeasureAndLayoutDelegate.kt:693)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.forceMeasureTheSubtree(MeasureAndLayoutDelegate.kt:649)
+	at androidx.compose.ui.platform.AndroidComposeView.forceMeasureTheSubtree(AndroidComposeView.android.kt:1299)
+	at androidx.compose.ui.node.Owner.forceMeasureTheSubtree$default(Owner.kt:263)
+	at androidx.compose.ui.node.LayoutNodeLayoutDelegate$MeasurePassDelegate.remeasure-BRTryo0(LayoutNodeLayoutDelegate.kt:708)
+	at androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui_release(LayoutNode.kt:1222)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.doRemeasure-sdFAvZA(MeasureAndLayoutDelegate.kt:367)
+	at androidx.compose.ui.node.MeasureAndLayoutDelegate.measureAndLayout-0kLqBqw(MeasureAndLayoutDelegate.kt:463)
+	at androidx.compose.ui.platform.AndroidComposeView.measureAndLayout-0kLqBqw(AndroidComposeView.android.kt:1280)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState$precompose$2.premeasure-0kLqBqw(SubcomposeLayout.kt:828)
+	at androidx.compose.foundation.lazy.layout.PrefetchHandleProvider$HandleAndRequestImpl.performMeasure-BRTryo0(LazyLayoutPrefetchState.kt:386)
+	at androidx.compose.foundation.lazy.layout.PrefetchHandleProvider$HandleAndRequestImpl.execute(LazyLayoutPrefetchState.kt:350)
+	at androidx.compose.foundation.lazy.layout.AndroidPrefetchScheduler.run(PrefetchScheduler.android.kt:137)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+
+INSTRUMENTATION_STATUS: test=MUSIC001S12_row6
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

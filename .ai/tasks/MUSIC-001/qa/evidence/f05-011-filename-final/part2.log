@@ -1,0 +1,112 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/03 - Arrivée.mp3: 1 file pushed, 0 skipped. 174.7 MB/s (240498 bytes in 0.001s)
+tap: Musique
+Musiques
+0 morceaux · 0 s
+Trier les titres
+Ouvrir la file d’attente
+Aucun morceau
+En cours de lecture
+Neuf
+01 - Première piste
+Reprend le livre
+Musique
+Livres
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+3 livres
+Couverture du livre
+Atlas
+Alice Martin
+Pas commencé · 00:02:30
+Écouter : Atlas
+Neuf
+En cours · 00:00:03 de lecture restante
+Reprendre : Neuf
+Solo
+Reprendre : Solo
+En cours de lecture
+01 - Première piste
+Reprend le livre
+Musique
+Livres
+tap: Musique
+Musiques
+0 morceaux · 0 s
+Trier les titres
+Ouvrir la file d’attente
+Aucun morceau
+En cours de lecture
+Neuf
+01 - Première piste
+Reprend le livre
+Musique
+Livres
+tap: Livres
+tap: Atlas
+assert: Reprendre le livre
+assert: 00:00:00
+tap: Chapitres
+tap: 02 - Traversée · 00:00:50
+assert: Reprendre le livre
+tap: Reprendre le livre
+assert: Pause le livre
+assert: Chapitres · 02 - Traversée
+PASS S18
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: Chapitres · 01 - Départ
+assert: Pause le livre
+tap: Pause le livre
+tap: Chapitres
+tap: 02 - Traversée · 00:00:50
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: Chapitres · 01 - Départ
+assert: Reprendre le livre
+PASS S19
+tap: Chapitres
+tap: 02 - Traversée · 00:00:50
+tap: Avancer de 15 secondes
+tap: Chapitre précédent
+assert: 00:00:00
+assert: Reprendre le livre
+tap: Chapitre suivant
+assert: 00:00:40
+assert: Reprendre le livre
+PASS S20
+tap: Chapitre précédent
+assert: Progression du livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:00
+00:02:30
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Avancer de 15 secondes
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: Chapitres · 02 - Traversée
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

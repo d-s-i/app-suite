@@ -1,0 +1,28 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Solo/: 1 file pushed, 0 skipped. 4.4 MB/s (80521 bytes in 0.017s)
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 817
+WaitTime: 819
+Complete
+tap: Livres
+tap: Choisir Audiobooks/
+tap: USE THIS FOLDER
+tap: ALLOW
+tap: Solo
+assert: 01 - Livre
+tap: Chapitres
+assert: 01 - Livre · 00:00:20
+tap: Cancel
+tap: Retour à la bibliothèque
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Neuf/: 1 file pushed, 0 skipped. 7.1 MB/s (80524 bytes in 0.011s)
+tap: Musique
+tap: Livres
+tap: Neuf
+assert: 01 - Première piste
+tap: Chapitres
+assert: 01 - Première piste · 00:00:20

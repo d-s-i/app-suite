@@ -1,0 +1,10 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+android-dev: emulator-5554
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.calendar/.MainActivity
+TotalTime: 1548
+WaitTime: 1552
+Complete
+  mCurrentFocus=Window{f365676 u0 app.local.calendar/app.local.calendar.MainActivity}

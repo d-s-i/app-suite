@@ -1,0 +1,276 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
++ set -euo pipefail
+++ dirname /tmp/flow-qa-s22.Kq16u0/supplement-runner
++ d=/tmp/flow-qa-s22.Kq16u0
++ export ANDROID_SERIAL=emulator-5562 MUSIC_QA_EVIDENCE=/tmp/flow-qa-s22.Kq16u0/evidence
++ ANDROID_SERIAL=emulator-5562
++ MUSIC_QA_EVIDENCE=/tmp/flow-qa-s22.Kq16u0/evidence
++ systemctl --user is-active --quiet flow-qa-s22-final-run
++ s=emulator-5562
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ tr -d '\r'
+++ adb -s emulator-5562 shell getprop sys.boot_completed
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ '' == 1 ]]
++ sleep 2
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ 1 == 1 ]]
++ break
+++ adb devices
+++ awk 'NR>1 && NF{print $1}'
++ [[ emulator-5562 == emulator\-5562 ]]
+++ adb -s emulator-5562 emu avd name
+++ head -1
+++ tr -d '\r'
++ [[ monorepo-001-test == monorepo-001-test ]]
+++ a settings get global airplane_mode_on
+++ adb -s emulator-5562 shell settings get global airplane_mode_on
++ [[ 1 == 1 ]]
+++ a settings get global wifi_on
+++ adb -s emulator-5562 shell settings get global wifi_on
++ [[ 0 == 0 ]]
++ m=/tmp/flow-qa011.duOSSM/media
++ trap 'a am force-stop app.local.music; a '\''rm -f "/sdcard/Music/A - Morceau.mp3"; rm -rf /sdcard/Audiobooks/Atlas; rm -f /sdcard/Audiobooks/Racine.mp3; ls -la /sdcard/Audiobooks /sdcard/Music'\''; adb -s "$s" emu kill' EXIT
++ sha256sum -c /tmp/flow-qa-s22.Kq16u0/apk.sha
+/tmp/flow-qa-s22.Kq16u0/candidate.apk: OK
++ adb -s emulator-5562 install -r /tmp/flow-qa-s22.Kq16u0/candidate.apk
+Performing Streamed Install
+Success
++ a am force-stop app.local.music
++ adb -s emulator-5562 shell am force-stop app.local.music
++ a pm clear app.local.music
++ adb -s emulator-5562 shell pm clear app.local.music
+Success
++ a mkdir -p /sdcard/Audiobooks/Atlas /sdcard/Music
++ adb -s emulator-5562 shell mkdir -p /sdcard/Audiobooks/Atlas /sdcard/Music
++ for f in "$m"/Audiobooks/Atlas/0[123]*
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/01 - Départ.mp3' /sdcard/Audiobooks/Atlas/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/01 - Départ.mp3: 1 file pushed, 0 skipped. 71.1 MB/s (161368 bytes in 0.002s)
++ for f in "$m"/Audiobooks/Atlas/0[123]*
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/02 - Traversée.m4a' /sdcard/Audiobooks/Atlas/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 142.1 MB/s (210884 bytes in 0.001s)
++ for f in "$m"/Audiobooks/Atlas/0[123]*
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/03 - Arrivée.mp3' /sdcard/Audiobooks/Atlas/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/03 - Arrivée.mp3: 1 file pushed, 0 skipped. 132.0 MB/s (240498 bytes in 0.002s)
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Music/A - Morceau.mp3' /sdcard/Music/
+/tmp/flow-qa011.duOSSM/media/Music/A - Morceau.mp3: 1 file pushed, 0 skipped. 144.9 MB/s (360560 bytes in 0.002s)
++ a wm density 160
++ adb -s emulator-5562 shell wm density 160
++ a wm size 412x915
++ adb -s emulator-5562 shell wm size 412x915
++ a wm user-rotation lock 0
++ adb -s emulator-5562 shell wm user-rotation lock 0
++ a settings put system font_scale 1.0
++ adb -s emulator-5562 shell settings put system font_scale 1.0
++ a am start -W -n app.local.music/.MainActivity
++ adb -s emulator-5562 shell am start -W -n app.local.music/.MainActivity
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 2129
+WaitTime: 2131
+Complete
++ v tap subst-music-grant 'Choisir Music/'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-music-grant 'Choisir Music/'
+tap: Choisir Music/
++ v tap subst-music-use 'USE THIS FOLDER'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-music-use 'USE THIS FOLDER'
+tap: USE THIS FOLDER
++ v tap subst-music-allow ALLOW
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-music-allow ALLOW
+tap: ALLOW
++ v assert subst-s25-music 'Piste musicale A'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert subst-s25-music 'Piste musicale A'
+assert: Piste musicale A
++ v tap subst-s25-livres Livres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-s25-livres Livres
+tap: Livres
++ v tap subst-book-grant 'Choisir Audiobooks/'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-book-grant 'Choisir Audiobooks/'
+tap: Choisir Audiobooks/
++ v tap subst-book-use 'USE THIS FOLDER'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-book-use 'USE THIS FOLDER'
+tap: USE THIS FOLDER
++ v tap subst-book-allow ALLOW
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-book-allow ALLOW
+tap: ALLOW
++ v assert subst-s25-books Atlas
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert subst-s25-books Atlas
+assert: Atlas
++ v tap subst-s25-back Musique
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-s25-back Musique
+tap: Musique
++ v assert subst-s25-music-again 'Piste musicale A'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert subst-s25-music-again 'Piste musicale A'
+assert: Piste musicale A
++ echo PASS S25
+PASS S25
++ v tap subst-books Livres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-books Livres
+tap: Livres
++ v tap subst-atlas Atlas
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-atlas Atlas
+tap: Atlas
++ v assert subst-reader Chapitres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert subst-reader Chapitres
+assert: Chapitres
++ read -r l t r b
+++ bounds subst-reader Chapitres
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/subst-reader.xml Chapitres
++ x=51
++ a input swipe 51 839 51 797 400
++ adb -s emulator-5562 shell input swipe 51 839 51 797 400
+++ v view subst-chapter-swipe
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view subst-chapter-swipe
++ labels=$'Retour à la bibliothèque\nLivre audio\nCouverture du livre\nAtlas\nAlice Martin\nChapitre précédent\nChapitres · 01 - Départ\nChapitre suivant\nProgression du livre\n00:00:00\n00:02:30\nChapitres\nReculer de 15 secondes\n15\nReprendre le livre\nAvancer de 15 secondes\n1×'
++ grep -Fxq Cancel
++ grep -Fxq 'Chapitres · 01 - Départ'
++ grep -Fxq 'Reprendre le livre'
++ read -r l t r b
+++ bounds subst-chapter-swipe speed
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/subst-chapter-swipe.xml speed
++ x=361
++ a input swipe 361 840 361 796 400
++ adb -s emulator-5562 shell input swipe 361 840 361 796 400
+++ v view subst-inline-speed
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view subst-inline-speed
++ labels=$'Retour à la bibliothèque\nLivre audio\nCouverture du livre\nAtlas\nAlice Martin\nChapitre précédent\nChapitres · 01 - Départ\nChapitre suivant\nProgression du livre\n00:00:00\n00:02:30\nChapitres\nReculer de 15 secondes\n15\nReprendre le livre\nAvancer de 15 secondes\n1.5×'
++ grep -Fxq Cancel
+++ grep -m1 -E '^(1\.(25|5|75)|2)×$'
++ rate=1.5×
++ echo 'PASS direct swipe / inline speed: 1.5×'
+PASS direct swipe / inline speed: 1.5×
++ v tap subst-speed-dialog 1.5×
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-speed-dialog 1.5×
+tap: 1.5×
++ v view subst-speed-list
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view subst-speed-list
+Vitesse de lecture
+1×
+1.25×
+1.5×
+1.75×
+2×
+Cancel
+Select
++ read -r l t r b
+++ node -e 'const t=require("fs").readFileSync(process.argv[1],"utf8"); const n=[...t.matchAll(/<node\b[^>]+>/g)].find(([n])=>n.includes("scrollable=\"true\""))[0];console.log(n.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).slice(1).join(" "))' /tmp/flow-qa-s22.Kq16u0/evidence/subst-speed-list.xml
++ x=206
++ a input swipe 206 323 206 543 350
++ adb -s emulator-5562 shell input swipe 206 323 206 543 350
++ v tap subst-slow 0.25×
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-slow 0.25×
+tap: 0.25×
++ v assert subst-timeline 'Progression du livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert subst-timeline 'Progression du livre'
+assert: Progression du livre
++ read -r l t r b
+++ bounds subst-timeline 'Progression du livre'
+++ node - /tmp/flow-qa-s22.Kq16u0/evidence/subst-timeline.xml 'Progression du livre'
++ a input tap 106 636
++ adb -s emulator-5562 shell input tap 106 636
++ v tap subst-play 'Reprendre le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-play 'Reprendre le livre'
+tap: Reprendre le livre
++ v tap subst-advance 'Avancer de 15 secondes'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-advance 'Avancer de 15 secondes'
+tap: Avancer de 15 secondes
++ v assert subst-traverse 'Chapitres · 02 - Traversée'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert subst-traverse 'Chapitres · 02 - Traversée'
+assert: Chapitres · 02 - Traversée
++ v tap subst-rewind 'Reculer de 15 secondes'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-rewind 'Reculer de 15 secondes'
+tap: Reculer de 15 secondes
++ v assert subst-depart 'Chapitres · 01 - Départ'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert subst-depart 'Chapitres · 01 - Départ'
+assert: Chapitres · 01 - Départ
++ v assert subst-still-playing 'Pause le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert subst-still-playing 'Pause le livre'
+assert: Pause le livre
++ v tap subst-pause 'Pause le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap subst-pause 'Pause le livre'
+tap: Pause le livre
++ echo PASS S22 playing skips
+PASS S22 playing skips
++ a am force-stop app.local.music
++ adb -s emulator-5562 shell am force-stop app.local.music
++ a 'rm -f "/sdcard/Music/A - Morceau.mp3"; rm -rf /sdcard/Audiobooks/Atlas; rm -f /sdcard/Audiobooks/Racine.mp3; ls -la /sdcard/Audiobooks /sdcard/Music'
++ adb -s emulator-5562 shell 'rm -f "/sdcard/Music/A - Morceau.mp3"; rm -rf /sdcard/Audiobooks/Atlas; rm -f /sdcard/Audiobooks/Racine.mp3; ls -la /sdcard/Audiobooks /sdcard/Music'
+/sdcard/Audiobooks:
+total 0
+
+/sdcard/Music:
+total 24
+drwxrws--- 2 u0_a130 media_rw 4096 2026-11-25 03:47 .thumbnails
+drwxrws--- 2 u0_a130 media_rw 4096 2026-12-29 03:33 Album
+drwxrws--- 2 u0_a130 media_rw 4096 2026-11-25 21:45 Livre-audio-test-LibriVox
++ adb -s emulator-5562 emu kill
+OK: killing emulator, bye bye
+OK

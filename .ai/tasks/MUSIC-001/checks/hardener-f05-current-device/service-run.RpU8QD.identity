@@ -1,0 +1,5 @@
+15dc94564bf60518a4e679548f4d32be8ab926027c54a495cb8fbdba28a80983  apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt
+    internal fun selectBookChapter(book: AudiobookBook, trackId: String) {
+        if (activeBook?.id != book.id || book.tracks.none { it.id != trackId }) return
+        loadBookTarget(book, BookPlaybackTarget(trackId, 0), play = player.playWhenReady)
+        saveBookProgress()

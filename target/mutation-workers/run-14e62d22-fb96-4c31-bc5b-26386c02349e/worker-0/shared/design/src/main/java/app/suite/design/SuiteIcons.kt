@@ -1,0 +1,1 @@
+/home/anon/Documents/Workspace/app-suite/shared/design/src/main/java/app/suite/design/SuiteIcons.kt

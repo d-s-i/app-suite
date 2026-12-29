@@ -1,0 +1,18 @@
+# Hardener — MUSIC-001-F05, revalidation après S16/S19
+
+## Statut
+
+**PASS — Hardener clôturé.** Mutation ciblée **20/20** et [acceptation F05 complète 29/29](hardener-f05-closure-acceptance.xml) après démarrage de l’AVD dédié hors ligne, sans changement de code ni de test depuis la campagne de mutation. JVM, lint et build réussis dans la [même exécution Gradle](hardener-f05-closure-acceptance.log). L’ancien délai DocumentsUI n’a pas été reproduit ; sa cause n’est pas établie. La QA publique sur l’APK de production inchangé reste acquise. AVD de test arrêté, aucune publication.
+
+## Mutation
+
+- `mutate --verbose --mutate-all --use-existing-coverage --test-command <commande> --max-workers 1 --lines 135,136,146,151,154,155,156,157 apps/music-app/src/main/java/app/local/music/AudiobookRules.kt` : [initial 16/17](hardener-f05-current-rules.log), [différentiel 17/17](hardener-f05-current-rules-final.log). Tests `:music:testDebugUnitTest --tests app.local.music.AudiobookRulesTest`. Les 11 mutations historiques ont été rejouées ; les six sites supplémentaires visent la position du dernier chapitre à la fin (S16). Le mutant survivant `0 → 1` remplaçait la borne de durée nulle ; une assertion sur une durée inconnue le détecte désormais.
+- Même commande canonique, `--lines 219 apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt` : [initial 2/3](hardener-f05-current-service.log), [différentiel 3/3](hardener-f05-current-service-final.log). Tests Android de sélection après scan, pause et lecture, sur `monorepo-001-test` hors ligne. `!= → ==` et `|| → &&` sont détectés en vérifiant qu’un choix pour un autre livre ne prend pas le contrôle du lecteur. `== → !=` est détecté après ajout de l’assertion qu’un identifiant de piste absent ne change pas le fichier actif. Les [journaux par variante](hardener-f05-current-device/) montrent des échecs d’assertions, pas de compilation ou d’installation. La sélection couvre le garde de la commande, pas toute la logique de parcours ni une reconstitution exacte de l’ancien bug d’index S19.
+- Un worker, quota CPU 100 %, plafond 3 Gio, scopes non concurrents. APK mutants compilés dans les overlays gérés par le mutateur après matérialisation locale de `settings.gradle.kts` et du build Gradle de Flow. Couverture Android réutilisée sur la production inchangée. Snapshots `.metrics/mutate/app.local.music.AudiobookRulesKt.edn` et `.metrics/mutate/app.local.music.MusicPlaybackService.edn`, copies [règles](hardener-f05-current-rules-final.edn) et [service](hardener-f05-current-service-final.edn). **20/20 sélectionnés, 0 survivant ni timeout**, sans extrapolation aux sites hors périmètre ni aux sites signalés non couverts.
+
+## Vérification
+
+- Seuls `AudiobookRulesTest.kt` et `MusicSteps.kt` ont changé. Aucun code de production, critère, scénario ou tolérance modifié. Pas de mutation Gherkin ni de commande de propriétés configurée.
+- Tests JVM, lint et build debug OK. Première régression [interrompue](hardener-f05-current-regression.log) ; [reprise F05](hardener-f05-current-regression-resume.xml) : **28/29**, S20 expire en attendant DocumentsUI avant les assertions de navigation. [Relance ciblée](hardener-f05-current-retry.log) **3/3**, S20 et les deux nouveaux cas S19. Cela ne transforme pas la suite en PASS ; la cause du délai reste non établie.
+- [CRAP de régression](hardener-f05-current-crap.edn) : **293 fonctions, maximum 6**, JVM fraîche et compteurs Android de production identique. [DRY](hardener-f05-current-dry.log) sans candidat ; couche UML actualisée.
+- AVD de test arrêté ; aucun appareil propriétaire modifié. Aucune publication.

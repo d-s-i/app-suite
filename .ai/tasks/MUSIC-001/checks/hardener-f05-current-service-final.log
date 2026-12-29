@@ -1,0 +1,106 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
++ (/home/anon/Documents/Workspace/app-suite) /tmp/flow-s19-hardener.xxPKQZ/test-service
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-f768808d-292e-45b0-b0c4-05cd2cc288e7/worker-0) /tmp/flow-s19-hardener.xxPKQZ/test-service
+apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:219 == -> !=
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-f768808d-292e-45b0-b0c4-05cd2cc288e7/worker-0) /tmp/flow-s19-hardener.xxPKQZ/test-service
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:152 == -> !=
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:152 delete -
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:152 1 -> 0
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:156 true -> false
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:186 0 -> 1
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:186 true -> false
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:206 + -> -
+KILLED    apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:219 != -> ==
+KILLED    apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:219 || -> &&
+KILLED    apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:219 == -> !=
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:267 != -> ==
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:267 true -> false
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:340 false -> true
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:341 false -> true
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:397 delete !
+UNCOVERED apps/music-app/src/main/java/app/local/music/MusicPlaybackService.kt:467 == -> !=
+Function                        Namespace                                             Killed  Survived  Uncovered  Sites   Score
+--------------------------------------------------------------------------------------------------------------------------------
+advance                         app.local.music.MusicPlaybackService                       0         0          1      3    n/a
+applyMusic                      app.local.music.MusicPlaybackService                       0         0          0      0    n/a
+bookTrackId                     app.local.music.MusicPlaybackService                       0         0          0      0    n/a
+bookTrackPosition               app.local.music.MusicPlaybackService                       0         0          0      4    n/a
+bookTrackUri                    app.local.music.MusicPlaybackService                       0         0          0      0    n/a
+closeBookPlayer                 app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+control                         app.local.music.MusicPlaybackService                       0         0          0      3    n/a
+currentBookProgress             app.local.music.MusicPlaybackService                       0         0          0      3    n/a
+currentMusicProgress            app.local.music.MusicPlaybackService                       0         0          0      2    n/a
+detachIdleForeground            app.local.music.MusicPlaybackService                       0         0          0      3    n/a
+enterForeground()               app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+enterForeground(String,String?) app.local.music.MusicPlaybackService                       0         0          1      8    n/a
+finishBookTrack                 app.local.music.MusicPlaybackService                       0         0          0     10    n/a
+liveBookReadingPosition         app.local.music.MusicPlaybackService                       0         0          0      5    n/a
+loadBookTarget                  app.local.music.MusicPlaybackService                       0         0          0      6    n/a
+loadMusic                       app.local.music.MusicPlaybackService                       0         0          0     11    n/a
+matchesActiveBookTimeline       app.local.music.MusicPlaybackService                       0         0          0      4    n/a
+navigateBookChapter             app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+nextLabel                       app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+onBind                          app.local.music.MusicPlaybackService                       0         0          0      0    n/a
+onCreate                        app.local.music.MusicPlaybackService                       0         0          0      3    n/a
+onCreate.onEvents               app.local.music.MusicPlaybackService.anonymous@87:28       0         0          0      5    n/a
+onCreate.onIsPlayingChanged     app.local.music.MusicPlaybackService.anonymous@87:28       0         0          0      1    n/a
+onCreate.onPlaybackStateChanged app.local.music.MusicPlaybackService.anonymous@87:28       0         0          0      6    n/a
+onCreate.onPlayerError          app.local.music.MusicPlaybackService.anonymous@87:28       0         0          0      2    n/a
+onDestroy                       app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+onStartCommand                  app.local.music.MusicPlaybackService                       0         0          0      3    n/a
+openBookPlayer                  app.local.music.MusicPlaybackService                       0         0          2      2    n/a
+openingBookProgress             app.local.music.MusicPlaybackService                       0         0          0      3    n/a
+pauseBook                       app.local.music.MusicPlaybackService                       0         0          0      2    n/a
+playBook                        app.local.music.MusicPlaybackService                       0         0          0      0    n/a
+playSelectedMusic               app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+playerIsEngaged                 app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+prepareBookTargetPlayback       app.local.music.MusicPlaybackService                       0         0          2      5    n/a
+previous                        app.local.music.MusicPlaybackService                       0         0          3      3    n/a
+previousLabel                   app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+refreshBookPosition             app.local.music.MusicPlaybackService                       0         0          0      2    n/a
+rememberBookTarget              app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+restartSelectedMusic            app.local.music.MusicPlaybackService                       0         0          0      2    n/a
+resumeBook                      app.local.music.MusicPlaybackService                       0         0          2      3    n/a
+resumeMusicFromSession          app.local.music.MusicPlaybackService                       0         0          1      3    n/a
+run                             app.local.music.MusicPlaybackService.anonymous@68:24       0         0          0      3    n/a
+saveBookProgress                app.local.music.MusicPlaybackService                       0         0          0      2    n/a
+seekBook                        app.local.music.MusicPlaybackService                       0         0          0      4    n/a
+select                          app.local.music.MusicPlaybackService                       0         0          0      7    n/a
+setBookSpeed                    app.local.music.MusicPlaybackService                       0         0          0      2    n/a
+skipBook                        app.local.music.MusicPlaybackService                       0         0          1      1    n/a
+startBook                       app.local.music.MusicPlaybackService                       0         0          0     12    n/a
+toggle                          app.local.music.MusicPlaybackService                       0         0          0      2    n/a
+toggleBook                      app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+toggleLibraryBook               app.local.music.MusicPlaybackService                       0         0          0      3    n/a
+updateBookControls              app.local.music.MusicPlaybackService                       0         0          0      1    n/a
+updateControls                  app.local.music.MusicPlaybackService                       0         0          0      0    n/a
+updateLibrary                   app.local.music.MusicPlaybackService                       0         0          0      0    n/a
+updateMusicControls             app.local.music.MusicPlaybackService                       0         0          0      2    n/a
+selectBookChapter               app.local.music.MusicPlaybackService                       3         0          0      4 100.0%
+--------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                      3         0         13    160  100.0%
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.BookRulesKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlaybackTransitions.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlayerChapters.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlayerProgress.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarBackup.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarEventActions.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarEventActionsKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.EventDraftKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.LocalEvents.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.LocalEventsKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.MonthlyTarget.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.OccurrenceEdit.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.RecurrenceKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.RecurrenceRule.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.ReminderDelayKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.ReminderDeliveryKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SeriesEditChanges.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SeriesEditingKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SqliteCalendarEventStore.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.TimedEventLayoutKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.AudiobookRulesKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.MusicPlaybackService.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.MusicPlaybackService.anonymous@68:24.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.MusicPlaybackService.anonymous@87:28.edn
+MUTATE_EXIT=0

@@ -1,0 +1,67 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Chapitres · 02 - Traversée
+tap: 02 - Traversée · 00:00:50
+tap: Avancer de 15 secondes
+tap: Reprendre le livre
+tap: Pause le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:59
+00:02:30
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+/tmp/tmp.GuALPmVPTw.mp3: 1 file pushed, 0 skipped. 8.0 MB/s (120544 bytes in 0.014s)
+tap: Retour à la bibliothèque
+tap: Musique
+tap: Livres
+tap: Atlas
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:01:29
+00:03:00
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Chapitres · 02 - Traversée
+Chapitres
+00 - Prologue · 00:00:30
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+tap: Cancel
+tap: Reprendre le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:01:29
+00:03:00
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre

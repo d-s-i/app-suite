@@ -1,0 +1,14 @@
+# MUSIC-001 F05 — Validation Android du Coder
+
+Sur `monorepo-001-test` (`emulator-5562`), seul AVD AOSP connecté, hors ligne et sans Play Services : [S14 ciblé](coder-f05-s14.log) PASS. La première exécution de la suite a révélé des erreurs du harnais et un vrai défaut d’interaction : glisser sur le sélecteur Chapitres pouvait être interprété comme un tap. `shared/design/src/main/java/app/suite/design/SuiteWheelPicker.kt` annule désormais le clic lorsqu’un glissement vertical dépasse le seuil tactile en mode sans ajustement direct. Aucun changement de fonctionnalité ni de Gherkin.
+
+`apps/music-app/src/androidTest/java/app/local/music/acceptance/MusicSteps.kt` utilise les contrôles effectivement exposés, attend le scan avant de toucher la rangée cible et prépare tous les chapitres avant le scan des profils S21. `apps/music-app/src/androidTest/java/app/local/music/TransportFeedbackTest.kt` écarte les pixels de bord sujets à l’anticrénelage, mais continue de comparer l’intérieur au survol et de vérifier le contour de focus.
+
+- `nix develop .#android --command ./gradlew --offline --max-workers=1 :music:testDebugUnitTest :music:lintDebug :music:assembleDebug :music:assembleDebugAndroidTest :audiobook:testDebugUnitTest :calendar:testDebugUnitTest` — PASS (41 Flow, 33 Audiobook, 164 Calendar). Le pipeline Gherkin et son générateur sont réutilisés.
+- `adb -s emulator-5562 shell am instrument -w -r -e musicVerifiedAvd monorepo-001-test -e class app.local.music.acceptance.MUSIC001F05AcceptanceTest,app.local.music.TransportFeedbackTest app.local.music.test/androidx.test.runner.AndroidJUnitRunner` — [passage complet](coder-f05-full.log) : 24/31 réussites, dont les huit vitesses sur 60 s et les deux tests d’interaction du survol et du focus. Les sept échecs S21 concernaient une assertion faite avant l’affichage du livre.
+- `:music:assembleDebugAndroidTest` puis même commande d’instrumentation filtrée sur `MUSIC001S21_row1` à `MUSIC001S21_row7` — [7/7 PASS](coder-f05-s21.log) après ajout d’une attente dans le harnais. APK de production inchangé entre ces deux passages. **29/29 cas F05 et 2/2 tests de retour d’interaction ont réussi au total**, pas en un seul passage.
+- `git diff --check` — PASS.
+
+Démo dédiée arrêtée, puis lancement canonique de `android-dev` (`emulator-5554`). Installation debug avec `adb install -r`, sans effacement ; SHA-256 de l’APK installé vérifié identique à l’artefact local (`0314cea7e093f58b61df07ae6bda33ee2e3b6dc62f51ba8182c2322ab0e414b1`). Flow lancé et au premier plan, puis Calendar remis au premier plan conformément à la procédure du dépôt.
+
+S24 via recréation de l’activité/du service uniquement en développement ; redémarrage réel, audio audible et QA publique restent à vérifier séparément. Prochaine étape : Cleaner sur la révision F05, puis QA indépendante.

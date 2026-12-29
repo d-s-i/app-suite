@@ -484,7 +484,7 @@ class MusicPlaybackService : Service() {
         player.playWhenReady && player.playbackState in Player.STATE_BUFFERING..Player.STATE_READY
 
     private fun updateBookControls(book: AudiobookBook) {
-        val trackTitle = book.tracks.firstOrNull { it.id == currentBookTrackId }?.let { it.title ?: displayTrackTitle(it.name) }
+        val trackTitle = book.tracks.firstOrNull { it.id == currentBookTrackId }?.chapterLabel
         val active = playerIsEngaged()
         controls.update(book.title, trackTitle ?: book.author, book.durationMs, player, active, loading,
             bookPlayerSpeed, previousLabel(), nextLabel(), positionMs = bookPlayerPositionMs)

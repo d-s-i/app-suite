@@ -1,0 +1,138 @@
++ set -euo pipefail
+++ dirname /tmp/flow-qa-s22.Kq16u0/library-final
++ d=/tmp/flow-qa-s22.Kq16u0
++ export ANDROID_SERIAL=emulator-5562 MUSIC_QA_EVIDENCE=/tmp/flow-qa-s22.Kq16u0/evidence
++ ANDROID_SERIAL=emulator-5562
++ MUSIC_QA_EVIDENCE=/tmp/flow-qa-s22.Kq16u0/evidence
++ s=emulator-5562
+++ adb -s emulator-5562 emu avd name
+++ head -1
+++ tr -d '\r'
++ [[ monorepo-001-test == monorepo-001-test ]]
+++ adb -s emulator-5562 shell settings get global airplane_mode_on
++ [[ 1 == 1 ]]
++ m=/tmp/flow-qa011.duOSSM/media
+++ v view s15-entry
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s15-entry
++ labels=$'Retour à la bibliothèque\nLivre audio\nCouverture du livre\nAtlas\nAlice Martin\nChapitre précédent\nChapitres · 02 - Traversée\nChapitre suivant\nProgression du livre\n00:01:06\n00:13:20\nChapitres\nReculer de 15 secondes\n15\nReprendre le livre\nAvancer de 15 secondes\n1.5×'
++ grep -Fxq 'Retour à la bibliothèque'
++ chapter='Chapitres · 02 - Traversée'
++ v assert s15-track 'Chapitres · 02 - Traversée'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s15-track 'Chapitres · 02 - Traversée'
+assert: Chapitres · 02 - Traversée
+++ v view s15-before
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s15-before
+++ grep -m1 -E '^00:[0-9]{2}:[0-9]{2}$'
++ before=00:01:06
++ v tap s15-library 'Retour à la bibliothèque'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s15-library 'Retour à la bibliothèque'
+tap: Retour à la bibliothèque
++ a push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/00 - Prologue.mp3' /sdcard/Audiobooks/Atlas/
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/00 - Prologue.mp3' /sdcard/Audiobooks/Atlas/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/00 - Prologue.mp3: 1 file pushed, 0 skipped. 50.8 MB/s (120545 bytes in 0.002s)
++ v tap s15-away Musique
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s15-away Musique
+tap: Musique
++ v tap s15-return Livres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s15-return Livres
+tap: Livres
++ v tap s15-reopen Atlas
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s15-reopen Atlas
+tap: Atlas
++ v assert s15-same 'Chapitres · 02 - Traversée'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s15-same 'Chapitres · 02 - Traversée'
+assert: Chapitres · 02 - Traversée
+++ node -e 'let [h,m,s]=process.argv[1].split(":").map(Number);console.log(new Date((h*3600+m*60+s+30)*1000).toISOString().slice(11,19))' 00:01:06
++ expected=00:01:36
++ v assert s15-shifted 00:01:36
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s15-shifted 00:01:36
+assert: 00:01:36
++ v tap s15-open Chapitres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s15-open Chapitres
+tap: Chapitres
++ v view s15-near
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s15-near
+Chapitres
+00 - Prologue · 00:00:30
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+04 - Chapitre QA · 00:00:50
+Cancel
+Select
++ a shell input swipe 206 333 206 533 250
++ adb -s emulator-5562 shell input swipe 206 333 206 533 250
++ v assert s15-prologue '00 - Prologue · 00:00:30'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s15-prologue '00 - Prologue · 00:00:30'
+assert: 00 - Prologue · 00:00:30
++ v tap s15-cancel Cancel
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s15-cancel Cancel
+tap: Cancel
++ v tap s15-play 'Reprendre le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s15-play 'Reprendre le livre'
+tap: Reprendre le livre
++ v assert s15-playing 'Chapitres · 02 - Traversée'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert s15-playing 'Chapitres · 02 - Traversée'
+assert: Chapitres · 02 - Traversée
++ v tap s15-stop 'Pause le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s15-stop 'Pause le livre'
+tap: Pause le livre
++ v tap s15-done 'Retour à la bibliothèque'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s15-done 'Retour à la bibliothèque'
+tap: Retour à la bibliothèque
++ echo PASS S15
+PASS S15
++ for name in 'Pas commencé' 'En cours' 'Terminé'
++ a push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Pas commencé' /sdcard/Audiobooks/
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Pas commencé' /sdcard/Audiobooks/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Pas commencé/: 1 file pushed, 0 skipped. 3.3 MB/s (20547 bytes in 0.006s)
++ for name in 'Pas commencé' 'En cours' 'Terminé'
++ a push '/tmp/flow-qa011.duOSSM/media/Audiobooks/En cours' /sdcard/Audiobooks/
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/En cours' /sdcard/Audiobooks/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/En cours/: 1 file pushed, 0 skipped. 17.8 MB/s (80519 bytes in 0.004s)
++ for name in 'Pas commencé' 'En cours' 'Terminé'
++ a push /tmp/flow-qa011.duOSSM/media/Audiobooks/Terminé /sdcard/Audiobooks/
++ adb -s emulator-5562 push /tmp/flow-qa011.duOSSM/media/Audiobooks/Terminé /sdcard/Audiobooks/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Terminé/: 1 file pushed, 0 skipped. 4.8 MB/s (20548 bytes in 0.004s)
++ v tap s16-away Musique
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s16-away Musique
+tap: Musique
++ v tap s16-refresh Livres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s16-refresh Livres
+tap: Livres
++ v tap s16-playing 'Écouter : En cours'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s16-playing 'Écouter : En cours'
+tap: Écouter : En cours
++ v tap s16-pause 'Mettre en pause : En cours'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s16-pause 'Mettre en pause : En cours'
+tap: Mettre en pause : En cours
++ v tap s16-play-end 'Écouter : Terminé'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s16-play-end 'Écouter : Terminé'
+tap: Écouter : Terminé
++ sleep 6
++ v tap s16-new-filter 'Pas commencés'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s16-new-filter 'Pas commencés'
+tap: Pas commencés
+++ v view s16-new
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s16-new
++ labels=$'Livres audio\nTous\nPas commencés\nEn cours\nTerminés\n1 livre\nPas commencé\nAlice Martin\nPas commencé · 00:00:05\nÉcouter : Pas commencé\nEn cours de lecture\nTerminé\n01 - Départ\nReprend le livre\nMusique\nLivres'
++ grep -Fxq 'Pas commencé'
++ grep -Eq '^Reprendre : En cours$|^Réécouter : Terminé$'
++ v tap s16-progress-filter 'En cours'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s16-progress-filter 'En cours'
+tap: En cours
+++ v view s16-progress
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s16-progress
++ labels=$'Livres audio\nTous\nPas commencés\nEn cours\nTerminés\n4 livres\nCouverture du livre\nAtlas\nAlice Martin\nEn cours · 00:12:06 de lecture restante\nReprendre : Atlas\nEn cours · 00:00:16 de lecture restante\nReprendre : En cours\nNeuf\nEn cours · 00:00:03 de lecture restante\nReprendre : Neuf\nSolo\nReprendre : Solo\nEn cours de lecture\nTerminé\n01 - Départ\nReprend le livre\nMusique\nLivres'
++ grep -Fxq 'Reprendre : En cours'
++ grep -Eq '^Écouter : Pas commencé$|^Réécouter : Terminé$'
++ v tap s16-finished-filter Terminés
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap s16-finished-filter Terminés
+tap: Terminés
+++ v view s16-finished
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view s16-finished
++ labels=$'Livres audio\nTous\nPas commencés\nEn cours\nTerminés\n1 livre\nTerminé\nAlice Martin\nRéécouter : Terminé\nEn cours de lecture\n01 - Départ\nReprend le livre\nMusique\nLivres'
++ grep -Fxq 'Réécouter : Terminé'
++ grep -Eq '^Écouter : Pas commencé$|^Reprendre : En cours$'
++ echo PASS S16
+PASS S16

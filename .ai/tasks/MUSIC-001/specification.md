@@ -46,4 +46,47 @@ Quatre tranches : F01 lecture locale, F02 file manuelle, F03 enchaînement et r�
 
 ## Questions et approbations
 
-Spécification initiale approuvée le 22 décembre 2026 ; révision responsive F04 et plan QA approuvés par le propriétaire le 23 décembre 2026. Aucune question bloquante connue. S11 conserve la comparaison directe Spotify en portrait ; S12 couvre sept profils téléphone représentatifs. Aucun essai de cette révision n’est encore exécuté. Le Hardener est exclu par décision séparée. S11 reste le contrôle de référence en portrait ; sa géométrie n’est pas imposée en paysage par S12.
+Spécification initiale approuvée le 22 décembre 2026 ; révision responsive F04 et plan QA approuvés par le propriétaire le 23 décembre 2026. S11 conserve la comparaison directe Spotify en portrait ; S12 couvre sept profils téléphone représentatifs. Aucun essai de cette révision n’est encore exécuté. Le Hardener est exclu par décision séparée. S11 reste le contrôle de référence en portrait ; sa géométrie n’est pas imposée en paysage par S12.
+
+## Reprise F05 — Livres audio dans Flow
+
+Cette section s’ajoute à la spécification F01–F04 sans remplacer leurs contrats ni leur historique. À l’ouverture de Flow, la bibliothèque Musique reste l’écran initial actuel. Une navigation inférieure à deux onglets, Musique et Livres, permet de passer entre les bibliothèques. Chaque libellé est placé sous son icône ; l’onglet Livres ouvre la bibliothèque Livres audio. Le propriétaire a choisi de repartir de zéro : aucun catalogue, progression ou réglage d’Audiobook n’est migré. L’app Audiobook indépendante et ses données ne sont pas supprimées.
+
+### Exigences confirmées
+
+- Flow lit les livres locaux depuis le dossier autorisé `Audiobooks/`. Chaque sous-dossier direct contenant au moins un MP3 ou M4A est un livre ; les fichiers directs à la racine et les sous-dossiers imbriqués ne sont pas des livres ni des chapitres.
+- Les fichiers audio directs de chaque sous-dossier sont les chapitres, en ordre alphabétique de nom sans tenir compte de la casse. Un dossier avec un seul fichier reste un livre à un chapitre.
+- L’onglet Livres audio détecte les nouveautés à son ouverture. Il réutilise l’approche d’index incrémental de Musique : ne pas relire les éléments inchangés ; reconnaître les nouveaux chapitres d’un livre existant et conserver sa reprise dans le même fichier, au même instant, même si son rang change.
+- Une seule lecture audio est active à la fois. Le passage à un livre interrompt Musique sans effacer sa file manuelle. Flow conserve la progression du livre et la reprend au retour. Aucune migration depuis l’application Audiobook.
+- La bibliothèque propose les vues Pas commencés, En cours et Terminés, déterminées par la progression : avant la première lecture, pendant le livre avant la fin du dernier chapitre, et après la fin du dernier chapitre. Aucun marquage manuel n’est ajouté en F05.
+- Révision demandée : toucher la rangée d’un livre ouvre directement le lecteur, comme dans Audiobooks, sans démarrer la lecture. Le bouton de lecture rapide reste distinct et ne quitte pas la bibliothèque. La liste s’ouvre depuis le lecteur ; choisir un chapitre ferme la liste et conserve l’état lecture/pause. Précédent/suivant en pause va au début du chapitre adjacent sans relancer le son.
+- Le lecteur conserve les contrôles d’Audiobook : sauts ±15 secondes, recherche sur la durée totale du livre à travers les chapitres, et vitesses 0,25×, 0,5×, 0,75×, 1×, 1,25×, 1,5×, 1,75× et 2×. Après 60 secondes réelles, la progression suit la vitesse choisie à ±2 secondes. Progression et vitesse restent enregistrées après fermeture de Flow et redémarrage du téléphone.
+- La bibliothèque conserve ses filtres et adopte la présentation de l’onglet Musique de Flow, avec ses propres couleurs et ressources. Le lecteur reprend l’organisation d’Audiobooks. Aucun visuel ou asset Audible ou Spotify n’est repris.
+
+### Critères d’acceptation et traçabilité F05
+
+| Source | Critère | Scénario | QA |
+| --- | --- | --- | --- |
+| Dossier/livre et chapitres locaux confirmés | AC-MUSIC-13 : seuls les sous-dossiers directs non vides forment des livres ; leurs pistes directes MP3/M4A sont les chapitres ordonnés. | MUSIC-001-S13 | QA-MUSIC-001-S13 |
+| Détection automatique lors de l’ouverture de Livres audio | AC-MUSIC-14 : un dossier-livre ajouté après le scan apparaît au prochain accès à l’onglet sans ajout manuel. | MUSIC-001-S14 | QA-MUSIC-001-S14 |
+| Nouveau chapitre et reprise conservée | AC-MUSIC-15 : un chapitre ajouté apparaît dans l’ordre sans déplacer la progression de la piste existante. | MUSIC-001-S15 | QA-MUSIC-001-S15 |
+| Filtres de statut automatiques approuvés | AC-MUSIC-16 : chaque vue ne contient que les livres correspondant au statut calculé. | MUSIC-001-S16 | QA-MUSIC-001-S16 |
+| Un lecteur et une file musicale conservée | AC-MUSIC-17 : lecture exclusive, file intacte et reprise du livre conservée au retour. | MUSIC-001-S17 | QA-MUSIC-001-S17 |
+| Ouverture directe du lecteur | AC-MUSIC-18 : toucher un livre ouvre le lecteur sans démarrer le son ; choisir un chapitre avant lecture prépare ce chapitre. | MUSIC-001-S18 | QA-MUSIC-001-S18 |
+| Sélection de chapitre depuis le lecteur | AC-MUSIC-19 : sélectionner un chapitre conserve l’état lecture/pause et ferme la liste. | MUSIC-001-S19 | QA-MUSIC-001-S19 |
+| Navigation chapitre en pause | AC-MUSIC-20 : précédent/suivant va au début du chapitre adjacent sans reprendre la lecture. | MUSIC-001-S20 | QA-MUSIC-001-S20 |
+| UX responsive des écrans | AC-MUSIC-21 : sur les sept profils téléphone représentatifs, bibliothèque et lecteur exposent les informations requises ; la liste de chapitres reste atteignable par défilement. | MUSIC-001-S21 | QA-MUSIC-001-S21 |
+| Sauts et recherche du livre entier | AC-MUSIC-22 : les sauts ±15 s traversent les frontières de fichiers et la timeline représente le livre complet. | MUSIC-001-S22 | QA-MUSIC-001-S22 |
+| Vitesses de narration | AC-MUSIC-23 : les huit choix sont disponibles et la progression sur 60 s suit le multiplicateur à ±2 s. | MUSIC-001-S23 | QA-MUSIC-001-S23 |
+| Persistance après fermeture/redémarrage | AC-MUSIC-24 : reprise au même chapitre/instant et vitesse après redémarrage du téléphone. | MUSIC-001-S24 | QA-MUSIC-001-S24 |
+| Navigation entre les bibliothèques | AC-MUSIC-25 : deux onglets inférieurs avec les libellés Musique et Livres sous leurs icônes affichent chacun leur bibliothèque et indiquent la section active. | MUSIC-001-S25 | QA-MUSIC-001-S25 |
+
+### Hypothèses et limites
+
+- Les six autres livres Audible non inspectés n’empêchent pas cette spécification : l’utilisateur a jugé l’échantillon observé suffisant. Les neuf titres inspectés avaient une liste de chapitres ; cela ne signifie pas que tout fichier ou dossier possède des chapitres intégrés.
+- Le titre du livre vient du nom du dossier ; le nom de chapitre affiché vient du nom du fichier sans extension. Ces libellés, et l’absence de marqueurs de chapitre intégrés dans les MP3/M4A, sont les conventions déterministes F05.
+- Une suppression ou un renommage de fichier après scan, un dossier devenu vide, une révocation de permission et les fichiers illisibles ne reçoivent pas de nouveau contrat ici ; le comportement existant d’Audiobook reste la référence tant qu’une décision distincte n’est pas demandée.
+- Aucun exact-parity pixel à pixel avec Audible n’est requis. Les états d’accessibilité, l’ordre des commandes et les informations sont vérifiables publiquement ; la revue visuelle reste manuelle.
+- La demande de reprendre le parcours de l’app Audiobooks après le toucher remplace la décision historique d’intercaler une fiche et de démarrer la lecture à la sélection d’un chapitre.
+
+La référence de recherche, les limitations d’observation et les fixtures QA sont consignées dans [`checks/specifier-f05-audible.md`](checks/specifier-f05-audible.md). Les résultats de recherche ne sont pas des résultats QA de Flow.

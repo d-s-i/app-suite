@@ -1,0 +1,34 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Atlas/03 - Arrivée.mp3: 1 file pushed, 0 skipped. 179.3 MB/s (240498 bytes in 0.001s)
+tap: Musique
+tap: Livres
+tap: Atlas
+assert: 00:00:00
+assert: Reprendre le livre
+tap: Chapitres · 01 - Départ
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+tap: 02 - Traversée · 00:00:50
+assert: 00:00:40
+assert: Reprendre le livre
+tap: Reprendre le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:41
+00:02:30
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre

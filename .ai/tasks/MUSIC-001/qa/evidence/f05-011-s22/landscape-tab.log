@@ -1,0 +1,41 @@
++ set -euo pipefail
++ s=emulator-5562
++ out=/tmp/flow-qa-s22.Kq16u0/evidence
++ v assert landscape-preflight Atlas
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert landscape-preflight Atlas
+assert: Atlas
++ for spec in '6 320x640 1.0' '7 360x800 1.3'
++ read -r i size font
++ k=landscape-6
++ [[ 0 -gt 0 ]]
++ a wm density 160
++ adb -s emulator-5562 shell wm density 160
++ a wm size 320x640
++ adb -s emulator-5562 shell wm size 320x640
++ a wm user-rotation lock 1
++ adb -s emulator-5562 shell wm user-rotation lock 1
++ a settings put system font_scale 1.0
++ adb -s emulator-5562 shell settings put system font_scale 1.0
++ sleep 2
++ a am get-config
++ adb -s emulator-5562 shell am get-config
+config: en-rUS-ldltr-sw320dp-w640dp-h320dp-normal-long-notround-nowidecg-lowdr-land-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
++ a settings get system font_scale
++ adb -s emulator-5562 shell settings get system font_scale
+1.0
++ v tap landscape-6-entry Atlas
+++ dirname .ai/tasks/MUSIC-001/qa/scripts/f05-landscape-select.sh
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap landscape-6-entry Atlas
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: Atlas
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

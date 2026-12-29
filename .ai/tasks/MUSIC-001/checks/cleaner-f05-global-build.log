@@ -1,0 +1,216 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResources UP-TO-DATE
+> Task :design:packageDebugResources UP-TO-DATE
+> Task :design:processDebugNavigationResources UP-TO-DATE
+> Task :design:parseDebugLocalResources UP-TO-DATE
+> Task :design:generateDebugRFile UP-TO-DATE
+> Task :design:compileDebugKotlin UP-TO-DATE
+> Task :design:javaPreCompileDebug UP-TO-DATE
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:processDebugJavaRes UP-TO-DATE
+> Task :design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :music:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugLibraryResources UP-TO-DATE
+> Task :design:writeDebugAarMetadata UP-TO-DATE
+> Task :music:preBuild UP-TO-DATE
+> Task :music:preDebugBuild UP-TO-DATE
+> Task :music:checkDebugAarMetadata UP-TO-DATE
+> Task :music:processDebugNavigationResources UP-TO-DATE
+> Task :music:compileDebugNavigationResources UP-TO-DATE
+> Task :music:generateDebugResValues UP-TO-DATE
+> Task :music:mapDebugSourceSetPaths UP-TO-DATE
+> Task :music:generateDebugResources UP-TO-DATE
+> Task :music:mergeDebugResources UP-TO-DATE
+> Task :music:packageDebugResources UP-TO-DATE
+> Task :music:parseDebugLocalResources UP-TO-DATE
+> Task :music:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :design:extractDeepLinksDebug UP-TO-DATE
+> Task :design:processDebugManifest UP-TO-DATE
+> Task :music:extractDeepLinksDebug UP-TO-DATE
+> Task :music:processDebugMainManifest UP-TO-DATE
+> Task :music:processDebugManifest UP-TO-DATE
+> Task :music:processDebugManifestForPackage UP-TO-DATE
+> Task :music:processDebugResources UP-TO-DATE
+> Task :music:compileDebugKotlin
+> Task :music:javaPreCompileDebug UP-TO-DATE
+> Task :music:compileDebugJavaWithJavac NO-SOURCE
+> Task :music:bundleDebugClassesToRuntimeJar
+> Task :music:bundleDebugClassesToCompileJar
+> Task :music:compileDebugUnitTestKotlin
+> Task :music:preDebugUnitTestBuild UP-TO-DATE
+> Task :music:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :music:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :music:generateDebugJacocoPropertiesFile UP-TO-DATE
+> Task :music:processDebugJavaRes
+> Task :music:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :music:testDebugUnitTest
+> Task :design:checkDebugAarMetadata UP-TO-DATE
+> Task :design:mergeDebugJniLibFolders UP-TO-DATE
+> Task :design:mergeDebugNativeLibs NO-SOURCE
+> Task :design:stripDebugDebugSymbols NO-SOURCE
+> Task :design:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :design:extractDebugAnnotations UP-TO-DATE
+> Task :design:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :design:mergeDebugShaders UP-TO-DATE
+> Task :design:compileDebugShaders NO-SOURCE
+> Task :design:generateDebugAssets UP-TO-DATE
+> Task :design:mergeDebugAssets UP-TO-DATE
+> Task :design:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :design:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :design:prepareDebugArtProfile UP-TO-DATE
+> Task :design:prepareLintJarForPublish UP-TO-DATE
+> Task :design:mergeDebugJavaResource UP-TO-DATE
+> Task :design:syncDebugLibJars UP-TO-DATE
+> Task :design:bundleDebugLocalLintAar UP-TO-DATE
+> Task :design:createFullJarDebug UP-TO-DATE
+> Task :design:preDebugAndroidTestBuild UP-TO-DATE
+> Task :design:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :design:writeDebugLintModelMetadata UP-TO-DATE
+> Task :design:generateDebugAndroidTestLintModel UP-TO-DATE
+> Task :design:extractProguardFiles UP-TO-DATE
+> Task :design:generateDebugLintModel UP-TO-DATE
+> Task :design:preDebugUnitTestBuild UP-TO-DATE
+> Task :design:generateDebugUnitTestLintModel UP-TO-DATE
+> Task :design:lintAnalyzeDebug UP-TO-DATE
+> Task :design:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :design:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :music:generateAcceptance UP-TO-DATE
+> Task :music:preDebugAndroidTestBuild SKIPPED
+> Task :music:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :music:generateDebugAndroidTestLintModel
+> Task :music:extractProguardFiles UP-TO-DATE
+> Task :music:generateDebugLintReportModel
+> Task :music:generateDebugUnitTestLintModel
+> Task :music:lintAnalyzeDebug
+> Task :music:lintAnalyzeDebugAndroidTest
+> Task :music:lintAnalyzeDebugUnitTest
+> Task :music:lintReportDebug UP-TO-DATE
+> Task :music:lintDebug
+> Task :music:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :music:mergeDebugShaders UP-TO-DATE
+> Task :music:compileDebugShaders NO-SOURCE
+> Task :music:generateDebugAssets UP-TO-DATE
+> Task :music:mergeDebugAssets UP-TO-DATE
+> Task :music:compressDebugAssets UP-TO-DATE
+> Task :music:desugarDebugFileDependencies UP-TO-DATE
+> Task :music:jacocoDebug
+> Task :music:dexBuilderDebug
+> Task :music:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :music:mergeDebugJavaResource
+> Task :music:checkDebugDuplicateClasses
+
+> Task :music:mergeExtDexDebug FAILED
+ERROR: D8: java.lang.OutOfMemoryError: Java heap space
+com.android.builder.dexing.DexArchiveMergerException: Error while merging dex archives: 
+	at com.android.builder.dexing.D8DexArchiveMerger.getMergingExceptionToRethrow(D8DexArchiveMerger.java:230)
+	at com.android.builder.dexing.D8DexArchiveMerger.mergeDexArchives(D8DexArchiveMerger.java:218)
+	at com.android.build.gradle.internal.tasks.DexMergingWorkAction.merge(DexMergingTask.kt:935)
+	at com.android.build.gradle.internal.tasks.DexMergingWorkAction.run(DexMergingTask.kt:884)
+	at com.android.build.gradle.internal.profile.ProfileAwareWorkAction.execute(ProfileAwareWorkAction.kt:74)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
+	at org.gradle.internal.Factories$1.create(Factories.java:31)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: com.android.tools.r8.CompilationFailedException: Compilation failed to complete
+	at Version.fakeStackEntry(Version_8.13.19.java:0)
+	at com.android.tools.r8.q0.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:1)
+	at com.android.tools.r8.internal.bs0.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:81)
+	at com.android.tools.r8.internal.bs0.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:32)
+	at com.android.tools.r8.internal.bs0.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:31)
+	at com.android.tools.r8.internal.bs0.b(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:2)
+	at com.android.tools.r8.D8.run(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:11)
+	at com.android.builder.dexing.D8DexArchiveMerger.mergeDexArchives(D8DexArchiveMerger.java:216)
+	... 37 more
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.nio.HeapByteBuffer.<init>(HeapByteBuffer.java:64)
+	at java.base/java.nio.ByteBuffer.allocate(ByteBuffer.java:363)
+	at com.android.tools.r8.ByteBufferProvider.acquireByteBuffer(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:1)
+	at com.android.tools.r8.DexIndexedConsumer.acquireByteBuffer(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907)
+	at com.android.tools.r8.dex.y.b(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:1)
+	at com.android.tools.r8.dex.y.c(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:5)
+	at com.android.tools.r8.dex.y.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:7)
+	at com.android.tools.r8.internal.z12.b(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:11)
+	at com.android.tools.r8.dex.l0.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:833)
+	at com.android.tools.r8.dex.l0.b(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:24)
+	at com.android.tools.r8.dex.l0$$Lambda$5675/0x00007fff79e8b0f8.accept(Unknown Source)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at com.android.tools.r8.dex.l0.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:538)
+	at com.android.tools.r8.dex.l0.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:297)
+	at com.android.tools.r8.dex.k.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:125)
+	at com.android.tools.r8.dex.k$$Lambda$5663/0x00007fff79e87d60.get(Unknown Source)
+	at com.android.tools.r8.internal.m44.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:3)
+	at com.android.tools.r8.dex.k.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:930)
+	at com.android.tools.r8.dex.k.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:322)
+	at com.android.tools.r8.dex.k.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:170)
+	at com.android.tools.r8.dex.k$$Lambda$5655/0x00007fff79e85178.apply(Unknown Source)
+	at com.android.tools.r8.internal.o34.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:2)
+	at com.android.tools.r8.internal.o34$$Lambda$5150/0x00007fff79d878a8.a(Unknown Source)
+	at com.android.tools.r8.internal.o34.a(R8_8.13.19_e9726f7e236c4c45aca9deeada0d577f8cf0d304d735b8c0f7f49bca48f5e907:17)
+	at com.android.tools.r8.internal.o34$$Lambda$5014/0x00007fff79d09ba0.call(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinTask$AdaptedCallable.exec(ForkJoinTask.java:1428)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':music:mergeExtDexDebug'.
+> A failure occurred while executing com.android.build.gradle.internal.tasks.DexMergingTaskDelegate
+   > There was a failure while executing work items
+      > A failure occurred while executing com.android.build.gradle.internal.tasks.DexMergingWorkAction
+         > com.android.builder.dexing.DexArchiveMergerException: Error while merging dex archives: 
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 52s
+85 actionable tasks: 18 executed, 67 up-to-date
+EXIT=1

@@ -1,0 +1,506 @@
+{
+  "name": "MUSIC-001-F05 Intégrer les livres audio locaux dans Flow",
+  "scenarios": [
+    {
+      "name": "MUSIC-001-S13 Regrouper les fichiers directs par dossier-livre",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Audiobooks/Atlas/01 - Départ.mp3 et Audiobooks/Atlas/02 - Traversée.m4a sont présents"
+        },
+        {
+          "keyword": "And",
+          "text": "Audiobooks/Solo/01 - Livre.mp3, Audiobooks/Racine.mp3 et Audiobooks/Atlas/Annexes/99 - Bonus.mp3 sont présents"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre Livres audio dans Flow"
+        },
+        {
+          "keyword": "Then",
+          "text": "la bibliothèque affiche Atlas avec les chapitres 01 - Départ puis 02 - Traversée"
+        },
+        {
+          "keyword": "And",
+          "text": "la bibliothèque affiche Solo avec un seul chapitre"
+        },
+        {
+          "keyword": "And",
+          "text": "la bibliothèque n’affiche ni Racine ni Bonus"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S14 Découvrir automatiquement un livre ajouté après le premier scan",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Flow a déjà affiché les livres du dossier Audiobooks/"
+        },
+        {
+          "keyword": "And",
+          "text": "Audiobooks/Nouveau/01 - Première piste.mp3 vient d’être ajouté"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre Livres audio dans Flow"
+        },
+        {
+          "keyword": "Then",
+          "text": "la bibliothèque affiche Nouveau sans ajout manuel du livre"
+        },
+        {
+          "keyword": "And",
+          "text": "la bibliothèque affiche Première piste comme son unique chapitre"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S15 Ajouter un chapitre sans perdre la reprise du chapitre existant",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "le livre Atlas est en pause dans Traversée à une position connue"
+        },
+        {
+          "keyword": "And",
+          "text": "Audiobooks/Atlas/00 - Prologue.mp3 vient d’être ajouté"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre Livres audio dans Flow"
+        },
+        {
+          "keyword": "Then",
+          "text": "Atlas reste un seul livre et ses chapitres apparaissent dans l’ordre alphabétique des fichiers"
+        },
+        {
+          "keyword": "And",
+          "text": "la reprise d’Atlas reste dans Traversée à la même position"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S16 Filtrer les livres selon leur progression automatique",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Départ n’a jamais été lu"
+        },
+        {
+          "keyword": "And",
+          "text": "Traversée a été commencé mais n’a pas atteint la fin du livre"
+        },
+        {
+          "keyword": "And",
+          "text": "Arrivée a atteint la fin du dernier chapitre"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur affiche \u003cstatut\u003e",
+          "parameters": [
+            "statut"
+          ]
+        },
+        {
+          "keyword": "Then",
+          "text": "la bibliothèque affiche uniquement \u003clivre_visible\u003e",
+          "parameters": [
+            "livre_visible"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "livre_visible": "Départ",
+          "statut": "Pas commencés"
+        },
+        {
+          "livre_visible": "Traversée",
+          "statut": "En cours"
+        },
+        {
+          "livre_visible": "Arrivée",
+          "statut": "Terminés"
+        }
+      ]
+    },
+    {
+      "name": "MUSIC-001-S17 Conserver les états musique et livre lors du changement de contenu",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "A est en lecture dans Musique et B est le prochain morceau de la file manuelle"
+        },
+        {
+          "keyword": "And",
+          "text": "Atlas a une progression enregistrée dans Traversée"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur lance Atlas depuis Livres audio"
+        },
+        {
+          "keyword": "Then",
+          "text": "la lecture de A s’arrête et B reste dans la file manuelle"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur revient à Musique puis relance Atlas"
+        },
+        {
+          "keyword": "Then",
+          "text": "la file manuelle contient toujours B"
+        },
+        {
+          "keyword": "And",
+          "text": "Atlas reprend Traversée à sa position enregistrée"
+        },
+        {
+          "keyword": "And",
+          "text": "Musique et Atlas ne sont jamais audibles simultanément"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S18 Ouvrir le lecteur depuis un livre non commencé",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas contient Départ, Traversée et Arrivée dans cet ordre"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur touche Atlas dans la bibliothèque"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow ouvre le lecteur sur Départ sans lancer la lecture"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre la liste des chapitres"
+        },
+        {
+          "keyword": "Then",
+          "text": "les trois chapitres d’Atlas sont affichés dans l’ordre avec leur durée"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur sélectionne Traversée sans démarrer la lecture"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow affiche Traversée en pause"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur lance Atlas"
+        },
+        {
+          "keyword": "Then",
+          "text": "la lecture commence dans Traversée"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S19 Choisir un chapitre depuis le lecteur",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas est en \u003cetat\u003e dans Traversée",
+          "parameters": [
+            "etat"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ouvre la liste des chapitres et choisit Départ"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow sélectionne Départ et reste en \u003cetat\u003e",
+          "parameters": [
+            "etat"
+          ]
+        },
+        {
+          "keyword": "And",
+          "text": "la liste des chapitres se ferme"
+        }
+      ],
+      "examples": [
+        {
+          "etat": "pause"
+        },
+        {
+          "etat": "lecture"
+        }
+      ]
+    },
+    {
+      "name": "MUSIC-001-S20 Naviguer entre chapitres sans quitter la pause",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas est en pause au milieu de Traversée"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur choisit Chapitre précédent"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow place la lecture au début de Départ et reste en pause"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur choisit Chapitre suivant"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow place la lecture au début de Traversée et reste en pause"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S21 Afficher les informations et commandes sur chaque profil téléphone",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas a un titre, un auteur, une couverture et assez de chapitres pour défiler"
+        },
+        {
+          "keyword": "And",
+          "text": "le téléphone affiche \u003clargeur\u003e par \u003chauteur\u003e dp en \u003corientation\u003e avec un texte à \u003ctaille_texte\u003e",
+          "parameters": [
+            "largeur",
+            "hauteur",
+            "orientation",
+            "taille_texte"
+          ]
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur consulte Atlas dans la bibliothèque puis ouvre son lecteur"
+        },
+        {
+          "keyword": "Then",
+          "text": "couverture, titre, auteur, statut et liste de chapitres restent accessibles par défilement"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur lance Atlas"
+        },
+        {
+          "keyword": "Then",
+          "text": "le lecteur présente la couverture, le chapitre courant, la progression du livre et ses commandes sans chevauchement ni découpe"
+        }
+      ],
+      "examples": [
+        {
+          "hauteur": "640",
+          "largeur": "320",
+          "orientation": "portrait",
+          "taille_texte": "100 %"
+        },
+        {
+          "hauteur": "640",
+          "largeur": "320",
+          "orientation": "portrait",
+          "taille_texte": "150 %"
+        },
+        {
+          "hauteur": "800",
+          "largeur": "360",
+          "orientation": "portrait",
+          "taille_texte": "100 %"
+        },
+        {
+          "hauteur": "915",
+          "largeur": "412",
+          "orientation": "portrait",
+          "taille_texte": "130 %"
+        },
+        {
+          "hauteur": "960",
+          "largeur": "480",
+          "orientation": "portrait",
+          "taille_texte": "150 %"
+        },
+        {
+          "hauteur": "320",
+          "largeur": "640",
+          "orientation": "paysage",
+          "taille_texte": "100 %"
+        },
+        {
+          "hauteur": "360",
+          "largeur": "800",
+          "orientation": "paysage",
+          "taille_texte": "130 %"
+        }
+      ]
+    },
+    {
+      "name": "MUSIC-001-S22 Sauter de quinze secondes à travers une frontière de chapitre",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas joue à 35 secondes de Départ, dont la durée est de 40 secondes"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur avance de quinze secondes"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow place la lecture dans Traversée à 10 secondes"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur recule de quinze secondes"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow replace la lecture dans Départ à 35 secondes"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S23 Choisir et appliquer chaque vitesse de narration",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas est en lecture"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur choisit la vitesse \u003cvitesse\u003e",
+          "parameters": [
+            "vitesse"
+          ]
+        },
+        {
+          "keyword": "Then",
+          "text": "le lecteur affiche \u003cvitesse\u003e comme vitesse active",
+          "parameters": [
+            "vitesse"
+          ]
+        },
+        {
+          "keyword": "And",
+          "text": "après 60 secondes réelles, la progression avance de \u003cprogression\u003e à une tolérance de 2 secondes",
+          "parameters": [
+            "progression"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "progression": "15 secondes",
+          "vitesse": "0,25×"
+        },
+        {
+          "progression": "30 secondes",
+          "vitesse": "0,5×"
+        },
+        {
+          "progression": "45 secondes",
+          "vitesse": "0,75×"
+        },
+        {
+          "progression": "60 secondes",
+          "vitesse": "1×"
+        },
+        {
+          "progression": "75 secondes",
+          "vitesse": "1,25×"
+        },
+        {
+          "progression": "90 secondes",
+          "vitesse": "1,5×"
+        },
+        {
+          "progression": "105 secondes",
+          "vitesse": "1,75×"
+        },
+        {
+          "progression": "120 secondes",
+          "vitesse": "2×"
+        }
+      ]
+    },
+    {
+      "name": "MUSIC-001-S24 Conserver la progression et la vitesse après redémarrage",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Atlas est à une position connue dans Traversée avec la vitesse 1,5×"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur ferme Flow et redémarre le téléphone"
+        },
+        {
+          "keyword": "And",
+          "text": "l’auditeur rouvre Flow et reprend Atlas"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow reprend Traversée à la position enregistrée"
+        },
+        {
+          "keyword": "And",
+          "text": "le lecteur affiche et applique toujours la vitesse 1,5×"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+      "steps": [
+        {
+          "keyword": "Given",
+          "text": "Flow affiche la bibliothèque Musique"
+        },
+        {
+          "keyword": "And",
+          "text": "la navigation inférieure affiche les libellés Musique et Livres sous leurs icônes"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur touche Livres dans la navigation inférieure"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow affiche la bibliothèque de livres audio"
+        },
+        {
+          "keyword": "And",
+          "text": "la navigation inférieure indique Livres comme section sélectionnée"
+        },
+        {
+          "keyword": "When",
+          "text": "l’auditeur touche Musique dans la navigation inférieure"
+        },
+        {
+          "keyword": "Then",
+          "text": "Flow affiche la bibliothèque Musique"
+        },
+        {
+          "keyword": "And",
+          "text": "la navigation inférieure indique Musique comme section sélectionnée"
+        }
+      ],
+      "examples": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+OK: killing emulator, bye bye
+OK
+1029816 /nix/store/vxmjky7h44aw1c3gxdw6kbj5d731550h-android-sdk-emulator-36.5.11/libexec/android-sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64 -avd android-dev -port 5554 -gpu host -no-snapshot
+1029816 /nix/store/vxmjky7h44aw1c3gxdw6kbj5d731550h-android-sdk-emulator-36.5.11/libexec/android-sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64 -avd android-dev -port 5554 -gpu host -no-snapshot
+8bc14234cd4899008908c480884c7f5037a09abea2bee5aede77a7d821844d60  /tmp/flow-focus-ab.NWQEZc/before-reconstructed.apk
+77b062c012b99132e797cb6e53a84a3a145b55c987e946a635a5dd728a054a7d  /tmp/flow-focus-ab.NWQEZc/current.apk
+2c06f2e8e68e9366c8dc451aa16d1341bfdb6982f296af26008df67457b2e0d7  /tmp/flow-focus-ab.NWQEZc/test.apk
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Success
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Physical size: 320x640
+Physical density: 160
+free
+1.0
+	at app.local.music.TransportFeedbackTest.pressShrinksTheControlAndFocusDrawsAnIndependentRing(TransportFeedbackTest.kt:83)
+	at app.local.music.TransportFeedbackTest.rectangularControlDoesNotPaintHoverButKeepsFocus(TransportFeedbackTest.kt:50)
+Error in pressShrinksTheControlAndFocusDrawsAnIndependentRing(app.local.music.TransportFeedbackTest):
+Error in rectangularControlDoesNotPaintHoverButKeepsFocus(app.local.music.TransportFeedbackTest):
+Tests run: 2,  Failures: 2
+Performing Streamed Install
+Success
+Success
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Physical size: 320x640
+Physical density: 160
+free
+1.0
+	at app.local.music.TransportFeedbackTest.pressShrinksTheControlAndFocusDrawsAnIndependentRing(TransportFeedbackTest.kt:83)
+	at app.local.music.TransportFeedbackTest.rectangularControlDoesNotPaintHoverButKeepsFocus(TransportFeedbackTest.kt:50)
+Error in pressShrinksTheControlAndFocusDrawsAnIndependentRing(app.local.music.TransportFeedbackTest):
+Error in rectangularControlDoesNotPaintHoverButKeepsFocus(app.local.music.TransportFeedbackTest):
+Tests run: 2,  Failures: 2
+Performing Streamed Install
+Success
+Success
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Physical size: 320x640
+Physical density: 160
+free
+1.0
+	at app.local.music.TransportFeedbackTest.pressShrinksTheControlAndFocusDrawsAnIndependentRing(TransportFeedbackTest.kt:83)
+	at app.local.music.TransportFeedbackTest.rectangularControlDoesNotPaintHoverButKeepsFocus(TransportFeedbackTest.kt:50)
+Error in pressShrinksTheControlAndFocusDrawsAnIndependentRing(app.local.music.TransportFeedbackTest):
+Error in rectangularControlDoesNotPaintHoverButKeepsFocus(app.local.music.TransportFeedbackTest):
+Tests run: 2,  Failures: 2
+Performing Streamed Install
+Success
+Success
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Physical size: 320x640
+Physical density: 160
+free
+1.0
+	at app.local.music.TransportFeedbackTest.pressShrinksTheControlAndFocusDrawsAnIndependentRing(TransportFeedbackTest.kt:83)
+	at app.local.music.TransportFeedbackTest.rectangularControlDoesNotPaintHoverButKeepsFocus(TransportFeedbackTest.kt:50)
+Error in pressShrinksTheControlAndFocusDrawsAnIndependentRing(app.local.music.TransportFeedbackTest):
+Error in rectangularControlDoesNotPaintHoverButKeepsFocus(app.local.music.TransportFeedbackTest):
+Tests run: 2,  Failures: 2
+AB_DONE

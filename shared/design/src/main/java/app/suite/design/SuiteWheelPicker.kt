@@ -9,12 +9,14 @@ import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -38,6 +40,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -137,8 +140,9 @@ private fun BoxScope.WheelIndicator(visible: Boolean, color: Color) {
     }
 }
 
+/** Scrollable choice dialog for callers that supply their own trigger. */
 @Composable
-private fun SuiteChoicePopup(options: List<String>, selectedIndex: Int, title: String, tag: String,
+fun SuiteChoicePopup(options: List<String>, selectedIndex: Int, title: String, tag: String,
     onDismiss: () -> Unit, onConfirm: (Int) -> Unit) {
     val list = rememberLazyListState(initialFirstVisibleItemIndex = selectedIndex)
     val chosen by remember(list, selectedIndex) { derivedStateOf {
@@ -147,23 +151,29 @@ private fun SuiteChoicePopup(options: List<String>, selectedIndex: Int, title: S
         layout.visibleItemsInfo.minByOrNull { abs(it.offset + it.size / 2 - center) }?.index ?: selectedIndex
     } }
     val colors = ProtonTheme.colors
+    // A wrapping Android dialog can measure taller than its visible window.
+    val maxDialogHeight = (LocalConfiguration.current.screenHeightDp.dp - 32.dp).coerceAtLeast(0.dp)
     Dialog(onDismissRequest = onDismiss) {
-        Column(Modifier.width(280.dp).background(colors.backgroundNorm, RoundedCornerShape(12.dp))
+        Column(Modifier.width(280.dp).heightIn(max = maxDialogHeight).background(colors.backgroundNorm, RoundedCornerShape(12.dp))
             .padding(16.dp).testTag("$tag-popup")) {
             Text(title, color = colors.textNorm, style = ProtonTheme.typography.defaultStrongNorm)
             Spacer(Modifier.height(12.dp))
-            LazyColumn(Modifier.fillMaxWidth().height(240.dp).testTag("$tag-popup-list"),
-                state = list, contentPadding = PaddingValues(vertical = 96.dp),
-                flingBehavior = rememberSnapFlingBehavior(lazyListState = list)) {
-                itemsIndexed(options) { index, label ->
-                    Box(Modifier.fillMaxWidth().height(48.dp)
-                        .background(activeColor(chosen == index, colors.backgroundSecondary, Color.Transparent),
-                            RoundedCornerShape(8.dp))
-                        .selectable(selected = chosen == index, role = Role.RadioButton) { onConfirm(index) }
-                        .testTag("$tag-popup-item-$index")
-                        .padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
-                        Text(label, color = activeColor(chosen == index, colors.textAccent, colors.textNorm),
-                            style = ProtonTheme.typography.defaultNorm)
+            BoxWithConstraints(Modifier.weight(1f, fill = false).heightIn(max = 240.dp)) {
+                val rowHeight = 48.dp
+                val edgePadding = ((maxHeight - rowHeight) / 2).coerceAtLeast(0.dp)
+                LazyColumn(Modifier.fillMaxWidth().height(maxHeight).testTag("$tag-popup-list"),
+                    state = list, contentPadding = PaddingValues(vertical = edgePadding),
+                    flingBehavior = rememberSnapFlingBehavior(lazyListState = list)) {
+                    itemsIndexed(options) { index, label ->
+                        Box(Modifier.fillMaxWidth().height(rowHeight)
+                            .background(activeColor(chosen == index, colors.backgroundSecondary, Color.Transparent),
+                                RoundedCornerShape(8.dp))
+                            .selectable(selected = chosen == index, role = Role.RadioButton) { onConfirm(index) }
+                            .testTag("$tag-popup-item-$index")
+                            .padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
+                            Text(label, color = activeColor(chosen == index, colors.textAccent, colors.textNorm),
+                                style = ProtonTheme.typography.defaultNorm)
+                        }
                     }
                 }
             }

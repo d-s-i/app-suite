@@ -1,0 +1,16 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 1420
+WaitTime: 1427
+Complete
+tap: Livres
+Livres audio
+Choisir Audiobooks/
+Choisis le dossier Audiobooks/ pour commencer.
+Musique
+Livres

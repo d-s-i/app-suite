@@ -1,0 +1,95 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+config: en-rUS-ldltr-sw320dp-w320dp-h640dp-normal-long-notround-nowidecg-lowdr-port-notnight-mdpi-finger-keysexposed-qwerty-navhidden-nonav-640x320-v35
+abi: x86_64
+Musiques
+0 morceaux · 0 s
+Trier les titres
+Ouvrir la file d’attente
+Choisir Music/
+Musique
+Livres
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: Atlas
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+Pas commencé · 00:13:20
+Écouter : Atlas
+Musique
+Livres
+tap: Atlas
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:00
+00:13:20
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+/tmp/flow-f05-profiles.RVye7O/16.m4a: 1 file pushed, 0 skipped. 207.5 MB/s (210891 bytes in 0.001s)
+tap: Retour à la bibliothèque
+tap: Musique
+tap: Livres
+tap: Atlas
+tap: Chapitres · 01 - Départ
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Chapitres
+02 - Traversée · 00:00:50
+16 - Chapitre final QA · 00:00:50
+Cancel
+Select
+tap: Cancel
+tap: Reprendre le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:01
+00:13:20
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque

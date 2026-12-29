@@ -1,0 +1,74 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :audiobook:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :audiobook:preBuild UP-TO-DATE
+> Task :audiobook:preDebugBuild UP-TO-DATE
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:writeDebugAarMetadata UP-TO-DATE
+> Task :audiobook:checkDebugAarMetadata UP-TO-DATE
+> Task :design:processDebugNavigationResources UP-TO-DATE
+> Task :audiobook:processDebugNavigationResources UP-TO-DATE
+> Task :audiobook:compileDebugNavigationResources UP-TO-DATE
+> Task :audiobook:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResources UP-TO-DATE
+> Task :design:packageDebugResources UP-TO-DATE
+> Task :audiobook:mapDebugSourceSetPaths UP-TO-DATE
+> Task :audiobook:generateDebugResources UP-TO-DATE
+> Task :audiobook:mergeDebugResources UP-TO-DATE
+> Task :audiobook:packageDebugResources UP-TO-DATE
+> Task :audiobook:parseDebugLocalResources UP-TO-DATE
+> Task :audiobook:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :audiobook:extractDeepLinksDebug UP-TO-DATE
+> Task :design:extractDeepLinksDebug UP-TO-DATE
+> Task :design:processDebugManifest UP-TO-DATE
+> Task :audiobook:processDebugMainManifest UP-TO-DATE
+> Task :audiobook:processDebugManifest UP-TO-DATE
+> Task :audiobook:processDebugManifestForPackage UP-TO-DATE
+> Task :design:compileDebugLibraryResources UP-TO-DATE
+> Task :design:parseDebugLocalResources UP-TO-DATE
+> Task :design:generateDebugRFile UP-TO-DATE
+> Task :audiobook:processDebugResources UP-TO-DATE
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugKotlin UP-TO-DATE
+> Task :design:javaPreCompileDebug UP-TO-DATE
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :audiobook:compileDebugKotlin UP-TO-DATE
+> Task :audiobook:javaPreCompileDebug UP-TO-DATE
+> Task :audiobook:compileDebugJavaWithJavac NO-SOURCE
+> Task :audiobook:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :audiobook:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :audiobook:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :audiobook:preDebugUnitTestBuild UP-TO-DATE
+> Task :audiobook:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :audiobook:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :audiobook:processDebugJavaRes UP-TO-DATE
+> Task :audiobook:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :design:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:processDebugJavaRes UP-TO-DATE
+> Task :audiobook:testDebugUnitTest UP-TO-DATE
+> Task :audiobook:coverage
+
+BUILD SUCCESSFUL in 28s
+40 actionable tasks: 1 executed, 39 up-to-date
+CRAP Report
+===========
+Languages: kotlin
+
+Function                       Namespace                             CC    Cov%     CRAP
+----------------------------------------------------------------------------------------
+SuiteWheelPicker               app.suite.design.SuiteWheelPickerKt    7   0.0%     56.0
+Modifier.inlineChoiceGestures  app.suite.design.SuiteWheelPickerKt    2   0.0%      6.0
+SuiteChoicePopup               app.suite.design.SuiteWheelPickerKt    2   0.0%      6.0
+activeColor                    app.suite.design.SuiteWheelPickerKt    2   0.0%      6.0
+choiceLabel                    app.suite.design.SuiteWheelPickerKt    2   0.0%      6.0
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/crap.edn
+CRAP threshold exceeded: 56.0 > 6.0
+EXIT=2

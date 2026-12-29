@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "feature_name": "MUSIC-001-F05 Intégrer les livres audio locaux dans Flow",
+  "summary": {
+    "step_occurrences": 74,
+    "unique_steps": 71,
+    "findings": 18
+  },
+  "findings": [
+    {
+      "kind": "duplicate-in-scenario",
+      "confidence": "high",
+      "canonical_candidate": "Flow affiche la bibliothèque Musique",
+      "pattern_candidate": "^Flow affiche la bibliothèque Musique$",
+      "members": [
+        {
+          "text": "Flow affiche la bibliothèque Musique",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 0,
+              "keyword": "Given"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 6,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "same step text appears more than once in the same background or scenario",
+      "suggested_action": "Review the scenario for an accidental repeated step; keep it only if the repeated execution is intentional."
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Flow place la lecture au début de Départ et reste en pause",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "MUSIC-001-S20 Naviguer entre chapitres sans quitter la pause",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "Flow place la lecture au début de Traversée et reste en pause",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "MUSIC-001-S20 Naviguer entre chapitres sans quitter la pause",
+              "step_index": 4,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.846
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas est en \u003cetat\u003e dans Traversée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "MUSIC-001-S19 Choisir un chapitre depuis le lecteur",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "Atlas est en pause dans Traversée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "MUSIC-001-S18 Consulter les chapitres depuis la fiche du livre",
+              "step_index": 1,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.833
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "la navigation inférieure indique Livres comme section sélectionnée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 4,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "la navigation inférieure indique Musique comme section sélectionnée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 7,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.8
+    },
+    {
+      "kind": "near-duplicate",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "l’auditeur touche Livres dans la navigation inférieure",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 2,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "l’auditeur touche Musique dans la navigation inférieure",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 5,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts are highly similar after placeholder normalization",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.778
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "l’auditeur avance de quinze secondes",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 9,
+              "scenario_name": "MUSIC-001-S22 Sauter de quinze secondes à travers une frontière de chapitre",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "l’auditeur recule de quinze secondes",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 9,
+              "scenario_name": "MUSIC-001-S22 Sauter de quinze secondes à travers une frontière de chapitre",
+              "step_index": 3,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.667
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Flow affiche la bibliothèque Musique",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 0,
+              "keyword": "Given"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 6,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "la bibliothèque affiche uniquement \u003clivre_visible\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "MUSIC-001-S16 Filtrer les livres selon leur progression automatique",
+              "step_index": 4,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.571
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas est en pause au milieu de Traversée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "MUSIC-001-S20 Naviguer entre chapitres sans quitter la pause",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "Atlas est en pause dans Traversée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "MUSIC-001-S18 Consulter les chapitres depuis la fiche du livre",
+              "step_index": 1,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.556
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Flow affiche la bibliothèque Musique",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 0,
+              "keyword": "Given"
+            },
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 6,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "Flow affiche la bibliothèque de livres audio",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 12,
+              "scenario_name": "MUSIC-001-S25 Passer de Musique à Livres audio par la navigation inférieure",
+              "step_index": 3,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.556
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas est en pause dans Traversée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 5,
+              "scenario_name": "MUSIC-001-S18 Consulter les chapitres depuis la fiche du livre",
+              "step_index": 1,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "le livre Atlas est en pause dans Traversée à une position connue",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "MUSIC-001-S15 Ajouter un chapitre sans perdre la reprise du chapitre existant",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.545
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas est en \u003cetat\u003e dans Traversée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "MUSIC-001-S19 Choisir un chapitre depuis le lecteur",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "Atlas est en lecture",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 10,
+              "scenario_name": "MUSIC-001-S23 Choisir et appliquer chaque vitesse de narration",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas est à une position connue dans Traversée avec la vitesse 1,5×",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 11,
+              "scenario_name": "MUSIC-001-S24 Conserver la progression et la vitesse après redémarrage",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "le livre Atlas est en pause dans Traversée à une position connue",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "MUSIC-001-S15 Ajouter un chapitre sans perdre la reprise du chapitre existant",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas reprend Traversée à sa position enregistrée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "MUSIC-001-S17 Conserver les états musique et livre lors du changement de contenu",
+              "step_index": 6,
+              "keyword": "And"
+            }
+          ]
+        },
+        {
+          "text": "Flow reprend Traversée à la position enregistrée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 11,
+              "scenario_name": "MUSIC-001-S24 Conserver la progression et la vitesse après redémarrage",
+              "step_index": 3,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "la bibliothèque affiche uniquement \u003clivre_visible\u003e",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 3,
+              "scenario_name": "MUSIC-001-S16 Filtrer les livres selon leur progression automatique",
+              "step_index": 4,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "la bibliothèque n’affiche ni Racine ni Bonus",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 0,
+              "scenario_name": "MUSIC-001-S13 Regrouper les fichiers directs par dossier-livre",
+              "step_index": 5,
+              "keyword": "And"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "l’auditeur choisit Chapitre précédent",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "MUSIC-001-S20 Naviguer entre chapitres sans quitter la pause",
+              "step_index": 1,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "l’auditeur choisit Chapitre suivant",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 7,
+              "scenario_name": "MUSIC-001-S20 Naviguer entre chapitres sans quitter la pause",
+              "step_index": 3,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "l’auditeur lance Atlas",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 8,
+              "scenario_name": "MUSIC-001-S21 Afficher les informations et commandes sur chaque profil téléphone",
+              "step_index": 4,
+              "keyword": "When"
+            }
+          ]
+        },
+        {
+          "text": "l’auditeur lance Atlas depuis Livres audio",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 4,
+              "scenario_name": "MUSIC-001-S17 Conserver les états musique et livre lors du changement de contenu",
+              "step_index": 2,
+              "keyword": "When"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.5
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Atlas est en \u003cetat\u003e dans Traversée",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 6,
+              "scenario_name": "MUSIC-001-S19 Choisir un chapitre depuis le lecteur",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        },
+        {
+          "text": "le livre Atlas est en pause dans Traversée à une position connue",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 2,
+              "scenario_name": "MUSIC-001-S15 Ajouter un chapitre sans perdre la reprise du chapitre existant",
+              "step_index": 0,
+              "keyword": "Given"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.455
+    },
+    {
+      "kind": "possible-synonym",
+      "confidence": "medium",
+      "members": [
+        {
+          "text": "Flow place la lecture dans Traversée à 10 secondes",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 9,
+              "scenario_name": "MUSIC-001-S22 Sauter de quinze secondes à travers une frontière de chapitre",
+              "step_index": 2,
+              "keyword": "Then"
+            }
+          ]
+        },
+        {
+          "text": "Flow replace la lecture dans Départ à 35 secondes",
+          "locations": [
+            {
+              "section": "scenario",
+              "scenario_index": 9,
+              "scenario_name": "MUSIC-001-S22 Sauter de quinze secondes à travers une frontière de chapitre",
+              "step_index": 4,
+              "keyword": "Then"
+            }
+          ]
+        }
+      ],
+      "reason": "step texts share many non-placeholder tokens and may describe the same concept",
+      "suggested_action": "Review manually before editing; normalize the Gherkin only when the different wording is accidental drift.",
+      "score": 0.455
+    }
+  ]
+}

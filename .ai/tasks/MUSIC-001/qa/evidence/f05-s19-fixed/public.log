@@ -1,0 +1,30 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Atlas
+tap: Chapitres · 01 - Départ
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+tap: 02 - Traversée · 00:00:50
+tap: Reprendre le livre
+tap: Pause le livre
+assert: Chapitres · 02 - Traversée
+/tmp/tmp.Y3l8lF7mkV.mp3: 1 file pushed, 0 skipped. 65.8 MB/s (120544 bytes in 0.002s)
+tap: Retour à la bibliothèque
+tap: Musique
+tap: Livres
+tap: Atlas
+assert: 00:03:00
+tap: Chapitres · 02 - Traversée
+tap: 01 - Départ · 00:00:40
+assert: Chapitres · 01 - Départ
+assert: 00:00:30
+assert: Reprendre le livre
+tap: Reprendre le livre
+tap: Chapitres · 01 - Départ
+tap: 00 - Prologue · 00:00:30
+assert: Pause le livre
+assert: Chapitres · 00 - Prologue
+tap: Pause le livre

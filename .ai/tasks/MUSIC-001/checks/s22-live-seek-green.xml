@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.music.acceptance.AudiobookLibraryPlaybackTest" tests="2" failures="0" errors="0" skipped="0" time="7.067" timestamp="2026-12-29T02:11:58" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":music" />
+  </properties>
+  <testcase name="timelineSeeksAcrossChaptersAfterStartingPlaybackInTheSameReader" classname="app.local.music.acceptance.AudiobookLibraryPlaybackTest" time="4.322" />
+  <testcase name="MUSIC001S22_row1" classname="app.local.music.acceptance.MUSIC001F05AcceptanceTest" time="2.176" />
+</testsuite>

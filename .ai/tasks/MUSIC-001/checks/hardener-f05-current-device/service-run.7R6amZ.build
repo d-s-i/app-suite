@@ -1,0 +1,125 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :music:preBuild UP-TO-DATE
+> Task :music:preDebugBuild UP-TO-DATE
+> Task :music:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:generateDebugResValues
+> Task :design:generateDebugResources
+> Task :design:packageDebugResources
+> Task :design:processDebugNavigationResources
+> Task :design:parseDebugLocalResources
+> Task :design:generateDebugRFile
+> Task :design:compileDebugKotlin
+> Task :design:javaPreCompileDebug
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibCompileToJarDebug
+> Task :music:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugLibraryResources
+> Task :design:writeDebugAarMetadata
+> Task :music:checkDebugAarMetadata
+> Task :music:processDebugNavigationResources
+> Task :music:compileDebugNavigationResources
+> Task :music:generateDebugResValues
+> Task :music:mapDebugSourceSetPaths
+> Task :music:generateDebugResources
+> Task :music:mergeDebugResources
+> Task :music:packageDebugResources
+> Task :music:parseDebugLocalResources
+> Task :music:createDebugCompatibleScreenManifests
+> Task :design:extractDeepLinksDebug
+> Task :design:processDebugManifest
+> Task :music:extractDeepLinksDebug
+
+> Task :music:processDebugMainManifest
+/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-7055c2e0-0966-423b-8e04-d9a2fc458069/worker-0/apps/music-app/src/main/AndroidManifest.xml:5:5-87 Warning:
+	uses-permission#android.permission.INTERNET was tagged at AndroidManifest.xml:5 to remove other declarations but no other declaration present
+
+> Task :music:processDebugManifest
+> Task :music:processDebugManifestForPackage
+> Task :music:processDebugResources
+> Task :music:compileDebugKotlin
+> Task :music:javaPreCompileDebug
+> Task :music:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:mergeDebugShaders
+> Task :design:compileDebugShaders NO-SOURCE
+> Task :design:generateDebugAssets UP-TO-DATE
+> Task :design:mergeDebugAssets
+> Task :music:mergeDebugShaders
+> Task :music:compileDebugShaders NO-SOURCE
+> Task :music:generateDebugAssets UP-TO-DATE
+> Task :music:mergeDebugAssets
+> Task :music:compressDebugAssets
+> Task :design:bundleLibRuntimeToJarDebug
+> Task :music:desugarDebugFileDependencies
+> Task :music:dexBuilderDebug
+> Task :music:mergeDebugGlobalSynthetics
+> Task :design:processDebugJavaRes
+> Task :music:processDebugJavaRes
+> Task :music:mergeDebugJavaResource
+> Task :music:checkDebugDuplicateClasses
+> Task :music:mergeExtDexDebug
+> Task :design:bundleLibRuntimeToDirDebug
+> Task :music:mergeLibDexDebug
+> Task :music:mergeProjectDexDebug
+> Task :design:mergeDebugJniLibFolders
+> Task :design:mergeDebugNativeLibs NO-SOURCE
+> Task :design:copyDebugJniLibsProjectOnly
+> Task :music:mergeDebugJniLibFolders
+> Task :music:mergeDebugNativeLibs
+
+> Task :music:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :music:validateSigningDebug
+> Task :music:writeDebugAppMetadata
+> Task :music:writeDebugSigningConfigVersions
+> Task :music:packageDebug
+> Task :music:createDebugApkListingFileRedirect
+> Task :music:assembleDebug
+> Task :music:bundleDebugClassesToCompileJar
+> Task :music:generateAcceptance
+> Task :music:preDebugAndroidTestBuild SKIPPED
+> Task :music:checkDebugAndroidTestAarMetadata
+> Task :music:processDebugAndroidTestNavigationResources
+> Task :music:compileDebugAndroidTestNavigationResources
+> Task :music:generateDebugAndroidTestResValues
+> Task :music:mapDebugAndroidTestSourceSetPaths
+> Task :music:generateDebugAndroidTestResources
+> Task :music:mergeDebugAndroidTestResources
+> Task :music:processDebugAndroidTestManifest
+> Task :music:processDebugAndroidTestResources
+> Task :music:compileDebugAndroidTestKotlin
+> Task :music:javaPreCompileDebugAndroidTest
+> Task :music:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :music:mergeDebugAndroidTestShaders
+> Task :music:compileDebugAndroidTestShaders NO-SOURCE
+> Task :music:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :music:mergeDebugAndroidTestAssets
+> Task :music:compressDebugAndroidTestAssets
+> Task :music:desugarDebugAndroidTestFileDependencies
+> Task :music:dexBuilderDebugAndroidTest
+> Task :music:mergeDebugAndroidTestGlobalSynthetics
+> Task :music:processDebugAndroidTestJavaRes
+> Task :music:mergeDebugAndroidTestJavaResource
+> Task :music:checkDebugAndroidTestDuplicateClasses
+> Task :music:mergeExtDexDebugAndroidTest
+> Task :music:mergeLibDexDebugAndroidTest
+> Task :music:mergeProjectDexDebugAndroidTest
+> Task :music:mergeDebugAndroidTestJniLibFolders
+> Task :music:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :music:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :music:validateSigningDebugAndroidTest
+> Task :music:writeDebugAndroidTestSigningConfigVersions
+> Task :music:packageDebugAndroidTest
+> Task :music:createDebugAndroidTestApkListingFileRedirect
+> Task :music:assembleDebugAndroidTest
+
+BUILD SUCCESSFUL in 2m 27s
+87 actionable tasks: 87 executed

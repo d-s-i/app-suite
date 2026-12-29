@@ -1,0 +1,77 @@
+INSTRUMENTATION_STATUS: class=app.local.music.TransportFeedbackTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+app.local.music.TransportFeedbackTest:
+INSTRUMENTATION_STATUS: test=rectangularControlDoesNotPaintHoverButKeepsFocus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.TransportFeedbackTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at app.local.music.TransportFeedbackTest.rectangularControlDoesNotPaintHoverButKeepsFocus(TransportFeedbackTest.kt:50)
+
+INSTRUMENTATION_STATUS: stream=
+Error in rectangularControlDoesNotPaintHoverButKeepsFocus(app.local.music.TransportFeedbackTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at app.local.music.TransportFeedbackTest.rectangularControlDoesNotPaintHoverButKeepsFocus(TransportFeedbackTest.kt:50)
+
+INSTRUMENTATION_STATUS: test=rectangularControlDoesNotPaintHoverButKeepsFocus
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.local.music.TransportFeedbackTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pressShrinksTheControlAndFocusDrawsAnIndependentRing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.TransportFeedbackTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at app.local.music.TransportFeedbackTest.pressShrinksTheControlAndFocusDrawsAnIndependentRing(TransportFeedbackTest.kt:83)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pressShrinksTheControlAndFocusDrawsAnIndependentRing(app.local.music.TransportFeedbackTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at app.local.music.TransportFeedbackTest.pressShrinksTheControlAndFocusDrawsAnIndependentRing(TransportFeedbackTest.kt:83)
+
+INSTRUMENTATION_STATUS: test=pressShrinksTheControlAndFocusDrawsAnIndependentRing
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 2.241
+There were 2 failures:
+1) rectangularControlDoesNotPaintHoverButKeepsFocus(app.local.music.TransportFeedbackTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at app.local.music.TransportFeedbackTest.rectangularControlDoesNotPaintHoverButKeepsFocus(TransportFeedbackTest.kt:50)
+2) pressShrinksTheControlAndFocusDrawsAnIndependentRing(app.local.music.TransportFeedbackTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at app.local.music.TransportFeedbackTest.pressShrinksTheControlAndFocusDrawsAnIndependentRing(TransportFeedbackTest.kt:83)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

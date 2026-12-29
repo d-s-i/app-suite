@@ -1,0 +1,52 @@
++ (/home/anon/Documents/Workspace/app-suite) /tmp/flow-hard011.C4awGc/device-test chapters apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-24b2d5e8-e2c4-46c0-9f9a-a80ecd17d76b/worker-0) /tmp/flow-hard011.C4awGc/device-test chapters apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt
+apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt:62 false -> true
++ (/home/anon/Documents/Workspace/app-suite/target/mutation-workers/run-24b2d5e8-e2c4-46c0-9f9a-a80ecd17d76b/worker-0) /tmp/flow-hard011.C4awGc/device-test chapters apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.BookRulesKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlaybackTransitions.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlayerChapters.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.audiobook.PlayerProgress.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarBackup.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarEventActions.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.CalendarEventActionsKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.EventDraftKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.LocalEvents.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.LocalEventsKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.MonthlyTarget.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.OccurrenceEdit.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.RecurrenceKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.RecurrenceRule.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.ReminderDelayKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.ReminderDeliveryKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SeriesEditChanges.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SeriesEditingKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.SqliteCalendarEventStore.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.calendar.TimedEventLayoutKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.AudiobookPlayerScreenKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.AudiobookRulesKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.MainActivity.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.MainActivity.anonymous@47:30.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.MainActivityKt.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.MusicPlaybackService.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.MusicPlaybackService.anonymous@68:24.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.MusicPlaybackService.anonymous@87:28.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.local.music.anonymous@199:20.edn
+Wrote /home/anon/Documents/Workspace/app-suite/.metrics/mutate/app.suite.design.SuiteWheelPickerKt.edn
+KILLED    apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt:39 false -> true
+KILLED    apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt:53 true -> false
+KILLED    apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt:56 true -> false
+KILLED    apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt:58 && -> ||
+KILLED    apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt:62 false -> true
+KILLED    apps/music-app/src/main/java/app/local/music/AudiobookPlayerScreen.kt:63 false -> true
+Function                  Namespace                                Killed  Survived  Uncovered  Sites   Score
+-------------------------------------------------------------------------------------------------------------
+AudiobookTimeline         app.local.music.AudiobookPlayerScreenKt       0         0          0     14    n/a
+BookSkipButton            app.local.music.AudiobookPlayerScreenKt       0         0          0      2    n/a
+BookTransport             app.local.music.AudiobookPlayerScreenKt       0         0          0      4    n/a
+CurrentBookChapter        app.local.music.AudiobookPlayerScreenKt       0         0          0      3    n/a
+Modifier.timelineGestures app.local.music.AudiobookPlayerScreenKt       0         0          0     11    n/a
+chapterTitle              app.local.music.AudiobookPlayerScreenKt       0         0          0      0    n/a
+formatBookSpeed           app.local.music.AudiobookPlayerScreenKt       0         0          0      1    n/a
+AudiobookPlayerScreen     app.local.music.AudiobookPlayerScreenKt       6         0          0     13 100.0%
+-------------------------------------------------------------------------------------------------------------
+Total                                                                   6         0          0     48  100.0%

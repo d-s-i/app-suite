@@ -1,0 +1,17 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Chapitres · 02 - Traversée
+tap: 02 - Traversée · 00:00:50
+assert: 00:01:10
+tap: Avancer de 15 secondes
+tap: Avancer de 15 secondes
+assert: 00:01:40
+assert: Reprendre le livre
+tap: Chapitre précédent
+assert: 00:00:30
+assert: Chapitres · 01 - Départ
+assert: Reprendre le livre
+tap: Chapitre suivant
+assert: 00:01:10
+assert: Chapitres · 02 - Traversée
+assert: Reprendre le livre
+tap: Retour à la bibliothèque

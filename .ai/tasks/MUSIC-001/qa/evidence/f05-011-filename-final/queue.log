@@ -1,0 +1,19 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Tous
+tap: Atlas
+assert: Chapitres · 02 - Traversée
+tap: Retour à la bibliothèque
+/tmp/flow-qa011.duOSSM/media/Music/A - Morceau.mp3: 1 file pushed, 0 skipped. 163.4 MB/s (360560 bytes in 0.002s)
+/tmp/flow-qa011.duOSSM/media/Music/B - File.mp3: 1 file pushed, 0 skipped. 228.7 MB/s (360560 bytes in 0.002s)
+tap: Musique
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: Piste musicale A
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

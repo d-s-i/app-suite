@@ -1,0 +1,52 @@
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.local.music.acceptance.BackgroundPlaybackTest:
+INSTRUMENTATION_STATUS: test=playbackAndQueueContinueWithActivityStopped
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.local.music.acceptance.BackgroundPlaybackTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Fixture already present: /sdcard/Music/A.mp3
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at app.local.music.acceptance.MusicSteps.fixture(MusicSteps.kt:1559)
+	at app.local.music.acceptance.MusicSteps.verifyBackgroundPlayback(MusicSteps.kt:91)
+	at app.local.music.acceptance.BackgroundPlaybackTest.playbackAndQueueContinueWithActivityStopped(BackgroundPlaybackTest.kt:6)
+
+INSTRUMENTATION_STATUS: stream=
+Error in playbackAndQueueContinueWithActivityStopped(app.local.music.acceptance.BackgroundPlaybackTest):
+java.lang.AssertionError: Fixture already present: /sdcard/Music/A.mp3
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at app.local.music.acceptance.MusicSteps.fixture(MusicSteps.kt:1559)
+	at app.local.music.acceptance.MusicSteps.verifyBackgroundPlayback(MusicSteps.kt:91)
+	at app.local.music.acceptance.BackgroundPlaybackTest.playbackAndQueueContinueWithActivityStopped(BackgroundPlaybackTest.kt:6)
+
+INSTRUMENTATION_STATUS: test=playbackAndQueueContinueWithActivityStopped
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/app.local.music/hardener-BackgroundPlaybackTest.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.345
+There was 1 failure:
+1) playbackAndQueueContinueWithActivityStopped(app.local.music.acceptance.BackgroundPlaybackTest)
+java.lang.AssertionError: Fixture already present: /sdcard/Music/A.mp3
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at app.local.music.acceptance.MusicSteps.fixture(MusicSteps.kt:1559)
+	at app.local.music.acceptance.MusicSteps.verifyBackgroundPlayback(MusicSteps.kt:91)
+	at app.local.music.acceptance.BackgroundPlaybackTest.playbackAndQueueContinueWithActivityStopped(BackgroundPlaybackTest.kt:6)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+Generated code coverage data to /data/data/app.local.music/hardener-BackgroundPlaybackTest.ec
+INSTRUMENTATION_CODE: -1

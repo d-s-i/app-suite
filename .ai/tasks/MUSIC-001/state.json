@@ -1,31 +1,154 @@
 {
   "id": "MUSIC-001",
   "title": "Écouter de la musique dans une application",
-  "status": "approved",
+  "status": "ready_for_review",
   "current_role": "qa",
-  "current_feature": "MUSIC-001-F04",
+  "current_feature": "MUSIC-001-F05",
   "roles": {
     "init-task": "completed",
     "specifier": "completed",
     "coder": "completed",
     "cleaner": "completed",
-    "architect": "completed",
-    "hardener": "not_run",
-    "qa": "blocked"
+    "architect": "blocked",
+    "hardener": "completed",
+    "qa": "completed"
   },
   "checks": {
     "gherkin": "passed",
-    "crap": "passed",
-    "dry": "passed",
-    "mutation": "not_run",
-    "qa": "blocked"
+    "crap": "passed_combined_f05_011_s22_live_seek_299_functions_max_6",
+    "dry": "passed_f05_011_s22_live_seek_no_candidates",
+    "mutation": "passed_f05_011_10_of_10_compilable_1_non_compilable",
+    "qa": "passed_f05_011_after_s22_live_seek_fix"
   },
   "open_questions": [],
+  "coder_verification_f05": {
+    "unit_tests": "passed_41_music_33_audiobook_164_calendar",
+    "gherkin_generation": "passed",
+    "acceptance_compilation": "passed",
+    "lint_debug": "passed",
+    "assemble_debug": "passed",
+    "owner_avd_install": "passed_in_place",
+    "owner_avd_launch": "passed",
+    "acceptance_execution": "passed_29_f05_and_2_feedback_across_full_run_and_s21_retry"
+  },
+  "architect_verification_f05": {
+    "scope": "owner_approved_navigation_state_and_media_command_routing",
+    "unit_tests": "passed_47_music",
+    "android_acceptance": "passed_32_on_instrumented_build",
+    "owner_avd_install": "passed_in_place_emulator_5554_flow_launched_calendar_foreground",
+    "report": "checks/architect-f05.md"
+  },
+  "architect_post_cleaner_f05": {
+    "status": "passed_no_production_changes",
+    "unit_tests": "passed_49_music",
+    "android_acceptance": "passed_29_configured_f05_on_dedicated_avd",
+    "build": "passed_debug_lint_and_resolved_dependency_review",
+    "report": "checks/architect-f05-post-cleaner.md"
+  },
+  "cleaner_verification_f05": {
+    "crap_music_jvm": { "threshold": 6, "maximum": 210, "above_threshold": 88, "functions": 247 },
+    "crap_shared_picker_jvm": "threshold_exceeded_max_56",
+    "crap_shared_picker_combined": { "threshold": 6, "maximum": 5.0047, "above_threshold": 0, "functions": 6 },
+    "crap_combined_with_picker": { "threshold": 6, "maximum": 6, "above_threshold": 0, "functions": 287 },
+    "crap_combined": { "threshold": 6, "maximum": 6, "above_threshold": 0, "functions": 281 },
+    "dry": "passed_no_candidates",
+    "mutation_scan": "completed_no_mutants_run_max_148",
+    "unit_tests": "passed_49_music_33_audiobook_164_calendar",
+    "android_acceptance": "passed_74_full_music_suite",
+    "shared_picker_android_regression": "passed_6_audiobook_2_calendar",
+    "s21_synchronization": "all_7_s21_profiles_passed_in_full_suite_after_cover_load_synchronization",
+    "owner_avd_install": "passed_final_non_instrumented_music_debug_in_place_emulator_5554",
+    "report": "checks/cleaner-f05.md"
+  },
+  "cleaner_postfix_verification_f05": {
+    "status": "passed",
+    "crap_combined_with_picker": { "threshold": 6, "maximum": 6, "above_threshold": 0, "functions": 293 },
+    "android_acceptance": "passed_74_full_music_suite",
+    "unit_tests_lint_build": "passed_music",
+    "dry": "passed_no_candidates",
+    "mutation_scan": "completed_no_mutants_run_max_157",
+    "uml_overlay": "generated_with_unknown_old_member_warning_not_fully_verified",
+    "owner_avd_install": "passed_in_place_emulator_5554_flow_launched_calendar_foreground",
+    "report": "checks/cleaner-f05.md"
+  },
+  "hardener_verification_f05": {
+    "initial_mutants": { "selected": 11, "killed": 9, "survived": 2, "timeouts": 0 },
+    "final_mutants": { "selected": 11, "killed": 11, "survived": 0, "timeouts": 0 },
+    "android_acceptance": "failed_s23_in_both_full_runs_28_of_29_each",
+    "s23_diagnostic": "passed_2_targeted_and_29_full_without_concurrent_campaign_previous_failures_not_reproduced",
+    "report": "checks/hardener-f05.md"
+  },
+  "gherkin_validation_f05": { "parse": "passed", "dry": "passed" },
+  "s19_fix_verification_f05": {
+    "targeted_android": "passed_2_rescan_selection_tests",
+    "android_regression": "33_of_34_s16_documentsui_timeout_then_isolated_pass",
+    "owner_avd_install": "passed_in_place_emulator_5554_flow_launched_calendar_foreground",
+    "independent_qa": "passed_public_s19_rescan_reproduction",
+    "independent_qa_evidence": "qa/evidence/f05-s19-fixed/public.log",
+    "reverification": "75_of_76_music_media_session_touch_failed_then_targeted_class_passed_2_of_2",
+    "crap_combined_with_picker": { "threshold": 6, "maximum": 6, "above_threshold": 0, "functions": 293 },
+    "dry": "passed_no_candidates",
+    "mutation_scan": "completed_no_mutants_run_max_160",
+    "report": "checks/s19-fix.md"
+  },
+  "qa_s19_fixed_visual_f05": {
+    "status": "incomplete",
+    "public_pass": ["QA-MUSIC-001-S19", "QA-MUSIC-001-S22", "QA-MUSIC-001-S24", "QA-MUSIC-001-S25"],
+    "audible_checks": "waived_by_owner_not_verified",
+    "android_regression": "28_of_29_s18_documentsui_timeout_then_isolated_pass",
+    "report": "qa/f05-s19-visual-report.md"
+  },
+  "qa_current_build_f05": {
+    "status": "failed_s19_after_catalog_rescan_public_suite_incomplete",
+    "audible_qa": "waived_by_owner_not_verified",
+    "public_pass": ["QA-MUSIC-001-S13", "QA-MUSIC-001-S14", "QA-MUSIC-001-S15", "QA-MUSIC-001-S16", "QA-MUSIC-001-S18", "QA-MUSIC-001-S20"],
+    "public_fail": ["QA-MUSIC-001-S19"],
+    "followup_android_regression": "28_of_29_s23_row4_looper_error_then_targeted_pass",
+    "followup_report": "qa/f05-waiver-report.md",
+    "s24": "public_restart_chapter_position_speed_observed_audible_marker_unverified",
+    "android_regression": "passed_29_of_29",
+    "report": "qa/f05-current-build-report.md"
+  },
+  "qa_verification_f05": {
+    "status": "s16_fixed_and_verified_qa_incomplete",
+    "s16_fix": "passed_public_reproduction_on_new_build",
+    "s16_fix_regression": "28_of_29_s23_row8_outside_tolerance",
+    "s16_fix_evidence": "qa/evidence/f05-s16-fix/public.log",
+    "s23_display_fix": "passed_5_targeted_and_29_configured_f05",
+    "s23_display_evidence": "qa/evidence/f05-s23-display/full.xml",
+    "s23_display_owner_avd_install": "passed_in_place_emulator_5554_flow_launched_calendar_foreground",
+    "public_pass": ["QA-MUSIC-001-S19", "QA-MUSIC-001-S20", "QA-MUSIC-001-S25"],
+    "public_fail": ["QA-MUSIC-001-S16"],
+    "visual_followup": "qa/f05-visual-report.md",
+    "s24": "public_restart_chapter_position_speed_observed_audible_marker_unverified",
+    "android_regression": "27_of_29_s16_row3_and_s17_then_2_of_2_targeted",
+    "report": "qa/f05-report.md",
+    "result": "qa/result.json"
+  },
+  "qa_plan_f05": {
+    "status": "approved",
+    "confirmed_methods": {
+      "QA-MUSIC-001-S13": "public_ui_automation_dedicated_aosp_avd",
+      "QA-MUSIC-001-S14": "public_ui_automation_dedicated_aosp_avd",
+      "QA-MUSIC-001-S15": "public_ui_automation_dedicated_aosp_avd",
+      "QA-MUSIC-001-S16": "public_ui_automation_dedicated_aosp_avd",
+      "QA-MUSIC-001-S17": "public_ui_plus_manual_audio_check_dedicated_aosp_avd",
+      "QA-MUSIC-001-S18": "public_ui_automation_dedicated_aosp_avd",
+      "QA-MUSIC-001-S19": "public_ui_automation_dedicated_aosp_avd",
+      "QA-MUSIC-001-S20": "public_ui_automation_dedicated_aosp_avd",
+      "QA-MUSIC-001-S21": "seven_profile_public_ui_and_manual_visual_review",
+      "QA-MUSIC-001-S22": "public_ui_automation_dedicated_aosp_avd",
+      "QA-MUSIC-001-S23": "timed_public_ui_playback_checks",
+      "QA-MUSIC-001-S24": "manual_avd_restart_check",
+      "QA-MUSIC-001-S25": "public_ui_automation_dedicated_aosp_avd"
+    }
+  },
   "features": {
     "MUSIC-001-F01": { "status": "completed" },
     "MUSIC-001-F02": { "status": "completed" },
     "MUSIC-001-F03": { "status": "completed" },
-    "MUSIC-001-F04": { "status": "completed" }
+    "MUSIC-001-F04": { "status": "completed" },
+    "MUSIC-001-F05": { "status": "completed" }
   },
   "qa_plan": {
     "status": "approved",
@@ -34,5 +157,208 @@
       "QA-MUSIC-001-S12": "phone_viewport_matrix_on_dedicated_AOSP_AVD"
     }
   },
-  "updated_at": "2026-12-25T02:38:40Z"
+  "qa_f05_profiles": {
+    "public_s21": "passed_7_profiles_on_s19_fixed_build",
+    "acceptance": "passed_29_of_29",
+    "remaining": [],
+    "report": "qa/f05-profiles-report.md"
+  },
+  "qa_f05_final_timing": {
+    "public_pass": ["QA-MUSIC-001-S17", "QA-MUSIC-001-S23"],
+    "android_acceptance": "passed_29_of_29",
+    "audible_checks": "waived_by_owner_not_verified",
+    "public_rechecks_pending_on_this_apk": [],
+    "report": "qa/f05-final-timing-report.md"
+  },
+  "qa_f05_closure": {
+    "status": "passed",
+    "public_scenarios": { "passed": 13, "failed": 0 },
+    "apk_sha256": "1c0902269a413ce9404eedcfd6df1643af38c2ab20358909e0df266165057ab0",
+    "audible_checks": "waived_by_owner_not_verified",
+    "report": "qa/f05-final-public-replay-report.md"
+  },
+  "hardener_current_f05": {
+    "status": "passed",
+    "rules": { "selected": 17, "killed": 17, "survived": 0, "timeouts": 0 },
+    "s19_guard": { "selected": 3, "killed": 3, "survived": 0, "timeouts": 0 },
+    "previous_acceptance": "28_of_29_s20_documentsui_timeout_then_targeted_pass",
+    "acceptance": "passed_29_of_29_on_clean_dedicated_avd_boot",
+    "acceptance_evidence": "checks/hardener-f05-closure-acceptance.xml",
+    "crap_combined": { "functions": 293, "maximum": 6, "above_threshold": 0 },
+    "dry": "passed_no_candidates",
+    "report": "checks/hardener-f05-current.md"
+  },
+  "cleaner_verification_f05_011": {
+    "status": "passed",
+    "crap_combined_with_picker": { "threshold": 6, "functions": 299, "maximum": 6, "above_threshold": 0 },
+    "dry": "passed_no_candidates",
+    "mutation_scan": "completed_no_mutants_run_max_160",
+    "android_acceptance": "passed_29_configured_f05_and_77_full_music_suite",
+    "shared_picker_android_regression": "passed_6_audiobook_2_calendar",
+    "next_step": "targeted_architect_review",
+    "report": "checks/cleaner-f05-011.md"
+  },
+  "architect_verification_f05_011": {
+    "status": "passed_no_production_changes",
+    "acceptance": "passed_29_configured_f05",
+    "shared_picker_android_regression": "passed_6_audiobook_2_calendar",
+    "verification": "debug_builds_lint_resolved_runtime_graph_and_up_to_date_jvm_tests",
+    "next_step": "hardener",
+    "report": "checks/architect-f05-011.md"
+  },
+  "hardener_verification_f05_011": {
+    "status": "passed",
+    "mutation": { "selected": 11, "killed_by_assertion": 10, "survived": 0, "non_compilable": 1, "timeouts": 0 },
+    "acceptance": "passed_29_of_29_configured_f05",
+    "android_coverage": "76_of_77_then_s01_passed_with_required_audiobook_apk",
+    "crap_combined": { "functions": 299, "maximum": 6, "above_threshold": 0 },
+    "dry": "passed_no_candidates",
+    "next_step": "independent_qa",
+    "report": "checks/hardener-f05-011.md"
+  },
+  "qa_verification_f05_011": {
+    "status": "failed_s21_landscape_dialog_actions_clipped",
+    "public_pass": ["QA-MUSIC-001-S18", "QA-MUSIC-001-S19"],
+    "public_fail": ["QA-MUSIC-001-S21"],
+    "campaign_complete": false,
+    "report": "qa/f05-011-report.md"
+  },
+  "dialog_fix_f05_011": {
+    "status": "passed_targeted_verification",
+    "public_profiles": "7_of_7_chapter_dialog_actions_and_last_chapter",
+    "instrumented_s21": "7_of_7",
+    "shared_picker_regression": "6_audiobook_and_2_calendar",
+    "owner_avd_debug": "installed_emulator_5554_flow_launched_calendar_foreground",
+    "remaining": "post_fix_quality_gates_and_complete_qa",
+    "evidence": "qa/evidence/f05-011-dialog-fix/"
+  },
+  "cleaner_verification_f05_011_dialog_fix": {
+    "status": "revise_android_focus_assertions_failed",
+    "crap_combined_with_picker": { "threshold": 6, "functions": 299, "maximum": 6, "above_threshold": 0 },
+    "dry": "passed_no_candidates",
+    "mutation_scan": "completed_no_mutants_run_42_picker_sites",
+    "acceptance": "passed_29_of_29_configured_f05_on_retry",
+    "android_coverage": "74_of_77_android_date_passed_on_retry_two_focus_assertions_still_failing",
+    "shared_picker_android_regression": "passed_6_audiobook_2_calendar",
+    "report": "checks/cleaner-f05-011-dialog-fix.md"
+  },
+  "architect_verification_f05_011_dialog_fix": {
+    "status": "revise_android_focus_assertions_failed",
+    "architecture": "shared_dialog_boundary_valid_no_production_changes",
+    "acceptance": "passed_29_of_29_configured_f05",
+    "shared_picker_android_regression": "passed_6_audiobook_2_calendar",
+    "focus_regression": "failed_2_of_2_on_normal_apk_cause_unverified",
+    "report": "checks/architect-f05-011-dialog.md"
+  },
+  "cleaner_focus_diagnostic_f05_011": {
+    "status": "reproduced_before_and_after",
+    "followup": "focus_event_draw_and_capture_observed_antialiased_pixels_rejected_by_absolute_threshold",
+    "assertion_fix": "passed_2_of_2_targeted_on_dedicated_avd_no_production_change",
+    "extended_regression": "75_of_77_both_focus_tests_passed_remaining_android_added_date_and_f04_s12_row1_passed_on_targeted_retry",
+    "extended_evidence": "checks/cleaner-f05-011-focus-evidence/post-focus-full.log",
+    "extended_retry_evidence": "checks/cleaner-f05-011-focus-evidence/post-focus-retry.log",
+    "assertion_evidence": "checks/cleaner-f05-011-focus-evidence/focus-assertions-final.xml",
+    "reference": "pre_height_fix_picker_reconstructed_in_current_tree_not_original_apk",
+    "runs_per_build": 2,
+    "tests_failed_per_run": 2,
+    "report": "checks/cleaner-f05-011-focus-diagnostic.md"
+  },
+  "hardener_verification_f05_011_dialog_fix": {
+    "status": "passed_after_batched_coverage",
+    "initial_coverage": "not_remeasured_android_runner_crashed_on_f04_s12_row6",
+    "mutation": { "selected": 7, "killed_by_assertion": 4, "survived": 3, "non_compilable": 0, "timeouts": 0 },
+    "acceptance": "passed_29_of_29_configured_f05",
+    "shared_picker_android_regression": "passed_6_audiobook_2_calendar",
+    "dry": "passed_no_candidates",
+    "crap": { "threshold": 6, "functions": 299, "maximum": 6, "above_threshold": 0 },
+    "android_coverage": "77_distinct_tests_passed_across_30_valid_lots_f03_failed_lot_discarded_and_replayed_separately",
+    "next_step": "independent_qa",
+    "report": "checks/hardener-f05-011-dialog-fix.md"
+  },
+  "qa_verification_f05_011_final_candidate": {
+    "status": "failed_s13_s14_chapter_filename_contract",
+    "public_pass": ["QA-MUSIC-001-S21", "QA-MUSIC-001-S23", "QA-MUSIC-001-S24"],
+    "public_fail": ["QA-MUSIC-001-S13", "QA-MUSIC-001-S14"],
+    "campaign_complete": false,
+    "configured_acceptance": "29_of_29",
+    "report": "qa/f05-011-final-report.md"
+  },
+  "chapter_filename_fix_f05_011": {
+    "status": "implemented_and_targeted_verified",
+    "acceptance": "s13_s14_pass_with_different_embedded_titles",
+    "public_replay": "solo_and_neuf_filename_labels_verified_in_reader_and_picker",
+    "owner_avd_debug": "installed_emulator_5554_flow_launched_calendar_foreground",
+    "full_regression": "26_of_29_then_s17_s20_s24_all_passed_on_targeted_retry",
+    "regression_evidence": "checks/chapter-filename-f05-full.xml",
+    "retry_evidence": "checks/chapter-filename-f05-retry.xml",
+    "remaining": "post_fix_quality_checks_and_independent_qa_on_corrected_candidate",
+    "evidence": "checks/chapter-filename-targeted.xml"
+  },
+  "cleaner_verification_f05_011_chapter_filename": {
+    "status": "passed",
+    "acceptance": "passed_29_of_29_configured_f05_single_run",
+    "crap_combined": { "threshold": 6, "functions": 299, "maximum": 6, "above_threshold": 0 },
+    "android_coverage": "77_distinct_tests_across_27_valid_lots_android_added_date_passed_on_retry",
+    "dry": "passed_no_candidates",
+    "mutation_scan": "completed_no_mutants_executed",
+    "report": "checks/cleaner-f05-011-chapter-filename.md"
+  },
+  "hardener_verification_f05_011_chapter_filename": {
+    "status": "passed_targeted_with_classified_s15_retry",
+    "mutation": { "selected": 1, "killed_by_assertion": 1, "survived": 0, "non_compilable": 0, "timeouts": 0 },
+    "mutation_limit": "canonical_tool_did_not_generate_embedded_title_precedence_regression",
+    "acceptance": "28_of_29_configured_s15_saf_setup_failed_then_passed_in_isolated_coverage_retry",
+    "android_coverage": "78_distinct_tests_across_36_valid_lots",
+    "crap_combined": { "threshold": 6, "functions": 299, "maximum": 6, "above_threshold": 0 },
+    "dry": "passed_no_candidates",
+    "next_step": "independent_qa",
+    "report": "checks/hardener-f05-011-chapter-filename.md"
+  },
+  "qa_verification_f05_011_after_filename_fix": {
+    "status": "failed_s22_live_seek",
+    "public_pass": ["S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S23", "S24", "S25"],
+    "public_fail": ["S22"],
+    "public_partial": ["S21"],
+    "campaign_complete": false,
+    "configured_acceptance": "29_of_29_single_run",
+    "report": "qa/f05-011-filename-final-report.md"
+  },
+  "s22_live_seek_fix_f05_011": {
+    "status": "implemented_and_targeted_verified",
+    "acceptance": "s22_and_same_reader_timeline_transition_passed_2_of_2",
+    "previous_failure": "timeline_remained_on_depart_after_starting_playback_in_same_reader",
+    "owner_avd_debug": "installed_emulator_5554_flow_launched_calendar_foreground",
+    "full_regression": "28_of_29_then_s20_passed_on_targeted_saf_setup_retry",
+    "regression_evidence": "checks/s22-live-seek-f05-full.xml",
+    "retry_evidence": "checks/s22-live-seek-f05-retry.xml",
+    "remaining": "post_fix_quality_checks_and_independent_qa_on_corrected_candidate",
+    "evidence": "checks/s22-live-seek-green.xml"
+  },
+  "cleaner_verification_f05_011_s22_live_seek": {
+    "status": "passed",
+    "crap_combined": { "threshold": 6, "functions": 299, "maximum": 6, "above_threshold": 0 },
+    "android_coverage": "79_distinct_tests_across_30_valid_lots_failed_lots_discarded_and_replayed_separately",
+    "configured_acceptance": "28_of_29_then_s20_passed_on_targeted_saf_setup_retry",
+    "dry": "passed_no_candidates",
+    "mutation_scan": "completed_no_mutants_executed",
+    "remaining": "independent_qa_s22_and_s21_select_on_corrected_candidate",
+    "report": "checks/cleaner-f05-011-s22-live-seek.md"
+  },
+  "qa_f05_011_after_s22_live_seek_fix": {
+    "status": "passed",
+    "public": "13_of_13_s13_to_s25_on_one_debug_apk",
+    "apk_sha256": "e454de4a223e990c781d311511a088c7b0679a3cd8ca8556fe8769da5c50db01",
+    "configured_acceptance": "29_of_29_single_run",
+    "audible_checks": "waived_not_verified",
+    "report": "qa/f05-011-s22-report.md",
+    "remaining": "signed_release_artifact_verification_and_explicit_owner_authorization_before_publication"
+  },
+  "release_f05": {
+    "status": "published",
+    "tag": "music-v0.1.10",
+    "revision": "cf403c0bc269d7d41f90db64a2d5666c261e43dc",
+    "owner_obtainium_install_and_launch": "pending",
+    "report": "checks/github-release-music-0.1.10.md"
+  },
+  "updated_at": "2026-12-28T02:29:28Z"
 }

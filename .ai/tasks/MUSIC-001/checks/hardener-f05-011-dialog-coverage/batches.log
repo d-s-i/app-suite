@@ -1,0 +1,44 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+PASS FolderChoiceTest
+PASS LibraryQueueAccessTest
+FAIL MediaStoreDateLookupTest — full lot discarded
+FAIL MediaStoreDateLookupTest-retry-1 app.local.music.MediaStoreDateLookupTest#unexpectedErrorsAreNotSwallowed
+FAIL MediaStoreDateLookupTest-retry-2 app.local.music.MediaStoreDateLookupTest#missingOrInaccessibleDatesDoNotPreventIndexing
+PASS MusicIndexStoreTest
+PASS TransportFeedbackTest
+PASS AndroidAddedDateTest
+PASS AudiobookLibraryPlaybackTest
+FAIL BackgroundPlaybackTest — full lot discarded
+FAIL BackgroundPlaybackTest-retry-1 app.local.music.acceptance.BackgroundPlaybackTest#playbackAndQueueContinueWithActivityStopped
+FAIL LibraryRefreshTest — full lot discarded
+FAIL LibraryRefreshTest-retry-1 app.local.music.acceptance.LibraryRefreshTest#removesDeletedTracksWhenTheSameActivityResumes
+FAIL LibrarySortTest — full lot discarded
+FAIL LibrarySortTest-retry-1 app.local.music.acceptance.LibrarySortTest#changingSortReordersLibraryAndSurvivesReopening
+FAIL MUSIC001F01AcceptanceTest — full lot discarded
+FAIL MUSIC001F01AcceptanceTest-retry-1 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S01_row1
+FAIL MUSIC001F01AcceptanceTest-retry-2 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S02_row1
+FAIL MUSIC001F01AcceptanceTest-retry-3 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S03_row1
+FAIL MUSIC001F01AcceptanceTest-retry-4 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S03_row2
+FAIL MUSIC001F01AcceptanceTest-retry-5 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S03_row3
+FAIL MUSIC001F01AcceptanceTest-retry-6 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S03_row4
+FAIL MUSIC001F01AcceptanceTest-retry-7 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S03_row5
+FAIL MUSIC001F01AcceptanceTest-retry-8 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S03_row6
+FAIL MUSIC001F01AcceptanceTest-retry-9 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S03_row7
+PASS MUSIC001F01AcceptanceTest-retry-10 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S04_row1
+PASS MUSIC001F01AcceptanceTest-retry-11 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S04_row2
+FAIL MUSIC001F01AcceptanceTest-retry-12 app.local.music.acceptance.MUSIC001F01AcceptanceTest#MUSIC001S05_row1
+FAIL MUSIC001F02AcceptanceTest — full lot discarded
+FAIL MUSIC001F02AcceptanceTest-retry-1 app.local.music.acceptance.MUSIC001F02AcceptanceTest#MUSIC001S06_row1
+FAIL MUSIC001F03AcceptanceTest — full lot discarded
+FAIL MUSIC001F03AcceptanceTest-retry-1 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S07_row1
+FAIL MUSIC001F03AcceptanceTest-retry-2 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S08_row1
+FAIL MUSIC001F03AcceptanceTest-retry-3 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S09_row1
+FAIL MUSIC001F03AcceptanceTest-retry-4 app.local.music.acceptance.MUSIC001F03AcceptanceTest#MUSIC001S10_row1
+FAIL MUSIC001S11_row1 — full lot discarded
+FAIL MUSIC001S11_row1-retry-1 app.local.music.acceptance.MUSIC001F04AcceptanceTest#MUSIC001S11_row1

@@ -1,0 +1,121 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/01 - Départ.mp3: 1 file pushed, 0 skipped. 240.0 MB/s (161368 bytes in 0.001s)
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 224.9 MB/s (210884 bytes in 0.001s)
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/03 - Arrivée.mp3: 1 file pushed, 0 skipped. 279.2 MB/s (240498 bytes in 0.001s)
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 748
+WaitTime: 758
+Complete
+tap: Livres
+tap: Atlas
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: 1.5×
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+tap: Chapitres
+tap: 01 - Départ · 00:00:40
+assert: 00:00:00
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:35
+00:02:30
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Reprendre le livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:36
+00:02:30
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre
+tap: Retour à la bibliothèque
+tap: Atlas
+assert: Progression du livre
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:35
+00:02:30
+Chapitres
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+tap: Reprendre le livre
+tap: Avancer de 15 secondes
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:54
+00:02:30
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Reculer de 15 secondes
+Retour à la bibliothèque
+Livre audio
+Couverture du livre
+Atlas
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:43
+00:02:30
+Chapitres
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre

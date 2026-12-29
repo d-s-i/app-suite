@@ -1,0 +1,65 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Pas commencé/01 - Départ.mp3: 1 file pushed, 0 skipped. 72.9 MB/s (20547 bytes in 0.000s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/En cours/01 - Départ.mp3: 1 file pushed, 0 skipped. 91.2 MB/s (80519 bytes in 0.001s)
+/tmp/music-f05-qa.0sQkHh/media/Audiobooks/Terminé/01 - Départ.mp3: 1 file pushed, 0 skipped. 77.2 MB/s (20548 bytes in 0.000s)
+tap: Musique
+tap: Livres
+tap: Écouter : En cours
+tap: Mettre en pause : En cours
+tap: Écouter : Terminé
+tap: Pas commencés
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+2 livres
+Neuf
+Alice Martin
+Pas commencé · 00:00:20
+Écouter : Neuf
+Pas commencé
+Pas commencé · 00:00:05
+Écouter : Pas commencé
+Terminé
+Livre terminé
+Reprend le livre
+Musique
+Livres
+tap: En cours
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+2 livres
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:01:45 de lecture restante
+Reprendre : Atlas
+En cours · 00:00:15 de lecture restante
+Reprendre : En cours
+Terminé
+Livre terminé
+Reprend le livre
+Musique
+Livres
+tap: Terminés
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+1 livre
+Terminé
+Alice Martin
+Réécouter : Terminé
+Livre terminé
+Reprend le livre
+Musique
+Livres
+assert: Réécouter : Terminé
+tap: Musique
+tap: Livres
+assert: Réécouter : Terminé

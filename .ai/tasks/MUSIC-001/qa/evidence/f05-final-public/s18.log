@@ -1,0 +1,75 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Choisir Audiobooks/
+tap: USE THIS FOLDER
+tap: ALLOW
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+Pas commencé · 00:02:30
+Écouter : Atlas
+Musique
+Livres
+tap: Atlas
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 01 - Départ
+Chapitre suivant
+Progression du livre
+00:00:00
+00:02:30
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+assert: Reprendre le livre
+tap: Chapitres · 01 - Départ
+Chapitres
+01 - Départ · 00:00:40
+02 - Traversée · 00:00:50
+03 - Arrivée · 00:01:00
+Cancel
+Select
+tap: 02 - Traversée · 00:00:50
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:40
+00:02:30
+Reculer de 15 secondes
+15
+Reprendre le livre
+Avancer de 15 secondes
+1×
+assert: Reprendre le livre
+tap: Reprendre le livre
+Retour à la bibliothèque
+Atlas
+Couverture du livre
+Alice Martin
+Chapitre précédent
+Chapitres · 02 - Traversée
+Chapitre suivant
+Progression du livre
+00:00:41
+00:02:30
+Reculer de 15 secondes
+15
+Pause le livre
+Avancer de 15 secondes
+1×
+tap: Pause le livre

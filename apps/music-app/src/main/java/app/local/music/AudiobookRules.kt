@@ -57,6 +57,8 @@ data class BookTrackRecord(
     val missing: Boolean = false,
 )
 
+internal val BookTrackRecord.chapterLabel: String get() = displayTrackTitle(name)
+
 /** Keeps unchanged metadata, refreshes changed/new tracks, and retains missing records for recovery. */
 internal fun refreshAudiobookTracks(
     folderId: String,

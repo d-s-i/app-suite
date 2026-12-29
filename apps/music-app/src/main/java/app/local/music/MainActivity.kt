@@ -162,7 +162,8 @@ private fun BookReadingView(book: AudiobookBook, playback: MusicPlaybackService,
         draft = updated
     }
     fun seek(ms: Long) {
-        if (active) playback.seekBook(ms) else saveTarget(audiobookTarget(book.tracks, ms))
+        if (playback.activeBook?.id == book.id) playback.seekBook(ms)
+        else saveTarget(audiobookTarget(book.tracks, ms))
     }
     fun navigate(direction: Int) {
         if (active) playback.navigateBookChapter(direction)

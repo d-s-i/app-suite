@@ -1,0 +1,52 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: app.local.music/.MainActivity
+TotalTime: 616
+WaitTime: 621
+Complete
+Musiques
+1 morceau · 1 min
+Trier les titres
+Ouvrir la file d’attente
+Piste musicale A
+Alice Martin
+Options pour Piste musicale A
+Couverture du livre
+Atlas
+02 - Traversée
+Reprend le livre
+Musique
+Livres
+tap: Livres
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+1 livre
+Couverture du livre
+Atlas
+Alice Martin
+En cours · 00:01:20 de lecture restante
+Reprendre : Atlas
+02 - Traversée
+Reprend le livre
+Musique
+Livres
+tap: Musique
+Musiques
+1 morceau · 1 min
+Trier les titres
+Ouvrir la file d’attente
+Piste musicale A
+Alice Martin
+Options pour Piste musicale A
+Couverture du livre
+Atlas
+02 - Traversée
+Reprend le livre
+Musique
+Livres

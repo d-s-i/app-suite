@@ -1,0 +1,25 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+tap: Retour à la bibliothèque
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Solo/: 1 file pushed, 0 skipped. 9.2 MB/s (80521 bytes in 0.008s)
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Racine.mp3: 1 file pushed, 0 skipped. 109.5 MB/s (80525 bytes in 0.001s)
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/Annexes/99 - Bonus.mp3: 1 file pushed, 0 skipped. 118.9 MB/s (80523 bytes in 0.001s)
+tap: Musique
+tap: Livres
+assert: 2 livres
+tap: Atlas
+tap: Chapitres
+tap: Cancel
+tap: Retour à la bibliothèque
+tap: Solo
+tap: Chapitres
+file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24
+    if (!node) throw Error(`Missing public label: ${pattern}`);
+                     ^
+
+Error: Missing public label: 01 - Livre · 00:00:20
+    at file:///home/anon/Documents/Workspace/app-suite/.ai/tasks/MUSIC-001/qa/scripts/public-view.mjs:24:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

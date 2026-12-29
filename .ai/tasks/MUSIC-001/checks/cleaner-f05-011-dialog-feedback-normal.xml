@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.local.music.TransportFeedbackTest" tests="2" failures="2" errors="0" skipped="0" time="2.238" timestamp="2026-12-28T19:01:52" hostname="localhost">
+  <properties>
+    <property name="device" value="monorepo-001-test(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":music" />
+  </properties>
+  <testcase name="rectangularControlDoesNotPaintHoverButKeepsFocus" classname="app.local.music.TransportFeedbackTest" time="1.191">
+    <failure>java.lang.AssertionError
+at org.junit.Assert.fail(Assert.java:87)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at org.junit.Assert.assertTrue(Assert.java:53)
+at app.local.music.TransportFeedbackTest.rectangularControlDoesNotPaintHoverButKeepsFocus(TransportFeedbackTest.kt:50)
+</failure>
+  </testcase>
+  <testcase name="pressShrinksTheControlAndFocusDrawsAnIndependentRing" classname="app.local.music.TransportFeedbackTest" time="0.573">
+    <failure>java.lang.AssertionError
+at org.junit.Assert.fail(Assert.java:87)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at org.junit.Assert.assertTrue(Assert.java:53)
+at app.local.music.TransportFeedbackTest.pressShrinksTheControlAndFocusDrawsAnIndependentRing(TransportFeedbackTest.kt:83)
+</failure>
+  </testcase>
+</testsuite>
