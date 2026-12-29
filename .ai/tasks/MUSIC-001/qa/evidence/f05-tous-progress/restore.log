@@ -1,0 +1,9 @@
+android-dev: emulator-5554
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: app.local.calendar/.MainActivity
+TotalTime: 761
+WaitTime: 764
+Complete
+  mCurrentFocus=Window{d1c39e1 u0 app.local.calendar/app.local.calendar.MainActivity}

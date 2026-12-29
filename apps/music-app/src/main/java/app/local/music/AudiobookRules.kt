@@ -126,10 +126,15 @@ internal fun audiobookTarget(tracks: List<BookTrackRecord>, totalPositionMs: Lon
     return BookPlaybackTarget(tracks[index].id, (bounded - start).coerceIn(0, tracks[index].durationMs.coerceAtLeast(0)))
 }
 
-internal fun audiobookStatus(tracks: List<BookTrackRecord>, progress: BookProgress?): AudiobookStatus = when {
-    progress?.started != true -> AudiobookStatus.NOT_STARTED
-    audiobookTotalDuration(tracks) > 0 && audiobookTotalPosition(tracks, progress) >= audiobookTotalDuration(tracks) -> AudiobookStatus.FINISHED
-    else -> AudiobookStatus.IN_PROGRESS
+internal fun audiobookStatus(tracks: List<BookTrackRecord>, progress: BookProgress?): AudiobookStatus {
+    val position = audiobookTotalPosition(tracks, progress)
+    val duration = audiobookTotalDuration(tracks)
+    val played = progress?.started == true
+    return when {
+        !played && position == 0L -> AudiobookStatus.NOT_STARTED
+        played && duration > 0 && position >= duration -> AudiobookStatus.FINISHED
+        else -> AudiobookStatus.IN_PROGRESS
+    }
 }
 
 // The decoded MP3 can end before the duration reported by its metadata.

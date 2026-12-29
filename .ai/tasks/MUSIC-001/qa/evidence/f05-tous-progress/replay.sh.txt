@@ -1,0 +1,22 @@
+set -euo pipefail
+d=$(dirname "$0"); q=$(< /tmp/flow-qa-s22-active); export ANDROID_SERIAL=emulator-5562 MUSIC_QA_EVIDENCE="$d/evidence"; s=$ANDROID_SERIAL
+for i in {1..70}; do [[ $(adb -s "$s" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r') == 1 ]] && break; sleep 2; done
+[[ $(adb devices | awk 'NR>1 && NF{print $1}') == "$s" && $(adb -s "$s" emu avd name | head -1 | tr -d '\r') == monorepo-001-test ]]
+a(){ adb -s "$s" shell "$@"; }; v(){ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs "$@"; }
+[[ $(a settings get global airplane_mode_on) == 1 && $(a settings get global wifi_on) == 0 ]]
+[[ $(sha256sum "$q/candidate.apk" | cut -d' ' -f1) == e454de4a223e990c781d311511a088c7b0679a3cd8ca8556fe8769da5c50db01 ]]
+a 'test ! -e /sdcard/Audiobooks/Atlas-QA-Tous'; a mkdir -p /sdcard/Audiobooks/Atlas-QA-Tous
+trap 'a am force-stop app.local.music; a rm -r /sdcard/Audiobooks/Atlas-QA-Tous; adb -s "$s" emu kill' EXIT
+for f in /tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/0[123]*; do adb -s "$s" push "$f" /sdcard/Audiobooks/Atlas-QA-Tous/; done
+adb -s "$s" install -r "$q/candidate.apk"; a pm clear app.local.music
+a wm size 412x915; a wm density 160; a wm user-rotation lock 0; a settings put system font_scale 1.0; a am start -W -n app.local.music/.MainActivity
+v tap setup-tab Livres; v tap setup-grant 'Choisir Audiobooks/'; v tap setup-use 'USE THIS FOLDER'; v tap setup-allow ALLOW
+v assert baseline-list 'Pas commencé · 00:02:30'; v tap baseline-open Atlas-QA-Tous; v assert baseline-reader 00:00:00
+v assert timeline 'Progression du livre'
+read -r x y < <(node - "$MUSIC_QA_EVIDENCE/timeline.xml" <<'JS'
+const text=require('fs').readFileSync(process.argv[2],'utf8');const [n]=[...text.matchAll(/<node\b[^>]+>/g)].find(([t])=>t.includes('content-desc="Progression du livre"'));const [l,t,r,b]=n.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).slice(1).map(Number);console.log((l+r)>>1,(t+b)>>1);
+JS
+); a input tap "$x" "$y"
+v assert seek-paused 'Chapitres · 02 - Traversée'; pos=$(v view seek-reader | grep -m1 -E '^00:[0-9]{2}:[0-9]{2}$'); [[ $pos != 00:00:00 ]]; echo "Seek without playing: $pos"
+v tap seek-back 'Retour à la bibliothèque'; v assert seek-list 'Pas commencé · 00:02:30'; v tap seek-open Atlas-QA-Tous; v assert seek-reopen "$pos"; v assert seek-reopen-paused 'Reprendre le livre'; echo 'REPRODUCED: unplayed seek'
+v tap started-play 'Reprendre le livre'; v assert started-plays 'Pause le livre'; v tap started-pause 'Pause le livre'; pos=$(v view started-reader | grep -m1 -E '^00:[0-9]{2}:[0-9]{2}$'); v tap started-back 'Retour à la bibliothèque'; v view started-list | tee "$d/started-list.txt"; grep -q '^En cours ·' "$d/started-list.txt"; v tap started-open Atlas-QA-Tous; v assert started-reopen "$pos"; echo "NO MISMATCH: listened and paused at $pos"

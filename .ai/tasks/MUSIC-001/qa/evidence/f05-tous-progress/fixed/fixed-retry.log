@@ -1,0 +1,186 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
++ set -euo pipefail
+++ dirname /tmp/flow-tous.6KayWQ/fixed-retry
++ d=/tmp/flow-tous.6KayWQ
++ export ANDROID_SERIAL=emulator-5562 MUSIC_QA_EVIDENCE=/tmp/flow-tous.6KayWQ/evidence
++ ANDROID_SERIAL=emulator-5562
++ MUSIC_QA_EVIDENCE=/tmp/flow-tous.6KayWQ/evidence
++ s=emulator-5562
++ for i in {1..70}
+++ adb -s emulator-5562 shell getprop sys.boot_completed
+++ tr -d '\r'
++ [[ 1 == 1 ]]
++ break
+++ adb devices
+++ awk 'NR>1 && NF{print $1}'
++ [[ emulator-5562 == emulator\-5562 ]]
+++ adb -s emulator-5562 emu avd name
+++ head -1
+++ tr -d '\r'
++ [[ monorepo-001-test == monorepo-001-test ]]
+++ a settings get global airplane_mode_on
+++ adb -s emulator-5562 shell settings get global airplane_mode_on
++ [[ 1 == 1 ]]
+++ a settings get global wifi_on
+++ adb -s emulator-5562 shell settings get global wifi_on
++ [[ 0 == 0 ]]
++ sha256sum /tmp/flow-tous.6KayWQ/fixed.apk
+e56eb4fd9ad33de4053cd17292f1b22e886852ea9108c2fc85a0f5fadaa9b8de  /tmp/flow-tous.6KayWQ/fixed.apk
++ a 'test ! -e /sdcard/Audiobooks/Atlas-QA-Tous-Corrige'
++ adb -s emulator-5562 shell 'test ! -e /sdcard/Audiobooks/Atlas-QA-Tous-Corrige'
++ a mkdir -p /sdcard/Audiobooks/Atlas-QA-Tous-Corrige
++ adb -s emulator-5562 shell mkdir -p /sdcard/Audiobooks/Atlas-QA-Tous-Corrige
++ trap 'a am force-stop app.local.music; a rm -r /sdcard/Audiobooks/Atlas-QA-Tous-Corrige; adb -s "$s" emu kill' EXIT
++ for f in /tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/0[123]*
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/01 - Départ.mp3' /sdcard/Audiobooks/Atlas-QA-Tous-Corrige/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/01 - Départ.mp3: 1 file pushed, 0 skipped. 52.6 MB/s (161368 bytes in 0.003s)
++ for f in /tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/0[123]*
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/02 - Traversée.m4a' /sdcard/Audiobooks/Atlas-QA-Tous-Corrige/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/02 - Traversée.m4a: 1 file pushed, 0 skipped. 140.3 MB/s (210884 bytes in 0.001s)
++ for f in /tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/0[123]*
++ adb -s emulator-5562 push '/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/03 - Arrivée.mp3' /sdcard/Audiobooks/Atlas-QA-Tous-Corrige/
+/tmp/flow-qa011.duOSSM/media/Audiobooks/Atlas/03 - Arrivée.mp3: 1 file pushed, 0 skipped. 188.5 MB/s (240498 bytes in 0.001s)
++ adb -s emulator-5562 install -r /tmp/flow-tous.6KayWQ/fixed.apk
+Performing Streamed Install
+Success
++ a pm clear app.local.music
++ adb -s emulator-5562 shell pm clear app.local.music
+Success
++ a wm size 412x915
++ adb -s emulator-5562 shell wm size 412x915
++ a wm density 160
++ adb -s emulator-5562 shell wm density 160
++ a wm user-rotation lock 0
++ adb -s emulator-5562 shell wm user-rotation lock 0
++ a settings put system font_scale 1.0
++ adb -s emulator-5562 shell settings put system font_scale 1.0
++ a am start -W -n app.local.music/.MainActivity
++ adb -s emulator-5562 shell am start -W -n app.local.music/.MainActivity
+Starting: Intent { cmp=app.local.music/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.local.music/.MainActivity
+TotalTime: 968
+WaitTime: 978
+Complete
++ v tap setup-tab Livres
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap setup-tab Livres
+tap: Livres
++ v tap setup-grant 'Choisir Audiobooks/'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap setup-grant 'Choisir Audiobooks/'
+tap: Choisir Audiobooks/
++ v tap setup-use 'USE THIS FOLDER'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap setup-use 'USE THIS FOLDER'
+tap: USE THIS FOLDER
++ v tap setup-allow ALLOW
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap setup-allow ALLOW
+tap: ALLOW
++ v assert baseline-list 'Pas commencé · 00:02:30'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert baseline-list 'Pas commencé · 00:02:30'
+assert: Pas commencé · 00:02:30
++ v tap baseline-open Atlas-QA-Tous-Corrige
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap baseline-open Atlas-QA-Tous-Corrige
+tap: Atlas-QA-Tous-Corrige
++ v assert baseline-reader 00:00:00
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert baseline-reader 00:00:00
+assert: 00:00:00
++ v assert timeline 'Progression du livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert timeline 'Progression du livre'
+assert: Progression du livre
++ read -r x y
+++ node - /tmp/flow-tous.6KayWQ/evidence/timeline.xml
++ a input tap 206 636
++ adb -s emulator-5562 shell input tap 206 636
++ v assert seek-paused 'Chapitres · 02 - Traversée'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert seek-paused 'Chapitres · 02 - Traversée'
+assert: Chapitres · 02 - Traversée
+++ v view seek-reader
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view seek-reader
+++ grep -m1 -E '^00:[0-9]{2}:[0-9]{2}$'
++ pos=00:01:15
++ [[ 00:01:15 != 00:00:00 ]]
++ echo 'Seek without playing: 00:01:15'
+Seek without playing: 00:01:15
++ v tap seek-back 'Retour à la bibliothèque'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap seek-back 'Retour à la bibliothèque'
+tap: Retour à la bibliothèque
++ v assert seek-list 'En cours · 00:01:15 de lecture restante'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert seek-list 'En cours · 00:01:15 de lecture restante'
+assert: En cours · 00:01:15 de lecture restante
++ v assert seek-quick 'Reprendre : Atlas-QA-Tous-Corrige'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert seek-quick 'Reprendre : Atlas-QA-Tous-Corrige'
+assert: Reprendre : Atlas-QA-Tous-Corrige
++ v tap seek-filter 'En cours'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap seek-filter 'En cours'
+tap: En cours
++ v assert seek-filter-result Atlas-QA-Tous-Corrige
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert seek-filter-result Atlas-QA-Tous-Corrige
+assert: Atlas-QA-Tous-Corrige
++ v tap seek-all Tous
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap seek-all Tous
+tap: Tous
++ v tap seek-open Atlas-QA-Tous-Corrige
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap seek-open Atlas-QA-Tous-Corrige
+tap: Atlas-QA-Tous-Corrige
++ v assert seek-reopen 00:01:15
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert seek-reopen 00:01:15
+assert: 00:01:15
++ v assert seek-reopen-paused 'Reprendre le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert seek-reopen-paused 'Reprendre le livre'
+assert: Reprendre le livre
++ echo 'PASS: unplayed seek counts as in progress'
+PASS: unplayed seek counts as in progress
++ v tap started-play 'Reprendre le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap started-play 'Reprendre le livre'
+tap: Reprendre le livre
++ v assert started-plays 'Pause le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert started-plays 'Pause le livre'
+assert: Pause le livre
++ v tap started-pause 'Pause le livre'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap started-pause 'Pause le livre'
+tap: Pause le livre
+++ v view started-reader
+++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view started-reader
+++ grep -m1 -E '^00:[0-9]{2}:[0-9]{2}$'
++ pos=00:01:20
++ v tap started-back 'Retour à la bibliothèque'
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap started-back 'Retour à la bibliothèque'
+tap: Retour à la bibliothèque
++ v view started-list
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs view started-list
++ tee /tmp/flow-tous.6KayWQ/started-list.txt
+Livres audio
+Tous
+Pas commencés
+En cours
+Terminés
+2 livres
+Couverture du livre
+Atlas-QA-Tous
+Alice Martin
+Pas commencé · 00:02:30
+Écouter : Atlas-QA-Tous
+Atlas-QA-Tous-Corrige
+En cours · 00:01:10 de lecture restante
+Reprendre : Atlas-QA-Tous-Corrige
+En cours de lecture
+02 - Traversée
+Reprend le livre
+Musique
+Livres
++ grep -q '^En cours ·' /tmp/flow-tous.6KayWQ/started-list.txt
++ v tap started-open Atlas-QA-Tous-Corrige
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs tap started-open Atlas-QA-Tous-Corrige
+tap: Atlas-QA-Tous-Corrige
++ v assert started-reopen 00:01:20
++ node .ai/tasks/MUSIC-001/qa/scripts/public-view.mjs assert started-reopen 00:01:20
+assert: 00:01:20
++ echo 'NO MISMATCH: listened and paused at 00:01:20'
+NO MISMATCH: listened and paused at 00:01:20
++ a am force-stop app.local.music
++ adb -s emulator-5562 shell am force-stop app.local.music
++ a rm -r /sdcard/Audiobooks/Atlas-QA-Tous-Corrige
++ adb -s emulator-5562 shell rm -r /sdcard/Audiobooks/Atlas-QA-Tous-Corrige
++ adb -s emulator-5562 emu kill
+OK: killing emulator, bye bye
+OK

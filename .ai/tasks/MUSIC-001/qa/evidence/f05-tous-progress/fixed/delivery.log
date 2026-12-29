@@ -1,0 +1,24 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+List of devices attached
+emulator-5554	device
+
+android-dev: emulator-5554
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Error type 3
+Error: Activity class {app.local.calendar/app.local.calendar.MainActivity} does not exist.
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+1
+package:app.local.calendar
+package:com.android.providers.calendar
+package:com.android.calendar
+Starting: Intent { cmp=app.local.calendar/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: app.local.calendar/.MainActivity
+TotalTime: 466
+WaitTime: 468
+Complete
+  mCurrentFocus=Window{39056cd u0 app.local.calendar/app.local.calendar.MainActivity}

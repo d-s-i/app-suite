@@ -1,0 +1,74 @@
+warning: Git tree '/home/anon/Documents/Workspace/app-suite' is dirty
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :audiobook
+WARNING: The option setting 'android.aapt2FromMavenOverride=/nix/store/9prkq7nwrnssckhvzp54r4qg6fhlrs3l-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2' is experimental.
+
+> Task :design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:preBuild UP-TO-DATE
+> Task :design:preDebugBuild UP-TO-DATE
+> Task :design:generateDebugResValues UP-TO-DATE
+> Task :design:generateDebugResources UP-TO-DATE
+> Task :design:packageDebugResources UP-TO-DATE
+> Task :design:processDebugNavigationResources UP-TO-DATE
+> Task :design:parseDebugLocalResources UP-TO-DATE
+> Task :design:generateDebugRFile UP-TO-DATE
+> Task :design:compileDebugKotlin
+> Task :design:javaPreCompileDebug UP-TO-DATE
+> Task :design:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:processDebugJavaRes UP-TO-DATE
+> Task :design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :music:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:compileDebugLibraryResources UP-TO-DATE
+> Task :design:writeDebugAarMetadata UP-TO-DATE
+> Task :music:preBuild UP-TO-DATE
+> Task :music:preDebugBuild UP-TO-DATE
+> Task :music:checkDebugAarMetadata UP-TO-DATE
+> Task :music:processDebugNavigationResources UP-TO-DATE
+> Task :music:compileDebugNavigationResources UP-TO-DATE
+> Task :music:generateDebugResValues UP-TO-DATE
+> Task :music:mapDebugSourceSetPaths UP-TO-DATE
+> Task :music:generateDebugResources UP-TO-DATE
+> Task :music:mergeDebugResources UP-TO-DATE
+> Task :music:packageDebugResources UP-TO-DATE
+> Task :music:parseDebugLocalResources UP-TO-DATE
+> Task :music:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :design:extractDeepLinksDebug UP-TO-DATE
+> Task :design:processDebugManifest UP-TO-DATE
+> Task :music:extractDeepLinksDebug UP-TO-DATE
+> Task :music:processDebugMainManifest UP-TO-DATE
+> Task :music:processDebugManifest UP-TO-DATE
+> Task :music:processDebugManifestForPackage UP-TO-DATE
+> Task :music:processDebugResources UP-TO-DATE
+> Task :music:compileDebugKotlin
+> Task :music:javaPreCompileDebug UP-TO-DATE
+> Task :music:compileDebugJavaWithJavac NO-SOURCE
+> Task :music:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :music:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :music:compileDebugUnitTestKotlin
+> Task :music:preDebugUnitTestBuild UP-TO-DATE
+> Task :music:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :music:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :music:processDebugJavaRes UP-TO-DATE
+> Task :music:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :music:testDebugUnitTest FAILED
+
+AudiobookRulesTest > savedPositionPastTheBeginningCountsAsInProgressBeforeFirstPlay FAILED
+    java.lang.AssertionError at AudiobookRulesTest.kt:125
+
+1 test completed, 1 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':music:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/anon/Documents/Workspace/app-suite/apps/music-app/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 27s
+39 actionable tasks: 4 executed, 35 up-to-date

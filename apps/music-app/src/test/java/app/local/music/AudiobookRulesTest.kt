@@ -117,11 +117,15 @@ class AudiobookRulesTest {
         assertEquals(90_000, audiobookTotalPosition(tracks, BookProgress(true, "02", 80_000)))
     }
 
-    @Test fun selectingAPositionBeforeFirstPlayDoesNotMarkTheBookAsStarted() {
+    @Test fun savedPositionPastTheBeginningCountsAsInProgressBeforeFirstPlay() {
         val tracks = listOf(BookTrackRecord("01", "01.mp3", 10, 100, durationMs = 40_000),
             BookTrackRecord("02", "02.m4a", 12, 100, durationMs = 50_000))
         val draft = BookProgress(false, "02", 15_000)
-        assertEquals(AudiobookStatus.NOT_STARTED, audiobookStatus(tracks, draft))
+        assertEquals(AudiobookStatus.NOT_STARTED, audiobookStatus(tracks, BookProgress(false, "01", 0)))
+        assertEquals(AudiobookStatus.IN_PROGRESS, audiobookStatus(tracks, BookProgress(false, "01", 15_000)))
+        assertEquals(AudiobookStatus.IN_PROGRESS, audiobookStatus(tracks, BookProgress(false, "02", 0)))
+        assertEquals(AudiobookStatus.IN_PROGRESS, audiobookStatus(tracks, BookProgress(false, "02", 50_000)))
+        assertEquals(AudiobookStatus.IN_PROGRESS, audiobookStatus(tracks, draft))
         assertEquals(55_000L, audiobookTotalPosition(tracks, draft))
         assertEquals(BookPlaybackTarget("02", 15_000), audiobookTarget(tracks, audiobookTotalPosition(tracks, draft)))
     }

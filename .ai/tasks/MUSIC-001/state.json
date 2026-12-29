@@ -353,6 +353,13 @@
     "report": "qa/f05-011-s22-report.md",
     "remaining": "signed_release_artifact_verification_and_explicit_owner_authorization_before_publication"
   },
+  "f05_011_tous_progress": {
+    "status": "implemented_and_targeted_verified",
+    "rule": "saved_position_past_beginning_counts_as_in_progress_without_autoplay_or_data_migration",
+    "apk_sha256": "e56eb4fd9ad33de4053cd17292f1b22e886852ea9108c2fc85a0f5fadaa9b8de",
+    "report": "qa/f05-tous-progress-report.md",
+    "remaining": "post_fix_quality_and_regression_on_updated_candidate_before_release"
+  },
   "release_f05": {
     "status": "published",
     "tag": "music-v0.1.10",
