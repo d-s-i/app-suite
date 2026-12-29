@@ -22,6 +22,8 @@ internal class MusicScreenState {
         private set
     var shuffle by mutableStateOf(false)
         private set
+    var stopAfterTrack by mutableStateOf(false)
+        private set
     var autoPlay by mutableStateOf(false)
         private set
     var showQueue by mutableStateOf(false)
@@ -40,12 +42,17 @@ internal class MusicScreenState {
     fun previous(tracks: List<Track>, position: Long) = transport.previous(selected, ready, tracks, position, shuffle)
 
     fun advance(tracks: List<Track>, manual: Boolean): TransportCommand<Track> {
+        if (!manual && stopAfterTrack) {
+            clearStopAfterTrack()
+            return TransportCommand.Pause
+        }
         val command = transport.advance(selected, ready, tracks, mode, shuffle, manual)
         entries = transport.entries
         return command
     }
 
     fun requestLoad(track: Track) {
+        clearStopAfterTrack()
         ready = false
         autoPlay = true
         selected = track
@@ -57,6 +64,8 @@ internal class MusicScreenState {
     fun report(message: String?) { this.message = message }
     fun changeMode(mode: PlaybackMode) { this.mode = mode }
     fun toggleShuffle() { shuffle = !shuffle }
+    fun toggleStopAfterTrack() { stopAfterTrack = !stopAfterTrack }
+    fun clearStopAfterTrack() { stopAfterTrack = false }
     fun changeQueueVisibility(visible: Boolean) { showQueue = visible }
     fun changePlayerVisibility(visible: Boolean) { showPlayer = visible }
     fun changeTrackActions(track: Track?) { trackActions = track }

@@ -280,6 +280,7 @@ class MusicPlaybackService : Service() {
         source?.cancel()
         loading = false
         screen.changePlayerVisibility(false)
+        screen.clearStopAfterTrack()
         screen.playbackChanged(false)
         replacingMediaItem = true
         activeSource = ActiveSource.AUDIOBOOK

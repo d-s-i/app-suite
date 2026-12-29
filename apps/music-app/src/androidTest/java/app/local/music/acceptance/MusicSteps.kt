@@ -867,6 +867,40 @@ open class MusicSteps {
         }
     }
 
+    protected fun verifyStopAfterCurrentMusicTrack() {
+        verifyFixtureDevice()
+        stopPlaybackService()
+        try {
+            val file = "Arrêt en fin de morceau.mp3"
+            fixture("Piste-MP3.mp3", "Music", file)
+            selectAndPlay(file)
+            ui.runOnIdle {
+                val screen = ui.activity.playbackService.screen
+                screen.changeMode(app.local.music.PlaybackMode.REPEAT_TRACK)
+                screen.enqueue(checkNotNull(screen.selected))
+            }
+            ui.onNodeWithContentDescription("En cours de lecture").performClick()
+            val stop = revealPlayerNode(hasTestTag("stop-after-track"))
+            stop.assertIsNotSelected().performClick().assertIsSelected()
+            stop.performClick().assertIsNotSelected()
+            stop.performClick().assertIsSelected()
+            val item = read { currentMediaItem }
+            ui.runOnIdle {
+                val player = ui.activity.playbackService.player
+                player.seekTo(player.duration - 250)
+            }
+            ui.waitUntil(7_000) { read { playbackState == Player.STATE_ENDED && !playWhenReady } }
+            assertEquals(item, read { currentMediaItem })
+            ui.runOnIdle { assertEquals(1, ui.activity.playbackService.screen.entries.size) }
+            stop.assertIsNotSelected()
+            flowMediaController().transportControls.play()
+            ui.waitUntil(7_000) { read { isPlaying && currentPosition in 1L..3_000L } }
+        } finally {
+            stopPlaybackService()
+            installed.forEach { shell("rm -f -- ${shellQuote(it)}") }
+        }
+    }
+
     @Suppress("DEPRECATION") // Parcelable lookup also works on the instrumented app's older API targets.
     private fun flowMediaController(): android.media.session.MediaController {
         val activity = ui.activity

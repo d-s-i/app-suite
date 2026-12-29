@@ -32,6 +32,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -115,14 +116,14 @@ internal fun playerGroupGap(height: Dp): Dp = (height * .035f).coerceIn(12.dp, 2
 internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, progress: PlaybackProgress,
     close: () -> Unit, openQueue: () -> Unit, toggle: () -> Unit,
     mode: PlaybackMode, setMode: (PlaybackMode) -> Unit, shuffle: Boolean, toggleShuffle: () -> Unit,
-    previous: () -> Unit, next: () -> Unit) {
+    previous: () -> Unit, next: () -> Unit, stopAfterTrack: Boolean, toggleStopAfterTrack: () -> Unit) {
     val dismiss = rememberUpdatedState(close)
     PlaybackScreenLayout("now-playing", "Liste de lecture", "Bibliothèque", close,
         art = { size -> RecordPlayerArtwork(size, dismiss.value) },
         details = { PlayerDetails(track, progress, SuiteColors.current()) },
         transport = { primary, side ->
             PlayerTransport(previous, next, ready, playing, toggle, primary, side, mode, setMode, shuffle, toggleShuffle)
-        }, footer = { PlayerQueueControl(openQueue) })
+        }, footer = { PlayerFooter(openQueue, stopAfterTrack, toggleStopAfterTrack) })
 }
 
 @Composable
@@ -260,8 +261,11 @@ private fun PlayerTransport(previous: () -> Unit, next: () -> Unit, ready: Boole
 }
 
 @Composable
-private fun PlayerQueueControl(openQueue: () -> Unit) {
+private fun PlayerFooter(openQueue: () -> Unit, stopAfterTrack: Boolean, toggleStopAfterTrack: () -> Unit) {
     Box(Modifier.fillMaxWidth().height(48.dp).testTag("full-player-queue-row")) {
+        MusicIconButton(R.drawable.ic_music_stop_after_track, "Arrêter après ce morceau", toggleStopAfterTrack,
+            Modifier.align(Alignment.CenterStart).testTag("stop-after-track").semantics { selected = stopAfterTrack },
+            accentIcon = stopAfterTrack)
         Box(Modifier.align(Alignment.CenterEnd).testTag("full-player-queue")) {
             MusicIconButton(R.drawable.ic_music_queue, "Ouvrir la file d’attente", openQueue)
         }
