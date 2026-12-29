@@ -28,6 +28,9 @@ internal class MusicSessionControls(private val context: Context, private val co
             override fun onSkipToPrevious() = command(MediaCommand.PREVIOUS)
             override fun onSkipToNext() = command(MediaCommand.NEXT)
             override fun onStop() = command(MediaCommand.PAUSE)
+            override fun onCustomAction(action: String, extras: android.os.Bundle?) {
+                MediaCommand.fromAction(action)?.takeIf { it.bookOnly }?.let(command)
+            }
         })
     }
 
@@ -35,20 +38,23 @@ internal class MusicSessionControls(private val context: Context, private val co
     @SuppressLint("NotificationPermission")
     fun update(title: String, artist: String?, durationMs: Long, player: Player, active: Boolean, loading: Boolean,
         speed: Float = 1f, previousLabel: String = "Précédent", nextLabel: String = "Suivant",
-        positionMs: Long = player.currentPosition) {
+        positionMs: Long = player.currentPosition, book: Boolean = false) {
         if (!session.isActive) session.isActive = true
         session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title)
             .putString(MediaMetadata.METADATA_KEY_ARTIST, artist)
             .putLong(MediaMetadata.METADATA_KEY_DURATION, durationMs.coerceAtLeast(0)).build())
-        session.setPlaybackState(playbackState(player, active, loading, positionMs, speed))
-        manager.notify(NOTIFICATION, notification(title, artist, active, previousLabel, nextLabel))
+        val bookActions = if (book) bookActions(speed) else emptyList()
+        session.setPlaybackState(playbackState(player, active, loading, positionMs, speed, bookActions))
+        manager.notify(NOTIFICATION, buildNotification(title, artist, active, previousLabel, nextLabel, bookActions))
     }
 
-    private fun playbackState(player: Player, active: Boolean, loading: Boolean, positionMs: Long, speed: Float): PlaybackState {
-        val state = sessionState(player, active, loading)
-        return PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or
-            PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_SKIP_TO_PREVIOUS or PlaybackState.ACTION_SKIP_TO_NEXT)
-            .setState(state, positionMs.coerceAtLeast(0), if (player.isPlaying) speed else 0f).build()
+    private fun playbackState(player: Player, active: Boolean, loading: Boolean, positionMs: Long, speed: Float,
+        bookActions: List<CardAction>): PlaybackState {
+        val transport = PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE
+        val skip = PlaybackState.ACTION_SKIP_TO_PREVIOUS or PlaybackState.ACTION_SKIP_TO_NEXT
+        return PlaybackState.Builder().setActions(if (bookActions.isEmpty()) transport or skip else transport)
+            .setState(sessionState(player, active, loading), positionMs.coerceAtLeast(0), if (player.isPlaying) speed else 0f)
+            .apply { bookActions.forEach { addCustomAction(it.command.action, it.label, it.icon) } }.build()
     }
 
     private fun sessionState(player: Player, active: Boolean, loading: Boolean): Int = when {
@@ -58,15 +64,36 @@ internal class MusicSessionControls(private val context: Context, private val co
     }
 
     fun notification(title: String, artist: String?, playing: Boolean,
-        previousLabel: String = "Précédent", nextLabel: String = "Suivant"): Notification = Notification.Builder(context, CHANNEL)
+        previousLabel: String = "Précédent", nextLabel: String = "Suivant"): Notification =
+        buildNotification(title, artist, playing, previousLabel, nextLabel, emptyList())
+
+    private fun buildNotification(title: String, artist: String?, playing: Boolean, previousLabel: String,
+        nextLabel: String, bookActions: List<CardAction>): Notification = Notification.Builder(context, CHANNEL)
         .setSmallIcon(android.R.drawable.ic_media_play).setContentTitle(title).setContentText(artist)
         .setContentIntent(launch).setOnlyAlertOnce(true).setOngoing(playing).setVisibility(Notification.VISIBILITY_PUBLIC)
-        .addAction(action(android.R.drawable.ic_media_previous, previousLabel, MediaCommand.PREVIOUS))
-        .addAction(if (playing) action(android.R.drawable.ic_media_pause, "Pause", MediaCommand.PAUSE)
-            else action(android.R.drawable.ic_media_play, "Lecture", MediaCommand.PLAY))
-        .addAction(action(android.R.drawable.ic_media_next, nextLabel, MediaCommand.NEXT))
+        .apply {
+            val sides = bookActions.ifEmpty { listOf(
+                CardAction(MediaCommand.PREVIOUS, previousLabel, android.R.drawable.ic_media_previous),
+                CardAction(MediaCommand.NEXT, nextLabel, android.R.drawable.ic_media_next),
+            ) }
+            addAction(sides[0].notificationAction())
+            addAction(if (playing) action(android.R.drawable.ic_media_pause, "Pause", MediaCommand.PAUSE)
+                else action(android.R.drawable.ic_media_play, "Lecture", MediaCommand.PLAY))
+            sides.drop(1).forEach { addAction(it.notificationAction()) }
+        }
         .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(0, 1, 2))
         .build()
+
+    private data class CardAction(val command: MediaCommand, val label: String, val icon: Int)
+
+    private fun CardAction.notificationAction() = action(icon, label, command)
+
+    private fun bookActions(speed: Float) = listOf(
+        CardAction(MediaCommand.BOOK_BACK, "Reculer de 15 secondes", R.drawable.ic_flow_book_back),
+        CardAction(MediaCommand.BOOK_FORWARD, "Avancer de 15 secondes", R.drawable.ic_flow_book_forward),
+        CardAction(MediaCommand.BOOK_SPEED, "Vitesse : ${formatBookSpeed(speed)}",
+            speedIcons[AUDIOBOOK_SPEEDS.indexOf(speed).takeIf { it >= 0 } ?: 3]),
+    )
 
     private fun action(icon: Int, label: String, command: MediaCommand) = Notification.Action.Builder(
         android.graphics.drawable.Icon.createWithResource(context, icon), label, PendingIntent.getService(context, 0,
@@ -80,5 +107,8 @@ internal class MusicSessionControls(private val context: Context, private val co
     companion object {
         const val NOTIFICATION = 1001
         private const val CHANNEL = "music-playback"
+        private val speedIcons = listOf(R.drawable.ic_flow_speed_025, R.drawable.ic_flow_speed_05,
+            R.drawable.ic_flow_speed_075, R.drawable.ic_flow_speed_1, R.drawable.ic_flow_speed_125,
+            R.drawable.ic_flow_speed_15, R.drawable.ic_flow_speed_175, R.drawable.ic_flow_speed_2)
     }
 }

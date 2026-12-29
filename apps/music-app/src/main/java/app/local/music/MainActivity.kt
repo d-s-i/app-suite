@@ -145,7 +145,7 @@ private fun FlowShell(section: FlowSection, onSelectSection: (FlowSection) -> Un
                 }
             }
         }
-        if (readerContent == null) FlowBottomNavigation(section, onSelectSection)
+        FlowBottomNavigation(section, onSelectSection)
     }
 }
 

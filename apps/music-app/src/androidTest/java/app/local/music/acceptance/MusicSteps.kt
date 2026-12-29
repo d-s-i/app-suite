@@ -176,19 +176,240 @@ open class MusicSteps {
 
     fun runScenario(id: String, steps: List<Pair<String, String>>) {
         verifyFixtureDevice()
-        if (id.matches(Regex("MUSIC-001-S1[3-9]|MUSIC-001-S2[0-5]"))) resetAudiobookFixture()
+        if (id.matches(Regex("MUSIC-001-S1[3-9]|MUSIC-001-S2[0-9]|MUSIC-001-S3[0-4]"))) resetAudiobookFixture()
         val restore = if (id == "MUSIC-001-S12" || id == "MUSIC-001-S21") {
             phone = steps.mapNotNull { PhoneProfile.parse(it.second) }.single()
             configurePhone(phone)
         } else null
         try {
             steps.forEach { (keyword, text) ->
-                try { step(text) } catch (e: AssertionError) { throw AssertionError("$id $keyword $text", e) }
+                try { if (!mediaCardStep(text)) step(text) } catch (e: AssertionError) { throw AssertionError("$id $keyword $text", e) }
             }
         } finally {
             try { installed.forEach { shell("rm -f -- ${shellQuote(it)}") } }
-            finally { restore?.invoke() }
+            finally {
+                if (id.matches(Regex("MUSIC-001-S(2[6-9]|3[0-4])"))) shell("cmd statusbar collapse")
+                f06Restore?.invoke()
+                f06Restore = null
+                restore?.invoke()
+            }
         }
+    }
+
+    private val mediaTrack = "F06-Musique.mp3"
+    private var f06Playing = false
+    private var f06QueueSize = 0
+    private var f06Position = 0L
+    private var f06Speed = 1f
+    private var f06MusicY = 0f
+    private var f06Restore: (() -> Unit)? = null
+
+    private fun openF06Music() {
+        fixture("Piste-MP3.mp3", "Music", mediaTrack)
+        selectAndPlay(mediaTrack)
+        ui.onNodeWithContentDescription("En cours de lecture").performClick()
+    }
+
+    private fun openF06Book(playing: Boolean, position: Long = 0) {
+        installAtlas()
+        startBook("Atlas")
+        val service = ui.activity.playbackService
+        if (!playing) cardTransport().pause()
+        ui.waitUntil(7_000) { read { playWhenReady } == playing }
+        if (position != 0L) ui.runOnIdle { service.seekBook(position) }
+        f06Playing = playing
+    }
+
+    private fun cardState() = checkNotNull(flowMediaController().playbackState)
+    private fun cardTransport() = flowMediaController().transportControls
+    private fun cardAction(name: String) = cardTransport().sendCustomAction("app.local.music.BOOK_$name", null)
+    private fun cardPosition() = ui.runOnIdle { ui.activity.playbackService.bookPlayerPositionMs }
+    private fun assertCardPosition(position: Long, playing: Boolean, tolerance: Long = 250) {
+        ui.waitUntil(7_000) { kotlin.math.abs(cardPosition() - position) <= tolerance && read { playWhenReady } == playing }
+    }
+
+    private fun assertBookCardActions() {
+        val expected = listOf("Reculer de 15 secondes", "Avancer de 15 secondes")
+        val actions = cardState().customActions
+        assertEquals(expected, actions.take(2).map { it.name.toString() })
+        assertEquals(3, actions.size)
+        assertTrue(actions.last().name.startsWith("Vitesse : "))
+        assertTrue(cardState().actions and android.media.session.PlaybackState.ACTION_PLAY_PAUSE != 0L)
+    }
+
+    private fun mediaCardStep(text: String): Boolean {
+        Regex("le lecteur (Musique|Livres) est ouvert et son contenu est (en lecture|en pause)").matchEntire(text)?.let {
+            f06Playing = it.groupValues[2] == "en lecture"
+            if (it.groupValues[1] == "Livres") openF06Book(f06Playing) else {
+                openF06Music()
+                if (!f06Playing) { cardTransport().pause(); ui.waitUntil(7_000) { read { !playWhenReady } } }
+            }
+            f06QueueSize = ui.runOnIdle { ui.activity.playbackService.screen.entries.size }
+            return true
+        }
+        Regex("un livre est actif et (en lecture|en pause)").matchEntire(text)?.let {
+            openF06Book(it.groupValues[1] == "en lecture"); return true
+        }
+        Regex("un livre est en lecture à ([0-9,]+)× et Flow est à l’arrière-plan").matchEntire(text)?.let {
+            openF06Book(true)
+            ui.runOnIdle { ui.activity.playbackService.setBookSpeed(it.groupValues[1].replace(',', '.').toFloat()) }
+            shell("cmd statusbar expand-notifications")
+            return true
+        }
+        Regex("la vitesse ([0-9,]+)× est appliquée et identifiable dans la carte sans rouvrir Flow").matchEntire(text)?.let {
+            val speed = it.groupValues[1].replace(',', '.').toFloat()
+            val label = "Vitesse : ${app.local.music.formatBookSpeed(speed)}"
+            ui.waitUntil(7_000) { cardState().customActions.any { a -> a.name == label } }
+            assertEquals(speed, read { playbackParameters.speed })
+            return true
+        }
+        val tab = Regex("l’auditeur touche l’onglet (Musique|Livres)").matchEntire(text)
+        val screen = Regex("le lecteur se ferme et la bibliothèque (Musique|Livres) s’affiche avec cet onglet sélectionné").matchEntire(text)
+        when {
+            tab != null -> ui.onNodeWithTag(if (tab.groupValues[1] == "Musique") "flow-tab-music" else "flow-tab-audiobooks").performClick()
+            screen != null -> {
+                ui.onNodeWithTag(if (screen.groupValues[1] == "Musique") "flow-tab-music" else "flow-tab-audiobooks").assertIsSelected()
+                ui.onNodeWithTag("audiobook-player").assertDoesNotExist()
+                ui.waitUntil(7_000) { ui.onAllNodesWithTag("now-playing").fetchSemanticsNodes().isEmpty() }
+            }
+            else -> return literalMediaCardStep(text)
+        }
+        return true
+    }
+
+    private fun literalMediaCardStep(text: String): Boolean {
+        when (text) {
+            "les onglets Musique et Livres sont visibles sous le lecteur" -> {
+                ui.onNodeWithTag("flow-tab-music").assertIsDisplayed()
+                ui.onNodeWithTag("flow-tab-audiobooks").assertIsDisplayed()
+            }
+            "le contenu conserve son état de lecture et la file musicale reste inchangée" -> {
+                assertEquals(f06Playing, read { playWhenReady })
+                assertEquals(f06QueueSize, ui.runOnIdle { ui.activity.playbackService.screen.entries.size })
+            }
+            "les deux lecteurs sont comparés sur un même profil d’écran haut" -> {
+                f06Restore = configurePhone(PhoneProfile(412, 915, false, 1f))
+                openF06Music()
+                val transport = bounds("transport")
+                f06MusicY = (transport.top.value + transport.bottom.value) / 2
+                openF06Book(false)
+            }
+            "Lecture/Pause est centré et à la même hauteur dans les deux lecteurs" -> {
+                val button = bounds("book-play-pause")
+                assertEquals(f06MusicY, (button.top.value + button.bottom.value) / 2, 1f)
+                assertEquals(centerX(bounds("audiobook-player")), centerX(button), 1f)
+            }
+            "le lecteur de livres est ouvert sur chacun des deux profils paysage F05" -> Unit // Profiles are applied in the geometry assertion below.
+            "Lecture/Pause, Chapitres et les deux onglets restent accessibles sans défiler et sans chevauchement" -> {
+                for (profile in listOf(PhoneProfile(640, 320, true, 1f), PhoneProfile(800, 360, true, 1.3f))) {
+                    val restore = configurePhone(profile)
+                    try {
+                        if (ui.onAllNodesWithTag("audiobook-player").fetchSemanticsNodes().isEmpty()) {
+                            ui.onNodeWithTag("flow-tab-audiobooks").performClick()
+                            waitForBookCard("Atlas").performClick()
+                        }
+                        ui.onNodeWithTag("book-play-pause").assertIsDisplayed()
+                        ui.onNodeWithTag("book-current-chapter-adjuster").assertIsDisplayed()
+                        ui.onNodeWithTag("flow-tab-music").assertIsDisplayed()
+                        ui.onNodeWithTag("flow-tab-audiobooks").assertIsDisplayed()
+                        assertTrue(bounds("book-play-pause").bottom <= bounds("flow-tab-music").top)
+                        assertTrue(bounds("book-current-chapter-adjuster").right <= bounds("book-play-pause").left)
+                    } finally { restore() }
+                }
+            }
+            "Chapitres reste à gauche de Lecture/Pause" -> {
+                if (ui.onAllNodesWithTag("audiobook-player").fetchSemanticsNodes().isEmpty()) {
+                    ui.onNodeWithTag("flow-tab-audiobooks").performClick(); waitForBookCard("Atlas").performClick()
+                }
+                assertTrue(bounds("book-current-chapter-adjuster").right <= bounds("book-play-pause").left)
+            }
+            "l’auditeur affiche la carte média du volet Android avec Flow à l’arrière-plan" -> shell("cmd statusbar expand-notifications")
+            "la carte propose Reculer de 15 secondes, Lecture/Pause, Avancer de 15 secondes et Vitesse" -> assertBookCardActions()
+            "ces commandes sont utilisables sans rouvrir Flow" -> {
+                if (f06Playing) cardTransport().pause() else cardTransport().play()
+                ui.waitUntil(7_000) { read { playWhenReady } != f06Playing }
+            }
+            "un livre actif est en pause à 00:35 et son premier chapitre dure 40 secondes" -> openF06Book(false, 35_000)
+            "l’auditeur touche Avancer de 15 secondes dans la carte média" -> cardAction("FORWARD")
+            "le livre reste en pause à 00:50 dans le deuxième chapitre" -> assertCardPosition(50_000, false)
+            "l’auditeur touche Reculer de 15 secondes dans la carte média" -> cardAction("BACK")
+            "le livre reste en pause à 00:35 dans le premier chapitre" -> assertCardPosition(35_000, false)
+            "l’auditeur rejoue ces deux sauts en lecture à proximité de la même frontière" -> cardTransport().play()
+            "les deux sauts franchissent la frontière dans leur sens respectif sans mettre la lecture en pause" -> {
+                ui.waitUntil(7_000) { read { isPlaying } }
+                cardAction("FORWARD"); assertCardPosition(51_000, true, 1_500)
+                ui.waitUntil(7_000) { read { isPlaying } }
+                cardAction("BACK"); assertCardPosition(36_000, true, 2_500)
+            }
+            "un livre actif est à moins de 15 secondes de son début" -> openF06Book(false, 3_000)
+            "l’auditeur recule depuis la carte média" -> cardAction("BACK")
+            "la position se cale au début du livre" -> assertCardPosition(0, false)
+            "l’auditeur avance depuis la carte média à moins de 15 secondes de la fin du livre" -> {
+                ui.runOnIdle { ui.activity.playbackService.seekBook(147_000) }
+                assertCardPosition(147_000, false)
+                cardAction("FORWARD")
+            }
+            "la position ne dépasse pas la fin et aucun autre livre ne démarre" -> {
+                assertCardPosition(150_000, false)
+                assertEquals("Atlas", ui.runOnIdle { ui.activity.playbackService.activeBook?.title })
+            }
+            "l’auditeur touche Vitesse une fois dans la carte média", "l’auditeur change la vitesse depuis la carte média" -> cardAction("SPEED")
+            "un livre actif est en pause à une position non nulle" -> {
+                openF06Book(false, 50_000); f06Position = cardPosition(); f06Speed = read { playbackParameters.speed }
+            }
+            "le livre reste en pause à la même position" -> {
+                ui.waitUntil(7_000) { read { playbackParameters.speed } != f06Speed }; assertCardPosition(f06Position, false)
+            }
+            "l’auditeur rouvre Flow puis redémarre le téléphone" -> org.junit.Assume.assumeTrue("Real reboot requires the separate device QA pass", false)
+            "la position et la vitesse choisie sont restaurées" -> error("Requires a test runner that survives device reboot")
+            "un livre a une position de reprise et une file musicale est préparée" -> {
+                openF06Music()
+                ui.runOnIdle { val s = ui.activity.playbackService.screen; s.enqueue(checkNotNull(s.selected)) }
+                f06QueueSize = ui.runOnIdle { ui.activity.playbackService.screen.entries.size }
+                openF06Book(false, 50_000); assertCardPosition(50_000, false)
+            }
+            "l’auditeur passe du livre à la musique" -> selectAndPlay(mediaTrack)
+            "la carte affiche Précédent, Lecture/Pause et Suivant sans commandes de livre" -> {
+                val state = cardState()
+                assertTrue(state.customActions.isEmpty())
+                assertTrue(state.actions and android.media.session.PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L)
+                assertTrue(state.actions and android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT != 0L)
+            }
+            "une commande de livre périmée ne modifie pas la lecture musicale" -> {
+                val before = read { currentMediaItem to currentPosition }
+                cardAction("FORWARD"); cardAction("SPEED")
+                SystemClock.sleep(350)
+                assertEquals(before.first, read { currentMediaItem })
+                assertTrue(read { currentPosition } in before.second..(before.second + 3_000))
+                assertEquals(1f, read { playbackParameters.speed })
+            }
+            "l’auditeur ouvre le lecteur de livres sans lancer la lecture" -> {
+                openAudiobooksTab(); waitForBookCard("Atlas").performClick()
+            }
+            "la carte continue de contrôler la musique" -> assertTrue(cardState().customActions.isEmpty())
+            "l’auditeur reprend le livre" -> {
+                ui.onNodeWithTag("book-play-pause").performClick(); ui.waitUntil(7_000) { read { isPlaying } }
+            }
+            "la carte retrouve les commandes de livre et Flow conserve la reprise du livre et la file musicale" -> {
+                assertBookCardActions(); assertCardPosition(51_000, true, 2_000)
+                assertEquals(f06QueueSize, ui.runOnIdle { ui.activity.playbackService.screen.entries.size })
+            }
+            "un morceau joue et la file musicale contient un titre à venir" -> {
+                openF06Music()
+                ui.runOnIdle { val s = ui.activity.playbackService.screen; s.enqueue(checkNotNull(s.selected)) }
+            }
+            "l’auditeur active Arrêter après ce morceau dans le lecteur Musique" -> revealPlayerNode(hasTestTag("stop-after-track")).performClick()
+            "le morceau finit sans répétition ni enchaînement et la file reste inchangée" -> {
+                ui.runOnIdle { val p = ui.activity.player; p.seekTo(p.duration - 200) }
+                ui.waitUntil(7_000) { read { playbackState == Player.STATE_ENDED && !playWhenReady } }
+                assertEquals(1, ui.runOnIdle { ui.activity.playbackService.screen.entries.size })
+            }
+            "Arrêter après ce morceau n’est pas proposé dans le lecteur de livres" -> {
+                openF06Book(false); ui.onNodeWithTag("stop-after-track").assertDoesNotExist()
+            }
+            else -> return false
+        }
+        return true
     }
 
     private fun resetAudiobookFixture() {

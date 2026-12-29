@@ -128,11 +128,10 @@ internal fun audiobookTarget(tracks: List<BookTrackRecord>, totalPositionMs: Lon
 
 internal fun audiobookStatus(tracks: List<BookTrackRecord>, progress: BookProgress?): AudiobookStatus {
     val position = audiobookTotalPosition(tracks, progress)
-    val duration = audiobookTotalDuration(tracks)
     val played = progress?.started == true
     return when {
         !played && position == 0L -> AudiobookStatus.NOT_STARTED
-        played && duration > 0 && position >= duration -> AudiobookStatus.FINISHED
+        played && audiobookTotalDuration(tracks).endsAt(position) -> AudiobookStatus.FINISHED
         else -> AudiobookStatus.IN_PROGRESS
     }
 }
@@ -143,10 +142,9 @@ internal fun audiobookTrackPosition(last: BookTrackRecord?, trackId: String?, po
     return positionMs.coerceAtLeast(0)
 }
 
-internal fun AudiobookBook.hasReachedEnd(positionMs: Long): Boolean {
-    val duration = durationMs
-    return positionMs >= duration && duration > 0
-}
+private fun Long.endsAt(positionMs: Long): Boolean = this > 0 && positionMs >= this
+
+internal fun AudiobookBook.hasReachedEnd(positionMs: Long): Boolean = durationMs.endsAt(positionMs)
 
 internal fun audiobookOpeningTarget(book: AudiobookBook, saved: BookProgress?): BookPlaybackTarget {
     val position = audiobookTotalPosition(book.tracks, saved)
@@ -167,3 +165,4 @@ internal fun navigateAudiobookChapter(tracks: List<BookTrackRecord>, currentTrac
 
 val AUDIOBOOK_SPEEDS = listOf(.25f, .5f, .75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
 internal fun isAudiobookSpeed(speed: Float): Boolean = AUDIOBOOK_SPEEDS.any { abs(it - speed) < 0.0001f }
+internal fun nextAudiobookSpeed(speed: Float): Float = AUDIOBOOK_SPEEDS[(AUDIOBOOK_SPEEDS.indexOf(speed) + 1) % AUDIOBOOK_SPEEDS.size]

@@ -137,33 +137,53 @@ internal fun PlaybackScreenLayout(tag: String, heading: String, backLabel: Strin
         val primary = primaryPlaybackSize(maxWidth)
         val inset = (maxWidth / 15).coerceIn(16.dp, 28.dp)
         val side = ((maxWidth - inset * 2) * .19f).coerceIn(48.dp, 62.dp)
+        // Short windows need the music footer to scroll with its artwork; books keep Chapitres accessible.
+        val alignedTransport = maxHeight >= 720.dp
+        val pinned = pinTransport || alignedTransport
+        val controlGap = playerGroupGap(maxHeight)
         Column(Modifier.fillMaxSize().padding(horizontal = inset)) {
             PlayerHeader(close, heading, backLabel, backModifier, Modifier.padding(top = 16.dp))
-            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-                val viewportHeight = maxHeight
-                val gap = playerGroupGap(viewportHeight)
-                // The sections breathe on taller screens without pushing apart title and artist.
-                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
-                    .heightIn(min = viewportHeight).padding(vertical = 12.dp)) {
-                    Spacer(Modifier.weight(1f))
-                    Box(Modifier.align(Alignment.CenterHorizontally)) { art(artSize) }
-                    Spacer(Modifier.height(gap + 12.dp))
-                    details()
-                    if (!pinTransport) {
-                        Spacer(Modifier.height(gap))
-                        Box(Modifier.align(Alignment.CenterHorizontally)) { transport(primary, side) }
-                    }
-                    if (footer != null) {
-                        Spacer(Modifier.height(gap))
-                        footer()
-                    }
-                    Spacer(Modifier.weight(1f))
-                }
+            ScrollablePlayerDetails(Modifier.weight(1f).fillMaxWidth(), alignedTransport, controlGap,
+                art = { art(artSize) }, details = details) { gap ->
+                if (!pinned) ScrollingPlayerControls(gap, { transport(primary, side) }, footer)
             }
-            if (pinTransport) {
-                Box(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 8.dp)) { transport(primary, side) }
+            if (pinned) {
+                Box(Modifier.align(Alignment.CenterHorizontally)
+                    .padding(vertical = if (alignedTransport) 0.dp else 8.dp)) { transport(primary, side) }
+            }
+            if (alignedTransport) {
+                Spacer(Modifier.height(controlGap))
+                Box(Modifier.fillMaxWidth().height(48.dp)) { footer?.invoke() }
             }
         }
+    }
+}
+
+@Composable
+private fun ScrollablePlayerDetails(modifier: Modifier, aligned: Boolean, controlGap: Dp,
+    art: @Composable () -> Unit, details: @Composable () -> Unit, controls: @Composable ColumnScope.(Dp) -> Unit) {
+    BoxWithConstraints(modifier) {
+        val gap = if (aligned) controlGap else playerGroupGap(maxHeight)
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)
+            .padding(top = 12.dp, bottom = if (aligned) gap else 12.dp)) {
+            Spacer(Modifier.weight(1f))
+            Box(Modifier.align(Alignment.CenterHorizontally)) { art() }
+            Spacer(Modifier.height(gap + 12.dp))
+            details()
+            controls(gap)
+            if (!aligned) Spacer(Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.ScrollingPlayerControls(gap: Dp, transport: @Composable () -> Unit,
+    footer: (@Composable () -> Unit)?) {
+    Spacer(Modifier.height(gap))
+    Box(Modifier.align(Alignment.CenterHorizontally)) { transport() }
+    if (footer != null) {
+        Spacer(Modifier.height(gap))
+        footer()
     }
 }
 

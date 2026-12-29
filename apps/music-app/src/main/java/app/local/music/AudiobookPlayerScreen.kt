@@ -162,4 +162,4 @@ private fun Modifier.timelineGestures(bookId: String, duration: Long, onSeek: (L
         }
     }
 
-private fun formatBookSpeed(value: Float): String = if (value == value.toInt().toFloat()) "${value.toInt()}×" else "${value}×"
+internal fun formatBookSpeed(value: Float): String = if (value == value.toInt().toFloat()) "${value.toInt()}×" else "${value}×"

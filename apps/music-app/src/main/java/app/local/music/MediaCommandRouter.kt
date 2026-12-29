@@ -1,9 +1,11 @@
 package app.local.music
 
 /** Wire actions shared by the notification and media-session callbacks. */
-internal enum class MediaCommand(val action: String) {
+internal enum class MediaCommand(val action: String, val bookOnly: Boolean = false) {
     PLAY("app.local.music.PLAY"), PAUSE("app.local.music.PAUSE"),
-    PREVIOUS("app.local.music.PREVIOUS"), NEXT("app.local.music.NEXT");
+    PREVIOUS("app.local.music.PREVIOUS"), NEXT("app.local.music.NEXT"),
+    BOOK_BACK("app.local.music.BOOK_BACK", true), BOOK_FORWARD("app.local.music.BOOK_FORWARD", true),
+    BOOK_SPEED("app.local.music.BOOK_SPEED", true);
 
     companion object {
         private val byAction = entries.associateBy(MediaCommand::action)
@@ -14,17 +16,17 @@ internal enum class MediaCommand(val action: String) {
 /** Both sources interpret media commands through the same four transport operations. */
 internal class MediaCommandTarget(val play: () -> Unit, val pause: () -> Unit,
     val previous: () -> Unit, val next: () -> Unit) {
-    fun dispatch(command: MediaCommand) = when (command) {
-        MediaCommand.PLAY -> play()
-        MediaCommand.PAUSE -> pause()
-        MediaCommand.PREVIOUS -> previous()
-        MediaCommand.NEXT -> next()
-    }
+    private val controls = mapOf(MediaCommand.PLAY to play, MediaCommand.PAUSE to pause,
+        MediaCommand.PREVIOUS to previous, MediaCommand.NEXT to next)
+
+    fun dispatch(command: MediaCommand) { controls[command]?.invoke() }
 }
 
-internal class MediaCommandRouter(private val music: MediaCommandTarget, private val book: MediaCommandTarget) {
+internal class MediaCommandRouter(private val music: MediaCommandTarget, private val book: MediaCommandTarget,
+    private val bookAction: (MediaCommand) -> Unit = {}) {
     fun dispatch(command: MediaCommand, bookActive: Boolean) {
-        val target = if (bookActive) book else music
-        target.dispatch(command)
+        if (command.bookOnly) {
+            if (bookActive) bookAction(command)
+        } else (if (bookActive) book else music).dispatch(command)
     }
 }

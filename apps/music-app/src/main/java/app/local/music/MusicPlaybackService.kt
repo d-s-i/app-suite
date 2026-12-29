@@ -386,7 +386,17 @@ class MusicPlaybackService : Service() {
             player.pause()
         }, ::previous, { advance() }),
         book = MediaCommandTarget(::resumeBook, ::pauseBook, { navigateBookChapter(-1) }, { navigateBookChapter(1) }),
+        bookAction = ::controlBookCard,
     )
+
+    private fun controlBookCard(command: MediaCommand) {
+        when (command) {
+            MediaCommand.BOOK_BACK -> skipBook(-15_000)
+            MediaCommand.BOOK_FORWARD -> skipBook(15_000)
+            MediaCommand.BOOK_SPEED -> setBookSpeed(nextAudiobookSpeed(bookPlayerSpeed))
+            else -> Unit
+        }
+    }
 
     private fun control(command: MediaCommand) {
         mediaCommands.dispatch(command, bookActive = activeSource == ActiveSource.AUDIOBOOK && activeBook != null)
@@ -488,7 +498,7 @@ class MusicPlaybackService : Service() {
         val trackTitle = book.tracks.firstOrNull { it.id == currentBookTrackId }?.chapterLabel
         val active = playerIsEngaged()
         controls.update(book.title, trackTitle ?: book.author, book.durationMs, player, active, loading,
-            bookPlayerSpeed, previousLabel(), nextLabel(), positionMs = bookPlayerPositionMs)
+            bookPlayerSpeed, previousLabel(), nextLabel(), positionMs = bookPlayerPositionMs, book = true)
         detachIdleForeground(active)
     }
 

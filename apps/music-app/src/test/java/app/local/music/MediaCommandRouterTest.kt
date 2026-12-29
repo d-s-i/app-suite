@@ -5,6 +5,24 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class MediaCommandRouterTest {
+    @Test fun bookActionsAreIgnoredAfterReturningToMusic() {
+        val calls = mutableListOf<MediaCommand>()
+        val transport = MediaCommandTarget({}, {}, {}, {})
+        val router = MediaCommandRouter(transport, transport, calls::add)
+        val commands = listOf(MediaCommand.BOOK_BACK, MediaCommand.BOOK_FORWARD, MediaCommand.BOOK_SPEED)
+        commands.forEach { command ->
+            val parsed = checkNotNull(MediaCommand.fromAction(command.action))
+            router.dispatch(parsed, bookActive = false)
+            router.dispatch(parsed, bookActive = true)
+        }
+        assertEquals(commands, calls)
+    }
+
+    @Test fun speedCyclesThroughAllEightRates() {
+        assertEquals(listOf(.5f, .75f, 1f, 1.25f, 1.5f, 1.75f, 2f, .25f),
+            AUDIOBOOK_SPEEDS.map(::nextAudiobookSpeed))
+    }
+
     @Test fun eachWireActionDispatchesOnlyToTheCurrentSource() {
         val calls = mutableListOf<String>()
         fun target(source: String) = MediaCommandTarget(
