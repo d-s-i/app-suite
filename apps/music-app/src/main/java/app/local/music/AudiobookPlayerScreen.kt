@@ -1,24 +1,16 @@
 package app.local.music
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
@@ -127,43 +119,8 @@ private fun BookSkipButton(description: String, tag: String, width: Dp,
 @Composable
 private fun AudiobookTimeline(book: AudiobookBook, positionMs: Long, onSeek: (Long) -> Unit) {
     val colors = SuiteColors.current()
-    val duration = book.durationMs.coerceAtLeast(0)
-    val fraction = if (duration == 0L) 0f else (positionMs.toFloat() / duration).coerceIn(0f, 1f)
-    val seek by rememberUpdatedState(onSeek)
-    val timeline = Modifier.fillMaxWidth().height(48.dp).testTag("book-timeline")
-        .timelineGestures(book.id, duration) { positionMs -> seek(positionMs) }
-        .semantics {
-            contentDescription = "Progression du livre"
-            progressBarRangeInfo = ProgressBarRangeInfo(positionMs.toFloat(), 0f..duration.toFloat())
-            setProgress { requested ->
-                if (duration > 0) seek(requested.toLong().coerceIn(0L, duration))
-                true
-            }
-        }
-    Canvas(timeline) {
-        val radius = 6.dp.toPx()
-        val start = radius
-        val end = (size.width - radius).coerceAtLeast(start)
-        val centerY = size.height / 2f
-        val thumbX = start + (end - start) * fraction
-        drawLine(colors.Line, Offset(start, centerY), Offset(end, centerY), 4.dp.toPx(), cap = StrokeCap.Round)
-        if (fraction > 0f) drawLine(colors.Accent, Offset(start, centerY), Offset(thumbX, centerY), 4.dp.toPx(), cap = StrokeCap.Round)
-        drawCircle(colors.Accent, radius, Offset(thumbX, centerY))
-    }
+    PlaybackTimeline(Modifier.fillMaxWidth().height(48.dp).testTag("book-timeline"), book.id, positionMs,
+        book.durationMs, "Progression du livre", 6.dp, 4.dp, colors.Line, colors.Accent, onSeek)
 }
-
-private fun Modifier.timelineGestures(bookId: String, duration: Long, onSeek: (Long) -> Unit): Modifier =
-    pointerInput(bookId, duration) {
-        awaitEachGesture {
-            val down = awaitFirstDown(requireUnconsumed = false)
-            val radius = 6.dp.toPx()
-            do {
-                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                val fraction = ((change.position.x - radius) / (size.width - 2 * radius)).coerceIn(0f, 1f)
-                if (!change.pressed && duration > 0) onSeek((fraction * duration).toLong())
-                change.consume()
-            } while (change.pressed)
-        }
-    }
 
 internal fun formatBookSpeed(value: Float): String = if (value == value.toInt().toFloat()) "${value.toInt()}×" else "${value}×"

@@ -1088,6 +1088,30 @@ open class MusicSteps {
         }
     }
 
+    protected fun verifyMusicTimeline() {
+        verifyFixtureDevice()
+        stopPlaybackService()
+        try {
+            val file = "Timeline musicale QA.mp3"
+            fixture("Layout-Playback.mp3", "Music", file)
+            selectAndPlay(file)
+            ui.onNodeWithContentDescription("En cours de lecture").performClick()
+            val bar = revealPlayerNode(hasTestTag("music-timeline"))
+            val item = read { currentMediaItem }
+            val length = read { duration }
+            bar.performTouchInput { click(Offset(width * .70f, center.y)) }
+            ui.waitUntil(7_000) { read { isPlaying && currentPosition in (length * 60 / 100)..(length * 80 / 100) } }
+            flowMediaController().transportControls.pause()
+            ui.waitUntil(7_000) { read { !playWhenReady } }
+            bar.performTouchInput { swipe(Offset(width * .70f, center.y), Offset(width * .25f, center.y), 350) }
+            ui.waitUntil(7_000) { read { !playWhenReady && currentPosition in (length * 20 / 100)..(length * 30 / 100) } }
+            assertEquals(item, read { currentMediaItem })
+        } finally {
+            stopPlaybackService()
+            installed.forEach { shell("rm -f -- ${shellQuote(it)}") }
+        }
+    }
+
     protected fun verifyStopAfterCurrentMusicTrack() {
         verifyFixtureDevice()
         stopPlaybackService()

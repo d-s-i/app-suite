@@ -7,5 +7,7 @@ class MusicMediaSessionTest : MusicSteps() {
 
     @Test fun musicMediaSessionRestartsEndedTrackFromTheBeginning() = verifyMusicMediaSessionRestartsEndedTrack()
 
+    @Test fun seekMusicWhilePlayingAndPaused() = verifyMusicTimeline()
+
     @Test fun stopAfterTrackOverridesRepeatAndPreservesQueue() = verifyStopAfterCurrentMusicTrack()
 }

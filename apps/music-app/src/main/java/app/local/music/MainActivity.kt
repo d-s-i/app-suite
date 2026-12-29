@@ -116,7 +116,8 @@ class MainActivity : ComponentActivity() {
                 screen::changePlayerVisibility, progress, screen.trackActions, screen::changeTrackActions,
                 screen.addedNotice != 0, screen::dismissNotice, playback::previous, { playback.advance() },
                 sort, { choice -> preference.save(choice); sort = choice }, showMusicFooter = activeBook == null,
-                stopAfterTrack = screen.stopAfterTrack, toggleStopAfterTrack = screen::toggleStopAfterTrack)
+                stopAfterTrack = screen.stopAfterTrack, toggleStopAfterTrack = screen::toggleStopAfterTrack,
+                seekMusic = playback::seekMusic)
         }, booksContent = {
             AudiobookLibraryScreen(books, catalog::progress, navigation.statusFilter, catalog.rootName,
                 bookLibrary.scanning, activeBook != null, bookLibrary.message ?: playback.bookMessage,
@@ -236,7 +237,8 @@ internal fun MusicView(tracks: List<Track>, loaded: Boolean, selected: Track?, p
     showPlayer: Boolean, setShowPlayer: (Boolean) -> Unit, progress: PlaybackProgress,
     trackActions: Track?, setTrackActions: (Track?) -> Unit, showAddedNotice: Boolean, dismissNotice: () -> Unit,
     previous: () -> Unit, next: () -> Unit, sort: LibrarySort, setSort: (LibrarySort) -> Unit,
-    showMusicFooter: Boolean = true, stopAfterTrack: Boolean, toggleStopAfterTrack: () -> Unit) {
+    showMusicFooter: Boolean = true, stopAfterTrack: Boolean, toggleStopAfterTrack: () -> Unit,
+    seekMusic: (Track, Long) -> Unit) {
     val colors = SuiteColors.current()
     Box(Modifier.fillMaxSize().background(colors.Background).systemBarsPadding()) {
         Box(if (showQueue || trackActions != null) Modifier.matchParentSize().clearAndSetSemantics {}
@@ -247,7 +249,7 @@ internal fun MusicView(tracks: List<Track>, loaded: Boolean, selected: Track?, p
                 { dismissNotice(); setShowQueue(true) }, { setShowPlayer(true) }, sort, setSort, showMusicFooter)
             MusicPlayerOverlay(showPlayer, selected, playing, ready, progress, { setShowPlayer(false) },
                 { setShowQueue(true) }, toggle, mode, setMode, shuffle, toggleShuffle, previous, next,
-                stopAfterTrack, toggleStopAfterTrack)
+                stopAfterTrack, toggleStopAfterTrack, seekMusic)
         }
         MusicPanel(visible = showQueue, expandable = true, dismiss = { setShowQueue(false) }) {
                 QueueView(entries, selected?.takeIf { ready }, if (showPlayer) "Retour au lecteur" else "Bibliothèque",
@@ -274,11 +276,12 @@ private fun rememberPlaybackProgress(playback: MusicPlaybackService, selected: T
 private fun BoxScope.MusicPlayerOverlay(visible: Boolean, track: Track?, playing: Boolean, ready: Boolean,
     progress: PlaybackProgress, back: () -> Unit, openQueue: () -> Unit, toggle: () -> Unit,
     mode: PlaybackMode, setMode: (PlaybackMode) -> Unit, shuffle: Boolean, toggleShuffle: () -> Unit,
-    previous: () -> Unit, next: () -> Unit, stopAfterTrack: Boolean, toggleStopAfterTrack: () -> Unit) {
+    previous: () -> Unit, next: () -> Unit, stopAfterTrack: Boolean, toggleStopAfterTrack: () -> Unit,
+    seekMusic: (Track, Long) -> Unit) {
     AnimatedVisibility(visible && track != null, enter = fadeIn(tween(300)), exit = fadeOut(tween(240))) {
         if (track != null) {
             NowPlayingView(track, playing, ready, progress, back, openQueue, toggle,
-                mode, setMode, shuffle, toggleShuffle, previous, next, stopAfterTrack, toggleStopAfterTrack)
+                mode, setMode, shuffle, toggleShuffle, previous, next, stopAfterTrack, toggleStopAfterTrack, seekMusic)
         }
     }
 }

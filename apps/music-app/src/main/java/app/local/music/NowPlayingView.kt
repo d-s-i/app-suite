@@ -20,10 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicText
@@ -31,8 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.TextStyle
@@ -44,8 +40,8 @@ import androidx.compose.ui.unit.sp
 import app.suite.design.*
 
 internal class PlaybackProgress(position: Long, duration: Long) {
-    private val length = duration.coerceAtLeast(0)
-    private val elapsedMs = if (length == 0L) position.coerceAtLeast(0) else position.coerceIn(0, length)
+    val length = duration.coerceAtLeast(0)
+    val elapsedMs = if (length == 0L) position.coerceAtLeast(0) else position.coerceIn(0, length)
     val fraction = if (length == 0L) 0f else elapsedMs.toFloat() / length
     val elapsed = clock(elapsedMs)
     val total = if (length == 0L) "–:––" else clock(length)
@@ -118,11 +114,15 @@ internal fun playerGroupGap(height: Dp): Dp = (height * .035f).coerceIn(12.dp, 2
 internal fun NowPlayingView(track: Track, playing: Boolean, ready: Boolean, progress: PlaybackProgress,
     close: () -> Unit, openQueue: () -> Unit, toggle: () -> Unit,
     mode: PlaybackMode, setMode: (PlaybackMode) -> Unit, shuffle: Boolean, toggleShuffle: () -> Unit,
-    previous: () -> Unit, next: () -> Unit, stopAfterTrack: Boolean, toggleStopAfterTrack: () -> Unit) {
+    previous: () -> Unit, next: () -> Unit, stopAfterTrack: Boolean, toggleStopAfterTrack: () -> Unit,
+    seekMusic: (Track, Long) -> Unit) {
     val dismiss = rememberUpdatedState(close)
     PlaybackScreenLayout("now-playing", "Liste de lecture", "Bibliothèque", close,
         art = { size -> RecordPlayerArtwork(size, dismiss.value) },
-        details = { PlayerDetails(track.title, track.artist, progress, SuiteColors.current()) },
+        details = {
+            PlayerDetails(track.title, track.artist, progress, SuiteColors.current(), track.uri,
+                onSeek = if (ready) { position -> seekMusic(track, position) } else null)
+        },
         transport = { primary, side ->
             PlayerTransport(previous, next, ready, playing, toggle, primary, side, mode, setMode, shuffle, toggleShuffle)
         }, footer = { PlayerFooter(openQueue, stopAfterTrack, toggleStopAfterTrack) })
@@ -248,21 +248,14 @@ private fun RecordPlayerArtwork(size: Dp, dismiss: () -> Unit) {
 }
 
 @Composable
-internal fun PlayerDetails(title: String, artist: String?, progress: PlaybackProgress, colors: SuitePalette) {
+internal fun PlayerDetails(title: String, artist: String?, progress: PlaybackProgress, colors: SuitePalette,
+    sourceKey: Any = title, onSeek: ((Long) -> Unit)? = null) {
     Column(Modifier.fillMaxWidth()) {
         PlaybackTitle(title, artist, "playing-title")
         Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("track-progress")) {
-            Canvas(Modifier.fillMaxWidth().height(10.dp).semantics {
-                progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction, 0f..1f)
-            }) {
-                val inset = 4.dp.toPx()
-                val left = Offset(inset, center.y)
-                val right = Offset((size.width - inset).coerceAtLeast(inset), center.y)
-                val head = Offset(left.x + (right.x - left.x) * progress.fraction, center.y)
-                drawLine(colors.Muted.copy(alpha = .55f), left, right, 3.dp.toPx(), StrokeCap.Round)
-                if (progress.fraction > 0) drawLine(colors.Ink, left, head, 3.dp.toPx(), StrokeCap.Round)
-                drawCircle(colors.Ink, radius = inset, center = head)
-            }
+            PlaybackTimeline(Modifier.fillMaxWidth().height(10.dp).testTag("music-timeline"), sourceKey,
+                progress.elapsedMs, progress.length, "Progression du morceau", 4.dp, 3.dp,
+                colors.Muted.copy(alpha = .55f), colors.Ink, onSeek)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 BasicText(progress.elapsed, style = TextStyle(color = colors.Muted))
                 BasicText(progress.total, style = TextStyle(color = colors.Muted))

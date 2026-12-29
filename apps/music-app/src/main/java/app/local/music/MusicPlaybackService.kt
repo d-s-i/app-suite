@@ -232,6 +232,14 @@ class MusicPlaybackService : Service() {
         }
     }
 
+    internal fun seekMusic(track: Track, positionMs: Long) {
+        if (activeSource != ActiveSource.MUSIC || !screen.ready || screen.selected?.uri != track.uri) return
+        val duration = player.duration
+        if (!player.isCurrentMediaItemSeekable || duration <= 0L) return
+        if (player.playbackState == Player.STATE_ENDED) player.pause()
+        player.seekTo(positionMs.coerceIn(0L, duration))
+    }
+
     internal fun currentMusicProgress(): PlaybackProgress {
         val selected = screen.selected
         return if (activeSource == ActiveSource.MUSIC) PlaybackProgress(player.currentPosition, player.duration)
